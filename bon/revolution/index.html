@@ -43,6 +43,8 @@ h2,.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spaci
 /* Bedienung */
 .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-top:10px}
 .feld{display:flex;flex-direction:column;gap:4px}
+.check{display:flex;align-items:center;gap:8px;min-height:40px;font-size:.9rem!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:#000!important}
+.check input{width:22px;height:22px;margin:0}
 .feld span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
 input{font-family:var(--sans);font-weight:500;font-size:16px;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:8px;width:7.5em}
 input.klein{width:4.5em}
@@ -97,8 +99,10 @@ summary{cursor:pointer;font-size:.72rem;font-weight:700;text-transform:uppercase
     <p class="intro">Ein langer Bon, quer gelesen: von den ersten Steinwerkzeugen bis zur KI, 194 Knoten auf einer logarithmischen Zeitachse. Antippen zeigt alle Angaben. <a href="sources/">Quellen</a></p>
 
     <div class="ctrl">
-      <label class="feld"><span>Länge mm</span><input id="laenge" type="number" inputmode="numeric" min="1000" max="6000" step="50" value="3500"></label>
-      <label class="feld"><span>Schrift</span><input id="f1" class="klein" type="number" inputmode="numeric" min="12" max="22" value="15"></label>
+      <label class="feld"><span>Länge mm</span><input id="laenge" type="number" inputmode="numeric" min="1000" max="8000" step="50" value="5500"></label>
+      <label class="feld"><span>Schrift Z2</span><input id="f1" class="klein" type="number" inputmode="numeric" min="14" max="34" value="29"></label>
+      <label class="feld"><span>Z1 + Z3</span><input id="f3" class="klein" type="number" inputmode="numeric" min="12" max="24" value="17"></label>
+      <label class="feld kern"><span>Auswahl</span><span class="check"><input id="kern" type="checkbox"> Kernauswahl</span></label>
       <div class="feld"><span id="zoomLabel">Zoom</span>
         <div class="seg" id="zoom" role="group" aria-labelledby="zoomLabel"><button type="button" data-z="1">1:1</button><button type="button" data-z="2">1:2</button><button type="button" data-z="4">1:4</button><button type="button" data-z="8">1:8</button></div>
       </div>
@@ -113,7 +117,8 @@ summary{cursor:pointer;font-size:.72rem;font-weight:700;text-transform:uppercase
   <div class="wrap">
     <div class="knoepfe">
       <button id="drucken">Drucken</button>
-      <button id="test" class="hell">Teststreifen 30 cm</button>
+      <button id="test" class="hell">Test dicht 30 cm</button>
+      <button id="test2" class="hell">Test dünn 30 cm</button>
       <button id="pngGanz" class="hell">PNG ganzer Streifen</button>
       <button id="pngTeile" class="hell">PNG Teile</button>
     </div>
@@ -147,16 +152,21 @@ const SOURCES_URL = 'https://www.simoschlumpf.ch/bon/revolution/sources/';
 const SOURCES_TEXT = 'simoschlumpf.ch/bon/revolution/sources';
 
 // ================================================================ Aufteilung quer (oben nach unten, wenn der Streifen liegt)
-const SCALE_TOP = 48, SCALE_BOT = 24;
+const SCALE_TOP = 50, SCALE_BOT = 29;
+// Sieben Bänder gleich hoch: oben 7 Punkte für die Bögen, darunter ein Knoten mit drei Zeilen (17 + 29 + 17)
 const THREADS = [
-  { k: 'E', name: 'Energy', h: 72 },
-  { k: 'I', name: 'Information', h: 106 },
-  { k: 'F', name: 'Food', h: 62 },
-  { k: 'L', name: 'Labour', h: 78 },
-  { k: 'R', name: 'Reproduction', h: 56 },
-  { k: 'C', name: 'Cotton', h: 56 },
-  { k: 'S', name: 'State and legibility', h: 74 },
+  { k: 'E', name: 'Energy', h: 71 },
+  { k: 'I', name: 'Information', h: 71 },
+  { k: 'F', name: 'Food', h: 71 },
+  { k: 'L', name: 'Labour', h: 71 },
+  { k: 'R', name: 'Reproduction', h: 71 },
+  { k: 'C', name: 'Cotton', h: 71 },
+  { k: 'S', name: 'State and legibility', h: 71 },
 ];
+const ARC = 7;
+const ARC_MAX = 120 * 8;    // Bögen nur bis 120 mm; längere Verbindungen als Verweis <056              // Bogenzone über den Knoten
+const CAP = 0.698;          // Versalhöhe von IBM Plex Sans in em
+const HEAVY_LINKS = new Set(['forced', 'extraction', 'suppression']);   // als kräftige Linie auch über Bänder hinweg
 { let y = SCALE_TOP; for (const t of THREADS) { t.y = y; y += t.h; } if (y + SCALE_BOT !== W) throw new Error('Bänder ergeben nicht 576 Punkte'); }
 
 // Längs (links nach rechts)
@@ -166,9 +176,11 @@ const EXC = 1600;           // KI-Exkurs ~200 mm
 let FOOT = 1580;            // Schluss: Legende, Zählung, Quellen, ebenso berechnet
 const TALLY = 960;          // Zählung M1–M8 und Quellen
 const GAP = 14;             // Abstand zwischen zwei Knoten in einer Spur
-const POSMAX = 6.52;        // log10 der Jahre vor 2026 am linken Rand (3,3 Mio. Jahre)
+const OLDEST = 3400000;     // Jahre vor 2026 am linken Rand (ältester Knoten 3,3 Mio.)
+const SPLIT = 10;           // Abschnitt mit mehr Knoten wird geteilt
+const MINSEG = 50 * 8;      // Mindestlänge eines Abschnitts: 50 mm, damit leere Zeiten sichtbar bleiben
 const TEST_MM = 300;
-const LW = 2, LW_HEAVY = 4;   // Linienstärke in Punkten: normal, kräftig (Führungslinien 1)
+const LW = 2, LW_HEAVY = 3;   // Linienstärke in Punkten: normal, kräftig (Führungslinien 1)
 
 const STRUCT = {
   enabled: 'solid', transfer: 'solid', adaptation: 'solid', invention: 'solid', '': 'solid',
@@ -191,12 +203,14 @@ const LEGENDE = [
     { art: 'row', k: '1700/1721', t: 'Date or period. c. = about, BCE = before year 1.' },
     { art: 'row', k: 'GB>IN', t: 'Where it started > where it had effects (country codes).' },
     { art: 'row', k: 'M5 w =', t: 'Mechanism, form of labour, evidence (see below).' },
+    { art: 'row', k: '<050', t: 'Builds on earlier node 050 (see Lines).' },
     { art: 'row', k: 'Line 2', t: 'What happened. Bold: technology, material, event. Light: idea.' },
     { art: 'row', k: 'Line 3', t: 'Groups affected; if none are named, the change in italics. Where space is short, only two lines are printed.' },
   ] },
   { titel: 'TIME AXIS', teile: [
-    { art: 'p', t: 'Time runs left to right on a log scale: each factor of ten in years before 2026 gets the same length. 1926–2016 takes as much space as 1 million to 100,000 years ago.' },
-    { art: 'p', t: 'Year labels at top and bottom. Dotted vertical lines: 10, 100, 1000 ... years before 2026.' },
+    { art: 'p', t: 'Time runs left to right, from 3.3 million years ago to 2025.' },
+    { art: 'p', t: 'Scale changes at each ┊: length follows the number of events, not time.' },
+    { art: 'p', t: 'Between two ┊ the scale is even. Read the year off the labels at top and bottom.' },
     { art: 'p', t: 'Where nodes crowd, a node moves right. A short mark at the top of its band shows its true date; a thin line leads to it.' },
   ] },
   { titel: 'REGIMES: THE MAIN ENERGY BASE', teile: [
@@ -241,15 +255,16 @@ const LEGENDE = [
     { art: 'row', k: '?', t: 'Contested or an estimate.' },
   ] },
   { titel: 'LINES BETWEEN NODES', teile: [
-    { art: 'p', t: 'A line links a node with an earlier node it builds on. The style shows the kind of link:' },
+    { art: 'p', t: 'Within a band, a short arc (up to 12 cm) links a node with an earlier node it builds on. The style shows the kind of link:' },
     { art: 'muster', stil: 'solid', t: 'enabled, transferred, adapted, invented' },
     { art: 'muster', stil: 'dashed', t: 'motivated: gave the reason' },
-    { art: 'muster', stil: 'heavy', t: 'forced, extraction, suppression' },
     { art: 'muster', stil: 'wavy', t: 'resistance against the earlier node' },
     { art: 'muster', stil: 'dotted', t: 'replaced the earlier node' },
+    { art: 'muster', stil: 'heavy', t: 'forced, extraction, suppression: straight heavy line, also across bands' },
+    { art: 'p', t: 'Longer links and links across bands are not drawn. The number of the earlier node follows the node instead, e.g. <056.' },
   ] },
 ];
-const LEG = { colw: 530, gap: 40, top: 36, bot: W - 14, lh: 18, keyw: 86, fs: 15 };
+const LEG = { colw: 600, gap: 44, top: 38, bot: W - 14, lh: 22, keyw: 100, fs: 18 };
 
 const STACK = [
   ['MINERALS', 'copper, cobalt, lithium, gallium, rare earths: CD, CL, CN'],
@@ -306,7 +321,7 @@ function umbrechen(t, font, max){
   const out = []; let z = '';
   for (const w of t.split(' ')) {
     const p = z ? z + ' ' + w : w;
-    if (z && breite(p, font) > max) { out.push(z); z = w; } else z = p;
+    if (z && symBreite(p, font) > max) { out.push(z); z = w; } else z = p;
   }
   if (z) out.push(z);
   return out;
@@ -317,8 +332,12 @@ function umbrechen(t, font, max){
 function setzen(nodes, L, F){
   const lh1 = F.l1, lh2 = F.l2, lh3 = F.l3, h2 = lh1 + lh2, h3 = h2 + lh3;
   const f1 = FONT(lh1, 700), f2 = FONT(lh2, 700), f3 = FONT(lh3, 500), f3k = FONT(lh3, 500, true);
-  for (const n of nodes) {
-    n.t1 = [n.id, n.date, n.place, ...n.mech, ...n.labour, n.evidence].filter(Boolean).join(' ');
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  // Ursachen: kurzer Bogen im selben Band (bis ARC_MAX), kräftige Arten als Linie, alle anderen als Verweis <056
+  const bogen = (n, a, karte) => a.thread === n.thread && Math.abs(karte.xOf(ybpOf(n.year)) - karte.xOf(ybpOf(a.year))) <= ARC_MAX;
+  const vorbereiten = karte => { for (const n of nodes) {
+    n.refs = n.causes.filter(c => byId[c] && !HEAVY_LINKS.has(n.link) && !bogen(n, byId[c], karte));
+    n.t1 = [n.id, n.date, n.place, ...n.mech, ...n.labour, n.evidence, ...n.refs.map(c => '<' + c)].filter(Boolean).join(' ');
     n.t2 = n.event;
     n.f2 = n.kind === 'idea' ? LIGHT(lh2) : f2;
     n.t3 = n.paid || n.change;   // betroffene Gruppen, sonst die Veränderung kursiv
@@ -327,14 +346,16 @@ function setzen(nodes, L, F){
     n.b1 = w1; n.b2 = w2; n.b3 = w3;
     n.w2 = Math.ceil(11 + Math.max(w1, w2));
     n.w3 = Math.ceil(11 + Math.max(w1, w2, w3));
-  }
+  } };
   HEAD = 32 + legende(null, null, 32, 190) + 48;
   FOOT = 40 + legende(null, null, 0, LEG.top) + 80 + TALLY;
   const X0 = HEAD + MARGIN_L;
-  let pad = 240, lay = null;
+  let pad = 240, lay = null, karte = null;
   for (let i = 0; i < 6; i++) {
     const TL = L - X0 - pad - EXC - FOOT;
-    lay = platzieren(nodes, X0, TL, { lh1, lh2, lh3, h2, h3 });
+    karte = skala(nodes, X0, TL);
+    vorbereiten(karte);
+    lay = platzieren(nodes, karte, { lh1, lh2, lh3, h2, h3 });
     const need = Math.max(0, lay.maxEnd - (X0 + TL)) + 60;
     if (need <= pad) break;
     pad = need;
@@ -344,7 +365,7 @@ function setzen(nodes, L, F){
   const ops = { lines: [], knock: [], rects: [], text: [], top: [] };
   const R = (x, y, w, h, c = 0, liste = ops.rects) => liste.push({ x, y, w, h, c });
   const T = (t, x, y, font, sp = 0, c = 0, liste = ops.text) => liste.push({ t, x, y, font, sp, c });
-  const xOf = ybp => Math.round(X0 + (POSMAX - Math.log10(ybp)) / POSMAX * TL);
+  const xOf = karte.xOf, segs = karte.segs;
 
   // ------------------------------------------------ Kopf
   kopf(ops, R, T);
@@ -352,43 +373,62 @@ function setzen(nodes, L, F){
 
   // ------------------------------------------------ Skala oben und unten
   const tEnd = X0 + TL;
+  const fL = FONT(20, 700), fB = FONT(17, 700);
+  // Je Abschnitt eine runde Schrittweite in Jahren, so dass die Beschriftungen Platz haben
   const ticks = [];
-  for (let k = 0; k <= 6; k++) for (let m = 1; m <= 9; m++) {
-    const ybp = m * 10 ** k; if (ybp > 3302026) continue;
-    ticks.push({ ybp, art: m === 1 ? 3 : (m === 2 || m === 5) ? 2 : 1 });
+  for (const g of segs) {
+    const kalender = g.a < 20000;
+    const dpj = g.len / (g.b - g.a);   // Punkte pro Jahr
+    const schritte = [];
+    for (let e = 0; e <= 6; e++) for (const m of [1, 2, 5]) schritte.push(m * 10 ** e);
+    let step = schritte[schritte.length - 1];
+    for (const st of schritte) {
+      if (kalender && g.a >= 1e4 && st < 1000) continue;
+      const probe = yearLabel(kalender ? Math.max(1, Math.round(g.a + st)) : Math.round(g.b));
+      if (st * dpj >= breite(probe, fL) + 36) { step = st; break; }
+    }
+    const minor = step % 5 === 0 && step >= 5 ? step / 5 : step % 2 === 0 ? step / 2 : 0;
+    const add = (ybp, art) => { if (ybp >= g.a && ybp <= g.b && ybp >= 1) ticks.push({ ybp, art }); };
+    if (kalender) {
+      const y0 = 2026 - g.b, y1 = 2026 - g.a;
+      for (let Y = Math.ceil(y0 / step) * step; Y <= y1; Y += step) add(2026 - Y, 2);
+      if (minor) for (let Y = Math.ceil(y0 / minor) * minor; Y <= y1; Y += minor) if (Y % step) add(2026 - Y, 1);
+    } else {
+      for (let v = Math.ceil(g.a / step) * step; v <= g.b; v += step) add(v, 2);
+      if (minor) for (let v = Math.ceil(g.a / minor) * minor; v <= g.b; v += minor) if (v % step) add(v, 1);
+    }
   }
-  ticks.push({ ybp: 3302026, art: 3 });
-  const fL = FONT(17, 700), fB = FONT(14, 700);
-  // Beschriftungen nach Wichtigkeit setzen, Überlappungen auslassen
+  // Grenzen der Abschnitte: Bruchzeichen ┊ und Jahr, mit Vorrang
+  const grenzen = [...new Set(segs.flatMap(g => [g.a, g.b]))].filter(y => y >= 1 && y < OLDEST);
+  for (const y of grenzen) ticks.push({ ybp: y, art: 3 });
+  ticks.push({ ybp: 3300000, art: 2 });
   const belegtO = [], belegtU = [];
-  const frei = (liste, a, b) => !liste.some(([c, d]) => a < d + 18 && b + 18 > c);
+  const frei = (liste, a, b) => !liste.some(([c, d]) => a < d + 16 && b + 16 > c);
   for (const t of [...ticks].sort((a, b) => b.art - a.art || a.ybp - b.ybp)) {
     const x = xOf(t.ybp), lab = yearLabel(t.ybp);
     const wO = breite(lab, fL); let a = Math.round(x - wO / 2);
     a = Math.max(X0 - 20, Math.min(a, tEnd - wO));
-    if (frei(belegtO, a, a + wO)) { belegtO.push([a, a + wO]); T(lab, a, 34, fL); }
-    if (t.art >= 2) {
-      const wU = breite(lab, fB); let b = Math.round(x - wU / 2);
-      b = Math.max(X0 - 20, Math.min(b, tEnd - wU));
-      if (frei(belegtU, b, b + wU)) { belegtU.push([b, b + wU]); T(lab, b, W - 4, fB); }
-    }
+    if (t.art >= 2 && frei(belegtO, a, a + wO)) { belegtO.push([a, a + wO]); T(lab, a, 40, fL); t.lab = true; }
+    const wU = breite(lab, fB); let b = Math.round(x - wU / 2);
+    b = Math.max(X0 - 20, Math.min(b, tEnd - wU));
+    if (t.art >= 2 && frei(belegtU, b, b + wU)) { belegtU.push([b, b + wU]); T(lab, b, W - 6, fB); }
   }
   for (const t of ticks) {
-    const x = xOf(t.ybp), h = [0, 4, 7, 10][t.art];
-    R(x, SCALE_TOP - h, t.art === 3 ? 2 : 1, h);
-    R(x, W - SCALE_BOT + 1, t.art === 3 ? 2 : 1, Math.max(3, h - 2));
-    if (t.art === 3) for (let y = SCALE_TOP + 4; y < W - SCALE_BOT; y += 12) ops.lines.push({ dot: [x, y] });   // feines Raster durch die Bänder
+    const x = xOf(t.ybp);
+    if (t.art === 3) { bruch(R, x - 1, SCALE_TOP - 11, 11); bruch(R, x - 1, W - SCALE_BOT + 1, 10); continue; }   // ┊ als Strich der Skala
+    const h = t.art === 2 ? 9 : 5;
+    R(x, SCALE_TOP - h, t.art === 2 ? 2 : 1, h);
+    R(x, W - SCALE_BOT + 1, t.art === 2 ? 2 : 1, h - 2);
   }
   // Regime: Buchstaben und Grenzen
-  const fR = FONT(16, 700);
+  const fR = FONT(17, 700);
   for (const g of REGIMES) {
     const x = xOf(g.ybp ?? ybpOf(g.year));
     if (g.bar) {
-      R(x - 1, 0, 3, SCALE_TOP);
-      R(x - 1, W - SCALE_BOT, 3, SCALE_BOT);
+      R(x - 1, 0, 3, 21);   // Regimebalken nur in der Regimezeile, damit die Jahreszahlen frei bleiben
       ops.lines.push({ pattern: 'regime', x, y0: SCALE_TOP, y1: W - SCALE_BOT });
-      T(g.t, x + 6, 16, fR);
-    } else T(g.t, Math.max(X0 - 20, x + 6), 16, fR);
+      T(g.t, x + 6, 17, fR);
+    } else T(g.t, Math.max(X0 - 20, x + 6), 17, fR);
   }
   // Linie unter der oberen und über der unteren Skala
   R(HEAD, SCALE_TOP, XE - 30 - HEAD, 1);
@@ -421,23 +461,26 @@ function setzen(nodes, L, F){
     }
     blocks.push({ n, x: x - 2, y: top, w: w + 4, h });
   }
-  // Ursachen
-  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  // Ursachen: im selben Band Bogen über den Knoten, kräftige Arten als gerade Linie über Bänder, sonst nur Verweis
   for (const n of nodes) for (const c of n.causes) {
-    const a = byId[c];
-    ops.lines.push({ from: [a.mx, a.my], to: [n.mx, n.my], style: STRUCT[n.link] || 'solid' });
+    const a = byId[c]; if (!a) continue;
+    if (HEAVY_LINKS.has(n.link)) ops.lines.push({ from: [a.mx, a.my], to: [n.mx, n.my], style: 'heavy' });
+    else if (!n.refs.includes(c)) {
+      const dist = Math.abs(n.mx - a.mx), max = Math.min(a.my, n.my) - (n.band.y + 4);   // nie bis zur Haarlinie
+      ops.lines.push({ from: [a.mx, a.my], to: [n.mx, n.my], style: STRUCT[n.link] || 'solid', bogen: Math.max(2, Math.min(max, 3 + dist * 0.02)) });
+    }
   }
   // Bandbuchstaben etwa alle 100 mm, wo Platz ist
-  const fBand = FONT(14, 700);
+  const fBand = FONT(17, 700);   // kleinste Schrift auf dem Streifen: 17 Punkte
   for (const th of THREADS) {
     const eigene = blocks.filter(b => b.n.thread === th.k);
-    const box = x => { R(x, th.y + 3, 18, 18, 0, ops.top); const w = breite(th.k, fBand); T(th.k, Math.round(x + 9 - w / 2), th.y + 17, fBand, 0, 1, ops.top); R(x - 2, th.y + 1, 22, 22, 1, ops.knock); };
+    const box = x => { R(x, th.y + 3, 22, 22, 0, ops.top); const w = breite(th.k, fBand); T(th.k, Math.round(x + 11 - w / 2), th.y + 20, fBand, 0, 1, ops.top); R(x - 2, th.y + 1, 26, 26, 1, ops.knock); };
     box(HEAD + 16);
     for (let c = X0 + 800; c < X0 + TL + pad - 40; c += 800) {
       for (const dx of [0, 40, -40, 80, -80, 120, -120, 160, -160, 200, -200, 260, -260, 320, -320, 400, -400]) {
         const x = c + dx;
         if (x < X0 || x > X0 + TL + pad - 40) continue;
-        const kollidiert = eigene.some(b => x - 4 < b.x + b.w && x + 22 > b.x && th.y + 1 < b.y + b.h && th.y + 24 > b.y)
+        const kollidiert = eigene.some(b => x - 4 < b.x + b.w && x + 26 > b.x && th.y + 1 < b.y + b.h && th.y + 28 > b.y)
           || nodes.some(n => n.thread === th.k && n.shifted && Math.abs(n.tx - x - 9) < 16);
         if (!kollidiert) { box(x); break; }
       }
@@ -450,20 +493,56 @@ function setzen(nodes, L, F){
   R(XF - 2, 0, 2, W);
   schluss(ops, R, T, XF, nodes);
 
-  return { ops, L: LEND, X0, TL, XE, XF, blocks, xOf, lay };
+  return { ops, L: LEND, X0, TL, XE, XF, blocks, xOf, lay, segs };
+}
+
+// Stückweise Zeitachse. Abschnitte: mindestens einer pro Zehnerpotenz der Jahre vor 2026, geteilt, solange
+// ein Abschnitt mehr als SPLIT Knoten hat. Länge je Abschnitt proportional zur Zahl der Knoten, mindestens MINSEG.
+// Innerhalb eines Abschnitts ist die Zeit gleichmässig (linear), damit man Jahre ablesen kann.
+function skala(nodes, X0, TL){
+  const ybps = nodes.map(n => ybpOf(n.year));
+  const zaehl = (a, b, letzter) => ybps.filter(y => y >= a && (letzter ? y <= b : y < b)).length;
+  const rund = (a, b) => {   // Teilungspunkt nahe der Mitte, auf runde Jahre
+    const m = (a + b) / 2, step = 10 ** Math.floor(Math.log10((b - a) / 2));
+    let c = a < 20000 ? 2026 - Math.round((2026 - m) / step) * step : Math.round(m / step) * step;
+    if (c <= a || c >= b) c = Math.round(m);
+    return c;
+  };
+  const segs = [];
+  const teile = (a, b, letzter) => {
+    const n = zaehl(a, b, letzter);
+    if (n > SPLIT && b - a >= 6) { const c = rund(a, b); teile(c, b, letzter); teile(a, c, false); }   // älter zuerst
+    else segs.push({ a, b, n });
+  };
+  const grenzen = [OLDEST, 1e6, 1e5, 1e4, 1e3, 100, 10, 1];
+  for (let i = 0; i < grenzen.length - 1; i++) teile(grenzen[i + 1], grenzen[i], i === 0);
+  // Längen: k je Knoten, mindestens MINSEG
+  let k = TL / Math.max(1, nodes.length);
+  for (let it = 0; it < 30; it++) {
+    const fest = segs.filter(g => g.n * k < MINSEG), frei = segs.filter(g => g.n * k >= MINSEG);
+    const rest = TL - fest.length * MINSEG, nf = frei.reduce((s, g) => s + g.n, 0);
+    if (!nf) break;
+    const k2 = rest / nf; if (Math.abs(k2 - k) < 1e-6) break; k = k2;
+  }
+  let x = X0;
+  for (const g of segs) { g.len = Math.max(MINSEG, g.n * k); g.x0 = x; x += g.len; g.x1 = x; }
+  const skal = TL / (x - X0); for (const g of segs) { g.x0 = X0 + (g.x0 - X0) * skal; g.x1 = X0 + (g.x1 - X0) * skal; g.len *= skal; }
+  const finde = ybp => segs.find(g => ybp >= g.a && ybp <= g.b) || (ybp > OLDEST ? segs[0] : segs[segs.length - 1]);
+  const xOf = ybp => { const g = finde(ybp); return Math.round(g.x0 + (g.b - ybp) / (g.b - g.a) * g.len); };
+  return { segs, xOf, TL };
 }
 
 // Greedy-Spuren je Band. Passt ein Knoten nicht an seine Stelle, rückt er nach rechts und bekommt eine Führungslinie.
-function platzieren(nodes, X0, TL, m){
+function platzieren(nodes, karte, m){
   let maxEnd = 0, shifted = 0, zwei = 0;
   for (const th of THREADS) {
-    const inner = th.h - 1;
+    const inner = th.h - 1 - ARC;
     const lanes = Math.max(1, Math.floor(inner / m.h2));
-    const laneTop = i => th.y + 1 + i * m.h2;
-    const fits3 = i => (laneTop(i) - th.y - 1) + m.h3 <= inner;
+    const laneTop = i => th.y + 1 + ARC + i * m.h2;
+    const fits3 = i => (laneTop(i) - th.y - 1 - ARC) + m.h3 <= inner;
     const span3 = i => { const s = []; for (let j = i; j < lanes; j++) if (laneTop(j) < laneTop(i) + m.h3) s.push(j); return s; };
     const ns = nodes.filter(n => n.thread === th.k);
-    for (const n of ns) { n.band = th; n.tx = Math.round(X0 + (POSMAX - Math.log10(ybpOf(n.year))) / POSMAX * TL); }
+    for (const n of ns) { n.band = th; n.tx = karte.xOf(ybpOf(n.year)); }
     ns.sort((a, b) => a.tx - b.tx || a.id.localeCompare(b.id));
     const ends = Array(lanes).fill(-Infinity);
     ns.forEach((n, idx) => {
@@ -493,7 +572,7 @@ function platzieren(nodes, X0, TL, m){
       maxEnd = Math.max(maxEnd, n.px + (n.lines === 3 ? n.w3 : n.w2));
     });
   }
-  return { maxEnd, shifted, zwei, TL };
+  return { maxEnd, shifted, zwei, TL: karte.TL };
 }
 
 function stern(R, cx, cy, r){
@@ -532,10 +611,10 @@ function marke(R, x, y, leer, liste){
 function legende(R, T, x0, y0){
   const trocken = !R;
   if (trocken) { R = () => {}; T = () => {}; }
-  const fT = FONT(LEG.fs, 500), fK = FONT(LEG.fs, 700), fH = FONT(13, 700), lh = LEG.lh;
+  const fT = FONT(LEG.fs, 500), fK = FONT(LEG.fs, 700), fH = FONT(17, 700), lh = LEG.lh;
   const tw = LEG.colw - LEG.keyw;
   const hoehe = teil => {
-    if (teil.art === 'beispiel') return 3 * 17 + 14;
+    if (teil.art === 'beispiel') return 3 * lh + 14;
     if (teil.art === 'p') return umbrechen(teil.t, fT, LEG.colw).length * lh + 6;
     if (teil.art === 'muster') return umbrechen(teil.t, fT, tw).length * lh + 2;
     return umbrechen(teil.t, fT, tw).length * lh + 4;
@@ -544,25 +623,25 @@ function legende(R, T, x0, y0){
   const neueSpalte = () => { x += LEG.colw + LEG.gap; y = LEG.top; maxX = Math.max(maxX, x + LEG.colw); };
   for (const a of LEGENDE) {
     // Titel bleibt mit dem ersten Teil zusammen; die übrigen Teile fliessen in die nächste Spalte
-    if (y > LEG.top && y + 26 + hoehe(a.teile[0]) > LEG.bot) neueSpalte();
-    T(a.titel, x, y + 13, fH, 2);
-    y += 26;
+    if (y > LEG.top && y + 30 + hoehe(a.teile[0]) > LEG.bot) neueSpalte();
+    T(a.titel, x, y + 15, fH, 2);
+    y += 30;
     for (const t of a.teile) {
       if (y + hoehe(t) > LEG.bot) neueSpalte();
       const yy = y;
       if (t.art === 'beispiel') {
         marke(R, x, yy + 2, false);
-        T('056 1700/1721 GB>IN M5 w =', x + 11, yy + 12, FONT(LEG.fs, 700));
-        T('Calico Acts curb Indian cloth', x + 11, yy + 29, FONT(LEG.fs, 700));
-        T('Indian weavers', x + 11, yy + 46, fT);
+        T('056 1700/1721 GB>IN M5 w = <050', x + 11, yy + 12, FONT(LEG.fs, 700));
+        T('Calico Acts curb Indian cloth', x + 11, yy + 12 + lh, FONT(LEG.fs, 700));
+        T('Indian weavers', x + 11, yy + 12 + 2 * lh, fT);
       } else if (t.art === 'p') {
-        umbrechen(t.t, fT, LEG.colw).forEach((z, i) => T(z, x, yy + 14 + i * lh, fT));
+        umbrechen(t.t, fT, LEG.colw).forEach((z, i) => symText(R, T, z, x, yy + 16 + i * lh, fT));
       } else if (t.art === 'muster') {
-        linienMuster(R, x, yy + 9, 60, t.stil);
-        umbrechen(t.t, fT, tw).forEach((z, i) => T(z, x + LEG.keyw, yy + 14 + i * lh, fT));
+        linienMuster(R, x, yy + 12, 70, t.stil);
+        umbrechen(t.t, fT, tw).forEach((z, i) => T(z, x + LEG.keyw, yy + 16 + i * lh, fT));
       } else {
-        if (t.mark) marke(R, x, yy + 5, t.mark === 'leer'); else T(t.k, x, yy + 14, fK);
-        umbrechen(t.t, fT, tw).forEach((z, i) => T(z, x + LEG.keyw, yy + 14 + i * lh, fT));
+        if (t.mark) marke(R, x, yy + 6, t.mark === 'leer'); else T(t.k, x, yy + 16, fK);
+        umbrechen(t.t, fT, tw).forEach((z, i) => T(z, x + LEG.keyw, yy + 16 + i * lh, fT));
       }
       y += hoehe(t);
     }
@@ -573,17 +652,32 @@ function legende(R, T, x0, y0){
 
 // Linienmuster für die Legende, aus Rechtecken (die Linienebene liegt unter weissen Flächen)
 function linienMuster(R, x, y, len, art){
+  // Bogen wie im Band; die kräftige Linie gerade
   for (let i = 0; i < len; i++) {
-    if (art === 'solid') R(x + i, y, 1, 2);
-    else if (art === 'dashed') { if (i % 12 < 7) R(x + i, y, 1, 2); }
-    else if (art === 'heavy') R(x + i, y - 1, 1, 4);
-    else if (art === 'dotted') { if (i % 6 < 2) R(x + i, y, 1, 2); }
-    else if (art === 'wavy') R(x + i, Math.round(y + 3 * Math.sin(i * 2 * Math.PI / 14)), 1, 2);
+    const b = art === 'heavy' ? 0 : -Math.round(7 * Math.sin(Math.PI * i / (len - 1)));
+    if (art === 'solid') R(x + i, y + b, 1, 2);
+    else if (art === 'dashed') { if (i % 12 < 7) R(x + i, y + b, 1, 2); }
+    else if (art === 'heavy') R(x + i, y - 1, 1, 3);
+    else if (art === 'dotted') { if (i % 6 < 2) R(x + i, y + b, 1, 2); }
+    else if (art === 'wavy') R(x + i, Math.round(y + b + 3 * Math.sin(i * 2 * Math.PI / 14)), 1, 2);
   }
 }
 
+// Text mit dem Zeichen ┊ (fehlt in Plex): an seiner Stelle ein gepunkteter Strich
+const SYM_W = 10;
+function symBreite(t, font){ const teile = t.split('┊'); return teile.reduce((s, z) => s + breite(z, font), 0) + (teile.length - 1) * SYM_W; }
+function symText(R, T, t, x, y, font){
+  const teile = t.split('┊');
+  teile.forEach((z, i) => {
+    if (z) { T(z, x, y, font); x += breite(z, font); }
+    if (i < teile.length - 1) { bruch(R, x + 4, y - 17, 20); x += SYM_W; }
+  });
+}
+// Bruchzeichen ┊: kurze Striche, 2 Punkte breit
+function bruch(R, x, y, h){ for (let k = 0; k < h; k += 6) R(x, y + k, 2, Math.min(3, h - k)); }
+
 function exkurs(ops, R, T, X){
-  const x = X + 40, fLab = FONT(14, 700);
+  const x = X + 40, fLab = FONT(17, 700);
   T('AI EXCURSUS', x, 44, fLab, 2);
   T('THE PRODUCTION STACK', x, 82, FONT(30, 700), Math.round(30 * 0.12));
   const fK = FONT(19, 700), fT = FONT(20, 500);
@@ -603,7 +697,7 @@ function schluss(ops, R, T, X, nodes){
   const lb = legende(R, T, X + 40, LEG.top);
   R(X + lb + 80, 0, 1, W);
   X += lb + 80;
-  const x = X + 40, fLab = FONT(14, 700), f = FONT(18, 500), fk = FONT(18, 700);
+  const x = X + 40, fLab = FONT(17, 700), f = FONT(18, 500), fk = FONT(18, 700);
   T('MECHANISMS', x, 44, fLab, 2);
   const zahl = Object.fromEntries(MECH.map(([k]) => [k, 0]));
   for (const n of nodes) for (const m of n.mech) if (m in zahl) zahl[m]++;
@@ -646,9 +740,10 @@ function linienZeichnen(ops, L){
     if (l.pattern === 'regime') { for (let y = l.y0; y < l.y1; y++) if (y % 6 < 2) set(l.x, y); continue; }
     const [x1, y1] = l.from, [x2, y2] = l.to, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
     if (!len) continue;
-    const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const ux = dx / len, uy = dy / len, nx = -uy, ny = ux, h = l.bogen || 0;
     for (let s = 0; s <= len; s += 0.5) {
-      const x = x1 + ux * s, y = y1 + uy * s;
+      // Bogen: nach oben gewölbt, h Punkte in der Mitte
+      const x = x1 + ux * s, y = y1 + uy * s - h * Math.sin(Math.PI * s / len);
       switch (l.style) {
         case 'dashed': if (s % 12 < 7) brush(x, y, LW); break;
         case 'dotted': if (s % 6 < 2) brush(x, y, LW); break;
@@ -760,7 +855,7 @@ function crc32(d){ let c = 0xffffffff; for (const b of d) c = CRC[(c ^ b) & 255]
 const dataUrl = blob => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
 
 // ================================================================ Zustand, Vorschau
-let NODES = null, satz = null, px = null, zoom = Number(store.get('zoom', '1')) || 1, gewaehlt = null;
+let satzSoll = 194, NODES = null, satz = null, px = null, zoom = Number(store.get('zoom', '1')) || 1, gewaehlt = null;
 
 async function laden(){
   const r = await fetch('revolution-nodes.json', { cache: 'no-cache' });
@@ -769,10 +864,10 @@ async function laden(){
 }
 
 const params = () => ({
-  L: Math.round(Math.min(6000, Math.max(1000, Number($('laenge').value) || 3500))) * DPM,
-  F: (g => ({ l1: g, l2: g, l3: g }))(num('f1', 15)),   // alle Zeilen gleich gross
+  L: Math.round(Math.min(8000, Math.max(1000, Number($('laenge').value) || 5500))) * DPM,
+  F: { l1: num('f3', 17), l2: num('f1', 29), l3: num('f3', 17) },   // Zeile 2: Versalhöhe mindestens 2,5 mm (29 × 0,698 / 8)
 });
-const num = (id, d) => Math.round(Math.min(26, Math.max(12, Number($(id).value) || d)));
+const num = (id, d) => Math.round(Math.min(34, Math.max(12, Number($(id).value) || d)));
 
 let laeuft = Promise.resolve(), warte = null;
 function spaeter(){ clearTimeout(warte); warte = setTimeout(() => { laeuft = laeuft.then(zeichnen, zeichnen); }, 250); }
@@ -780,8 +875,13 @@ function spaeter(){ clearTimeout(warte); warte = setTimeout(() => { laeuft = lae
 async function zeichnen(){
   const { L, F } = params();
   $('stand').textContent = 'Wird gesetzt …';
-  const nodes = NODES.map(n => ({ ...n }));
+  const kern = $('kern').checked;
+  const auswahl = kern ? NODES.filter(istKern) : NODES;
+  const ids = new Set(auswahl.map(n => n.id));
+  const nodes = auswahl.map(n => ({ ...n, causes: n.causes.filter(c => ids.has(c)) }));
+  satzSoll = nodes.length;
   satz = setzen(nodes, L, F);
+  satz.F = F;
   satz.nodes = nodes;
   px = await rastern(satz);
   vorschau();
@@ -800,9 +900,9 @@ function vorschau(){
     g.putImageData(img, 0, 0);
     band.appendChild(c);
   }
-  const n = satz.nodes, sh = n.filter(k => k.shifted), dicht = sh.filter(k => k.year >= 1926 && k.year <= 2016);
-  const mm = Math.round(satz.L / DPM);
-  $('stand').textContent = `${n.length} Knoten · ${sh.length} verschoben mit Führungslinie (davon ${dicht.length} in 1926–2016) · ${satz.lay.zwei} zweizeilig · Streifen ${mm} mm` + (mm > Number($('laenge').value) ? ' (länger als eingestellt, damit nichts fehlt)' : '');
+  const n = satz.nodes, sh = n.filter(k => k.shifted);
+  const mm = Math.round(satz.L / DPM), b = bericht();
+  $('stand').textContent = `${n.length} Knoten · ${sh.length} mit Führungslinie · ${satz.lay.zwei} zweizeilig · ${satz.segs.length} Abschnitte · Streifen ${mm} mm · Zeile 2: ${b.cap2.toFixed(2)} mm Versalhöhe` + (mm > Number($('laenge').value) ? ' (länger als eingestellt, damit nichts fehlt)' : '');
   markieren();
 }
 
@@ -859,13 +959,16 @@ $('zoom').addEventListener('click', e => {
   s.scrollLeft = mitte / zoom - s.clientWidth / 2;
 });
 zoomKnoepfe();
-for (const id of ['laenge', 'f1']) $(id).addEventListener('input', spaeter);
+for (const id of ['laenge', 'f1', 'f3']) $(id).addEventListener('input', spaeter);
+// Kernauswahl: nur belegte Knoten (! oder =) mit Mechanismus oder betroffenen Gruppen, als Fassung von 3 m
+const istKern = n => (n.evidence === '!' || n.evidence === '=') && (n.mech.length > 0 || !!n.paid);
+$('kern').addEventListener('change', () => { $('laenge').value = $('kern').checked ? 3000 : 5500; spaeter(); });
 
 // ================================================================ Prüfungen (Abschnitt 10 der Übergabe)
 function pruefen(){
   const n = satz.nodes, liste = [];
   const ok = (b, t) => liste.push([b, t]);
-  ok(n.length === 194 && satz.blocks.length === 194, `${satz.blocks.length} von 194 Knoten gezeichnet`);
+  ok(n.length === satzSoll && satz.blocks.length === satzSoll, `${satz.blocks.length} von ${satzSoll} Knoten gezeichnet` + ($('kern').checked ? ' (Kernauswahl)' : ''));
   const by = Object.fromEntries(n.map(k => [k.id, k]));
   const fehlt = [], rechts = [];
   for (const k of n) for (const c of k.causes) { if (!by[c]) fehlt.push(k.id + '←' + c); else if (by[c].tx > k.tx) rechts.push(k.id + '←' + c); }
@@ -888,10 +991,39 @@ function pruefen(){
 }
 
 // ================================================================ Drucken und Herunterladen
+// Teststreifen: das Fenster von 300 mm auf der Zeitachse mit den meisten bzw. wenigsten Knoten
+function testFenster(art){
+  const w = TEST_MM * DPM, a0 = satz.X0, a1 = satz.X0 + satz.TL - w;
+  let best = a0, wert = art === 'dicht' ? -1 : Infinity;
+  for (let a = a0; a <= a1; a += 40) {
+    const n = satz.nodes.filter(k => k.tx >= a && k.tx < a + w).length;
+    if (art === 'dicht' ? n > wert : n < wert) { wert = n; best = a; }
+  }
+  return [best, best + w];
+}
 function bereich(test){
   if (!test) return [0, satz.L];
-  const a = Math.max(0, satz.xOf(ybpOf(1926)) - 40);
-  return [a, Math.min(satz.L, a + TEST_MM * DPM)];
+  return testFenster(test);
+}
+// Kennzahlen: Knoten pro Meter, Führungslinien, kleinste Schrift (Versalhöhe in mm)
+const pxFont = f => Number(/(\d+)px/.exec(f)[1]);
+function kennzahlen(a, b){
+  const n = satz.nodes.filter(k => k.tx >= a && k.tx < b);
+  const texte = [...satz.ops.text, ...satz.ops.top].filter(o => o.t != null && o.x < b && o.x + breite(o.t, o.font) > a);
+  const klein = texte.length ? Math.min(...texte.map(o => pxFont(o.font))) : 0;
+  return { mm: Math.round((b - a) / DPM), knoten: n.length, proMeter: n.length / ((b - a) / DPM / 1000), fuehrung: n.filter(k => k.shifted).length, kleinsteMm: klein * CAP / DPM, kleinstePx: klein };
+}
+function bericht(){
+  const r = {};
+  const abschnitt = x => { const g = satz.segs.find(g => x >= g.x0 && x < g.x1) || satz.segs[0]; return `${yearLabel(g.b)} – ${yearLabel(g.a)}`; };
+  for (const art of ['dicht', 'duenn']) {
+    const [a, b] = bereich(art);
+    r[art] = { abschnitte: [...new Set([abschnitt(a), abschnitt(b - 1)])].join(' / '), ...kennzahlen(a, b), von: a, bis: b };
+  }
+  r.ganz = kennzahlen(satz.X0, satz.X0 + satz.TL + 1);
+  r.cap2 = satz.F.l2 * CAP / DPM;
+  r.anfang = kennzahlen(0, 300 * DPM);
+  return r;
 }
 
 async function bonHtml(teile){
@@ -906,12 +1038,12 @@ async function senden(test){
   const [a, b] = bereich(test);
   const mm = Math.round((b - a) / DPM);
   if (!test && !confirm(`Den ganzen Streifen drucken? Das braucht etwa ${(mm / 1000).toFixed(1).replace('.', ',')} m Papier.`)) return;
-  for (const id of ['drucken', 'test']) $(id).disabled = true;
+  for (const id of ['drucken', 'test', 'test2']) $(id).disabled = true;
   msg('Sende …');
   try {
     const teile = druckTeile(px, satz.L, a, b);
     const inhalt = await bonHtml(teile);
-    const titel = test ? 'Révolution Test 1926–2016' : 'Révolution';
+    const titel = test ? `Révolution Test ${test === 'dicht' ? 'dicht' : 'dünn'}` : 'Révolution';
     const r = await fetch(BONPOST, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -923,11 +1055,12 @@ async function senden(test){
   } catch (e) {
     msg('Fehler: ' + e.message, 'err');
   } finally {
-    for (const id of ['drucken', 'test']) $(id).disabled = false;
+    for (const id of ['drucken', 'test', 'test2']) $(id).disabled = false;
   }
 }
 $('drucken').addEventListener('click', () => senden(false));
-$('test').addEventListener('click', () => senden(true));
+$('test').addEventListener('click', () => senden('dicht'));
+$('test2').addEventListener('click', () => senden('duenn'));
 
 function herunterladen(blob, name){
   const u = URL.createObjectURL(blob), a = document.createElement('a');
