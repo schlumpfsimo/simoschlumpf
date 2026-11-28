@@ -46,6 +46,7 @@ h2,.label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spaci
 .check{display:flex;align-items:center;gap:8px;min-height:40px;font-size:.9rem!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:#000!important}
 .check input{width:22px;height:22px;margin:0}
 .feld span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+select{font-family:var(--sans);font-weight:500;font-size:16px;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:8px;min-height:40px}
 input{font-family:var(--sans);font-weight:500;font-size:16px;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:8px;width:7.5em}
 input.klein{width:4.5em}
 input:focus{outline:2px solid #000;outline-offset:-1px}
@@ -102,6 +103,7 @@ summary{cursor:pointer;font-size:.72rem;font-weight:700;text-transform:uppercase
       <label class="feld"><span>Länge mm</span><input id="laenge" type="number" inputmode="numeric" min="1000" max="8000" step="50" value="5500"></label>
       <label class="feld"><span>Schrift Z2</span><input id="f1" class="klein" type="number" inputmode="numeric" min="14" max="34" value="29"></label>
       <label class="feld"><span>Z1 + Z3</span><input id="f3" class="klein" type="number" inputmode="numeric" min="12" max="24" value="17"></label>
+      <label class="feld"><span>Massstab</span><select id="modus"><option value="abschnitte">Abschnitte nach Ereignissen</option><option value="linear">Linear, hypothetisch (ab 3,3 Mio. Jahren)</option><option value="feuer">Linear ab Feuer (4 m)</option></select></label>
       <label class="feld kern"><span>Auswahl</span><span class="check"><input id="kern" type="checkbox"> Kernauswahl</span></label>
       <div class="feld"><span id="zoomLabel">Zoom</span>
         <div class="seg" id="zoom" role="group" aria-labelledby="zoomLabel"><button type="button" data-z="1">1:1</button><button type="button" data-z="2">1:2</button><button type="button" data-z="4">1:4</button><button type="button" data-z="8">1:8</button></div>
@@ -177,6 +179,10 @@ let FOOT = 1580;            // Schluss: Legende, Zählung, Quellen, ebenso berec
 const TALLY = 960;          // Zählung M1–M8 und Quellen
 const GAP = 14;             // Abstand zwischen zwei Knoten in einer Spur
 const OLDEST = 3400000;     // Jahre vor 2026 am linken Rand (ältester Knoten 3,3 Mio.)
+const FEUER = 1050000;      // linker Rand der Fassung «ab Feuer» (Knoten 002, Feuerspuren vor 1 Mio. Jahren)
+// Massstab: 'abschnitte' (Länge nach Zahl der Ereignisse), 'linear' (gleiche Zeit, gleiche Länge, hypothetisch), 'feuer' (linear ab Feuer)
+let MODUS = 'abschnitte';
+const START = () => MODUS === 'feuer' ? FEUER : OLDEST;
 const SPLIT = 10;           // Abschnitt mit mehr Knoten wird geteilt
 const MINSEG = 50 * 8;      // Mindestlänge eines Abschnitts: 50 mm, damit leere Zeiten sichtbar bleiben
 const TEST_MM = 300;
@@ -207,7 +213,7 @@ const LEGENDE = [
     { art: 'row', k: 'Line 2', t: 'What happened. Bold: technology, material, event. Light: idea.' },
     { art: 'row', k: 'Line 3', t: 'Groups affected; if none are named, the change in italics. Where space is short, only two lines are printed.' },
   ] },
-  { titel: 'TIME AXIS', teile: [
+  { titel: 'TIME AXIS', zeit: true, teile: [
     { art: 'p', t: 'Time runs left to right, from 3.3 million years ago to 2025.' },
     { art: 'p', t: 'Scale changes at each ┊: length follows the number of events, not time.' },
     { art: 'p', t: 'Between two ┊ the scale is even. Read the year off the labels at top and bottom.' },
@@ -264,6 +270,20 @@ const LEGENDE = [
     { art: 'p', t: 'Longer links and links across bands are not drawn. The number of the earlier node follows the node instead, e.g. <056.' },
   ] },
 ];
+const ZEIT_ABSCHNITTE = LEGENDE.find(a => a.zeit).teile;
+// Linearer Massstab: Jahre pro Meter aus der Länge der Zeitachse in Punkten
+function zeitLinear(tlPunkte){
+  const tl = Math.max(1000, tlPunkte) / DPM / 1000;   // Meter
+  const proM = START() / tl;
+  const rund = v => { const e = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / e) * e; };   // zwei Stellen
+  const ab = MODUS === 'feuer' ? 'from the first traces of fire, about 1 million years ago, to 2025' : 'from 3.3 million years ago to 2025';
+  return [
+    { art: 'p', t: `Time runs left to right, ${ab}, to scale: equal time, equal length.` },
+    { art: 'p', t: `One metre stands for about ${fmt(rund(proM))} years. The last 300 years take up about ${Math.max(0.1, Math.round(300 / proM * 1000 * 10) / 10).toString()} mm.` },
+    MODUS === 'feuer' ? { art: 'p', t: 'Stone tools (3.3 million years ago) lie before the start and are not shown.' } : { art: 'p', t: 'A hypothetical version: it shows how little room recorded history takes on a true time scale.' },
+    { art: 'p', t: 'Nodes cannot sit at their dates and are moved right. A short mark at the top of each band shows the true date; a thin line leads to the node.' },
+  ];
+}
 const LEG = { colw: 600, gap: 44, top: 38, bot: W - 14, lh: 22, keyw: 100, fs: 18 };
 
 const STACK = [
@@ -347,6 +367,9 @@ function setzen(nodes, L, F){
     n.w2 = Math.ceil(11 + Math.max(w1, w2));
     n.w3 = Math.ceil(11 + Math.max(w1, w2, w3));
   } };
+  // Zeitachse in der Legende je nach Massstab
+  const zeitAbschnitt = LEGENDE.find(a => a.zeit);
+  zeitAbschnitt.teile = MODUS === 'abschnitte' ? ZEIT_ABSCHNITTE : zeitLinear(L - 2 * (legende(null, null, 0, LEG.top) + 1100) - EXC);   // grob, unten genau
   HEAD = 32 + legende(null, null, 32, 190) + 48;
   FOOT = 40 + legende(null, null, 0, LEG.top) + 80 + TALLY;
   const X0 = HEAD + MARGIN_L;
@@ -360,6 +383,7 @@ function setzen(nodes, L, F){
     if (need <= pad) break;
     pad = need;
   }
+  if (MODUS !== 'abschnitte') zeitAbschnitt.teile = zeitLinear(lay.TL);   // genauer Wert, gleiche Textlänge
   const TL = lay.TL, XE = Math.max(X0 + TL + pad, lay.maxEnd + 60);
   const XF = XE + EXC, LEND = Math.max(L, XF + FOOT);
   const ops = { lines: [], knock: [], rects: [], text: [], top: [] };
@@ -377,7 +401,7 @@ function setzen(nodes, L, F){
   // Je Abschnitt eine runde Schrittweite in Jahren, so dass die Beschriftungen Platz haben
   const ticks = [];
   for (const g of segs) {
-    const kalender = g.a < 20000;
+    const kalender = g.a < 20000 && MODUS === 'abschnitte';   // linear: runde «years ago»
     const dpj = g.len / (g.b - g.a);   // Punkte pro Jahr
     const schritte = [];
     for (let e = 0; e <= 6; e++) for (const m of [1, 2, 5]) schritte.push(m * 10 ** e);
@@ -399,9 +423,10 @@ function setzen(nodes, L, F){
     }
   }
   // Grenzen der Abschnitte: Bruchzeichen ┊ und Jahr, mit Vorrang
-  const grenzen = [...new Set(segs.flatMap(g => [g.a, g.b]))].filter(y => y >= 1 && y < OLDEST);
+  const grenzen = MODUS === 'abschnitte' ? [...new Set(segs.flatMap(g => [g.a, g.b]))].filter(y => y >= 1 && y < OLDEST) : [];
   for (const y of grenzen) ticks.push({ ybp: y, art: 3 });
-  ticks.push({ ybp: 3300000, art: 2 });
+  if (MODUS !== 'feuer') ticks.push({ ybp: 3300000, art: 2 });
+  if (MODUS !== 'abschnitte') ticks.push({ ybp: 1, art: 2 });   // rechtes Ende: 2025
   const belegtO = [], belegtU = [];
   const frei = (liste, a, b) => !liste.some(([c, d]) => a < d + 16 && b + 16 > c);
   for (const t of [...ticks].sort((a, b) => b.art - a.art || a.ybp - b.ybp)) {
@@ -422,14 +447,16 @@ function setzen(nodes, L, F){
   }
   // Regime: Buchstaben und Grenzen
   const fR = FONT(17, 700);
+  let regEnde = -Infinity;   // Regimetexte nicht übereinander (im linearen Massstab liegen II bis V dicht)
   for (const g of REGIMES) {
-    const x = xOf(g.ybp ?? ybpOf(g.year));
-    if (g.bar) {
-      R(x - 1, 0, 3, 21);   // Regimebalken nur in der Regimezeile, damit die Jahreszahlen frei bleiben
-      ops.lines.push({ pattern: 'regime', x, y0: SCALE_TOP, y1: W - SCALE_BOT });
-      T(g.t, x + 6, 17, fR);
-    } else T(g.t, Math.max(X0 - 20, x + 6), 17, fR);
+    const ybp = g.ybp ?? ybpOf(g.year);
+    if (ybp > START() * 1.01) continue;
+    const x = xOf(ybp);
+    const tx = g.bar ? x + 6 : Math.max(X0 - 20, x + 6), w = breite(g.t, fR);
+    if (g.bar) { R(x - 1, 0, 3, 21); ops.lines.push({ pattern: 'regime', x, y0: SCALE_TOP, y1: W - SCALE_BOT }); }
+    if (tx > regEnde + 10) { T(g.t, tx, 17, fR); regEnde = tx + w; }
   }
+
   // Linie unter der oberen und über der unteren Skala
   R(HEAD, SCALE_TOP, XE - 30 - HEAD, 1);
   R(HEAD, W - SCALE_BOT, XE - 30 - HEAD, 1);
@@ -509,6 +536,11 @@ function skala(nodes, X0, TL){
     return c;
   };
   const segs = [];
+  if (MODUS !== 'abschnitte') {   // linear: ein einziger Abschnitt, gleiche Zeit gleiche Länge
+    const g = { a: 1, b: START(), n: nodes.length, len: TL, x0: X0, x1: X0 + TL };
+    const xOf = ybp => Math.round(X0 + (g.b - Math.min(ybp, g.b)) / (g.b - g.a) * TL);
+    return { segs: [g], xOf, TL };
+  }
   const teile = (a, b, letzter) => {
     const n = zaehl(a, b, letzter);
     if (n > SPLIT && b - a >= 6) { const c = rund(a, b); teile(c, b, letzter); teile(a, c, false); }   // älter zuerst
@@ -876,7 +908,9 @@ async function zeichnen(){
   const { L, F } = params();
   $('stand').textContent = 'Wird gesetzt …';
   const kern = $('kern').checked;
-  const auswahl = kern ? NODES.filter(istKern) : NODES;
+  MODUS = $('modus').value;
+  let auswahl = kern ? NODES.filter(istKern) : NODES;
+  if (MODUS === 'feuer') auswahl = auswahl.filter(n => ybpOf(n.year) <= FEUER);   // 001 Steinwerkzeuge liegt davor
   const ids = new Set(auswahl.map(n => n.id));
   const nodes = auswahl.map(n => ({ ...n, causes: n.causes.filter(c => ids.has(c)) }));
   satzSoll = nodes.length;
@@ -962,13 +996,15 @@ zoomKnoepfe();
 for (const id of ['laenge', 'f1', 'f3']) $(id).addEventListener('input', spaeter);
 // Kernauswahl: nur belegte Knoten (! oder =) mit Mechanismus oder betroffenen Gruppen, als Fassung von 3 m
 const istKern = n => (n.evidence === '!' || n.evidence === '=') && (n.mech.length > 0 || !!n.paid);
-$('kern').addEventListener('change', () => { $('laenge').value = $('kern').checked ? 3000 : 5500; spaeter(); });
+const standardLaenge = () => $('modus').value === 'feuer' ? 4000 : $('modus').value === 'linear' ? 5500 : $('kern').checked ? 3000 : 5500;
+$('kern').addEventListener('change', () => { $('laenge').value = standardLaenge(); spaeter(); });
+$('modus').addEventListener('change', () => { $('laenge').value = standardLaenge(); spaeter(); });
 
 // ================================================================ Prüfungen (Abschnitt 10 der Übergabe)
 function pruefen(){
   const n = satz.nodes, liste = [];
   const ok = (b, t) => liste.push([b, t]);
-  ok(n.length === satzSoll && satz.blocks.length === satzSoll, `${satz.blocks.length} von ${satzSoll} Knoten gezeichnet` + ($('kern').checked ? ' (Kernauswahl)' : ''));
+  ok(n.length === satzSoll && satz.blocks.length === satzSoll, `${satz.blocks.length} von ${satzSoll} Knoten gezeichnet` + ($('kern').checked ? ' (Kernauswahl)' : '') + (MODUS === 'feuer' ? ' (ab Feuer)' : ''));
   const by = Object.fromEntries(n.map(k => [k.id, k]));
   const fehlt = [], rechts = [];
   for (const k of n) for (const c of k.causes) { if (!by[c]) fehlt.push(k.id + '←' + c); else if (by[c].tx > k.tx) rechts.push(k.id + '←' + c); }
