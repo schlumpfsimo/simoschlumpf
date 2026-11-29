@@ -41,8 +41,8 @@ Oft erzählt er gleich noch eine zweite Geschichte.
 Ton (Knopf oben rechts, standardmässig aus): Klicks, leise Musik und Tankstellengeräusche (Neonröhre,
 Kühlschrank, vorbeifahrende Autos, Türgong), alles im Browser erzeugt (`klang.js`, `atmosphaere.js`).
 
-Sein Aussehen wechselt täglich (`tagesLook` in `grafik.js`): am 6. und 24. Samichlauskappe, sonntags Wollmütze
-mit Schal, sonst Dächlikappe, kurze Haare oder Wollmütze.
+Sein Aussehen wechselt täglich (`tagesLook` in `grafik.js`): am 6. und 24. Samichlauskappe, sonntags blaue Strickmütze
+mit Schal, sonst Dächlikappe, kurze Haare oder blaue Strickmütze.
 
 ## Aufbau
 

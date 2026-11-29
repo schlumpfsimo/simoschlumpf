@@ -69,12 +69,13 @@
       kopf = `<path d="M29.5 60 Q27 30 60 29.5 Q93 30 90.5 60 Q88 50 84 47 Q74 42 60 42 Q46 42 36 47 Q32 50 29.5 60 Z" fill="#A9774F" ${k}/>
         ${stoppeln}<ellipse cx="46" cy="36" rx="7" ry="3" fill="#fff" opacity=".18" transform="rotate(-20 46 36)"/>`;
     } else if (opt.kopf === 'wollmuetze') {
+      // Simos blaue Strickmütze: ohne Bommel, Krempe umgeschlagen und gerippt
       kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
-        <circle cx="60" cy="13" r="8.5" fill="${c.weiss}" ${k}/>
-        <path d="M28 50 Q27 19 60 19 Q93 19 92 50 Z" fill="${c.mint}" ${k}/>
-        <path d="M33 34 Q60 28 87 34" fill="none" stroke="${c.gelb}" stroke-width="5"/>
-        <rect x="24" y="43" width="72" height="14" rx="7" fill="${c.rot}" ${k}/>
-        <path d="M34 45 v10 M42 45 v10 M50 45 v10 M58 45 v10 M66 45 v10 M74 45 v10 M82 45 v10 M90 45 v10" stroke="${c.braun}" stroke-width="1.4" opacity=".35"/>`;
+        <path d="M28 50 Q27 20 60 19 Q93 20 92 50 Z" fill="#3A64B8" ${k}/>
+        <path d="M40 24 Q38 36 39 46 M50 21 Q49 34 50 46 M60 20 V46 M70 21 Q71 34 70 46 M80 24 Q82 36 81 46" fill="none" stroke="${c.braun}" stroke-width="1.3" opacity=".22"/>
+        <ellipse cx="45" cy="28" rx="7" ry="3.2" fill="#fff" opacity=".22" transform="rotate(-25 45 28)"/>
+        <rect x="24" y="42" width="72" height="15" rx="7" fill="#2F55A3" ${k}/>
+        <path d="M32 44 v11 M38 44 v11 M44 44 v11 M50 44 v11 M56 44 v11 M62 44 v11 M68 44 v11 M74 44 v11 M80 44 v11 M86 44 v11" stroke="${c.braun}" stroke-width="1.3" opacity=".28"/>`;
     } else if (opt.kopf === 'samichlaus') {
       kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
         <path d="M27 50 Q30 18 62 15 Q88 13 100 32 Q108 44 103 60 L96 58 Q97 46 88 38 Q90 44 92 50 Z" fill="${c.rot}" ${k}/>
@@ -127,7 +128,7 @@
 
   /**
    * So sieht Simo an einem Tag aus (immer gleich für dasselbe Datum, damit es nicht bei jedem Neuladen wechselt).
-   * 6. und 24. Dezember: Samichlauskappe. Sonntag: Wollmütze mit Schal. Sonst gemischt.
+   * 6. und 24. Dezember: Samichlauskappe. Sonntag: blaue Strickmütze mit Schal. Sonst gemischt.
    */
   function tagesLook(iso) {
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
