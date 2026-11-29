@@ -394,6 +394,10 @@ img, svg { display: block; }
 .dialog-bild.ausgepackt { animation: auspacken .7s var(--feder) both; }
 @keyframes auspacken { 0% { transform: scale(.5) rotate(-10deg); opacity: 0; } 60% { transform: scale(1.12) rotate(4deg); opacity: 1; } 100% { transform: none; } }
 .inhalt-box { margin: 14px 0 4px; padding: 14px; background: var(--weiss); border: 3px solid var(--braun); border-radius: 18px; text-align: left; white-space: pre-wrap; }
+.inhalt-box, .inhalt-box * { -webkit-user-select: text; user-select: text; }
+.inhalt-box .pille { -webkit-user-select: none; user-select: none; }
+.inhalt-link { margin-top: 12px; font-size: 14px; word-break: break-all; color: var(--leise); }
+.inhalt-text { white-space: pre-wrap; }
 .inhalt-code { font-family: var(--pixel); font-size: 32px; letter-spacing: 2px; text-align: center; word-break: break-all; }
 .inhalt-box img { width: 100%; border-radius: 12px; }
 .dialog-blatt .info { font-size: 15px; color: var(--leise); font-weight: 600; }
