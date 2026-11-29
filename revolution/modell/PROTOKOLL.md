@@ -83,6 +83,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S17 | 1000–1347 | 50 | 19/29/0/2 | 144 | 57 | 56 | fertig, gegengelesen 29.11. |
 | S18 | -133–1000 | 48 | 21/4/0/23 | 123 | 43 | 33 | fertig, gegengelesen 29.11. |
 | S19 | -2100–-135 | 50 | 4/26/2/18 | 132 | 49 | 53 | fertig, gegengelesen 29.11. |
+| S20 | -3300000–-2350 | 50 | 10/4/0/36 | 100 | 30 | 52 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -149,3 +150,15 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Doppelsetzung gesamt (Teil A und B): 47 Schritte ohne Anker, 116 gemeinsame Rollenpaare, 112 innert einer Stufe (96,6 %), 4 mit mehr als einer Stufe (E0100, E0280, E0340, E0760). Gleiches Vorzeichen der Nettoänderung 81 %. Rollen nur ursprünglich 14, nur blind 35: Die Setzer stimmen in der Höhe meist überein, aber nicht darin, wer überhaupt betroffen ist.
 - Teilung S01 bis S09: 18 von 48 Fällen geteilt (E1001 bis E1018), 30 nicht geteilt, Gründe im log. E1001, E1006, E1008, E1011, E1016 tragen nur die Quelle des Ursprungs, die den zweiten Teil nicht stützt (beleg e). E0582>E1018 (Telefon > Viertaktmotor) ist eine formale Verbindung ohne Sachbezug.
 - Teilung S10 bis S19: 20 von 49 Fällen geteilt (E1051 bis E1070), 29 nicht geteilt. E1051 und E1058 ohne stützende Quelle (beleg e). Drei Verbindungen auf den zweiten Teil umgehängt (E0550>E0619, E0550>E0697 auf E1053; E0541>E0586 auf E1052). Gemeldet: E0199 und E0201 setzen bei EUR.acker.lohn beide Erfasstheit +1 (mögliche Doppelzählung).
+- S20: Kinder, Alte, Geburt, Kranke; Gewalt unter frühen Bauern (Talheim); Kosten der Bevölkerungswechsel in Europa; Hirtengruppen der Sahara, Neuguinea (Kuk), Hirse in Nordchina, Caral, Amazonien, Yamnaya; Frauen und Indigene als Handelnde fast überall ausser Çatalhöyük, Sumer, Mitteleuropa und Australien.
+- E0027 (Ertebølle) ist als «Teilung nötig» gemeldet, aber nicht geteilt; S20 lag ausserhalb der Teilungsdurchgänge.
+
+## Phase E. Rechnung (So 29.11.2026)
+
+- `werkzeug/rechnung.py` über alle 1035 Schritte, Ergebnis in `rechnung.json` (Zustände, je Schritt V1, V2, Natur, Signatur, Kennung; Reime ab 0,9 mit mindestens 30 Jahren Abstand, die 400 stärksten gespeichert; Speicher je Stellung; Wegfall je Schritt mit Folgen, für Rang 1 mit Neurechnung). Summe V1 −456, Natur −151, Macht auf Kosten der Leben 32, gegen das Gefälle 25, Reime ab 0,9: 6486.
+- Die Rechnung lief erst, nachdem alle Zahlen gesetzt waren. Kein Setzer und kein Gegenleser hat Rechenergebnisse gesehen.
+
+## Phase F. Bericht
+
+- `BERICHT.md` nach Abschnitt 11.
+- Verzicht auf einen eigenen Startwert-Durchgang: Kappung nur 61 Stufen, meist Obergrenze bei Kapital oder Boden nach mehreren Verlusten. Im Bericht als Schwäche des Schemas genannt.
