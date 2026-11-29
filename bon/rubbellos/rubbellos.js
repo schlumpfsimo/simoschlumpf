@@ -260,8 +260,8 @@ function losZeichnen(los, test){
   band.forEach((t, i) => { pille(g, t, Math.round(x), y, 30, F(19), i % 2 === 0); x += breiten[i] + luft; });
   y += 46;
 
-  // ---------- SO GEHT'S: Regel und Schritte
-  const regel = umbrechen(g, los.regel, F(25), BREITE - 36);
+  // ---------- SO GEHT'S: nur die Schritte (die Felderzahl steht schon gross oben)
+  const regel = [];
   const schritte = liste('bon.schritte', []).map((s2, i) => (i + 1) + '. ' + s2);
   const schrittZeilen = schritte.flatMap(s2 => umbrechen(g, s2, F(19, 600), BREITE - 36));
   const kastenH = 44 + regel.length * 30 + 6 + schrittZeilen.length * 24 + 12;
@@ -322,11 +322,7 @@ function losZeichnen(los, test){
     g.textAlign = 'left';
     y += fh + 2 * rand + Math.round(masse.abstand * MM);
   });
-  // Hinweis «Nur 2!» als schräger Stempel
-  g.save(); g.translate(BREITE / 2 - 60, y + 26); g.rotate(-0.05);
-  pille(g, '★ ' + String(TEXTE['bon.nur'] || 'Nur {anzahl}!').replace('{anzahl}', los.felderzahl) + ' ★', -10, -22, 40, F(26), true);
-  g.restore();
-  y += 62;
+  y += 16;
 
   // ---------- Gewinnplan
   const plan = liste('bon.gewinnplan_zeilen', []);
@@ -452,37 +448,81 @@ function kasten(g, y, titel, zeilen, font, zeilenH) {
   return y + 12 + h + 18;
 }
 
-/** Startbon: erklärt das Ganze, mit grossem QR-Code zur Tankstelle. */
-function startBonZeichnen() {
-  const c = document.createElement('canvas');
-  c.width = BREITE; c.height = 3200;
-  const g = c.getContext('2d', { willReadFrequently: true });
-  g.fillStyle = '#fff'; g.fillRect(0, 0, BREITE, c.height);
-  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-  let y = kopfZeichnen(g);
-  rundesRechteck(g, 0, y, BREITE, 52, 14); g.fillStyle = '#000'; g.fill();
-  g.fillStyle = '#fff'; g.font = F(34); g.fillText(TEXTE['bon.start_band'] || 'START', 16, y + 39);
-  g.textAlign = 'right'; g.font = F(24); g.fillText(TEXTE['bon.start_datum'] || '', BREITE - 16, y + 36); g.textAlign = 'left';
-  y += 78;
-  g.fillStyle = '#000'; g.textAlign = 'center';
-  String(TEXTE['bon.start_intro'] || '').split('\n').forEach((absatz, i) => {
-    if (i) y += 10;
-    for (const z of umbrechen(g, absatz, F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
-  });
-  g.textAlign = 'left';
-  y += 10;
-  y = kasten(g, y, TEXTE['bon.so_gehts'] || 'SO GEHT’S:', liste('bon.start_schritte', []).map((s2, i) => (i + 1) + '. ' + s2), F(21, 600), 27);
-  const plan = liste('bon.gewinnplan_zeilen', []).map(z => z.replace('|', ': '));
-  y = kasten(g, y, TEXTE['bon.gewinnplan'] || 'GEWINNPLAN', plan, F(21, 600), 27);
-  g.fillStyle = '#000'; g.textAlign = 'center';
-  if (TEXTE['bon.start_hinweis']) {
-    for (const z of umbrechen(g, TEXTE['bon.start_hinweis'], F(22, 600), BREITE - 30)) { g.font = F(22, 600); g.fillText(z, BREITE / 2, y); y += 28; }
-    y += 8;
+/** «Foto» der Tankstelle mit Simo im Fenster (Graustufen, wird beim Zeichnen gerastert wie ein Zeitungsfoto). */
+const FOTO = new Image();
+FOTO.src = 'tankstelle-foto.png';
+const fotoBereit = () => FOTO.complete && FOTO.naturalWidth ? Promise.resolve() : FOTO.decode().catch(() => {});
+
+/** Bild in einen Rahmen zeichnen (wie object-fit: cover, oben ausgerichtet) und mit Floyd-Steinberg in Schwarz/Weiss rastern. */
+function fotoZeichnen(g, x, y, w, h) {
+  if (!FOTO.naturalWidth || h < 40) return;
+  const s = Math.max(w / FOTO.naturalWidth, h / FOTO.naturalHeight);
+  const sw = w / s, sh = h / s;
+  g.drawImage(FOTO, (FOTO.naturalWidth - sw) / 2, 0, sw, sh, x, y, w, h);
+  const img = g.getImageData(x, y, w, h), p = img.data;
+  const grau = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) grau[i] = 0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2];
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+    const i = yy * w + xx, alt = grau[i], neu = alt < 128 ? 0 : 255, f = alt - neu;
+    grau[i] = neu;
+    if (xx + 1 < w) grau[i + 1] += f * 7 / 16;
+    if (yy + 1 < h) { if (xx > 0) grau[i + w - 1] += f * 3 / 16; grau[i + w] += f * 5 / 16; if (xx + 1 < w) grau[i + w + 1] += f / 16; }
   }
-  g.textAlign = 'left';
-  y = tankstellenQr(g, y);
-  y = fussZeichnen(g, y, '', TEXTE['bon.start_kleingedrucktes']);
-  return { raster: rastern(g, y), warnung: '' };
+  for (let i = 0; i < w * h; i++) { const v = grau[i] > 127 ? 255 : 0; p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v; p[i * 4 + 3] = 255; }
+  g.putImageData(img, x, y);
+}
+
+/** Startbon: erklärt das Ganze, mit «Foto» der Tankstelle und grossem QR-Code. So lang wie ein Tagesbon (zielH). */
+const FOTO_LUFT = 14;   // Abstand unter dem Foto
+function startBonZeichnen(zielH) {
+  const zeichnen = fotoH => {
+    const c = document.createElement('canvas');
+    c.width = BREITE; c.height = 4000;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#fff'; g.fillRect(0, 0, BREITE, c.height);
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    let y = kopfZeichnen(g);
+    rundesRechteck(g, 0, y, BREITE, 52, 14); g.fillStyle = '#000'; g.fill();
+    g.fillStyle = '#fff'; g.font = F(34); g.fillText(TEXTE['bon.start_band'] || 'START', 16, y + 39);
+    g.textAlign = 'right'; g.font = F(24); g.fillText(TEXTE['bon.start_datum'] || '', BREITE - 16, y + 36); g.textAlign = 'left';
+    y += 78;
+    g.fillStyle = '#000'; g.textAlign = 'center';
+    String(TEXTE['bon.start_intro'] || '').split('\n').forEach((absatz, i) => {
+      if (i) y += 10;
+      for (const z of umbrechen(g, absatz, F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+    });
+    // «Foto»: weisser Rand, schwarzer Rahmen, Bildlegende
+    if (fotoH > 0) {
+      y += 4;
+      rundesRechteck(g, 6, y, BREITE - 12, fotoH + 24, 6); g.lineWidth = 4; g.strokeStyle = '#000'; g.stroke();
+      fotoZeichnen(g, 18, y + 12, BREITE - 36, fotoH);
+      y += fotoH + 24 + FOTO_LUFT;
+      if (TEXTE['bon.start_foto']) {
+        g.fillStyle = '#000'; g.textAlign = 'center'; g.font = F(20, 600);
+        g.fillText(TEXTE['bon.start_foto'], BREITE / 2, y + 24);
+        y += 34;
+      }
+    }
+    g.textAlign = 'left';
+    y += 6;
+    y = kasten(g, y, TEXTE['bon.so_gehts'] || 'SO GEHT’S:', liste('bon.start_schritte', []).map((s2, i) => (i + 1) + '. ' + s2), F(21, 600), 27);
+    const plan = liste('bon.gewinnplan_zeilen', []).map(z => z.replace('|', ': '));
+    y = kasten(g, y, TEXTE['bon.gewinnplan'] || 'GEWINNPLAN', plan, F(21, 600), 27);
+    g.fillStyle = '#000'; g.textAlign = 'center';
+    if (TEXTE['bon.start_hinweis']) {
+      for (const z of umbrechen(g, TEXTE['bon.start_hinweis'], F(22, 600), BREITE - 30)) { g.font = F(22, 600); g.fillText(z, BREITE / 2, y); y += 28; }
+      y += 8;
+    }
+    g.textAlign = 'left';
+    y = tankstellenQr(g, y);
+    y = fussZeichnen(g, y, '', TEXTE['bon.start_kleingedrucktes']);
+    return { g, y };
+  };
+  // erst ohne Foto messen, dann das Foto so hoch machen, dass der Bon so lang wird wie ein Tagesbon
+  const ohne = zeichnen(0).y;
+  const fotoH = Math.max(260, Math.min(900, (zielH || 0) - ohne - 4 - 24 - FOTO_LUFT - (TEXTE['bon.start_foto'] ? 34 : 0) - 6));
+  const { g, y } = zeichnen(fotoH);
+  return { raster: rastern(g, Math.max(y, zielH || 0)), warnung: '' };
 }
 
 /** Zweiter Bon am 24.: das Zusatzspiel (ohne Rubbelfelder, mit QR-Code zur Tankstelle). */
@@ -594,7 +634,8 @@ async function senden(auftraege){
     window.bonProtokoll?.warten(auftraege.map(a => a.titel));
     for (const a of auftraege) {
       msg(auftraege.length === 1 ? 'Sende …' : `Sende ${gesendet + 1} von ${auftraege.length} …`);
-      const { raster } = a.start ? startBonZeichnen() : a.spiel ? spielBonZeichnen(a.los) : losZeichnen(a.los, a.test);
+      if (a.start) await fotoBereit();
+      const { raster } = a.start ? startBonZeichnen(losZeichnen(a.los, false).raster.H) : a.spiel ? spielBonZeichnen(a.los) : losZeichnen(a.los, a.test);
       const d = await bonpost({ inhalt: await bonHtml(raster), titel: a.titel, quelle: 'website-rubbellos' });
       if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
       gesendet++;
