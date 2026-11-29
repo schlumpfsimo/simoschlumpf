@@ -17,12 +17,12 @@
     "vor_start": [
       [
         "Noch zu.",
-        "Ab {datum} gibt es jeden Tag ein Los."
+        "Ab {datum} gibt es jeden Tag ein Los. Ich freue mich!"
       ]
     ],
     "ende": [
       [
-        "Die 24 Tage sind vorbei.",
+        "Die 24 Tage sind vorbei. Danke fürs Mitspielen.",
         "Das Regal bleibt offen. Du hast {saldo} Punkte."
       ]
     ],
@@ -45,29 +45,32 @@
     ],
     "gewinn": [
       [
-        "{punkte} Punkte.",
-        "Gebucht."
+        "{punkte} Punkte!",
+        "Schön."
       ],
       [
-        "{punkte} Punkte. Gut."
+        "{punkte} Punkte. Gut gemacht!"
+      ],
+      [
+        "Bravo, {punkte} Punkte!"
       ]
     ],
     "niete": [
       [
-        "Nichts.",
+        "Diesmal nicht.",
         "Morgen wieder."
       ]
     ],
     "ungueltig": [
       [
         "Zu viele Felder frei.",
-        "Das Los zählt nicht."
+        "Das Los zählt leider nicht. Morgen klappt’s."
       ]
     ],
     "jackpot": [
       [
-        "Jackpot.",
-        "{punkte} Punkte.",
+        "Jackpot!",
+        "{punkte} Punkte!",
         "Ich brauche einen Espresso."
       ]
     ],
@@ -79,28 +82,29 @@
     "regal": [
       [
         "Das Regal.",
-        "Antippen zum Anschauen."
+        "Schau dich um!"
       ]
     ],
     "neue_ware": [
       [
-        "Neue Ware ist da."
+        "Neue Ware ist da!"
       ]
     ],
     "kauf": [
       [
-        "{ware}. Gehört dir.",
+        "{ware}! Gute Wahl.",
         "Ich bringe es vorbei."
       ]
     ],
     "zu_wenig": [
       [
-        "Fehlen noch {fehlend} Punkte."
+        "Fehlen noch {fehlend} Punkte.",
+        "Das kommt."
       ]
     ],
     "oeffnen": [
       [
-        "Bitte."
+        "Viel Freude."
       ]
     ],
     "fehler": [
@@ -109,7 +113,7 @@
         "{fehler}"
       ]
     ],
-    "_baukasten_hinweis": "Auf der Tankstelle sagt Simo: Anrede, dann entweder den Satz des Tages («tag», nur an einzelnen Tagen) oder einen Satz aus «geschichte_…», dann den Satz zum Los und allenfalls Hinweise. «kommentar», «schluss» und «uebergang» werden nicht mehr verwendet.",
+    "_baukasten_hinweis": "Auf der Tankstelle sagt Simo: Anrede und Frage nach Tageszeit (morgen 5–11 Uhr, tag 11–17, abend 17–23, nacht 23–5; Uhr des Handys), dann den Satz des Tages («tag», nur an einzelnen Tagen) oder einen Satz aus «geschichte_…», dann den Satz zum Los und allenfalls Hinweise. «anrede», «kommentar», «schluss» und «uebergang» werden nicht mehr verwendet.",
     "anrede": [
       "Hoi.",
       "Salü.",
@@ -120,29 +124,30 @@
     "kommentar": [],
     "schluss": [],
     "los_offen": [
-      "Los {tag} liegt bereit.",
-      "Heute: Los {tag}."
+      "Los {tag} liegt bereit. Viel Glück!",
+      "Heute ist Los {tag} dran. Ich bin gespannt.",
+      "Los {tag} wartet auf dich."
     ],
     "los_erledigt": [
-      "Los {tag} ist erledigt. Du hast {saldo} Punkte.",
-      "Heute schon gerubbelt. {saldo} Punkte."
+      "Los {tag} ist erledigt. Du hast {saldo} Punkte, stark.",
+      "Heute schon gerubbelt. {saldo} Punkte!"
     ],
     "hinweis_nachholen": [
-      "Offen sind noch: {liste}."
+      "Offen sind noch: {liste}. Die laufen nicht weg."
     ],
     "hinweis_neue_ware": [
-      "Im Regal ist neue Ware."
+      "Im Regal ist neue Ware. Schau mal rein!"
     ],
     "hinweis_sonntag": [
       "Sonntagsverkauf."
     ],
     "tag": {
-      "1": "Erster Dezember. Es geht los.",
-      "6": "Samichlaus. Die Mütze ist an.",
-      "13": "Halbzeit.",
-      "20": "Noch vier Tage.",
-      "23": "Morgen geht das Türchen auf.",
-      "24": "Letztes Los. Und das Türchen."
+      "1": "Erster Dezember! Es geht los.",
+      "6": "Samichlaus! Die Mütze ist an.",
+      "13": "Halbzeit!",
+      "20": "Noch vier Tage!",
+      "23": "Morgen geht das Türchen auf!",
+      "24": "Letztes Los. Und das Türchen!"
     },
     "warten_zigarette": [
       "…"
@@ -154,7 +159,7 @@
     ],
     "wieder_da": [
       "Bin wieder da.",
-      "So."
+      "So, da bin ich."
     ],
     "_geschichten_hinweis": "Pro Besuch ein Satz aus einem Thema: Simos Alltag am häufigsten, dann Stegosaurus, Wetter, Rhein, Schlagzeile, selten ORK. Wetter und Rhein kommen live vom Server ({luft}, {wetter}, {rhein}), die Schlagzeile aus feed/data/news.json ({schlagzeile}); fehlen sie, fallen diese Themen weg.",
     "geschichte_wetter": [
@@ -198,27 +203,27 @@
       "Schreibe gerade an meiner Todolisten-Liste. Finde nicht alle.",
       "Doppelter Doppio, und dann geht’s los.",
       "Habe gestern zwei Stunden Kurzvideos geschaut.",
-      "Heute mit dem Töffli gekommen.",
+      "Heute mit dem Töffli gekommen. War schön.",
       "Der Schnauz bleibt.",
-      "Habe den Bondrucker neu eingestellt. Druckt jetzt schief.",
-      "Drei Mails auf Französisch vor neun Uhr.",
-      "Bin früh aufgestanden. Hat nichts gebracht.",
+      "Habe den Bondrucker neu eingestellt. Läuft.",
+      "Drei Mails auf Französisch vor neun Uhr. Ein bisschen stolz.",
+      "Bin früh aufgestanden. Der Sonnenaufgang hat sich gelohnt.",
       "Habe den Velohelm gesucht. War auf dem Kopf.",
-      "Lese drei Bücher gleichzeitig. Keins fertig.",
-      "Zmittag: Flammkuchen. Wieder.",
+      "Lese drei Bücher gleichzeitig. Alle gut.",
+      "Zmittag: Flammkuchen. Wieder. Zu Recht.",
       "Gestern eine Doku über Brücken geschaut. Bis zum Schluss.",
-      "Film entwickeln lassen. Die Hälfte ist schwarz.",
-      "Handy sagt, vier Stunden Bildschirmzeit. Glaube ich nicht.",
-      "Im Tram den Halt verpasst. Zweimal.",
-      "Habe aufgeräumt. Jetzt finde ich nichts mehr.",
-      "Neuer Kalender. Steht noch nichts drin.",
+      "Film entwickeln lassen. Drei Bilder sind richtig schön.",
+      "Im Tram den Halt verpasst. Dafür ein schönes Stück Basel gesehen.",
+      "Habe aufgeräumt. Fühlt sich gut an.",
+      "Neuer Kalender. Riecht gut.",
       "Zweiter Espresso. Der dritte kommt.",
       "Beim Bäcker ‹das Übliche› bestellt. Sie wusste es.",
-      "Trage heute zwei Pullover.",
-      "Gestern zu lange aufgeblieben. Wegen nichts.",
+      "Trage heute zwei Pullover. Sehr gemütlich.",
+      "Gestern zu lange aufgeblieben. Hat sich gelohnt.",
       "Weniger Kaffee ab morgen.",
       "Neue Playlist gemacht. Höre trotzdem immer das gleiche Lied.",
-      "Paket abgeholt. War für den Nachbarn."
+      "Paket für den Nachbarn angenommen. Er hat mir Guetzli gebracht.",
+      "Freue mich auf Weihnachten."
     ],
     "uebergang": [
       "Und:"
@@ -236,20 +241,59 @@
     ],
     "tuer_zu": [
       [
-        "Geht am 24. auf."
+        "Geht am 24. auf.",
+        "Ich freue mich schon."
       ],
       [
-        "Noch {tage} Tage."
+        "Noch {tage} Tage!"
       ],
       [
-        "Nicht schütteln."
+        "Nicht schütteln!"
       ]
     ],
     "tuer_offen": [
       [
-        "Offen.",
-        "Frohe Weihnachten."
+        "Offen!",
+        "Frohe Weihnachten!"
       ]
+    ],
+    "anrede_morgen": [
+      "Guten Morgen!",
+      "Morgen!",
+      "Hoi!"
+    ],
+    "anrede_tag": [
+      "Hoi!",
+      "Salü!",
+      "Ah, hallo!"
+    ],
+    "anrede_abend": [
+      "Guten Abend!",
+      "Hoi!",
+      "Salü!"
+    ],
+    "anrede_nacht": [
+      "Hoi!",
+      "Oh, noch wach?"
+    ],
+    "frage_morgen": [
+      "Gut geschlafen?",
+      "Wie hast du geschlafen?",
+      "Wie geht’s dir heute?"
+    ],
+    "frage_tag": [
+      "Wie geht’s dir?",
+      "Wie läuft dein Tag?",
+      "Alles gut bei dir?"
+    ],
+    "frage_abend": [
+      "Wie war dein Tag?",
+      "Wie geht’s dir?",
+      "Schöner Tag gehabt?"
+    ],
+    "frage_nacht": [
+      "Kannst du nicht schlafen?",
+      "Wie war dein Tag?"
     ]
   },
   "texte": {

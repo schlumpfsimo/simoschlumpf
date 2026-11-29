@@ -156,13 +156,15 @@
     return saetze;
   }
 
-  /** Begrüssung aus Anrede, Tagessatz oder Geschichte, Satz zum Los und Hinweisen. */
+  /** Begrüssung aus Anrede und Frage (nach Tageszeit), Tagessatz oder Geschichte, Satz zum Los und Hinweisen. */
   function begruessung(s, vars) {
     const tagSatz = (Advent.THEME.simo.tag || {})[String(Number(s.heute.slice(8, 10)))];
-    // Kurz: Anrede, dann der Satz des Tages (wo es einen gibt) oder ein Satz aus Simos Alltag, dann das Los
+    // Kurz: Anrede und Frage je nach Tageszeit, dann der Satz des Tages (wo es einen gibt) oder ein Satz aus Simos Alltag, dann das Los
+    const h = new Date().getHours();
+    const zeit = h >= 5 && h < 11 ? 'morgen' : h >= 11 && h < 17 ? 'tag' : h >= 17 && h < 23 ? 'abend' : 'nacht';
     const teile = [
       s.sonntag ? eins('hinweis_sonntag') : '',
-      eins('anrede'),
+      [eins('anrede_' + zeit) || eins('anrede'), eins('frage_' + zeit)].filter(Boolean).join(' '),
       ...(s.heute.slice(5, 7) === '12' && tagSatz ? [tagSatz] : geschichte(s, vars)),
       s.los ? eins(s.los.status === 'offen' ? 'los_offen' : 'los_erledigt') : '',
       s.nachholbar && s.nachholbar.length ? eins('hinweis_nachholen') : '',
