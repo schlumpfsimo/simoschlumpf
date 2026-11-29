@@ -67,6 +67,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S01 | 2016–2025 | 50 | 45/4/0/1 | 149 | 37 | 63 | fertig, gegengelesen 29.11. |
 | S02 | 2005–2016 | 50 | 3/42/1/4 | 159 | 48 | 49 | fertig, gegengelesen 29.11. |
 | S03 | 1986–2004 | 50 | 24/26/0/0 | 186 | 56 | 56 | fertig, gegengelesen 29.11. |
+| S04 | 1971–1984 | 50 | 15/32/3/0 | 145 | 60 | 55 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -74,3 +75,5 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S05: 153 Rollen, 50 neue Stellungen, 52 Verbindungen (5 hart), 9 Schritte Stoss von aussen. Startwert-Widersprüche: EUR.fabrik.lohn.gastarbeit, LAK.fabrik.lohn.w. Entscheid: Vor der Rechnung läuft ein Durchgang über alle Startwerte (erster betreffender Schritt je Stellung), weil sonst Stellungen unter 0 fallen und abgeschnitten werden.
 - S02: Elektroschrott in Ghana, Pflegemigrantinnen, Leihmütter, Indigene Nordamerikas (Standing Rock, Idle No More), Landnahme in Afrika nach 2008, Baustellen in Katar, Schweizer Rohstoffhandel.
 - S03: Beijing 1995 und Kairo 1994, Ciudad Juárez, Halabja und Anfal, Srebrenica, Akayesu-Urteil, «fehlende Frauen», Asienkrise, Hausangestellte am Golf, Dalits, Roma, Uigurinnen; keine einzige Tier-Stellung im Stapel.
+- S04: Soweto 1976, Mütter der Plaza de Mayo, chilenische Angehörigengruppen und Mapuche, Osttimor 1975, Atomtests im Pazifik, Landrechte der Aborigines, Sexarbeiterinnen, Schwarze Frauen in Wages for Housework, Farmarbeitende in Simbabwe, Hungersnot in Äthiopien, Menschen mit Behinderung, queere Menschen, Kinderarbeit, fast alle Tiere.
+- Teilung nötig, Sammelliste ergänzt: E0815, E0826, E0836, E0842 (zwei Ereignisse 1982 und 1987), E0846. Gegenleser S04 löste drei Startwert-Widersprüche mit eigenen Anfangsstellungen (….anfang).
