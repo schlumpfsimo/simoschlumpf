@@ -82,6 +82,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S16 | 1349–1517 | 49 | 37/8/0/4 | 115 | 37 | 52 | fertig, gegengelesen 29.11. |
 | S17 | 1000–1347 | 50 | 19/29/0/2 | 144 | 57 | 56 | fertig, gegengelesen 29.11. |
 | S18 | -133–1000 | 48 | 21/4/0/23 | 123 | 43 | 33 | fertig, gegengelesen 29.11. |
+| S19 | -2100–-135 | 50 | 4/26/2/18 | 132 | 49 | 53 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -142,3 +143,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - S17: Jüdische Gemeinden (1096, Pestpogrome 1348/49 auch in Basel und Zürich), Kreuzzüge, Reconquista, Nubien und Äthiopien, Kilwa, Mexica, Anden (Chimú), Hebammen und Ammen; Bäuerinnen fast nie als Handelnde.
 - Stichprobe Teil A ausgewertet (stichprobe/ergebnis_A.json): 51 Schritte, 35 bestätigt, 15 teilweise, 0 nicht, 1 nicht abrufbar. Fehlerquote 30 % (15 von 50). Typischer Mangel: Tagesdatum oder Einzelzahl steht nicht in der Quelle; keine Quelle widerspricht. Folge: 16 Schritte von b auf t herabgestuft (die 15 Teilfälle und E0994). Hochgerechnet ist rund ein Drittel der b-Einstufungen zu hoch; der Anteil b im Bestand ist deshalb als Obergrenze zu lesen. E0433 stützt sich auf unrechtmässige Buchkopien, Ersatz offen. Alternativen: 4 tragen, 4 schwach (E0736, E0547, E0690, E0340).
 - S18: Seeleute und Träger des Fernhandels, Arbeitende an den Erdbauten von Mojos und Angkor, Bergleute von Rio Tinto, Frauen im Feldbau Nordamerikas und Westafrikas, Indigene Neufundlands, versklavte Frauen im Zanj-Aufstand und im Baqt, Kinder; ganz fehlen Zentralasien (ausser Talas), Anden, Ozeanien, Südostasien ausser Angkor und Laguna; Forschung aus der Region fehlt bei Afrika, Persien, Maya.
+- S19: Assyrische und babylonische Massendeportationen, Kalinga-Krieg (Kandidat P2-053 wieder aufnehmen), Zerstörung Karthagos 146, Fronbauern, Kinder, Geburt und Hebammen, Sklaverei in China und Indien, Gefangene als Sexualbeute; regional Australien, Japan und Korea, Dong Son, Anden ausser Chavín, südliches Afrika ausser Bantu.

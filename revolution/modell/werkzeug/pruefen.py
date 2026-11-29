@@ -66,6 +66,8 @@ def pruefe_schritt(s, wo, quellen, stellungen, ohne_zahlen=False):
             if ohne_zahlen and k in ("rollen", "stoss_von_aussen", "gegengelesen"):
                 continue
             F(f"{w}: Feld {k} fehlt")
+    if s.get("teil_von") and not re.fullmatch(r"E1\d{3}", sid):
+        F(f"{w}: Teilschritt braucht id ab E1001")
     if not re.fullmatch(r"E\d{4}", sid):
         F(f"{w}: id-Form")
     if not isinstance(s.get("jahr"), int):
@@ -277,7 +279,7 @@ def main():
             if s.get("verworfen"):
                 W(f"{st['stapel']} {s.get('id')}: verworfen ({s['verworfen']})")
                 continue
-            if eids and s.get("id") not in eids:
+            if eids and s.get("id") not in eids and s.get("teil_von") not in eids:
                 F(f"{st['stapel']} {s.get('id')}: nicht in der Auswahl von kandidaten.json")
             if streng:
                 pruefe_schritt(s, st["stapel"], quellen, stellungen, ohne_zahlen=ohne and st.get("stapel") == nur)
