@@ -50,3 +50,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Entscheid Startwerte: Drei Stellungen trugen als Start schon den Zustand nach der Versklavung (NAW.haus.versklavt, WAF.acker.versklavt.atlantik, WAF.acker.versklavt.w.atlantik). Nach 5.1 gilt der Zustand vor dem ersten betreffenden Schritt; das ist hier die Versklavung selbst. Start auf [3,1,2,2,0] gesetzt, Regel in `anleitung/SETZER.md` ergänzt. Lesart, weil sonst die Versklavung fast ohne Kosten erschiene.
 - Prüfer S06: 60 Quellen, 43 b, 17 t, alle auffindbar, Fehlerquote etwa 7 %.
 - S10: Sucher meldet E0550 als zwei Ereignisse (Bessemer-Verfahren, Perkins Anilinfarbe). Teilung nach der Quellenprüfung vorgesehen; der zweite Teil erhält eine neue id ab E1001.
+- Prüfer S08: 74 Quellen (4 ergänzt), 46 b, 28 t, Fehlerquote etwa 17 % (u. a. falsche DOI bei strachan2001).
