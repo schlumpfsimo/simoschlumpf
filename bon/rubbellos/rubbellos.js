@@ -386,12 +386,12 @@ function kopfZeichnen(g) {
 }
 
 /** Grosser QR-Code «Zur Tankstelle» mit dem persönlichen Link der Spielerin. Gibt y danach zurück. */
-function tankstellenQr(g, y) {
+function tankstellenQr(g, y, ziel) {
   // ---------- Grosser QR-Code «Zur Tankstelle» mit ihrem persönlichen Link
   if (!SPIELLINK) return y;
   {
     const q = qrcode(0, 'M');
-    q.addData(SPIELLINK, 'Byte');
+    q.addData(SPIELLINK + (ziel === 'tuer' ? '#/spiel' : ''), 'Byte');
     q.make();
     const nm = q.getModuleCount(), s2 = 6, gr = nm * s2, ruhe = 3 * s2, kh = gr + 2 * ruhe;
     rundesRechteck(g, 0, y, BREITE, kh + 8, 22); g.fillStyle = '#000'; g.fill();
@@ -400,11 +400,11 @@ function tankstellenQr(g, y) {
     for (let i = 0; i < nm; i++) for (let j = 0; j < nm; j++) if (q.isDark(i, j)) g.fillRect(8 + ruhe + j * s2, y + 4 + ruhe + i * s2, s2, s2);
     const tx = 8 + gr + 2 * ruhe + 20, tb = BREITE - tx - 14;
     g.fillStyle = '#fff';
-    const titelZ = umbrechen(g, TEXTE['bon.tankstelle_titel'] || 'ZUR TANKSTELLE!', F(36), tb);
+    const titelZ = umbrechen(g, (ziel === 'tuer' ? TEXTE['bon.tuer_titel'] : TEXTE['bon.tankstelle_titel']) || 'ZUR TANKSTELLE!', F(36), tb);
     let yy = y + 56;
     titelZ.forEach(z => { g.font = F(36); g.fillText(z, tx, yy); yy += 40; });
     yy += 4;
-    umbrechen(g, TEXTE['bon.tankstelle_text'] || '', F(20, 600), tb).forEach(z => { g.font = F(20, 600); g.fillText(z, tx, yy); yy += 25; });
+    umbrechen(g, (ziel === 'tuer' ? TEXTE['bon.tuer_text'] : TEXTE['bon.tankstelle_text']) || '', F(20, 600), tb).forEach(z => { g.font = F(20, 600); g.fillText(z, tx, yy); yy += 25; });
     y += kh + 8 + 16;
   }
 
@@ -501,11 +501,16 @@ function spielBonZeichnen(los) {
   g.fillStyle = '#000'; g.textAlign = 'center';
   stern(g, BREITE / 2, y + 70, 70, liste('bon.zusatzspiel_stern', ['BONUS!']), -0.1, true);
   y += 160;
-  for (const z of umbrechen(g, TEXTE['bon.zusatzspiel_text'] || '', F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+  // erste Zeile gross, weitere Zeilen (nach \n) normal
+  String(TEXTE['bon.zusatzspiel_text'] || '').split('\n').forEach((absatz, i) => {
+    const f = i === 0 ? F(52) : F(28), h = i === 0 ? 58 : 36;
+    if (i === 0) y += 34;
+    for (const z of umbrechen(g, absatz, f, BREITE - 30)) { g.font = f; g.fillText(z, BREITE / 2, y); y += h; }
+  });
   g.textAlign = 'left';
   y += 20;
-  y = tankstellenQr(g, y);
-  y = fussZeichnen(g, y, datumText);
+  y = tankstellenQr(g, y, 'tuer');
+  y = fussZeichnen(g, y, datumText, TEXTE['bon.zusatzspiel_kleingedrucktes']);
   return { raster: rastern(g, y), warnung: '' };
 }
 

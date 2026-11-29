@@ -509,3 +509,25 @@ img, svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------- Türchen 24 (#/spiel) */
+.tz{max-width:400px;margin:0 auto;position:relative}
+.tz-svg{display:block;width:100%;height:auto;overflow:visible}
+.tz-fluegel{transform-box:view-box;transform-origin:100px 150px;cursor:pointer}
+.tz.offen .tz-fluegel{animation:tuer-auf 1.6s cubic-bezier(.5,0,.3,1) .4s both}
+@keyframes tuer-auf{from{transform:scaleX(1)}to{transform:scaleX(-.18)}}
+.tz-innen{opacity:0}
+.tz.offen .tz-innen{opacity:1;transition:opacity .6s 1.2s}
+.tz.wackelt .tz-fluegel{animation:wackeln .45s}
+@keyframes wackeln{25%{transform:scaleX(.96)}50%{transform:scaleX(1)}75%{transform:scaleX(.98)}}
+.tz-zettel{max-width:300px;margin:4px auto 0;position:relative;transform:rotate(-2.5deg);background:var(--weiss);
+  border:var(--kontur) solid var(--braun);border-radius:6px;padding:14px 16px;text-align:center;font-weight:700;font-size:20px;
+  line-height:1.25;color:var(--braun);box-shadow:var(--schatten-klein)}
+.tz-zettel::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:18px;margin-left:-28px;
+  background:var(--gelb);opacity:.85;transform:rotate(3deg);border-radius:2px}
+.tz-countdown{display:flex;flex-direction:column;align-items:center;margin:4px auto 14px;color:var(--braun)}
+.tz-countdown strong{font-size:56px;line-height:1;font-family:"VT323",monospace;background:var(--lcd-grund);color:var(--lcd-text);
+  padding:4px 18px;border-radius:10px;border:var(--kontur) solid var(--braun)}
+.tz-countdown span{margin-top:8px;font-weight:600}
+.tz-luft{height:190px}
+@media (prefers-reduced-motion:reduce){.tz.offen .tz-fluegel{animation:none;transform:scaleX(-.18)}.tz.wackelt .tz-fluegel{animation:none}}
