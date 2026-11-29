@@ -125,7 +125,10 @@
   async function regal() {
     App.laden();
     let r;
-    try { r = await Advent.api('regal'); } catch (e) { App.fehlerAnzeigen(e, regal); return; }
+    try {
+      // Regal laden; die Startdaten nur fürs Datum (Simos Tageslook), ein Fehler dort stört nicht
+      [r] = await Promise.all([Advent.api('regal'), App.startDaten().catch(() => null)]);
+    } catch (e) { App.fehlerAnzeigen(e, regal); return; }
     let saldo = r.saldo;
     const konto = el('span', { class: 'kontostand', 'aria-live': 'polite' }, zahl(saldo), el('small', {}, 'Pkt'));
 

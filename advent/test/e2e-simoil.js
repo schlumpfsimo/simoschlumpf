@@ -48,8 +48,12 @@ if (require.main === module) (async () => {
   // ---------- Tankstelle
   const { page, fehler } = await oeffnen(browser, port, u, 'iPhone 13');
   await page.waitForSelector('.tankstelle');
-  await page.waitForSelector('.blase');
-  assert.match(await page.textContent('.blase-name'), /Simo/);
+  // Auf der Tankstelle spricht Simo aus der Blase hinter der Theke, nicht unten
+  await page.waitForSelector('.theken-blase');
+  assert.equal(await page.locator('.blase-platz .blase').count(), 0, 'keine Blase unten auf der Tankstelle');
+  await page.waitForFunction(() => document.querySelector('.theken-blase .blase-text').textContent.length > 3);
+  // Simo im Fenster trägt den Tageslook (1.12.: Datum bestimmt Kappe/Haare/Mütze)
+  assert.equal(await page.locator('.fenster .simo-svg').count(), 1);
   assert.ok(!page.url().includes('t='), 'Token aus der Adresse entfernt');
   await page.waitForTimeout(1600);
   assert.equal(await page.locator('.klapp').nth(1).getAttribute('aria-label'), '1');

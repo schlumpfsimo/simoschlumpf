@@ -127,7 +127,7 @@ img, svg { display: block; }
   position: relative; align-self: start; height: 126px; background: var(--mint-hell); border: var(--kontur) solid var(--braun); border-radius: 16px;
   overflow: hidden;
 }
-.fenster .simo-svg { position: absolute; width: 96px; left: 50%; bottom: -14px; transform: translateX(-50%); }
+.fenster .simo-svg { position: absolute; width: 100px; left: 50%; bottom: 6px; transform: translateX(-50%); }
 .fenster::after { /* Theke */
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: var(--gelb); border-top: 3px solid var(--braun);
 }
@@ -144,7 +144,7 @@ img, svg { display: block; }
   transform-origin: top center; animation: baumeln 5s ease-in-out infinite;
 }
 .tuerschild b { display: block; font-size: 17px; color: var(--rot); }
-.aufkleber { position: absolute; left: -16px; top: -46px; width: 118px; transform: rotate(-13deg); z-index: 2; filter: none; animation: aufkleberWippen 6s ease-in-out infinite; }
+.aufkleber { position: absolute; left: -24px; top: -64px; width: 112px; transform: rotate(-13deg); z-index: 2; filter: none; animation: aufkleberWippen 6s ease-in-out infinite; }
 .aufkleber svg { width: 100%; height: auto; }
 
 /* Preistafel mit Klappziffern */
@@ -192,6 +192,25 @@ img, svg { display: block; }
 .markierung span { flex: none; width: 54px; height: 11px; border-radius: 99px; background: var(--gelb); border: 2.5px solid var(--braun); }
 
 /* ------------------------------------------------------------------ 4 Sprechblase */
+/* Blase hinter der Theke (Tankstelle): Comic-Blase unter dem Laden, Zipfel zeigt nach oben auf Simo im Fenster */
+.theken-platz { position: relative; margin: 22px 18px 0; min-height: 96px; z-index: 2; }
+.theken-blase {
+  position: relative; padding: 14px 40px 16px 18px; background: var(--weiss); border: var(--kontur) solid var(--braun);
+  border-radius: 26px; box-shadow: var(--schatten); cursor: pointer; animation: blaseRein .4s var(--feder) both;
+}
+.theken-blase::before, .theken-blase::after { /* Zipfel nach oben links, zum Fenster */
+  content: ''; position: absolute; left: 46px; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent;
+}
+.theken-blase::before { top: -24px; border-bottom: 24px solid var(--braun); }
+.theken-blase::after { top: -15px; left: 51px; border-left-width: 9px; border-right-width: 9px; border-bottom: 17px solid var(--weiss); }
+.theken-blase .blase-text { font-size: 18px; font-weight: 600; line-height: 1.32; min-height: 2.6em; margin: 0; }
+.theken-blase.mehr .blase-weiter { opacity: 1; }
+.fenster .rauch circle { animation: rauchen 2.4s ease-in infinite; transform-box: fill-box; transform-origin: center; }
+.fenster .rauch circle:nth-child(2) { animation-delay: .8s; } .fenster .rauch circle:nth-child(3) { animation-delay: 1.6s; }
+.fenster .dampf path { animation: dampfen 1.8s ease-in-out infinite; }
+@keyframes rauchen { 0% { opacity: 0; transform: translateY(6px) scale(.6); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-10px) scale(1.3); } }
+@keyframes dampfen { 0%, 100% { opacity: .2; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-3px); } }
+
 .blase-platz {
   position: fixed; left: 50%; bottom: 0; width: 100%; max-width: var(--breite); transform: translateX(-50%);
   padding: 0 12px calc(12px + env(safe-area-inset-bottom)); z-index: 20; pointer-events: none;
@@ -424,7 +443,7 @@ img, svg { display: block; }
   .neon.sonntag { font-size: 26px; }
   .platz { grid-template-columns: 1fr 116px; gap: 10px; padding: 26px 12px 0; }
   .laden { grid-template-columns: 1fr .82fr; gap: 6px; padding: 32px 7px 0; }
-  .fenster .simo-svg { width: 84px; bottom: -2px; }
+  .fenster .simo-svg { width: 88px; bottom: 8px; }
   .tuerschild { font-size: 9.5px; padding: 2px 4px; }
   .tuerschild b { font-size: 14px; }
   .aufkleber { width: 100px; left: -12px; }
