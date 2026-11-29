@@ -5,8 +5,8 @@
  "arbeitsschritte": {
   "recherche": "2026-11-29 Sucher",
   "quellenpruefung": "2026-11-29 Prüfer",
-  "zahlen": "",
-  "verbindungen": "",
+  "zahlen": "2026-11-29 Setzer",
+  "verbindungen": "2026-11-29 Setzer",
   "gegenlesen": ""
  },
  "schritte": [
@@ -51,7 +51,83 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Kolonialstaat schlägt den Aufstand nieder, und die Krone übernimmt; er steht schon oben auf Verfügung und Stimme."
+    },
+    {
+     "stellung": "SAS.kapital.eic",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Die Kompanie verliert mit dem Government of India Act die Herrschaft: von Verfügung über Regionen auf Kapital mit vielen Abhängigen (3→2), sie entscheidet nicht mehr mit (3→2)."
+    },
+    {
+     "stellung": "SAS.militaer.lohn.sepoy",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Sepoys erheben sich gegen die Kompanie; der Aufstand scheitert, ein bleibender Gewinn bleibt aus."
+    },
+    {
+     "stellung": "SAS.militaer.lohn.sepoy",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Aufgelöste Regimenter verlieren den Sold (eine Stufe Verfügung), Hinrichtungen und Kämpfe bringen schwere Schäden (eine Stufe Leben, Zahl nicht gesichert), die Meuternden werden nicht mehr gehört (eine Stufe Stimme)."
+    },
+    {
+     "stellung": "SAS.acker.frei.awadh",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Bauern in Awadh schliessen sich dem Aufstand an; er scheitert ohne bleibenden Gewinn."
+    },
+    {
+     "stellung": "SAS.acker.frei.awadh",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Strafzüge und niedergebrannte Dörfer bringen vom unsicheren Leben zu massenhaftem frühem Tod in den Aufstandsgebieten (1→0, Zahl der Toten nicht gesichert)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0552",
@@ -92,7 +168,59 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Gesetzgebung Britisch-Indiens macht Vertragsbruch strafbar; der Kolonialstaat bleibt auf seiner Stufe."
+    },
+    {
+     "stellung": "SAS.kapital.tee",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Pflanzer können entlaufene Arbeitende strafrechtlich verfolgen lassen und setzen in den Gärten die Regeln (3→4)."
+    },
+    {
+     "stellung": "SAS.acker.gebunden.tee.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Die seit der Anwerbung gebundenen Arbeitenden verlieren mit der Strafbarkeit des Vertragsbruchs das letzte Mittel, den Garten zu verlassen: eine Stufe weniger Stimme, Haftbefehle und Register erfassen sie enger (eine Stufe mehr)."
+    },
+    {
+     "stellung": "SAS.acker.gebunden.w.tee.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Pflückerinnen stehen unter demselben Strafvertrag und können weder mit noch ohne ihre Familien gehen: eine Stufe weniger Stimme, eine Stufe mehr Erfassung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0553",
@@ -136,7 +264,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "WAF.glaube.basel",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Basler Mission gründet eine eigene Handelsgesellschaft für ihre Stationen; ihre Stufe verschiebt sich dadurch noch nicht."
+    },
+    {
+     "stellung": "EUR.kapital.schweiz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Wenige Basler Kapitalgeberfamilien erhalten einen Handel mit Palmöl, Kakao und Baumwolle; der Gewinn bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0554",
@@ -177,7 +333,35 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.kapital.oel",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Drake und seine Geldgeber eröffnen die Förderung, aus der die Ölgesellschaften Märkte über viele Regionen gewinnen (3→4)."
+    },
+    {
+     "stellung": "NAM.n_boden.oilcreek",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Bohrtürme, auslaufendes Öl und Abfälle am Oil Creek: von intakt zu genutzt (4→3); die Last ist eine Kandidatenangabe, nicht belegt."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0555",
@@ -218,7 +402,47 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "OSA.staat.suedafrika",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kolonialregierung Natals holt Vertragsarbeiter aus Indien; ihre Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "OSA.grundbesitz.natal",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Zuckerpflanzer erhalten gebundene Arbeitskraft, die sie unter den Zulu nicht fanden: von wenigen zu vielen Abhängigen (2→3)."
+    },
+    {
+     "stellung": "SAS.acker.gebunden.uebersee.natal",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Fünfjährige Verträge mit niedrigem Festlohn fern der Heimat: feste Zeiten auf der Plantage (2→1), unter Vertragsstrafrecht nicht gehört (1→0), registriert (1→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0556",
@@ -255,7 +479,35 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Kolonialstaat baut die Bahnen mit Rendite-Garantie und lässt Brennholz schlagen; seine Stufe bleibt."
+    },
+    {
+     "stellung": "SAS.n_wald.punjab",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Der Brennholzbedarf der Bahnen lässt die Wälder der Ebene schrumpfen: von genutzt zu deutlich vermindert (3→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0557",
@@ -292,7 +544,59 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat.russland",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Zar Alexander II. hebt die Leibeigenschaft auf und schiesst den Gutsbesitzern drei Viertel der Ablösung vor; der Staat bleibt oben."
+    },
+    {
+     "stellung": "EUR.acker.gebunden.russland",
+     "rolle": "gewinnt",
+     "zahlen": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Bauern sind nicht mehr Eigentum: von Fron zu eigenem Rhythmus im Dorf (1→2), sie werden als Gemeinde gehört (0→1)."
+    },
+    {
+     "stellung": "EUR.acker.gebunden.russland",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Ablösung über 49 Jahre und kostenpflichtiger Zugang zu Wald, Wegen und Flüssen halten die Verfügung auf kleinem Land (bleibt 1); Gemeindehaftung und Pässe registrieren (1→2)."
+    },
+    {
+     "stellung": "EUR.grundbesitz.russland.gutsherr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Gutsbesitzer verlieren die Verfügung über Menschen, erhalten aber Ablösegeld und behalten viel Land: von vielen zu wenigen Abhängigen (3→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0558",
@@ -333,7 +637,47 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "SAS.acker.frei.baumwolle",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Hohe Preise während des Ausfalls der US-Baumwolle bringen Bargeld und mehr Anbau auf eigener Rechnung (1→2)."
+    },
+    {
+     "stellung": "SAS.acker.frei.baumwolle",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Nach 1865 fallen die Preise, Schulden bei Geldverleihern bleiben: zurück auf kleines Land (2→1)."
+    },
+    {
+     "stellung": "EUR.handel",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Händler lenken die Baumwolle nach Indien und Ägypten um; der Gewinn bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0559",
@@ -379,7 +723,95 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kongress und Gliedstaaten ratifizieren den 13. Zusatz; die Union steht oben auf Verfügung und Stimme, ihre Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "NAM.acker.versklavt",
+     "rolle": "gewinnt",
+     "zahlen": [
+      2,
+      1,
+      0,
+      2,
+      0
+     ],
+     "begruendung": "Die Befreiten wählen Arbeit, Familie und Ort selbst (0→2), erhalten eigenen Lohn (0→1) und anerkannte Rechte, organisieren Kirchen, Schulen und Konventionen (0→2)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Johnson gibt im Herbst 1865 das Land der Field Order 15 an die Pflanzer zurück, und Jahresverträge der Black Codes halten den Lohn bis zur Ernte zurück: Die Verfügung fällt auf «über nichts» zurück (−1), Pässe und Verträge überwachen (2→3)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt.w",
+     "rolle": "gewinnt",
+     "zahlen": [
+      2,
+      1,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Befreite Frauen ziehen sich teils aus der Feldarbeit in den eigenen Haushalt zurück (0→2) und erhalten eigenen Lohn (0→1), doch Ehe und Verträge laufen über den Mann: Stimme nur bis «kann bitten» (0→1)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt.w",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Dieselbe Rücknahme des Landes und der Lohn erst zur Ernte (−1), dazu Überwachung durch Verträge (2→3)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt.kind",
+     "rolle": "gewinnt",
+     "zahlen": [
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "begruendung": "Kinder werden frei, aber Lehrverträge der Black Codes binden viele an frühere Halter: nur feste Zeiten statt fremdbestimmt (0→1), kann bitten (0→1), registriert (2→3)."
+    },
+    {
+     "stellung": "NAM.grundbesitz",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Pflanzer verlieren das Eigentum an Menschen, behalten aber das Land: von Kapital mit vielen Abhängigen auf einen Betrieb mit wenigen (3→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0560",
@@ -416,7 +848,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAM.kapital",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Neun Eisenbahngesellschaften eröffnen den zentralen Viehmarkt; ihre Stufe verschiebt sich dadurch nicht."
+    },
+    {
+     "stellung": "NAM.tier_nutz",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Rinder und Schweine werden per Bahn in Pferche gebracht und in grosser Zahl geschlachtet: feste Abläufe statt Weide (2→1), kurzes Leben (2→1), gezählt und gewogen (1→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0561",
@@ -458,7 +918,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.kapital.schweiz",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Anglo-Swiss Condensed Milk Co. und Henri Nestlé gründen die Wurzeln eines späteren Weltkonzerns; im Schritt selbst bleibt die Stufe."
+    },
+    {
+     "stellung": "GLO.haus.w",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mütter erhalten mit Kondensmilch und Kindermehl eine Marktnahrung für Säuglinge; die Wirkung auf das Stillen ist nicht belegt und bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0562",
@@ -498,7 +986,47 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Cyrus Field und die Kabelgesellschaft legen die dauerhafte Verbindung; ihre Stufe verschiebt sich im Schritt nicht."
+    },
+    {
+     "stellung": "SOA.n_wald.palaquium",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Der Kabelmantel braucht grosse Mengen Guttapercha, für die die Bäume gefällt werden: von intakt zu genutzt, eine Stufe."
+    },
+    {
+     "stellung": "EUR.handel.bank",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Banken und Börsen erhalten Kurse und Aufträge über den Atlantik in Stunden statt Tagen; der Gewinn bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0563",
@@ -538,7 +1066,35 @@
    },
    "beleg_zahlen": "s",
    "alternativen": [],
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "SAS.wissen.englisch",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Naoroji gibt den Gebildeten mit der Abfluss-These ein Argument gegen die Kolonialherrschaft; ihre Stimme steigt erst mit späteren Schritten."
+    },
+    {
+     "stellung": "SAS.acker.frei.kolonie",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die These benennt die Bauern als Zahlende von Abgaben und Hungersnöten; der Schritt selbst verschiebt ihre Stufe nicht."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0564",
@@ -579,7 +1135,35 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "EUR.wissen",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Marx legt die Analyse von Mehrwert und ursprünglicher Akkumulation vor; die Stufe der Gelehrten ändert sich nicht."
+    },
+    {
+     "stellung": "EUR.fabrik",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Arbeiterparteien erhalten später einen Bezugspunkt; im Schritt selbst bleibt die Wirkung unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0565",
@@ -627,7 +1211,47 @@
    "strittig": {
     "wert": "nein",
     "gegenposition": ""
-   }
+   },
+   "rollen": [
+    {
+     "stellung": "OAS.staat.japan",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Meiji-Regierung übernimmt nach dem Staatsstreich und baut die Industrie staatlich auf; sie steht oben."
+    },
+    {
+     "stellung": "OAS.staat.tokugawa",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -2,
+      0
+     ],
+     "begruendung": "Shogunat und Daimyō verlieren die Herrschaft: von Verfügung über Regionen auf grossen Besitz (4→3), von der Regelsetzung auf «kann bitten» gegenüber der neuen Regierung (4→2)."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.meiji",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "In den Muster- und Staatsfabriken gelten Schichtzeiten statt eigenem Rhythmus (2→1), mit Lohnlisten registriert (2→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0566",
@@ -667,7 +1291,47 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAW.staat.aegypten",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die ägyptische Regierung stellt die Fellachen der Kanalgesellschaft zur Fron; ihre Stufe bleibt."
+    },
+    {
+     "stellung": "EUR.kapital.suez",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kanalgesellschaft erhält eine Wasserstrasse, über die der Handel zwischen Europa und Asien läuft (3→4)."
+    },
+    {
+     "stellung": "NAW.acker.gebunden.aegypten",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Zur Fron gezogene Fellachen verlassen ihre Felder für den Kanalbau (2→1), Arbeit und Krankheit bringen schwere Schäden (2→1, Zahl nicht belegt), Aushebungslisten registrieren (2→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0567",
@@ -707,7 +1371,59 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.haus.w.butler",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Ladies' National Association kämpft öffentlich gegen die Acts: von «kann bitten» zu organisiert und anerkannt (1→2)."
+    },
+    {
+     "stellung": "EUR.haus.w.cda",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      -1
+     ],
+     "begruendung": "Mit der Aufhebung 1886 enden Registrierung und Zwangsuntersuchung: die Frauen werden erstmals gehört (0→1), nicht mehr laufend überwacht (3→2)."
+    },
+    {
+     "stellung": "EUR.haus.w.cda",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Frauen trugen die Zwangsuntersuchungen bis zur Aufhebung; diese Last ist älter als der Schritt und wird hier nicht noch einmal gezählt."
+    },
+    {
+     "stellung": "EUR.staat.england",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Parlament hebt die Acts 1886 auf; seine Stufe ändert sich nicht."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0568",
@@ -749,7 +1465,47 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "NAM.acker.gebunden",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Kredit gegen die Ernte bindet die Pächterfamilien: die Ernte gehört dem Gläubiger, bei Zinsen bis 15 Prozent im Monat (1→0), Anschreibebücher der Läden registrieren (1→2)."
+    },
+    {
+     "stellung": "NAM.grundbesitz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Pflanzer und Ladenbesitzer gewinnen über Schulden die Verfügung über viele Abhängige zurück (2→3)."
+    },
+    {
+     "stellung": "NAM.n_boden.sueden",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Das Pfandrecht verlangt Baumwolle Jahr um Jahr: Die Böden des Südens sinken von genutzt zu deutlich vermindert (3→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0569",
@@ -791,7 +1547,71 @@
    ],
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Armee und Regierung dulden und fördern das Töten, um die Plains-Nationen in Reservate zu zwingen; der Staat steht oben."
+    },
+    {
+     "stellung": "NAM.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Händler und Gerbereien gewinnen am Hautmarkt; der Gewinn bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "NAM.n_tiere.bison",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -3,
+      0,
+      0
+     ],
+     "begruendung": "Die Herden werden in einem Jahrzehnt fast ausgelöscht: von intakt zu schwer geschädigt (4→1; Gesamtzahlen nicht geprüft)."
+    },
+    {
+     "stellung": "NAM.gemeinschaft.plains",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Plains-Nationen kämpfen gegen die Reservate; ein bleibender Gewinn bleibt aus, und ein Teil liefert zugleich Häute."
+    },
+    {
+     "stellung": "NAM.gemeinschaft.plains",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      -2,
+      -1,
+      1
+     ],
+     "begruendung": "Ohne Bison bleiben Reservat und Rationen: von freiem Tag zu Abhängigkeit (4→2), Jagdgrund verloren (2→1), Hunger (3→1), kaum gehört (3→2), auf Listen der Agenturen (0→1)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0570",
@@ -828,7 +1648,35 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "OAS.haus",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Städterinnen und Städter fahren billig; der Gewinn bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "OAS.transport.lohn.rikscha",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Menschen ziehen Menschen mit Muskelkraft für Mietwagen: lange Tage ohne eigene Stunden (2→1), schwere Schäden am Körper (2→1; Gesundheitsfolgen nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0571",
@@ -865,7 +1713,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.staat.england",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die britische Regierung lässt die Linie nach Indien über Persien bauen; ihre Stufe bleibt."
+    },
+    {
+     "stellung": "NAW.staat.persien",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Persien erhält als Durchgangsland eine Leitung durch das eigene Gebiet; die Wirkung ist nicht geprüft und bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0572",
@@ -904,7 +1780,35 @@
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kolonialregierung zählt erstmals ganz Indien nach Kaste und Religion; ihre Stufe bleibt."
+    },
+    {
+     "stellung": "SAS.haus.kolonie",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Die Bevölkerung wird regelmässig registriert und Kategorien zugeordnet (1→2); ob daraus Kosten folgten, ist nicht geprüft."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0573",
@@ -943,7 +1847,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die britisch-indische Gesetzgebung erklärt ganze Gemeinschaften für kriminell; der Staat bleibt oben."
+    },
+    {
+     "stellung": "SAS.gemeinschaft.kriminalisiert",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      0,
+      -1,
+      2
+     ],
+     "begruendung": "Meldepflicht und Wohnsitzbeschränkung nehmen den eigenen Tag (3→1), Ausschluss von Arbeit lässt nichts Eigenes (1→0), rechtlos (1→0), laufend überwacht (1→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0574",
@@ -982,7 +1914,35 @@
    ],
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "OSA.kapital.bergbau",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Minengesellschaften schliessen die Arbeiter in Compounds ein; sie stehen schon oben."
+    },
+    {
+     "stellung": "OSA.bergbau.lohn.compound.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Für die Dauer des Vertrags eingesperrt: keine eigenen Stunden mehr (2→1), schwere Schäden durch Untertagebau und Lager (2→1), ohne Gehör (1→0), laufend überwacht (2→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0575",
@@ -1022,7 +1982,71 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Regierung in Versailles lässt die Kommune in der Blutwoche niederschlagen; sie bleibt oben."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.m.paris",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Nationalgarde und Kommunarden verwalten die Stadt selbst; die Selbstverwaltung hält nicht über den Mai 1871 hinaus."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.m.paris",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Die Blutwoche bringt Tötungen, Hinrichtungen und Deportation: schwere Schäden (2→1, Opferzahl nicht geprüft), nicht mehr gehört (1→0), auf Verhaftungslisten (2→3)."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.w.paris",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Union des Femmes organisiert Arbeiterinnen innerhalb der Kommune; die Organisation wird zerschlagen."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.w.paris",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Kommunardinnen werden getötet, verhaftet und deportiert: schwere Schäden (2→1), auf Verhaftungslisten (2→3); rechtlos waren sie schon."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0576",
@@ -1064,7 +2088,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.japan",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Meiji-Regierung eröffnet die Spinnerei mit französischen Beratern; ihre Stufe bleibt."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.w.japan.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Junge Frauen bedienen sechs Tage die Woche die Haspeln und wohnen im Werk: feste Zeiten statt Rhythmus des Hauses (2→1), im Wohnheim registriert (2→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0577",
@@ -1105,7 +2157,59 @@
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.kapital.schweiz",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Gotthardbahngesellschaft und Bauunternehmung treiben den Tunnel unter Zeitdruck voran; ihre Stufe bleibt."
+    },
+    {
+     "stellung": "EUR.staat.schweiz",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Ordnungskräfte schlagen den Streik in Göschenen nieder; der Staat bleibt auf seiner Stufe."
+    },
+    {
+     "stellung": "EUR.transport.lohn.gotthard",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Mineure streiken 1875 gegen verpestete Luft; der Streik wird blutig beendet."
+    },
+    {
+     "stellung": "EUR.transport.lohn.gotthard",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Schichten im Tunnel (2→1), 177 Tote beim Scheiteltunnel und vier beim Streik bringen schwere Schäden (2→1), der Streik wird mit Waffen beantwortet (1→0), Arbeiterlisten (1→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0578",
@@ -1146,7 +2250,35 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.wissen.satyashodhak",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Phule gründet eine Gesellschaft für Gerechtigkeit für Frauen und rückständige Kasten: von «kann bitten» zu organisiert (1→2)."
+    },
+    {
+     "stellung": "SAS.acker.gebunden.shudra",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Für die Shudras und Ausgeschlossenen insgesamt bleibt die Wirkung unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0579",
@@ -1188,7 +2320,59 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAW.kapital.oel",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Branobel und andere Firmen bauen die Ölindustrie um Baku auf; sie stehen schon oben."
+    },
+    {
+     "stellung": "NAW.bergbau.lohn.oel",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Sehr niedrige Löhne, ungeregelte Zeit und gefährliche Arbeit ohne Unfallentschädigung: von knapp gesichert zu schweren Schäden (2→1)."
+    },
+    {
+     "stellung": "NAW.bergbau.lohn.oel",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Nach den Streiks von 1903 erreichen die Arbeiter 1904 einen Tarifvertrag: von «kann bitten» zu anerkannten Rechten (1→2)."
+    },
+    {
+     "stellung": "NAW.n_boden.oel",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Bohrungen und Raffinerien um Baku: von intakt zu genutzt (4→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0580",
@@ -1230,7 +2414,47 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.qing",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Qing-Regierung schickt die Kommission und stoppt die Auswanderung nach Kuba; ihre Stufe bleibt."
+    },
+    {
+     "stellung": "LAK.acker.gebunden.kontrakt",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Fast 1200 Aussagen und 85 Petitionen werden gehört und gedruckt: von rechtlos zu «kann bitten» (0→1)."
+    },
+    {
+     "stellung": "LAK.acker.gebunden.kontrakt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die festgehaltenen Zustände sind älter als der Schritt und werden beim Kulihandel gezählt."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0581",
@@ -1273,7 +2497,59 @@
    ],
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Temple senkt mit Rückhalt Lyttons die Rationen in den Arbeitslagern; der Staat bleibt oben."
+    },
+    {
+     "stellung": "SAS.haus.kolonie.dekkan",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Hilfe nur gegen Arbeit im Lager (2→1), Verkauf von Vieh und Gerät (1→0), massenhafter Tod bei einem Pfund Getreide am Tag (1→0, Zahl nicht geprüft), in Lagerlisten erfasst (1→2)."
+    },
+    {
+     "stellung": "SAS.haus.w.kolonie.dekkan",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Frauen erhalten im Lager weniger als Männer und sorgen zugleich für Kinder: Lagerarbeit (2→1), nichts Eigenes (1→0), massenhafter Tod (1→0), erfasst (1→2)."
+    },
+    {
+     "stellung": "SAS.tier_nutz",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Zugochsen und Rinder verhungern in der Dürre oder werden verkauft: von knapp gesichert zu schweren Schäden (2→1)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0582",
@@ -1315,7 +2591,47 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "NAM.kapital.tech",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mit dem Telefonpatent gewinnt die Bell-Gesellschaft einen Markt über viele Städte (3→4)."
+    },
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Viertaktmotor bringt den Herstellern einen neuen Antrieb; der Gewinn bleibt im Schritt unter einer Stufe."
+    },
+    {
+     "stellung": "NAM.fabrik.lohn.w",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Telefonistinnen lösen ab 1878 die Knaben ab und arbeiten unter Aufsicht in den Vermittlungen: regelmässig registriert (1→2); Lohn und Zeit bleiben auf ihrer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0583",
@@ -1357,7 +2673,71 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.haus.m.schweiz",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Stimmvolk nimmt das Gesetz mit 181'000 zu 170'000 an; seine Stufe bleibt."
+    },
+    {
+     "stellung": "EUR.staat.schweiz",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Bundesversammlung beschliesst das Fabrikgesetz und richtet Fabrikinspektoren ein; der Bund bleibt auf seiner Stufe."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.schweiz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Elf Stunden Normalarbeitstag und Haftpflicht verbessern die Lage unter einer Stufe; Fabrikinspektoren registrieren (2→3)."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.w.schweiz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "begruendung": "Verbot von Nacht- und Sonntagsarbeit und Schutz nach der Geburt: von knapp gesichert zu gesichert (2→3), inspiziert (2→3)."
+    },
+    {
+     "stellung": "EUR.kapital.schweiz",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Unternehmer tragen kürzere Arbeitszeit und Haftpflicht; der Verlust bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0584",
@@ -1403,7 +2783,47 @@
     "envsoc_forestact"
    ],
    "beleg_ereignis": "b",
-   "beleg_zahlen": "s"
+   "beleg_zahlen": "s",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Forstverwaltung erklärt die meisten Wälder zu reservierten Staatswäldern; der Staat bleibt oben."
+    },
+    {
+     "stellung": "SAS.gemeinschaft.adivasi",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Waldvölker verlieren Rechte an Holz, Weide und Feldern im Wald (2→1) und haben gegenüber dem Forstdienst kein Mitspracherecht mehr (2→1)."
+    },
+    {
+     "stellung": "SAS.acker.frei.w.kolonie",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Bäuerinnen sammeln Brennholz und Futter nun ausserhalb der reservierten Wälder: längere Wege nehmen die letzten eigenen Stunden (2→1)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0585",
@@ -1442,7 +2862,47 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "SOA.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die französische Kolonialmacht schlägt den Aufstand nieder; sie bleibt oben."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.kanak",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kanak unter Ataï erheben sich gegen die Landnahme; der Aufstand scheitert."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.kanak",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Nach der Niederschlagung folgen Landverlust und Reservate (3→2, 2→1), Tote und Hunger (2→1, Zahl nicht belegt), kein Gehör (2→1), Erfassung der Clans (1→2)."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0586",
@@ -1481,7 +2941,47 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.qing",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Vizekönig von Tientsin und Tong King-sing bringen das Grubenprojekt auf den Weg; der Staat bleibt oben."
+    },
+    {
+     "stellung": "OAS.handel",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kaufleute wie Tong King-sing erhalten eine Beteiligung an staatlicher Industrie; der Gewinn bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "OAS.bergbau.lohn.kohle.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Wer in die Gruben geht, arbeitet in festen Schichten (2→1), ohne eigenes Land (1→0), mit schweren Schäden unter Tage (2→1), ohne Gehör (1→0); die Quelle nennt die Bergleute nicht."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0587",
@@ -1522,7 +3022,47 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Vizekönig Lytton lässt die Presse in indischen Sprachen zensieren; der Staat bleibt oben."
+    },
+    {
+     "stellung": "SAS.wissen.presse",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Zeitungen in indischen Sprachen verlieren ihre freie Stimme (2→1) und werden laufend überwacht (2→3); englischsprachige Blätter bleiben frei."
+    },
+    {
+     "stellung": "SAS.wissen.presse",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Amrita Bazar Patrika wechselt ins Englische und entgeht so der Zensur; die Stufe bleibt."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0588",
@@ -1564,7 +3104,23 @@
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "WAF.acker.frei.goldkueste",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Bauern kaufen Setzlinge und pflanzen Kakao auf eigenem Land; der Aufstieg kommt erst mit späteren Schritten und bleibt hier unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0589",
@@ -1603,7 +3159,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Peruvian Amazon Company zieht Kautschuk aus dem Putumayo; die Unternehmen stehen schon oben."
+    },
+    {
+     "stellung": "LAK.acker.gebunden.kautschuk.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Gewalt erzwingt Kautschuk: vom eigenen Tag zu festen Lieferzeiten (3→1), nichts Eigenes (1→0), schwere Schäden (2→1, Opferzahl nicht belegt), rechtlos (1→0), in Lieferlisten (0→1)."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0590",
@@ -1644,7 +3228,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAM.kapital.tech",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Edison und seine Gesellschaft bauen Lampe und Kraftwerk; die Stufe verschiebt sich erst mit späteren Netzen."
+    },
+    {
+     "stellung": "NAM.haus",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Haushalte in New York erhalten elektrisches Licht; der Gewinn bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0591",
@@ -1686,7 +3298,59 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Regierungen der USA und Kanadas finanzieren Internate, um Kinder von Kultur und Sprache zu trennen; sie stehen oben."
+    },
+    {
+     "stellung": "NAM.haus.kind.internat",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      0,
+      -1,
+      0,
+      2
+     ],
+     "begruendung": "Kinder werden in Internate gebracht: Tag ganz fremdbestimmt (3→0), Krankheit und Gewalt bringen schwere Schäden (2→1), Namen und Sprache werden ersetzt und laufend überwacht (1→3)."
+    },
+    {
+     "stellung": "NAM.haus.w.indigen",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mütter und Familien verstecken Kinder oder holen sie zurück; die Schulen bleiben."
+    },
+    {
+     "stellung": "NAM.haus.w.indigen",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Die Familien können der Wegnahme nicht widersprechen (1→0) und werden von den Agenturen registriert (1→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0592",
@@ -1727,7 +3391,47 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SOA.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Niederländisch-Indische Regierung erlässt die Koelie-Ordonnanz mit Strafklausel; sie bleibt oben."
+    },
+    {
+     "stellung": "SOA.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Pflanzer von Deli erhalten freie Hand bei der Bestrafung: sie setzen auf den Plantagen die Regeln (3→4)."
+    },
+    {
+     "stellung": "SOA.acker.gebunden.kuli.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Unter Strafandrohung gebunden: vom eigenen Rhythmus zu einem ganz fremdbestimmten Tag (2→0), rechtlos gegenüber dem Pflanzer (1→0), registriert (1→2)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0593",
@@ -1771,7 +3475,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.kapital",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Shibusawa Eiichi und Mitgründer schaffen das Vorbild der modernen Spinnerei; die Stufe verschiebt sich erst mit der ganzen Branche."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.w.japan.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Nachtschichten im Wohnheimsystem bringen schwere Schäden, auch Tuberkulose (2→1; nach Tsurumi, nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0594",
@@ -1814,7 +3546,59 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.staat.england",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Grossbritannien besetzt Ägypten 1882; seine Stufe bleibt."
+    },
+    {
+     "stellung": "NAW.staat.aegypten",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -2,
+      0
+     ],
+     "begruendung": "Staatsbankrott und Besetzung: die Einnahmen stehen unter fremder Kontrolle (4→3), die Regeln setzen die Briten (4→2)."
+    },
+    {
+     "stellung": "EUR.handel.bank",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Londoner Bankiers sichern ihre Anleihen über die Schuldenkontrolle; der Gewinn bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "NAW.acker.gebunden.aegypten",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Steuern für den Schuldendienst nehmen den Fellachen Ernte und Land: von kleinem Land auf nichts (1→0; Steuerlast nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0595",
@@ -1861,7 +3645,59 @@
    "strittig": {
     "wert": "nein",
     "gegenposition": ""
-   }
+   },
+   "rollen": [
+    {
+     "stellung": "EUR.staat.reich",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Reichsregierung unter Bismarck und Reichstag beschliessen die Pflichtversicherung; das Reich bleibt oben."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.reich",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "begruendung": "Krankengeld, Unfallrente und später Altersrente: von knapp gesichert zu gesichert (2→3), mit Kassenbüchern laufend erfasst (2→3)."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.reich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Versicherten tragen zwei Drittel der Krankenversicherung; der Abzug bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Unternehmer finanzieren die Unfallversicherung; der Verlust bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0596",
@@ -1901,7 +3737,23 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "EUR.wissen",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Galton prägt den Begriff Eugenik; im Schritt selbst verschiebt sich keine Stufe, spätere Zwangsmassnahmen gehören zu anderen Schritten."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0597",
@@ -1943,7 +3795,47 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Bismarck und die Mächte setzen in Berlin die Regeln für die Besitznahme Afrikas; sie stehen oben."
+    },
+    {
+     "stellung": "OSA.gemeinschaft",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Über das Land der Gesellschaften Zentralafrikas wird ohne sie verfügt: ihre Stimme sinkt um eine Stufe (Vertretung auf der Konferenz nicht geprüft)."
+    },
+    {
+     "stellung": "WAF.gemeinschaft",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Auch über die Küsten und Flüsse Westafrikas wird ohne die Gesellschaften dort verfügt: eine Stufe weniger Stimme."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0598",
@@ -1987,7 +3879,71 @@
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OSA.staat.kongofreistaat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Leopold II. erklärt das Land zur Staatsdomäne und setzt die Force Publique ein: Verfügung über Regionen und Millionen (3→4), er setzt allein die Regeln (3→4)."
+    },
+    {
+     "stellung": "OSA.kapital.kautschuk",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      2,
+      0
+     ],
+     "begruendung": "Die Konzessionsgesellschaften verfügen über Gebiete und Tausende Sammler (3→4) und setzen mit eigenen Wachen die Regeln vor Ort (2→4)."
+    },
+    {
+     "stellung": "OSA.acker.gebunden.kongo",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      -2,
+      -1,
+      1
+     ],
+     "begruendung": "Liefermengen und Geiselnahme machen den Tag ganz fremdbestimmt (2→0), Land und Ernte gehören der Domäne (1→0), Gewalt, Verstümmelung, Hunger und Seuchen bringen massenhaften frühen Tod (2→0, Millionen, Spanne strittig), Bitten werden mit Strafexpeditionen beantwortet (1→0), Körbe und abgehackte Hände werden gezählt (1→2)."
+    },
+    {
+     "stellung": "OSA.acker.gebunden.w.kongo",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      -2,
+      -1,
+      1
+     ],
+     "begruendung": "Frauen werden als Geiseln interniert, bis die Männer liefern (2→0), verlieren Felder und Vorräte (1→0), hungern und erleiden sexuelle Gewalt in den Lagern (2→0), werden nicht gehört (1→0) und als Pfand registriert (1→2)."
+    },
+    {
+     "stellung": "OSA.n_wald",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Wilde Kautschuklianen werden zur Erfüllung der Quoten bis zur Wurzel ausgebeutet: von intakt zu genutzt (4→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0599",
@@ -2026,7 +3982,35 @@
     "gegenposition": ""
    },
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Lady Dufferin gründet als Vizekönigin den Fonds; der Kolonialstaat bleibt auf seiner Stufe."
+    },
+    {
+     "stellung": "SAS.haus.w.kolonie",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Ärztinnen erreichen vor allem abgeschiedene Zenana-Frauen; für die Frauen Britisch-Indiens insgesamt bleibt die Wirkung unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0600",
@@ -2067,7 +4051,35 @@
    },
    "alternativen": [],
    "geschlossen": "",
-   "entscheider": ""
+   "entscheider": "",
+   "rollen": [
+    {
+     "stellung": "OSA.kapital.bergbau",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kapital und Fachleute aus Kimberley übernehmen die neuen Goldfelder; die Bergbaukonzerne stehen schon oben."
+    },
+    {
+     "stellung": "OSA.n_boden.witwatersrand",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Bergbaulager und erste Gruben am Hauptriff: von intakt zu genutzt (4→3)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   }
  ],
  "quellen": [
@@ -2822,14 +4834,1090 @@
    "region_forschung": true
   }
  ],
- "verbindungen": [],
- "stellungen_neu": [],
+ "verbindungen": [
+  {
+   "von": "E0393",
+   "nach": "E0551",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0546",
+   "nach": "E0551",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0518",
+   "nach": "E0552",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0509",
+   "nach": "E0552",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0545",
+   "nach": "E0553",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0492",
+   "nach": "E0553",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0420",
+   "nach": "E0554",
+   "typ": "ersetzt",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0509",
+   "nach": "E0555",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0547",
+   "nach": "E0556",
+   "typ": "veranlasst",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0317",
+   "nach": "E0557",
+   "typ": "ersetzt",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0403",
+   "nach": "E0557",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0547",
+   "nach": "E0558",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0412",
+   "nach": "E0559",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0503",
+   "nach": "E0559",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0476",
+   "nach": "E0560",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0515",
+   "nach": "E0562",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0543",
+   "nach": "E0562",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0393",
+   "nach": "E0563",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0539",
+   "nach": "E0564",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0405",
+   "nach": "E0564",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0528",
+   "nach": "E0565",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0476",
+   "nach": "E0565",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0471",
+   "nach": "E0566",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0538",
+   "nach": "E0567",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0559",
+   "nach": "E0568",
+   "typ": "veranlasst",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0476",
+   "nach": "E0569",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0546",
+   "nach": "E0571",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0436",
+   "nach": "E0572",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0572",
+   "nach": "E0573",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0551",
+   "nach": "E0573",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0444",
+   "nach": "E0574",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0537",
+   "nach": "E0575",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0539",
+   "nach": "E0575",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0565",
+   "nach": "E0576",
+   "typ": "veranlasst",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0400",
+   "nach": "E0576",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0476",
+   "nach": "E0577",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0068",
+   "nach": "E0578",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0286",
+   "nach": "E0579",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0554",
+   "nach": "E0579",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0542",
+   "nach": "E0580",
+   "typ": "widerstand",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0505",
+   "nach": "E0581",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0558",
+   "nach": "E0581",
+   "typ": "krise",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0515",
+   "nach": "E0582",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0494",
+   "nach": "E0582",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0502",
+   "nach": "E0583",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0536",
+   "nach": "E0583",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0556",
+   "nach": "E0584",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0520",
+   "nach": "E0586",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0541",
+   "nach": "E0586",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0551",
+   "nach": "E0587",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0511",
+   "nach": "E0587",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0494",
+   "nach": "E0590",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0569",
+   "nach": "E0591",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0511",
+   "nach": "E0591",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0489",
+   "nach": "E0592",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0552",
+   "nach": "E0592",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0576",
+   "nach": "E0593",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0565",
+   "nach": "E0593",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0558",
+   "nach": "E0594",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0566",
+   "nach": "E0594",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0564",
+   "nach": "E0595",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0594",
+   "nach": "E0597",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0597",
+   "nach": "E0598",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0501",
+   "nach": "E0599",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0574",
+   "nach": "E0600",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "b",
+   "quelle": "saho_gold"
+  }
+ ],
+ "stellungen_neu": [
+  {
+   "id": "SAS.acker.frei.awadh",
+   "name": "Bauern in Awadh und den Nordwestprovinzen zur Zeit des Aufstands von 1857",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 4,
+   "startjahr": 1857,
+   "start": [
+    3,
+    1,
+    1,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Werte wie SAS.acker.frei.kolonie; eigene Stellung, weil die Niederschlagung vor allem diese Gebiete traf."
+  },
+  {
+   "id": "OSA.grundbesitz.natal",
+   "name": "Zuckerpflanzer in der Kolonie Natal",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 1,
+   "startjahr": 1860,
+   "start": [
+    4,
+    2,
+    3,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "zucker"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.acker.gebunden.uebersee.natal",
+   "name": "Indische Vertragsarbeiterinnen und -arbeiter für die Zuckerwirtschaft Natals, vom Anwerben an",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 2,
+   "startjahr": 1860,
+   "start": [
+    2,
+    0,
+    1,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "zucker",
+    "kontraktarbeit"
+   ],
+   "hinweis": "Start: landlose Landarbeit in Madras und Bengalen vor dem Vertrag (wie SAS.acker.lohn); SAS.acker.gebunden.uebersee zeigt schon den Zustand unter Vertrag."
+  },
+  {
+   "id": "SAS.n_wald.punjab",
+   "name": "Wälder und Gehölze der Punjab-Ebene",
+   "art": "natur",
+   "region": "SAS",
+   "groesse": 2,
+   "startjahr": 1860,
+   "start": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.grundbesitz.russland.gutsherr",
+   "name": "Gutsbesitzer mit Leibeigenen im Zarenreich",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1861,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "S07 führt EUR.grundbesitz.russland erst ab 1917; beim Zusammenlegen Startjahr dort auf 1861 vorziehen."
+  },
+  {
+   "id": "NAM.n_boden.oilcreek",
+   "name": "Boden und Bäche am Oil Creek bei Titusville (Pennsylvania)",
+   "art": "natur",
+   "region": "NAM",
+   "groesse": 1,
+   "startjahr": 1859,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "oel"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.wissen.presse",
+   "name": "Herausgeber und Leserschaft der Zeitungen in indischen Sprachen",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 2,
+   "startjahr": 1878,
+   "start": [
+    3,
+    2,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.fabrik.lohn.meiji",
+   "name": "Arbeitende der Muster- und Staatsfabriken der Meiji-Regierung",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 2,
+   "startjahr": 1868,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.kapital.suez",
+   "name": "Suezkanal-Gesellschaft (Lesseps) und ihre Aktionäre",
+   "art": "unternehmen",
+   "region": "EUR",
+   "groesse": 1,
+   "startjahr": 1859,
+   "start": [
+    4,
+    3,
+    3,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.w.cda",
+   "name": "Frauen in Garnisons- und Hafenstädten, unter den Contagious Diseases Acts als Prostituierte registriert und zwangsuntersucht",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1869,
+   "start": [
+    2,
+    0,
+    1,
+    0,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.w.butler",
+   "name": "Frauen der Ladies' National Association um Josephine Butler",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 1,
+   "startjahr": 1869,
+   "start": [
+    3,
+    2,
+    3,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.transport.lohn.rikscha",
+   "name": "Rikschazieher in Japan, China und Indien",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 3,
+   "startjahr": 1870,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.gemeinschaft.kriminalisiert",
+   "name": "Unter dem Criminal Tribes Act zu «kriminellen Stämmen» erklärte Gemeinschaften (Wander-, Händler- und Hirtengruppen)",
+   "art": "gemeinwesen",
+   "region": "SAS",
+   "groesse": 3,
+   "startjahr": 1871,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.bergbau.lohn.compound.anfang",
+   "name": "Afrikanische Wanderarbeiter in Kimberley vor den geschlossenen Compounds",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 3,
+   "startjahr": 1871,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "diamanten"
+   ],
+   "hinweis": "Anfangsstellung: OSA.bergbau.lohn.compound zeigt mit [1, 1, 1, 0, 3] schon den Zustand im geschlossenen Compound."
+  },
+  {
+   "id": "EUR.fabrik.lohn.m.paris",
+   "name": "Arbeiter und Handwerker von Paris, Nationalgarde der Kommune",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1871,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.fabrik.lohn.w.paris",
+   "name": "Arbeiterinnen von Paris, Union des Femmes",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1871,
+   "start": [
+    2,
+    1,
+    2,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.fabrik.lohn.w.japan.anfang",
+   "name": "Töchter aus Bauern- und Samuraifamilien vor dem Eintritt in die Spinnereien Japans",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 3,
+   "startjahr": 1872,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "seide",
+    "baumwolle"
+   ],
+   "hinweis": "Anfangsstellung: OAS.fabrik.lohn.w.japan zeigt mit [1, 0, 1, 0, 2] schon den Zustand in Wohnheim und Schicht."
+  },
+  {
+   "id": "EUR.transport.lohn.gotthard",
+   "name": "Meist italienische Mineure und Bauarbeiter am Gotthardtunnel",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1872,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.wissen.satyashodhak",
+   "name": "Jyotirao Phule und die Satyashodhak Samaj (Nicht-Brahmanen in Maharashtra)",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 1,
+   "startjahr": 1873,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.haus.kolonie.dekkan",
+   "name": "Bevölkerung des Dekkan und Südindiens (Madras, Bombay, Mysore) in der Hungersnot 1876 bis 1878",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 5,
+   "startjahr": 1876,
+   "start": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "getreide"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.haus.w.kolonie.dekkan",
+   "name": "Frauen im Dekkan und in Südindien in der Hungersnot 1876 bis 1878",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 5,
+   "startjahr": 1876,
+   "start": [
+    2,
+    1,
+    1,
+    0,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "getreide"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.fabrik.lohn.w.schweiz",
+   "name": "Fabrikarbeiterinnen in der Schweiz",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1877,
+   "start": [
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.bergbau.lohn.kohle.anfang",
+   "name": "Bauern und Tagelöhner in Zhili vor der Arbeit in den Kaiping-Gruben",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 2,
+   "startjahr": 1878,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "kohle"
+   ],
+   "hinweis": "Anfangsstellung: OAS.bergbau.lohn.kohle zeigt mit [1, 0, 1, 0, 2] schon den Zustand in der Grube."
+  },
+  {
+   "id": "LAK.acker.gebunden.kautschuk.anfang",
+   "name": "Uitoto und andere Völker am Putumayo vor dem Kautschukzwang",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 3,
+   "startjahr": 1879,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "kautschuk"
+   ],
+   "hinweis": "Anfangsstellung: LAK.acker.gebunden.kautschuk zeigt mit [1, 0, 1, 0, 1] schon den Zustand unter dem Zwang."
+  },
+  {
+   "id": "NAM.haus.w.indigen",
+   "name": "Indigene Mütter und Familien, deren Kinder in Internatsschulen gebracht wurden (USA, Kanada)",
+   "art": "person",
+   "region": "NAM",
+   "groesse": 3,
+   "startjahr": 1879,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.acker.gebunden.kuli.anfang",
+   "name": "Chinesische und javanische Arbeitsmigranten vor dem Kulivertrag in Deli",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 3,
+   "startjahr": 1880,
+   "start": [
+    2,
+    0,
+    1,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "tabak",
+    "kontraktarbeit"
+   ],
+   "hinweis": "Anfangsstellung: SOA.acker.gebunden.kuli zeigt mit [0, 0, 1, 0, 2] schon den Zustand unter der Strafsanktion."
+  },
+  {
+   "id": "EUR.staat.reich",
+   "name": "Deutsches Reich (Reichsregierung und Reichstag)",
+   "art": "staat",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1883,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.fabrik.lohn.reich",
+   "name": "Gewerbliche Arbeiterinnen und Arbeiter im Deutschen Reich",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1883,
+   "start": [
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.n_boden.witwatersrand",
+   "name": "Boden und Wasser am Witwatersrand",
+   "art": "natur",
+   "region": "OSA",
+   "groesse": 1,
+   "startjahr": 1886,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "gold"
+   ],
+   "hinweis": ""
+  }
+ ],
  "log": [
   "S09 Sucher 2026-11-29 E0551-E0560: E0555 Gandhi-Verbindung und Frauenbezug nicht belegt (Merkmal frauen unverändert, offen). E0556 Schwellen und Forstverwaltung nicht belegt, Beschreibung auf Brennholz im Punjab (Das 2012) beschränkt. E0552 nur über Suchtreffer (Royal Commission, e); econbiz-Seite nicht erreichbar. E0560 Seite nicht abrufbar (503), beleg t.",
   "S09 Sucher E0561-E0570: E0561 Frauen-/Stillbezug nicht belegt (Merkmal frauen unverändert). E0563 Jahr 1867 aus ThePrint, 1901-Sammlung nur aus Suchtreffer. E0565 Alternativen (Tosa-Denkschrift) nur e. E0566 Zahl Zwangsarbeiter nicht belegt (Hansard nur Aussage eines Abgeordneten), Kandidat «Zehntausende» nicht übernommen. E0570 und E0571 nur t (Seiten gesperrt). E0573 Zahl der Betroffenen («Millionen») nicht übernommen.",
   "S09 Sucher E0574-E0583: E0579 ereignis berichtigt zu «Erdölboom in Baku und Arbeitskämpfe 1903 bis 1905» (Streiks 1904/erster Tarifvertrag Russlands nicht belegt; Åsbrink: erster Tarifvertrag 1904, Streik 1903/1905). E0580 Kommissionsleiter in FRUS «Chin Lan Pin», Kandidat «Chen Lanbin» als Umschrift übernommen; Kandidat «Bericht 1877 trägt zum Ende des Kulihandels bei» nicht belegt. E0582 vereint Telefon und Viertaktmotor, Teilung in zwei Schritte empfohlen; beleg e. E0577 Streikdatum strittig (SRF Ende Juni 1875 gegen 27./28.7.1875 aus Suchtreffer). E0578 Ort Pune nicht belegt, weggelassen.",
   "S09 Sucher E0584-E0593: E0585 Yamsgärten/Vieh nicht belegt. E0586 Zhili-Kohleprojekt nur im FRUS-Bericht; Kaiping/Li Hongzhang/1901 nicht belegt. E0588 «Konzessionen für Europäer verweigert» nicht belegt, Merkmale nicht_geschehen belassen (offen), alternative entfernt. E0589 nur t (Gutenberg nicht abrufbar). E0592 Datum auf 1880 bis 1942 erweitert (tseg: 1942), Prostitution nicht belegt. E0593 beleg e: Quelle stützt nur Gründung Mai 1882.",
   "S09 Sucher E0594-E0600: E0599 ereignis berichtigt (Dufferin Fund; «gegen die Dais» in der Quelle nicht erwähnt). E0598 Frauen-/Geiselbezug nicht belegt, Merkmal frauen unverändert (offen). E0600 Kernaussage Wanderarbeit nicht belegt, beleg b stützt nur Goldfunde (offen; Prüfer soll beleg erwägen herabzustufen). E0594 Baumwoll-Ursache der Schulden nur über sowjetische Darstellung (Lutsky), Owen e.",
-  "Prüfer 2026-11-29: E0600 beleg b auf t herabgestuft: saho_gold stützt Goldfunde Juli 1886 und Kimberley-Kapital, Wanderarbeit nur für die Zeit nach 1910. E0552 e auf b hochgestuft: Seite 391 des Kommissionsberichts (EconBiz) stützt Gesetz von 1859 und Assam-Pflanzer; Chota Nagpur nur aus Suchausschnitten. E0582 bleibt e (Telefon 1876 und Viertaktmotor ungeprüft; nehs_nutt stützt nur Telefonistin 1878). E0593 bleibt e: hirai_osaka von b auf t (Abstract nennt 1882, Osaka; Mai und Sangen'ya nicht), tsurumi nur t. E0570 t auf e: Smithsonian-Seite gesperrt, nicht auffindbar. Quellenfehler: mukherjee1984 und hochschild1998 trugen DOIs von Rezensionen, entfernt, beide t (Open Library). Autoren, Jahre, Titel ergänzt bei turrell_jah (1984, 25(1), 59–75), tseg_coolie (Teeuwen 2022; Titel vorher falsch offen), cbc, natgeo, rte, snm, theprint x2, thecollector, srf, mnhn, eichner, breac, muenster, inflibnet, asbrink, ndstudies, frus1878. pbs_cable-URL korrigiert. cocobod: Quarshie brachte laut Cocobod Kakaofrüchte (pods), nicht Bohnen; E0588 berichtigt. wcb_cuba b auf t (nur Katalognachweis). Nicht erreichbar: chicago_encyc, iranica, hardenburg (t über Suche); gesperrte Seiten nicht umgangen. Nicht auffindbar: keine erfundene Quelle."
+  "Prüfer 2026-11-29: E0600 beleg b auf t herabgestuft: saho_gold stützt Goldfunde Juli 1886 und Kimberley-Kapital, Wanderarbeit nur für die Zeit nach 1910. E0552 e auf b hochgestuft: Seite 391 des Kommissionsberichts (EconBiz) stützt Gesetz von 1859 und Assam-Pflanzer; Chota Nagpur nur aus Suchausschnitten. E0582 bleibt e (Telefon 1876 und Viertaktmotor ungeprüft; nehs_nutt stützt nur Telefonistin 1878). E0593 bleibt e: hirai_osaka von b auf t (Abstract nennt 1882, Osaka; Mai und Sangen'ya nicht), tsurumi nur t. E0570 t auf e: Smithsonian-Seite gesperrt, nicht auffindbar. Quellenfehler: mukherjee1984 und hochschild1998 trugen DOIs von Rezensionen, entfernt, beide t (Open Library). Autoren, Jahre, Titel ergänzt bei turrell_jah (1984, 25(1), 59–75), tseg_coolie (Teeuwen 2022; Titel vorher falsch offen), cbc, natgeo, rte, snm, theprint x2, thecollector, srf, mnhn, eichner, breac, muenster, inflibnet, asbrink, ndstudies, frus1878. pbs_cable-URL korrigiert. cocobod: Quarshie brachte laut Cocobod Kakaofrüchte (pods), nicht Bohnen; E0588 berichtigt. wcb_cuba b auf t (nur Katalognachweis). Nicht erreichbar: chicago_encyc, iranica, hardenburg (t über Suche); gesperrte Seiten nicht umgangen. Nicht auffindbar: keine erfundene Quelle.",
+  "Setzer 2026-11-29: Zahlen und Verbindungen gesetzt. Anker E0559 und E0598 unverändert aus ANKER.json übernommen.",
+  "Setzer 2026-11-29: Anfangsstellungen mit Zusatz anfang, weil der Basis-Startwert schon den Zustand nach dem Schritt zeigt: OSA.bergbau.lohn.compound (E0574), OAS.fabrik.lohn.w.japan (E0576, E0593), OAS.bergbau.lohn.kohle (E0586), LAK.acker.gebunden.kautschuk (E0589), SOA.acker.gebunden.kuli (E0592). Ebenso SAS.acker.gebunden.uebersee für Natal (E0555, eigene Stellung .natal mit Start vor dem Vertrag). Basis nicht geändert.",
+  "Setzer 2026-11-29: Stellungen aus S10 mitbenutzt statt neu angelegt: SAS.acker.gebunden.tee.anfang, SAS.acker.gebunden.w.tee.anfang, SAS.kapital.tee, SAS.militaer.lohn.sepoy, SAS.wissen.englisch, SOA.n_wald.palaquium; aus S05 EUR.haus.m.schweiz. E0552 setzt deshalb nur die zusätzliche Wirkung der Strafbarkeit (Stimme −1, Erfassung +1), die Bindung selbst gehört zu E0518.",
+  "Setzer 2026-11-29: S07 führt EUR.grundbesitz.russland mit Startjahr 1917; für E0557 (1861) deshalb EUR.grundbesitz.russland.gutsherr angelegt. Beim Zusammenlegen eine Stellung mit Startjahr 1861 erwägen.",
+  "Setzer 2026-11-29: Teilung nötig: E0558 (Baumwollboom bis 1865, Preisfall danach: gewinnt und zahlt auf Verfügung bei SAS.acker.frei.baumwolle); E0579 (Schäden der Ölarbeit ab 1873, Streiks und Tarifvertrag 1903 bis 1905, ausserhalb des Stapelzeitraums); E0566 (Fron, dann Verbot per Firman: nur die Fron gesetzt); E0575 (Selbstverwaltung März bis Mai 1871, dann Blutwoche: nur die bleibende Wirkung gesetzt). E0582 vereint Telefon und Viertaktmotor (zwei Ereignisse, Teilung wie vom Sucher empfohlen).",
+  "Setzer 2026-11-29: Unstimmigkeiten: E0563 zahlende benannt (indische Bauern), die Idee selbst verschiebt deren Stufe nicht (zahlt mit Nullen). E0580 zahlende benannt, die festgehaltenen Zustände gehören zu E0542 (zahlt mit Nullen). E0567 die Last der Acts ist älter als der Schritt (zahlt mit Nullen). E0586 zahlende nicht bekannt, Bergleute trotzdem gesetzt (Quelle nennt sie nicht). Merkmal frauen ohne belegte eigene Wirkung, daher keine eigene Frauenstellung: E0551, E0555, E0592 (Arbeiterinnen), E0598 (Anker), E0600. Merkmal widerstand bei E0569, E0585, E0591 mit Rolle widersteht ohne bleibenden Gewinn.",
+  "Setzer 2026-11-29: Stoss von aussen: E0561, E0570, E0585, E0588, E0589, E0596. Tiere gesetzt: NAM.tier_nutz (E0560), NAM.n_tiere.bison (E0569), SAS.tier_nutz (E0581)."
  ]
 }
