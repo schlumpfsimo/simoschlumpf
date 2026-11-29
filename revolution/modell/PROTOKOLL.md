@@ -107,3 +107,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - E0490 (Glarner Batik) nach Nabholz-Kartaschoff 2019 auf 1842 verlegt (Blumer & Jenny), jetzt b. Der Schritt bleibt im Stapel S11, obwohl das Jahr in den Bereich von S10 fällt; die Stapel sind Arbeitspakete, die Reihenfolge der Rechnung folgt dem Jahr.
 - Prüfer S15: 65 Quellen, 25 b, 40 t, Fehlerquote etwa 15 %. 8 von 12 Erinnerungsschritten neu belegt (ergaenzt_von Prüfer). E0252 Kartarpur-Datum nicht klärbar (1504, 1515 oder um 1521/22), g und strittig.
 - Setzer S12: 157 Rollen, 52 neue Stellungen (5 Anfangsstellungen), 53 Verbindungen, 9 Schritte Stoss von aussen. Zu vereinen: SOA.grundbesitz.java (S12) und priyayi (S11).
+- Setzer S14: 159 Rollen, 59 neue Stellungen (9 Tiere oder Natur, 2 Anfangsstellungen), 46 Verbindungen, 12 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0315, E0318, E0341.
