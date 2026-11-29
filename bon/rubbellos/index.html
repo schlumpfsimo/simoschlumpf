@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BON · RUBBELLOS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23fff%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 text-anchor=%27middle%27 fill=%27%23000%27 font-family=%27monospace%27 font-weight=%27700%27%3ERu%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../advent/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Schriften von SimOil (SIL Open Font License): Fredoka rund und fett, VT323 für die Kürzel */
+@font-face{font-family:"Fredoka";src:url(../../advent/fonts/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Fredoka";src:url(../../advent/fonts/fredoka-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"VT323";src:url(../../advent/fonts/vt323-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+/* Stil wie Turbo: weiss, schwarz, Monospace, eckig */
+:root{ --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace; --muted:#666; --ok:#0a7a2f; --err:#b00020; color-scheme:light }
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000;font-family:var(--mono);font-size:14px;line-height:1.45}
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000}
+.topbar,main{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.brand{color:#000;text-decoration:none;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.back{flex:none;border:1px solid #000;padding:5px 10px;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#000;text-decoration:none;white-space:nowrap}
+.back:hover,.back:focus-visible{background:#000;color:#fff}
+.brand span{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.75rem;display:block;text-transform:none}
+main{padding-top:14px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"knoepfe" "vorschau";column-gap:32px}
+.knoepfe{grid-area:knoepfe;display:flex;flex-direction:column;gap:6px;min-width:0} .vorschau{grid-area:vorschau}
+label,.label{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+/* 16px in Feldern, sonst zoomt iOS beim Antippen */
+input{font-family:var(--mono);font-size:16px;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:8px;width:100%;min-width:0}
+input:focus{outline:2px solid #000;outline-offset:-1px}
+.paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.paar>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hint{margin:0;font-size:.78rem;color:var(--muted)}
+.zahl{display:flex;border:1px solid #000;align-items:stretch}
+.zahl button{width:56px;flex:none;margin:0;padding:10px 0;font-size:1.1rem;letter-spacing:0}
+.zahl output{flex:1;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700}
+button{font:inherit;border:1px solid #000;border-radius:0;background:#000;color:#fff;text-transform:uppercase;letter-spacing:.1em;padding:14px;width:100%;cursor:pointer;margin-top:8px}
+button:hover{background:#fff;color:#000}
+button:disabled{opacity:.4;cursor:default}
+button.leise{background:#fff;color:#000;padding:10px;font-size:.75rem}
+button.leise:hover{background:#000;color:#fff}
+.msg{min-height:1.45em;margin:4px 0 0;font-size:.85rem;letter-spacing:.05em;text-align:center}
+.msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+.vorschau{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.vorschau .label{align-self:stretch}
+.bon{width:min(100%,340px);border:1px dashed #000;background:#fff;line-height:0;padding:12px 0}
+.bon canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.mass{margin:0;font-size:.78rem;color:var(--muted);text-align:center}
+details{margin-top:14px;border-top:1px solid #000;padding-top:8px}
+.innen{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+summary{cursor:pointer;font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+@media (min-width:860px){
+  main{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"knoepfe vorschau";align-items:start}
+  .vorschau{position:sticky;top:64px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar"><a class="back" href="../">← Zurück</a><a class="brand" href="../">BON<span>Rubbellos SimOil · über die Bon-Post</span></a></div>
+</header>
+<main>
+  <div class="knoepfe">
+    <p class="msg" id="laden" role="status" aria-live="polite">Lade Lose …</p>
+    <span class="label" id="losLabel">Los</span>
+    <div class="zahl" role="group" aria-labelledby="losLabel">
+      <button type="button" id="zurueck" aria-label="Vorheriges Los">−</button><output id="los">–</output><button type="button" id="vor" aria-label="Nächstes Los">+</button>
+    </div>
+    <p class="hint">Jedes Los ist ein eigener Bon. Die vier Felder stehen untereinander, rechts davon der QR-Code mit dem Kürzel. Darüber kommt je ein Rubbelstreifen.</p>
+
+    <button type="button" id="test">Test-Bon drucken</button>
+    <p class="hint">Test-Bon: das gewählte Los, aber jedes Feld mit einer anderen QR-Grösse (3, 4 und 5 Punkte pro Modul, Feld 4 nochmals 4). Kleber drauf, rubbeln, im Testzugang einlesen und schauen, welche Grösse erkannt wird.</p>
+    <button type="button" class="leise" id="eins">Nur dieses Los drucken</button>
+
+    <span class="label">Alle Lose drucken</span>
+    <div class="paar">
+      <div><label for="von">von Los</label><input id="von" inputmode="numeric" value="1"></div>
+      <div><label for="bis">bis Los</label><input id="bis" inputmode="numeric" value="24"></div>
+    </div>
+    <button type="button" id="alle">Lose drucken</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+    <details id="masse" open>
+      <summary>Masse der Rubbelfelder</summary>
+      <div class="innen">
+        <div class="paar">
+          <div><label for="feldB">Feldbreite (mm)</label><input id="feldB" inputmode="decimal"></div>
+          <div><label for="feldH">Feldhöhe (mm)</label><input id="feldH" inputmode="decimal"></div>
+        </div>
+        <div class="paar">
+          <div><label for="modul">QR-Modul (Punkte)</label><input id="modul" inputmode="numeric"></div>
+          <div><label for="abstand">Abstand (mm)</label><input id="abstand" inputmode="decimal"></div>
+        </div>
+        <p class="hint" id="masseHint"></p>
+        <button type="button" class="leise" id="standard">Masse zurücksetzen</button>
+      </div>
+    </details>
+  </div>
+  <div class="vorschau">
+    <span class="label" id="vorschauLabel">So kommt der Bon aus dem Drucker</span>
+    <div class="bon"><canvas id="bon"></canvas></div>
+    <p class="mass" id="mass"></p>
+  </div>
+</main>
+<script src="../protokoll.js"></script>
+<script src="../visitenkarte/qrcode.js"></script>
+<script src="../../advent/config.js"></script>
+<script src="rubbellos.js"></script>
+</body>
+</html>
