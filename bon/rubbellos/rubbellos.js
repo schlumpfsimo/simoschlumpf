@@ -412,12 +412,12 @@ function tankstellenQr(g, y) {
 }
 
 /** Kleingedrucktes und Perforation. Gibt y danach zurück. */
-function fussZeichnen(g, y, datumText) {
+function fussZeichnen(g, y, datumText, kleinText) {
   // ---------- Kleingedrucktes (viel zu lang, wie es sich gehört)
   g.fillStyle = '#000';
   g.textAlign = 'center';
   y += 10;
-  const klein = String(TEXTE['bon.kleingedrucktes'] || TEXTE['druck.kleingedrucktes'] || '').replace('{datum}', datumText);
+  const klein = String(kleinText || TEXTE['bon.kleingedrucktes'] || TEXTE['druck.kleingedrucktes'] || '').replace('{datum}', datumText);
   for (const z of umbrechen(g, klein, F(15, 600), BREITE - 10)) { g.font = F(15, 600); g.fillText(z, BREITE / 2, y + 14); y += 18; }
   g.textAlign = 'left';
   y += 10;
@@ -438,6 +438,46 @@ function rastern(g, y) {
     if (0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] < SCHWELLE) bits[(j / BREITE | 0) * bpr + ((j % BREITE) >> 3)] |= 0x80 >> (j & 7);
   }
   return { W: BREITE, H, bits };
+}
+
+/** Kasten mit schwarzer Pille als Überschrift und Zeilen darin. Gibt y danach zurück. */
+function kasten(g, y, titel, zeilen, font, zeilenH) {
+  const umbr = zeilen.flatMap(z => umbrechen(g, z, font, BREITE - 36));
+  const h = 44 + umbr.length * zeilenH;
+  rundesRechteck(g, 2, y + 12, BREITE - 4, h, 18); g.lineWidth = 4; g.strokeStyle = '#000'; g.stroke();
+  pille(g, titel, 18, y, 30, F(19), true);
+  g.fillStyle = '#000'; g.font = font; g.textAlign = 'left';
+  let ty = y + 54;
+  umbr.forEach(z => { g.font = font; g.fillText(z, 18, ty); ty += zeilenH; });
+  return y + 12 + h + 18;
+}
+
+/** Startbon: erklärt das Ganze, mit grossem QR-Code zur Tankstelle. */
+function startBonZeichnen() {
+  const c = document.createElement('canvas');
+  c.width = BREITE; c.height = 3200;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, BREITE, c.height);
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  let y = kopfZeichnen(g);
+  rundesRechteck(g, 0, y, BREITE, 52, 14); g.fillStyle = '#000'; g.fill();
+  g.fillStyle = '#fff'; g.font = F(34); g.fillText(TEXTE['bon.start_band'] || 'START', 16, y + 39);
+  g.textAlign = 'right'; g.font = F(24); g.fillText(TEXTE['bon.start_datum'] || '', BREITE - 16, y + 36); g.textAlign = 'left';
+  y += 78;
+  g.fillStyle = '#000'; g.textAlign = 'center';
+  for (const z of umbrechen(g, TEXTE['bon.start_intro'] || '', F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+  g.textAlign = 'left';
+  y += 10;
+  y = kasten(g, y, TEXTE['bon.so_gehts'] || 'SO GEHT’S:', liste('bon.start_schritte', []).map((s2, i) => (i + 1) + '. ' + s2), F(21, 600), 27);
+  const plan = liste('bon.gewinnplan_zeilen', []).map(z => z.replace('|', ': '));
+  y = kasten(g, y, TEXTE['bon.gewinnplan'] || 'GEWINNPLAN', plan, F(21, 600), 27);
+  g.fillStyle = '#000'; g.textAlign = 'center';
+  for (const z of umbrechen(g, TEXTE['bon.start_hinweis'] || '', F(22, 600), BREITE - 30)) { g.font = F(22, 600); g.fillText(z, BREITE / 2, y); y += 28; }
+  g.textAlign = 'left';
+  y += 8;
+  y = tankstellenQr(g, y);
+  y = fussZeichnen(g, y, '', TEXTE['bon.start_kleingedrucktes']);
+  return { raster: rastern(g, y), warnung: '' };
 }
 
 /** Zweiter Bon am 24.: das Zusatzspiel (ohne Rubbelfelder, mit QR-Code zur Tankstelle). */
@@ -532,7 +572,7 @@ async function bonpost(daten){
 }
 
 // ---------------------------------------------------------------- Drucken
-const KNOEPFE = ['test', 'eins', 'spiel', 'alle', 'zurueck', 'vor'];
+const KNOEPFE = ['test', 'eins', 'spiel', 'startbon', 'alle', 'zurueck', 'vor'];
 let offen = null;   // nach einem Abbruch: Tage, die noch fehlen
 
 /** Sendet eine Liste von Bons nacheinander (jeder ein eigener Bon, das Messer schneidet jeden ab). */
@@ -544,7 +584,7 @@ async function senden(auftraege){
     window.bonProtokoll?.warten(auftraege.map(a => a.titel));
     for (const a of auftraege) {
       msg(auftraege.length === 1 ? 'Sende …' : `Sende ${gesendet + 1} von ${auftraege.length} …`);
-      const { raster } = a.spiel ? spielBonZeichnen(a.los) : losZeichnen(a.los, a.test);
+      const { raster } = a.start ? startBonZeichnen() : a.spiel ? spielBonZeichnen(a.los) : losZeichnen(a.los, a.test);
       const d = await bonpost({ inhalt: await bonHtml(raster), titel: a.titel, quelle: 'website-rubbellos' });
       if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
       gesendet++;
@@ -582,6 +622,7 @@ $('alle').addEventListener('click', () => {
   auftraege.forEach((a2, i) => { a2.titel = `Rubbellos Nr. ${a2.los.tag}${a2.spiel ? ' Zusatzspiel' : ''} (${i + 1}/${auftraege.length})`; });
   senden(auftraege);
 });
+$('startbon').addEventListener('click', () => senden([{ los: lose[0], start: true, titel: 'Rubbellos Startbon' }]));
 $('spiel').addEventListener('click', () => {
   const los = lose.find(l => l.tag === SPIEL_TAG) || lose[lose.length - 1];
   senden([{ los, spiel: true, titel: `Rubbellos Nr. ${los.tag} Zusatzspiel` }]);
