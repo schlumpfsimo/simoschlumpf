@@ -78,6 +78,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S14 | 1621–1690 | 50 | 31/16/2/1 | 163 | 61 | 46 | fertig, gegengelesen 29.11. |
 | S13 | 1690–1771 | 50 | 37/10/0/3 | 141 | 58 | 59 | fertig, gegengelesen 29.11. |
 | S12 | 1772–1811 | 50 | 39/11/0/0 | 162 | 58 | 53 | fertig, gegengelesen 29.11. |
+| S15 | 1520–1620 | 50 | 21/28/0/1 | 147 | 50 | 57 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -124,3 +125,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S15: 147 Rollen, 50 neue Stellungen, 57 Verbindungen, 12 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0256, E0280, E0293. thornton1998 in S15 in thornton1998virginia umbenannt.
 - Nachlauf Alternativen S01 bis S07: 26 neue Alternativen (22 b, 4 t). Schwach als «damals vorgeschlagener anderer Weg»: E0736 (Harrison und Brambell erst 1964/65), E0838 (wan xi shao vor dem Schritt), E0852 (Zwentendorf 1978 als anderer Ausgang anderswo), E0690. Diese Einträge wurden nach dem Gegenlesen ergänzt und sind nicht eigens gegengelesen; sie gehören in die Stichprobe.
 - Prüfer S19: 55 Quellen, Fehlerquote etwa 20 % (10 von 50 Schritten). 10 von 11 Erinnerungsschritten neu belegt (5 b, 4 t), E0073 und E0075 bleiben ohne tragende Quelle.
+- S15: Njinga, Hebammen, Babaylan, Innu und Inuit in Labrador, Seidenarbeiterinnen in China, Kaffeebauern im Jemen, Sklavenhandel über Sahara und Indischen Ozean, Manco Inca und Vilcabamba, Tlaxcalteken, Morisken (Alpujarras 1568, Vertreibung 1609), Juden, Roma, unbezahlte Sorgearbeit als eigener Schritt.
