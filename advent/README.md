@@ -113,7 +113,7 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 - Felder: 5, 15, 25 oder 50 Punkte. Quiz: 50 für die richtige Antwort.
 - Zu wenige Codes: Meldung, nichts verbraucht. Zu viele: beim ersten Mal Verwarnung, es zählen nur die tiefsten
   erlaubten Felder; ab dem zweiten Mal ist das Los ungültig (0 Punkte).
-- Jackpot: Feier ab «Jackpot ab» Punkten aus einem Los (Einstellung 75 = 50 + 25), keine Zusatzpunkte.
+- Jackpot: ab «Jackpot ab» Feldpunkten (75 = 50 + 25) gibt es den «Jackpot-Bonus» (25) dazu, total 100.
 - Serienbonus: Einstellung «Serienbonus an» = nein.
 - Sofortgewinn gehört zum Tag (6., 9., 13., 20., 24.) und gilt auch bei ungültigem Los. Im Regal stehen fünf
   verpackte Pakete im Fach «Gewinne»; ein gewonnenes wird ausgepackt.

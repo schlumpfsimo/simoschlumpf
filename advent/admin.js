@@ -56,6 +56,7 @@
         link('Spielerin (nur ihr schicken)', d.zugaenge.spieler),
         link('Testzugang (für dich)', d.zugaenge.test),
         el('a', { class: 'knopf zweit klein', href: 'druck.html', style: 'margin-top:10px' }, 'Druckvorlage öffnen')),
+      modus === 'echt' ? startKarte() : null,
       modus === 'test' ? el('div', { class: 'karte' }, el('h2', {}, 'Testdaten'),
         el('p', { class: 'leise' }, 'Löscht alle Einsendungen, Buchungen, Bestellungen und Gewinne des Testzugangs samt Testfotos. Die Daten der Spielerin bleiben.'),
         el('button', { class: 'knopf zweit klein', onclick: () => {
@@ -149,7 +150,8 @@
       'Serienbonus an': el('select', {}, el('option', { value: 'ja' }, 'ja'), el('option', { value: 'nein' }, 'nein')),
       'Serienbonus': el('input', { type: 'number', step: '1', value: e['Serienbonus'] || '0' }),
       'Serienbonus ab': el('input', { type: 'number', step: '1', min: '1', value: e['Serienbonus ab'] || '3' }),
-      'Jackpot ab': el('input', { type: 'number', step: '1', min: '1', value: e['Jackpot ab'] || '100' }),
+      'Jackpot ab': el('input', { type: 'number', step: '1', min: '1', value: e['Jackpot ab'] || '75' }),
+      'Jackpot-Bonus': el('input', { type: 'number', step: '1', min: '0', value: e['Jackpot-Bonus'] != null ? e['Jackpot-Bonus'] : '25' }),
       'E-Mail': el('input', { type: 'email', value: e['E-Mail'] || '', placeholder: 'leer = Skript-Konto' })
     };
     felder['Serienbonus an'].value = /^(nein|n|false|0)$/i.test(e['Serienbonus an'] || 'ja') ? 'nein' : 'ja';
@@ -157,7 +159,8 @@
     const hilfe = {
       'Testdatum': 'Gilt nur für den Testzugang. Leer = echtes Datum.',
       'Serienbonus': 'Punkte pro Los, sobald die Serie lang genug ist.',
-      'Jackpot ab': 'Ab so vielen Punkten aus einem Los zeigt das Terminal JACKPOT.',
+      'Jackpot ab': 'Ab so vielen Feldpunkten aus einem Los zeigt das Terminal JACKPOT.',
+      'Jackpot-Bonus': 'Zusatzpunkte beim Jackpot (25: aus 50 + 25 werden 100).',
       'Serienbonus ab': 'Ab so vielen Tagen in Folge.'
     };
     zeigen(el('div', { class: 'karte formular' },
@@ -277,7 +280,133 @@
         } }, 'Löschen') : null)));
   }
 
-  const REITER = { uebersicht, einsendungen, bestellungen, punkte, ware, lose, einstellungen, erzeugen };
+  // ---------------------------------------------------------------- Start einrichten (alles auf einmal)
+  const WARE_FELDER = { titel: 'Titel', beschreibung: 'Beschreibung', illustration: 'Illustration', preis: 'Preis', zustand: 'Zustand',
+    ab: 'Sichtbar ab', bis: 'Aktion bis', bestand: 'Bestand', inhaltArt: 'Inhalt-Art', inhalt: 'Inhalt' };
+
+  let startLog = '';
+  function startKarte() {
+    const nullen = el('input', { type: 'checkbox', checked: true });
+    const log = el('pre', { class: 'leise', style: 'white-space:pre-wrap;margin:10px 0 0' }, startLog);
+    const knopf = el('button', { class: 'knopf klein', onclick: async () => {
+      if (!confirm('Einstellungen setzen, Ware anlegen und alle 24 Lose neu erzeugen?' +
+        (nullen.checked ? '\nPunkte, Käufe und Einsendungen der Spielerin werden auf null gesetzt.' : '') +
+        '\nGedruckte Lose werden ungültig.')) return;
+      knopf.disabled = true; meldung('');
+      startLog = '';
+      const schritt = t => { startLog += t + '\n'; log.textContent = startLog; };
+      let ok = false;
+      try { await startEinrichten(nullen.checked, schritt); ok = true; }
+      catch (e) { schritt('Fehler: ' + e.message); }
+      knopf.disabled = false;
+      await laden();
+      if (ok) meldung('Eingerichtet. Jetzt die Quizfragen prüfen, dann drucken.', 'gut');
+      else meldung(startLog.trim().split('\n').pop(), 'fehler');
+    } }, 'Start einrichten');
+    return el('div', { class: 'karte' }, el('h2', {}, 'Start einrichten'),
+      el('p', { class: 'leise' }, 'Setzt «Serienbonus an» auf nein, «Jackpot ab» auf 75 und «Jackpot-Bonus» auf 25, legt die Ware aus beispiel-ware.json an ',
+        '(gleicher Titel = wird aktualisiert, alte Ware wird gelöscht oder versteckt) und erzeugt die 24 Lose neu. ',
+        'Bereits bearbeitete Quizfragen bleiben erhalten.'),
+      el('label', { class: 'leise', style: 'display:flex;gap:6px;align-items:center' }, nullen, 'Spielerin auf null setzen (Punkte, Käufe, Einsendungen)'),
+      el('div', { class: 'knoepfe', style: 'margin-top:10px' }, knopf), log);
+  }
+
+  async function startEinrichten(nullen, schritt) {
+    const echt = (aktion, d, opt) => Advent.api(aktion, Object.assign({ modus: 'echt' }, d || {}), Object.assign({ art: 'admin' }, opt || {}));
+    // 1. Einstellungen
+    await echt('admin_einstellungen', { werte: { 'Serienbonus an': 'nein', 'Jackpot ab': '75', 'Jackpot-Bonus': '25' } });
+    schritt('Einstellungen: Serienbonus aus, Jackpot bei 50 + 25 mit 25 Bonus (= 100).');
+    // 2. Spielerin auf null
+    if (nullen) {
+      let u = await echt('admin_uebersicht');
+      const tage = [...new Set(u.einsendungen.filter(e => e.status !== 'zurückgesetzt').map(e => e.tag))];
+      for (const tag of tage) await echt('admin_zuruecksetzen', { tag });
+      u = await echt('admin_uebersicht');
+      const offen = u.bestellungen.filter(b => b.status !== 'storniert');
+      for (const b of offen) await echt('admin_bestellung', { id: b.id, status: 'storniert' });
+      u = await echt('admin_uebersicht');
+      if (u.saldo) await echt('admin_buchen', { betrag: -u.saldo, grund: 'Neustart vor dem 1.12.' });
+      schritt('Spielerin: ' + tage.length + ' Einsendung(en) zurückgesetzt, ' + offen.length + ' Bestellung(en) storniert, Punkte auf 0.');
+    }
+    // 3. Ware
+    const neu = await (await fetch('beispiel-ware.json', { cache: 'no-store' })).json();
+    const alt = (await echt('admin_ware')).ware;
+    const idMap = {};
+    let angelegt = 0, geaendert = 0;
+    for (const w of neu) {
+      const x = {};
+      Object.keys(WARE_FELDER).forEach(k => { if (w[WARE_FELDER[k]] != null) x[k] = w[WARE_FELDER[k]]; });
+      const gleich = alt.find(a => a.titel === w['Titel']);
+      if (gleich) { x.id = gleich.id; geaendert++; } else angelegt++;
+      const r = await echt('admin_ware_speichern', { ware: x });
+      idMap[w['ID']] = r.id;
+    }
+    const bleibt = new Set(Object.values(idMap));
+    let weg = 0, versteckt = 0;
+    for (const a of alt.filter(a => !bleibt.has(a.id))) {
+      try { await echt('admin_ware_loeschen', { id: a.id }); weg++; }
+      catch (e) { await echt('admin_ware_speichern', { ware: Object.assign({}, a, { zustand: 'versteckt' }) }); versteckt++; }
+    }
+    schritt('Ware: ' + angelegt + ' angelegt, ' + geaendert + ' aktualisiert, ' + weg + ' gelöscht, ' + versteckt + ' versteckt.');
+    // 4. Lose
+    const k = await (await fetch('beispiel-konfiguration.json', { cache: 'no-store' })).json();
+    let quizAlt = {};
+    try {
+      const gespeichert = (await echt('admin_konfiguration')).konfiguration;
+      if (gespeichert) JSON.parse(gespeichert).lose.filter(l => l.typ === 'quiz').forEach(l => { quizAlt[l.tag] = l; });
+    } catch (e) { quizAlt = {}; }
+    let quizBehalten = 0;
+    k.lose = k.lose.map(l => {
+      if (l.typ === 'quiz' && quizAlt[l.tag] && quizAlt[l.tag].frage !== l.frage) { quizBehalten++; return quizAlt[l.tag]; }
+      if (l.sofortgewinn) l.sofortgewinn = idMap[l.sofortgewinn] || l.sofortgewinn;
+      return l;
+    });
+    const r = await echt('admin_generieren', { konfiguration: JSON.stringify(k, null, 2), ueberschreiben: true }, { zeit: 120 });
+    schritt('Lose: ' + r.lose + ' Lose mit ' + r.felder + ' Feldern erzeugt' + (quizBehalten ? ', ' + quizBehalten + ' eigene Quizfrage(n) behalten' : '') + '.');
+  }
+
+  // ---------------------------------------------------------------- Quizfragen bearbeiten
+  async function quiz() {
+    zeigen(el('div', { class: 'laden' }, 'Lade Konfiguration …'));
+    let k;
+    try { k = JSON.parse((await api('admin_konfiguration')).konfiguration || 'null'); }
+    catch (e) { k = null; }
+    if (!k || !Array.isArray(k.lose)) { zeigen(el('div', { class: 'meldung fehler' }, 'Noch keine Lose erzeugt. Zuerst in der Übersicht «Start einrichten».')); return; }
+    const formulare = k.lose.filter(l => l.typ === 'quiz').map(l => {
+      const frage = el('textarea', { rows: '2', class: 'kurz' }, l.frage || '');
+      const name = 'richtig' + l.tag;
+      const zeilen = l.felder.map((f, i) => {
+        const r = el('input', { type: 'radio', name, value: String(i), checked: !!f.richtig, style: 'width:22px;height:22px;flex:none;margin:0' });
+        const a = el('input', { type: 'text', value: f.antwort || '', style: 'flex:1;min-width:0' });
+        return { r, a, el: el('div', { style: 'display:flex;gap:10px;align-items:center;margin:6px 0' }, r, a) };
+      });
+      return { l, frage, zeilen, el: el('div', { class: 'karte formular' },
+        el('h2', {}, 'Los ' + l.tag + ' · ' + datum('2026-12-' + String(l.tag).padStart(2, '0'))),
+        el('label', {}, 'Frage', frage),
+        el('div', { class: 'leise' }, 'Antworten (Punkt = richtige Antwort, gibt ' + ((l.felder.find(f => f.richtig) || {}).wert || 50) + ' Punkte)'),
+        ...zeilen.map(z => z.el)) };
+    });
+    const knopf = el('button', { class: 'knopf klein', onclick: async () => {
+      for (const q of formulare) {
+        const richtig = q.zeilen.findIndex(z => z.r.checked);
+        if (!q.frage.value.trim() || q.zeilen.some(z => !z.a.value.trim()) || richtig < 0) {
+          meldung('Los ' + q.l.tag + ': Frage, vier Antworten und eine richtige Antwort ausfüllen.', 'fehler'); return;
+        }
+        const wert = (q.l.felder.find(f => f.richtig) || {}).wert || 50;
+        q.l.frage = q.frage.value.trim();
+        q.l.mischen = false;   // Antworten in der eingegebenen Reihenfolge
+        q.l.felder = q.zeilen.map((z, i) => i === richtig ? { antwort: z.a.value.trim(), richtig: true, effekt: 'punkte', wert } : { antwort: z.a.value.trim() });
+      }
+      if (!confirm('Lose mit diesen Fragen neu erzeugen? Alle Codes ändern sich, also erst danach drucken.')) return;
+      knopf.disabled = true;
+      await ausfuehren(() => api('admin_generieren', { konfiguration: JSON.stringify(k, null, 2) }, { zeit: 120 }), 'Quizfragen gespeichert, Lose neu erzeugt. Jetzt drucken.');
+      knopf.disabled = false;
+    } }, 'Speichern und Lose neu erzeugen');
+    zeigen(el('p', { class: 'leise' }, 'Die Antworten stehen in dieser Reihenfolge auf dem Bon. Speichern erzeugt alle Lose neu (neue Codes), deshalb vor dem Drucken.'),
+      ...formulare.map(q => q.el), el('div', { class: 'knoepfe', style: 'margin-top:10px' }, knopf));
+  }
+
+  const REITER = { uebersicht, einsendungen, bestellungen, punkte, ware, lose, einstellungen, quiz, erzeugen };
 
   function anzeigen() {
     document.querySelectorAll('#reiter button').forEach(b => b.classList.toggle('aktiv', b.dataset.reiter === reiter));
@@ -285,7 +414,7 @@
     const band = $('testband');
     band.hidden = modus !== 'test';
     if (daten) band.textContent = 'Testzugang · Spieldatum ' + datum(daten.heuteTest);
-    if (daten || reiter === 'erzeugen' || reiter === 'lose' || reiter === 'ware') REITER[reiter]();
+    if (daten || reiter === 'erzeugen' || reiter === 'lose' || reiter === 'ware' || reiter === 'quiz') REITER[reiter]();
   }
 
   async function laden() {

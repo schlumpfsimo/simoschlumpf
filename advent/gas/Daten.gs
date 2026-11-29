@@ -150,6 +150,7 @@ var EINSTELLUNGEN_STANDARD = [
   ['Serienbonus', '5', 'Bonuspunkte pro Los, wenn die Serie lang genug ist.'],
   ['Serienbonus ab', '3', 'Ab so vielen Tagen in Folge gibt es den Serienbonus.'],
   ['Jackpot ab', '75', 'Ab so vielen Punkten aus einem Los feiert das Terminal einen Jackpot (75 = die zwei besten Felder 50 + 25).'],
+  ['Jackpot-Bonus', '25', 'Zusatzpunkte beim Jackpot (50 + 25 + 25 = 100).'],
   ['E-Mail', '', 'Empfänger der Bestell-Mails. Leer = Konto, unter dem das Skript läuft.']
 ];
 

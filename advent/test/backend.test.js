@@ -38,14 +38,14 @@ test('einrichten legt Blätter, Einstellungen und Zugänge an', () => {
   for (const n of ['Lose', 'Felder', 'Einsendungen', 'Buchungen', 'Ware', 'Erhalten', 'Bestellungen', 'Einstellungen', 'Konfiguration']) {
     assert.ok(u.sheets[n], n);
   }
-  assert.equal(u.tabelle('Einstellungen').length, 8);
+  assert.equal(u.tabelle('Einstellungen').length, 9);
   assert.match(u.token('spieler'), /^[2-9A-HJKMNP-Z]{24}$/);
   assert.notEqual(u.token('spieler'), u.token('admin'));
   // nochmals ausführen ändert nichts
   const vorher = u.token('spieler');
   u.kontext.einrichten();
   assert.equal(u.token('spieler'), vorher);
-  assert.equal(u.tabelle('Einstellungen').length, 8);
+  assert.equal(u.tabelle('Einstellungen').length, 9);
 });
 
 test('ohne gültigen Token keine Daten', () => {
@@ -479,6 +479,7 @@ test('Jackpot und Serienbonus aus', () => {
     const r = einreichen(u, 'spieler', tag === 3 ? [f[1].qrId, f[2].qrId] : [f[0].qrId, f[1].qrId]);
     assert.equal(r.ergebnis.serienbonus, 0);
     assert.equal(r.ergebnis.jackpot, tag !== 3);
+    assert.equal(r.ergebnis.total, tag === 3 ? 10 : 110 + 25, 'Jackpot-Bonus 25');
   }
 });
 
