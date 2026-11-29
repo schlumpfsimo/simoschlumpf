@@ -35,3 +35,9 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Abweichung über ein Zehntel: Rang 2 hat 294 statt etwa 260 (Rang 3: 665). Die Gegenleser der Stapel prüfen die Ränge erneut.
 - Frage 8, was trotz allem fehlt (laut Gegenleser): Hirten und Nomaden, Sibirien und Arktis, Horn von Afrika vor 1900, Kinder vor 1850 ausserhalb Europas, Menschen mit Behinderung ausserhalb Europas, Melanesien und Mikronesien, Sklaverei in Asien.
 - Alle Kandidaten stammen aus Erinnerung der Modelle. Datum, Ort und Inhalt werden erst in Phase D geprüft.
+
+## Phase C und D, laufend
+
+- Recherche und Quellenprüfung hängen nicht von den Stellungen ab. Darum laufen die Sucher für S01 bis S05 schon während Phase C. Zahlen werden erst nach Phase C und den Ankern gesetzt.
+- Prüfer-Anweisung berichtigt: Ein früherer Satz empfahl, gesperrte Seiten über das Webarchiv zu erreichen. Er ist gestrichen. Gesperrte Quellen bleiben `t` oder `e`. Der Prüfer von S01 hatte die alte Fassung schon gelesen.
+- Beobachtung S01 und S03: WebFetch scheitert oft (403, 404, leere Seiten bei EUR-Lex). Anteil `b` gering (S01: 17 von 50, S03: 7 von 50). Belegte Alternativen fallen beim Recherchieren häufig weg.
