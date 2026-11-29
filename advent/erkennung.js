@@ -111,19 +111,29 @@
     const ctx = c.getContext('2d', { willReadFrequently: true });
     const original = ctx.getImageData(0, 0, c.width, c.height);
 
+    // Alle Durchgänge laufen lassen und die Funde zusammenlegen. Ein Feld mit Schatten oder Spiegelung
+    // ist oft nur in einem Durchgang lesbar. Würde man nach dem ersten Fund aufhören, ginge es verloren,
+    // und ein Los mit zu vielen freien Feldern könnte als gültig durchgehen.
+    const funde = [];
+    const dazu = t => { funde.push(...t); };
     let versuch = 1;
-    let treffer = await lesenAus(original);
-    if (!treffer.length) {
-      versuch = 2;
-      treffer = await lesenAus(kontrast(ctx.getImageData(0, 0, c.width, c.height)));
-    }
+    dazu(await lesenAus(original));
+    dazu(await lesenAus(kontrast(ctx.getImageData(0, 0, c.width, c.height))));
+    versuch = 2;
     const lang = Math.max(img.naturalWidth, img.naturalHeight);
-    if (!treffer.length && lang > ERKENNUNG_PX * 1.2) {
+    if (lang > ERKENNUNG_PX * 1.2) {                       // volle Auflösung (max. 3000 px)
       versuch = 3;
       const gross = aufLeinwand(img, 3000);
-      treffer = await lesenAus(gross.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, gross.width, gross.height));
+      const gctx = gross.getContext('2d', { willReadFrequently: true });
+      dazu(await lesenAus(gctx.getImageData(0, 0, gross.width, gross.height)));
+      dazu(await lesenAus(kontrast(gctx.getImageData(0, 0, gross.width, gross.height))));
       gross.width = 0; gross.height = 0;
     }
+    const klein = aufLeinwand(img, 1000);                  // verkleinert: hilft bei unscharfen Fotos
+    versuch++;
+    dazu(await lesenAus(klein.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, klein.width, klein.height)));
+    klein.width = 0; klein.height = 0;
+    const treffer = funde;
     const erg = auswerten(treffer);
     const hoch = aufLeinwand(img, UPLOAD_PX);
     erg.jpeg = hoch.toDataURL('image/jpeg', UPLOAD_QUALITAET);
