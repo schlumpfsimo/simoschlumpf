@@ -77,6 +77,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S11 | 1815–1842 | 50 | 23/22/1/4 | 152 | 70 | 64 | fertig, gegengelesen 29.11. |
 | S14 | 1621–1690 | 50 | 31/16/2/1 | 163 | 61 | 46 | fertig, gegengelesen 29.11. |
 | S13 | 1690–1771 | 50 | 37/10/0/3 | 141 | 58 | 59 | fertig, gegengelesen 29.11. |
+| S12 | 1772–1811 | 50 | 39/11/0/0 | 162 | 58 | 53 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -116,3 +117,5 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - S13: Goldrausch Minas Gerais ab 1695, Ende von Palmares und Zumbis Tod 1695, Vernichtung der Dsungaren 1755–58, Pocken bei den Khoikhoi 1713, Juan Santos Atahualpa 1742, Nanny 1740, Pontiacs Krieg 1763, Donas der Prazos, Ahilyabai Holkar, Sannyasi-Aufstand, Hebammen und Hausangestellte.
 - Prüfer S16: 64 Quellen (3 ergänzt), 52 b, 12 t, Fehlerquote etwa 20 %. Merkmalstand nach 650 fertigen Schritten: Frauen 37 %, Widerstand 37 %, Ideen 12,6 %, nicht geschehen 42, belegte Alternative (b oder t) 37, Schweiz 22. Nachlauf Alternativen gestartet (anleitung/ALTERNATIVEN.md) für S01 bis S11, S13, S14.
 - Sucher S18: E0125 verworfen (Kristallzucker Indien–Persien um 600 nicht belegbar). Zeitraum 3000 v. u. Z. bis 500 damit 79 statt 80. Der Sucher rief auf penelope.uchicago.edu Pfade ab, die er nach Muster gebildet hatte (gegen die Vorgabe, URLs nicht zu raten); vermerkt, die so belegten Angaben prüft der Prüfer nach.
+- S12: Tây Sơn mit Bùi Thị Xuân, Napoleon in Ägypten und Muhammad Ali, Aufstand der Khoikhoi und Xhosa 1799–1803, Irland 1798, Siedler aus Nova Scotia in Freetown, Josefa Ortiz, Nana Asma'u, Frauen Hawaiis, Zugkinder und Zieherinnen in Lyon, Kinder in den Spinnereien.
+- Zu vereinen: OSA.grundbesitz.kap.farmer (S12) mit OSA.grundbesitz.kap (S10).
