@@ -150,7 +150,8 @@
       'Serienbonus an': el('select', {}, el('option', { value: 'ja' }, 'ja'), el('option', { value: 'nein' }, 'nein')),
       'Serienbonus': el('input', { type: 'number', step: '1', value: e['Serienbonus'] || '0' }),
       'Serienbonus ab': el('input', { type: 'number', step: '1', min: '1', value: e['Serienbonus ab'] || '3' }),
-      'Jackpot ab': el('input', { type: 'number', step: '1', min: '1', value: e['Jackpot ab'] || '100' }),
+      'Jackpot ab': el('input', { type: 'number', step: '1', min: '1', value: e['Jackpot ab'] || '75' }),
+      'Jackpot-Bonus': el('input', { type: 'number', step: '1', min: '0', value: e['Jackpot-Bonus'] != null ? e['Jackpot-Bonus'] : '25' }),
       'E-Mail': el('input', { type: 'email', value: e['E-Mail'] || '', placeholder: 'leer = Skript-Konto' })
     };
     felder['Serienbonus an'].value = /^(nein|n|false|0)$/i.test(e['Serienbonus an'] || 'ja') ? 'nein' : 'ja';
@@ -158,7 +159,8 @@
     const hilfe = {
       'Testdatum': 'Gilt nur für den Testzugang. Leer = echtes Datum.',
       'Serienbonus': 'Punkte pro Los, sobald die Serie lang genug ist.',
-      'Jackpot ab': 'Ab so vielen Punkten aus einem Los zeigt das Terminal JACKPOT.',
+      'Jackpot ab': 'Ab so vielen Feldpunkten aus einem Los zeigt das Terminal JACKPOT.',
+      'Jackpot-Bonus': 'Zusatzpunkte beim Jackpot (25: aus 50 + 25 werden 100).',
       'Serienbonus ab': 'Ab so vielen Tagen in Folge.'
     };
     zeigen(el('div', { class: 'karte formular' },
@@ -302,7 +304,7 @@
       else meldung(startLog.trim().split('\n').pop(), 'fehler');
     } }, 'Start einrichten');
     return el('div', { class: 'karte' }, el('h2', {}, 'Start einrichten'),
-      el('p', { class: 'leise' }, 'Setzt «Serienbonus an» auf nein und «Jackpot ab» auf 75, legt die Ware aus beispiel-ware.json an ',
+      el('p', { class: 'leise' }, 'Setzt «Serienbonus an» auf nein, «Jackpot ab» auf 75 und «Jackpot-Bonus» auf 25, legt die Ware aus beispiel-ware.json an ',
         '(gleicher Titel = wird aktualisiert, alte Ware wird gelöscht oder versteckt) und erzeugt die 24 Lose neu. ',
         'Bereits bearbeitete Quizfragen bleiben erhalten.'),
       el('label', { class: 'leise', style: 'display:flex;gap:6px;align-items:center' }, nullen, 'Spielerin auf null setzen (Punkte, Käufe, Einsendungen)'),
@@ -312,8 +314,8 @@
   async function startEinrichten(nullen, schritt) {
     const echt = (aktion, d, opt) => Advent.api(aktion, Object.assign({ modus: 'echt' }, d || {}), Object.assign({ art: 'admin' }, opt || {}));
     // 1. Einstellungen
-    await echt('admin_einstellungen', { werte: { 'Serienbonus an': 'nein', 'Jackpot ab': '75' } });
-    schritt('Einstellungen: Serienbonus aus, Jackpot ab 75.');
+    await echt('admin_einstellungen', { werte: { 'Serienbonus an': 'nein', 'Jackpot ab': '75', 'Jackpot-Bonus': '25' } });
+    schritt('Einstellungen: Serienbonus aus, Jackpot bei 50 + 25 mit 25 Bonus (= 100).');
     // 2. Spielerin auf null
     if (nullen) {
       let u = await echt('admin_uebersicht');

@@ -465,16 +465,21 @@ function startBonZeichnen() {
   g.textAlign = 'right'; g.font = F(24); g.fillText(TEXTE['bon.start_datum'] || '', BREITE - 16, y + 36); g.textAlign = 'left';
   y += 78;
   g.fillStyle = '#000'; g.textAlign = 'center';
-  for (const z of umbrechen(g, TEXTE['bon.start_intro'] || '', F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+  String(TEXTE['bon.start_intro'] || '').split('\n').forEach((absatz, i) => {
+    if (i) y += 10;
+    for (const z of umbrechen(g, absatz, F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+  });
   g.textAlign = 'left';
   y += 10;
   y = kasten(g, y, TEXTE['bon.so_gehts'] || 'SO GEHT’S:', liste('bon.start_schritte', []).map((s2, i) => (i + 1) + '. ' + s2), F(21, 600), 27);
   const plan = liste('bon.gewinnplan_zeilen', []).map(z => z.replace('|', ': '));
   y = kasten(g, y, TEXTE['bon.gewinnplan'] || 'GEWINNPLAN', plan, F(21, 600), 27);
   g.fillStyle = '#000'; g.textAlign = 'center';
-  for (const z of umbrechen(g, TEXTE['bon.start_hinweis'] || '', F(22, 600), BREITE - 30)) { g.font = F(22, 600); g.fillText(z, BREITE / 2, y); y += 28; }
+  if (TEXTE['bon.start_hinweis']) {
+    for (const z of umbrechen(g, TEXTE['bon.start_hinweis'], F(22, 600), BREITE - 30)) { g.font = F(22, 600); g.fillText(z, BREITE / 2, y); y += 28; }
+    y += 8;
+  }
   g.textAlign = 'left';
-  y += 8;
   y = tankstellenQr(g, y);
   y = fussZeichnen(g, y, '', TEXTE['bon.start_kleingedrucktes']);
   return { raster: rastern(g, y), warnung: '' };

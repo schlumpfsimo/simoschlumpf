@@ -256,6 +256,7 @@
         q.append(el('div', { class: 'q-mitte' }, e.quizRichtig ? t('quittung.quiz_richtig') : t('quittung.quiz_falsch', { antwort: richtig ? richtig.beschriftung : '' })));
       }
       if (!e.ungueltig && e.multiplikator && e.multiplikator !== 1) q.append(z2(t('quittung.multiplikator', { punkte: e.punkte, faktor: String(e.multiplikator).replace('.', ',') }), zahl(e.losPunkte)));
+      if (e.jackpotBonus) q.append(z2(t('quittung.jackpot'), '+' + zahl(e.jackpotBonus)));
       if (e.serienbonus) q.append(z2(t('quittung.serienbonus', { serie: e.serie }), '+' + zahl(e.serienbonus)));
       if (e.verwarnung) q.append(el('div', { class: 'q-mitte' }, t('quittung.verwarnung')));
       (e.gewinne || []).forEach(() => q.append(z2(t('quittung.sofortgewinn'), '')));

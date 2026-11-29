@@ -238,7 +238,8 @@ function ergebnisFuerSeite_(e, los) {
     serie: erg.serie || 0, serienbonus: erg.serienbonus || 0,
     adminPunkte: erg.adminPunkte == null ? null : erg.adminPunkte,
     total: e.punkte,
-    jackpot: !erg.ungueltig && e.punkte >= zahl_(einstellung_('Jackpot ab'), 100),
+    jackpot: !erg.ungueltig && (erg.jackpot != null ? !!erg.jackpot : e.punkte >= zahl_(einstellung_('Jackpot ab'), 75)),
+    jackpotBonus: erg.jackpotBonus || 0,
     gewinne: (erg.gewinne || []).map(kurz)
   };
 }
@@ -360,6 +361,13 @@ function aktionEinreichen_(ctx, a) {
     if (!erg.ungueltig) {
       if (erg.losPunkte) buchen_(ctx.modus, 'Los ' + los.tag, erg.losPunkte, bezug);
       total += erg.losPunkte;
+      // Jackpot: die zwei besten Felder (Feldpunkte ab «Jackpot ab»), dazu der Jackpot-Bonus
+      if (erg.losPunkte >= zahl_(einstellung_('Jackpot ab'), 75)) {
+        erg.jackpot = true;
+        erg.jackpotBonus = zahl_(einstellung_('Jackpot-Bonus'), 0);
+        if (erg.jackpotBonus) buchen_(ctx.modus, 'Jackpot Los ' + los.tag, erg.jackpotBonus, bezug);
+        total += erg.jackpotBonus;
+      }
       // Serie: diese Einsendung zählt mit, sie wird für die Rechnung vorweg eingesetzt
       var proTag = aktiveProTag_(ctx.modus);
       proTag[los.tag] = { status: status, spieldatum: ctx.heute };

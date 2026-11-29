@@ -75,6 +75,8 @@ function simulieren(seed, wer) {
       gemischt = gemischt.slice().sort((a, b) => wert(a) - wert(b)).slice(0, noetig);
     }
     let p = erwartetePunkte(los['Typ'], gemischt);
+    if (p >= 75) { p += 25; assert.equal(r.ergebnis.jackpot, true, `Tag ${tag}: Jackpot`); assert.equal(r.ergebnis.jackpotBonus, 25); }
+    else assert.equal(r.ergebnis.jackpot, false);
     if (tag === heute) {
       pünktlich[tag] = true;
       serie = 0;

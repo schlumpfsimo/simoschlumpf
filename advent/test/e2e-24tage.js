@@ -69,7 +69,7 @@ const zahl = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
     const lcd = await page.textContent('.display');
     if (tag === 11) { assert.equal(e.verwarnung, true); assert.equal(e.ungueltig, false); assert.match(lcd, /VERWARNUNG/); }
     if (tag === 15) { assert.equal(e.ungueltig, true); assert.match(lcd, /LOS UNGÜLTIG/); }
-    else if (tag === 24 || e.jackpot) { assert.equal(e.jackpot, true); assert.match(lcd, /JACKPOT/); }
+    else if (tag === 24 || e.jackpot) { assert.equal(e.jackpot, true); assert.match(lcd, /JACKPOT/); if (tag === 24) assert.equal(e.total, 100); }
     else if (e.total > 0 || e.gewinne.length) assert.match(lcd, /GEWINN/);
     else assert.match(lcd, /KEIN GEWINN/);
     if (tag === 17) assert.equal(e.quizRichtig, false);
