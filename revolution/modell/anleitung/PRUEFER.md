@@ -18,3 +18,7 @@ Du prüfst die Quellen eines Stapels, den ein anderer Agent recherchiert hat. Li
 Du änderst keine Inhalte ausser Belegen, Datum, Ort und offensichtlichen Sachfehlern. Keine Rollen, keine Zahlen.
 
 Zum Schluss `cd revolution/modell && python3 werkzeug/pruefen.py --stapel Sxx --ohne-zahlen`, Fehler in deinem Bereich beheben. `arbeitsschritte.quellenpruefung` auf `"2026-11-29 Prüfer"` setzen. Antwort höchstens acht Zeilen: Zahl der Quellen, Bestätigt, Herabgestuft, nicht auffindbar, Fehlerquote in Prozent.
+
+## Platzhalter und Erinnerung
+
+Quellen ohne Titel oder mit «[nicht geprüft]» an zentraler Stelle: Suche die Quelle. Findest du sie, ersetze den Eintrag durch den richtigen und setze `"ergaenzt_von": "Prüfer"` in der Quelle (der Gegenleser prüft diese Einträge nach). Findest du keine, entferne den Platzhalter; bleibt der Schritt ohne Quelle, trägst du eine auffindbare allgemeine Quelle mit `t` ein oder meldest ihn im `log` als «ohne Quelle». Bei gesperrten Seiten (403, leere Seiten) versuche einen anderen Weg: Crossref, DOI-Auflösung, Open-Access-Fassung, Archiv (`https://web.archive.org/web/2025/<URL>`), Bibliothekskatalog.

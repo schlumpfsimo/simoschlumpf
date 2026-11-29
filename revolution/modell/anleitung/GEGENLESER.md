@@ -21,3 +21,7 @@ Du liest einen fertig gesetzten Stapel antikolonial und feministisch gegen. Lies
 - Je Schritt `gegengelesen` = `"ja 2026-11-29"`.
 
 Zum Schluss `cd revolution/modell && python3 werkzeug/pruefen.py --stapel Sxx`, alle Fehler beheben, `arbeitsschritte.gegenlesen` auf `"2026-11-29 Gegenleser"` setzen. Antwort höchstens acht Zeilen: Zahl der Änderungen nach Frage, wer im Stapel fehlt.
+
+Quellen mit `"ergaenzt_von": "Prüfer"` hat niemand gegengeprüft: Rufe sie ab und bestätige oder stufe herab (Feld `geprueft_von` auf `"Gegenleser 2026-11-29"`).
+
+Prüfe auch den Rang: Rang 1 nur für Wendepunkte, Rang 2 für wichtige Schritte. Über alles sind etwa 40, 260 und 700 vorgesehen; derzeit hat Rang 2 rund ein Achtel zu viel. Herabstufungen ins `log`.
