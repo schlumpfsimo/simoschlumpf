@@ -252,7 +252,7 @@ function losZeichnen(los, test){
   konturText(g, (test ? 'TEST-BON · ' : '') + '★ ' + art + ' ★', BREITE / 2, y + 36, F(36), 0);
   g.textAlign = 'left';
   y += 50;
-  const band = liste('bon.laufband', ['SOFORTGEWINNE!', 'MULTIPLIKATOR!', 'JACKPOT!']);
+  const band = liste('bon.laufband', ['TOLLE GEWINNE!', 'JACKPOT!', 'JEDEN TAG!']);
   g.font = F(19);
   const breiten = band.map(t => Math.ceil(g.measureText(t).width) + 30);
   const luft = Math.max(6, (BREITE - breiten.reduce((a, b) => a + b, 0)) / Math.max(1, band.length - 1));
