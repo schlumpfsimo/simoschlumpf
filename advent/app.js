@@ -2,6 +2,7 @@
 //   #/          Tankstelle (tankstelle.js)
 //   #/terminal  Lotto-Terminal (terminal.js)
 //   #/regal     Regal (regal.js)
+//   #/spiel     Garage hinter der Tankstelle, Zusatzspiel am 24. (garage.js)
 (function () {
   'use strict';
   const { el, t } = Advent;

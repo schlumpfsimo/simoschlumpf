@@ -386,12 +386,12 @@ function kopfZeichnen(g) {
 }
 
 /** Grosser QR-Code «Zur Tankstelle» mit dem persönlichen Link der Spielerin. Gibt y danach zurück. */
-function tankstellenQr(g, y) {
+function tankstellenQr(g, y, ziel) {
   // ---------- Grosser QR-Code «Zur Tankstelle» mit ihrem persönlichen Link
   if (!SPIELLINK) return y;
   {
     const q = qrcode(0, 'M');
-    q.addData(SPIELLINK, 'Byte');
+    q.addData(SPIELLINK + (ziel === 'garage' ? '#/spiel' : ''), 'Byte');
     q.make();
     const nm = q.getModuleCount(), s2 = 6, gr = nm * s2, ruhe = 3 * s2, kh = gr + 2 * ruhe;
     rundesRechteck(g, 0, y, BREITE, kh + 8, 22); g.fillStyle = '#000'; g.fill();
@@ -400,11 +400,11 @@ function tankstellenQr(g, y) {
     for (let i = 0; i < nm; i++) for (let j = 0; j < nm; j++) if (q.isDark(i, j)) g.fillRect(8 + ruhe + j * s2, y + 4 + ruhe + i * s2, s2, s2);
     const tx = 8 + gr + 2 * ruhe + 20, tb = BREITE - tx - 14;
     g.fillStyle = '#fff';
-    const titelZ = umbrechen(g, TEXTE['bon.tankstelle_titel'] || 'ZUR TANKSTELLE!', F(36), tb);
+    const titelZ = umbrechen(g, (ziel === 'garage' ? TEXTE['bon.garage_titel'] : TEXTE['bon.tankstelle_titel']) || 'ZUR TANKSTELLE!', F(36), tb);
     let yy = y + 56;
     titelZ.forEach(z => { g.font = F(36); g.fillText(z, tx, yy); yy += 40; });
     yy += 4;
-    umbrechen(g, TEXTE['bon.tankstelle_text'] || '', F(20, 600), tb).forEach(z => { g.font = F(20, 600); g.fillText(z, tx, yy); yy += 25; });
+    umbrechen(g, (ziel === 'garage' ? TEXTE['bon.garage_text'] : TEXTE['bon.tankstelle_text']) || '', F(20, 600), tb).forEach(z => { g.font = F(20, 600); g.fillText(z, tx, yy); yy += 25; });
     y += kh + 8 + 16;
   }
 
@@ -504,8 +504,8 @@ function spielBonZeichnen(los) {
   for (const z of umbrechen(g, TEXTE['bon.zusatzspiel_text'] || '', F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
   g.textAlign = 'left';
   y += 20;
-  y = tankstellenQr(g, y);
-  y = fussZeichnen(g, y, datumText);
+  y = tankstellenQr(g, y, 'garage');
+  y = fussZeichnen(g, y, datumText, TEXTE['bon.zusatzspiel_kleingedrucktes']);
   return { raster: rastern(g, y), warnung: '' };
 }
 
