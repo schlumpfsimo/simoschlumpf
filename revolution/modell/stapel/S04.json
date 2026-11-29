@@ -348,7 +348,7 @@
             0,
             0
           ],
-          "begruendung": "Bund und Gliedstaat Penang richten die Freihandelszone mit Steuerfreiheit ein; der Staat steht oben, seine Stufe ändert sich nicht."
+          "begruendung": "Der Bund mit dem Gliedstaat Penang richten die Freihandelszone mit Steuerfreiheit ein; der Staat steht oben, seine Stufe ändert sich nicht."
         },
         {
           "stellung": "NAM.kapital.tech",
@@ -1122,7 +1122,7 @@
           "begruendung": "Als Hausangestellte im fremden Haushalt wohnen sie beim Arbeitgeber, der Tag folgt fremden Zeiten (2→1), im Ausland ohne Arbeitsrecht verlieren sie die Stimme (1→0), Vermittler und Verträge erfassen sie laufend (2→3)."
         },
         {
-          "stellung": "SOA.haus.kind.philippinen",
+          "stellung": "SOA.haus.kind.migrantin",
           "rolle": "zahlt",
           "zahlen": [
             0,
@@ -5061,24 +5061,6 @@
       "hinweis": "Startwert: Leben als Töchter in bäuerlichen Haushalten vor der Fabrik."
     },
     {
-      "id": "SOA.staat.malaysia",
-      "name": "Malaysischer Bundesstaat und Gliedstaat Penang",
-      "art": "staat",
-      "region": "SOA",
-      "groesse": 4,
-      "startjahr": 1957,
-      "start": [
-        4,
-        4,
-        3,
-        4,
-        2
-      ],
-      "beleg_start": "s",
-      "ketten": [],
-      "hinweis": ""
-    },
-    {
       "id": "OSA.acker.frei.inga",
       "name": "Dörfer am unteren Kongo und entlang der Leitung Inga–Shaba",
       "art": "person",
@@ -5299,8 +5281,8 @@
       "hinweis": ""
     },
     {
-      "id": "SOA.haus.kind.philippinen",
-      "name": "Kinder migrierter Mütter auf den Philippinen",
+      "id": "SOA.haus.kind.migrantin",
+      "name": "Kinder philippinischer Migrantinnen in der Heimat (seit dem Arbeitskodex 1974)",
       "art": "person",
       "region": "SOA",
       "groesse": 3,
@@ -5314,7 +5296,7 @@
       ],
       "beleg_start": "s",
       "ketten": [],
-      "hinweis": ""
+      "hinweis": "Doppelt mit SOA.haus.kind.philippinen aus S03 (startjahr 1975, nach E0814); zusammenführen, wenn S03 das Startjahr vorzieht."
     },
     {
       "id": "SAS.haus.arm.notstand",
@@ -6012,6 +5994,7 @@
     "Setzer: E0826/E0830 rechnen fortlaufend: Stimme der afghanischen Bauern 1→0 schon in E0826, daher in E0830 keine weitere Stimme.",
     "Setzer: E0846 zahlende «Sankara selbst»: eigene Stellung WAF.militaer.cnr mit entscheidet und zahlt (Mord 1987).",
     "Setzer: Stoss von aussen bei E0825 (Hookers Ablagerung 1942–1953 ohne Vorgänger im Bestand), E0832 (Zias Putsch 1977 fehlt), E0833 (Befreiungskrieg in Rhodesien fehlt), E0842 (Ursprung der Epidemie), E0847 (Putsch 1980 fehlt).",
-    "Setzer: E0842 Pflegende Frauen (OSA.haus.w.aids) starten auf eigener Zeit 1; die zusätzliche Pflege steht nicht als −1, weil 0 «versklavt, interniert» heisst."
+    "Setzer: E0842 Pflegende Frauen (OSA.haus.w.aids) starten auf eigener Zeit 1; die zusätzliche Pflege steht nicht als −1, weil 0 «versklavt, interniert» heisst.",
+    "Setzer: Stellungen aus S03 (parallel gesetzt) berührt: SOA.staat.malaysia dort definiert (1963, Name nennt Sarawak), hier verwendet statt eigener Definition; SOA.haus.kind.philippinen dort mit startjahr 1975, nach E0814 (1974), daher hier eigene Stellung SOA.haus.kind.migrantin (1970). Bitte beim Zusammenführen vereinen."
   ]
 }
