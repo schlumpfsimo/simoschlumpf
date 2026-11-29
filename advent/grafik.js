@@ -208,6 +208,16 @@
       'ton-an': `<svg viewBox="0 0 40 40" class="sym" aria-hidden="true"><path d="M6 15 h7 l9 -8 v26 l-9 -8 h-7 z" fill="${c.gelb}" ${k}/><path d="M27 14 q5 6 0 12 M31 9 q10 11 0 22" fill="none" ${k}/></svg>`,
       'ton-aus': `<svg viewBox="0 0 40 40" class="sym" aria-hidden="true"><path d="M6 15 h7 l9 -8 v26 l-9 -8 h-7 z" fill="${c.creme}" ${k}/><path d="M27 15 l9 10 M36 15 l-9 10" fill="none" ${k}/></svg>`,
       zurueck: `<svg viewBox="0 0 40 40" class="sym" aria-hidden="true"><path d="M24 9 L12 20 L24 31" fill="none" ${k} stroke-width="5"/></svg>`,
+      // Simo auf seinem Töffli (Lieferung unterwegs): rundes Mofa, ohne Marke
+      toeffli: `<svg viewBox="0 0 64 46" class="sym sym-toeffli" aria-hidden="true">
+        <circle cx="14" cy="36" r="8" fill="${c.weiss}" ${k}/><circle cx="14" cy="36" r="2.5" fill="${c.braun}"/>
+        <circle cx="50" cy="36" r="8" fill="${c.weiss}" ${k}/><circle cx="50" cy="36" r="2.5" fill="${c.braun}"/>
+        <path d="M14 36 L24 24 H40 L50 36" fill="none" ${k}/><path d="M22 28 h20 q4 0 4 4 v2 h-26 z" fill="#B9BCB0" ${k}/>
+        <path d="M44 24 L48 14 h6" fill="none" ${k}/><circle cx="55" cy="18" r="3" fill="${c.gelb}" ${k} stroke-width="2"/>
+        <rect x="22" y="20" width="12" height="5" rx="2.5" fill="${c.braun}"/>
+        <path d="M27 20 v-6 q0 -4 4 -4 h3 l6 10" fill="${c.navy}" ${k} stroke-width="2.4"/>
+        <circle cx="33" cy="8" r="5.5" fill="${c.haut}" ${k} stroke-width="2.4"/><path d="M27.5 7 q5.5 -6 11 0 z" fill="${c.navy}" ${k} stroke-width="2"/>
+        <path d="M4 28 h6 M2 33 h6" stroke="${c.braun}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>`,
       regal: `<svg viewBox="0 0 48 44" class="sym" aria-hidden="true"><rect x="5" y="4" width="38" height="36" rx="7" fill="${c.mint}" ${k}/><path d="M5 22 h38" ${k}/><rect x="11" y="10" width="9" height="12" rx="3" fill="${c.gelb}" ${k} stroke-width="2.5"/><circle cx="31" cy="16" r="5.5" fill="${c.rot}" ${k} stroke-width="2.5"/><rect x="12" y="28" width="22" height="12" rx="3" fill="${c.weiss}" ${k} stroke-width="2.5"/></svg>`,
       los: `<svg viewBox="0 0 48 44" class="sym" aria-hidden="true"><rect x="5" y="5" width="38" height="34" rx="7" fill="${c.weiss}" ${k}/><rect x="11" y="11" width="11" height="10" rx="3" fill="#C9BFB0" ${k} stroke-width="2.5"/><rect x="26" y="11" width="11" height="10" rx="3" fill="${c.gelb}" ${k} stroke-width="2.5"/><rect x="11" y="24" width="11" height="10" rx="3" fill="#C9BFB0" ${k} stroke-width="2.5"/><rect x="26" y="24" width="11" height="10" rx="3" fill="#C9BFB0" ${k} stroke-width="2.5"/></svg>`
     };

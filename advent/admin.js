@@ -42,7 +42,7 @@
         el('div', { class: 'zeile' }, el('code', { style: 'word-break:break-all;font-size:13px' }, url),
           el('button', { class: 'knopf klein zweit', onclick: (ev) => { navigator.clipboard.writeText(url).then(() => { ev.target.textContent = 'Kopiert'; }); } }, 'Kopieren')));
     };
-    const offen = d.bestellungen.filter(b => b.status === 'neu').length;
+    const offen = d.bestellungen.filter(b => b.status === 'neu' || b.status === 'unterwegs').length;
     zeigen(
       el('div', { class: 'karte' },
         el('div', { class: 'leise' }, modus === 'test' ? 'Testzugang' : 'Spielerin'),
@@ -105,10 +105,12 @@
   function bestellungen() {
     const zeilen = daten.bestellungen.map(b => el('tr', {},
       el('td', {}, zeit(b.zeit)), el('td', {}, b.titel, el('div', { class: 'leise' }, b.wareId)),
-      el('td', { class: 'z' }, zahl(b.preis)), el('td', {}, b.status),
+      el('td', { class: 'z' }, zahl(b.preis)), el('td', {}, { neu: 'bestellt', unterwegs: 'wird geliefert', erledigt: 'geliefert', storniert: 'storniert' }[b.status] || b.status),
       el('td', {}, el('div', { class: 'knoepfe' },
-        b.status === 'neu' ? el('button', { class: 'knopf klein', onclick: () => ausfuehren(() => api('admin_bestellung', { id: b.id, status: 'erledigt' }), 'Als erledigt markiert.') }, 'Erledigt') : null,
-        b.status === 'erledigt' ? el('button', { class: 'knopf klein zweit', onclick: () => ausfuehren(() => api('admin_bestellung', { id: b.id, status: 'neu' })) }, 'Wieder offen') : null,
+        // Lieferstatus: bestellt → wird geliefert (Simo auf dem Töffli) → geliefert. Sie sieht nur den Status.
+        b.status === 'neu' ? el('button', { class: 'knopf klein', onclick: () => ausfuehren(() => api('admin_bestellung', { id: b.id, status: 'unterwegs' }), 'Status: wird geliefert.') }, 'Wird geliefert') : null,
+        b.status === 'unterwegs' ? el('button', { class: 'knopf klein', onclick: () => ausfuehren(() => api('admin_bestellung', { id: b.id, status: 'erledigt' }), 'Status: geliefert.') }, 'Geliefert') : null,
+        b.status === 'unterwegs' || b.status === 'erledigt' ? el('button', { class: 'knopf klein zweit', onclick: () => ausfuehren(() => api('admin_bestellung', { id: b.id, status: b.status === 'erledigt' ? 'unterwegs' : 'neu' })) }, 'Zurück') : null,
         b.status !== 'storniert' ? el('button', { class: 'knopf klein zweit', onclick: () => {
           if (confirm('«' + b.titel + '» stornieren? Die Punkte gehen zurück.')) ausfuehren(() => api('admin_bestellung', { id: b.id, status: 'storniert' }), 'Storniert.');
         } }, 'Stornieren') : null))));

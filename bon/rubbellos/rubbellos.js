@@ -11,7 +11,8 @@ const BREITE = 576;          // Druckbreite in Punkten: 72 mm bei 203 dpi, 8 Pun
 const MM = 8;
 const SCHWELLE = 170;        // wie der Mac: dunkler als etwa 67 % Grau wird schwarz
 const STANDARD = { feldB: 35, feldH: 17.5, modul: 4, abstand: 4 };   // halbierte Rubbelkleber 35 × 17,5 mm
-const TEST_MODULE = [3, 4, 5, 4];   // Feld 4 nochmals mit 4 Punkten zum Vergleich
+const TEST_MODULE = [3, 4, 5, 4];
+const SPIEL_TAG = 24;   // an diesem Tag gibt es zusätzlich den Bon fürs Zusatzspiel   // Feld 4 nochmals mit 4 Punkten zum Vergleich
 
 const $ = id => document.getElementById(id);
 const msg = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg ' + k; };
@@ -218,27 +219,7 @@ function losZeichnen(los, test){
   const datumText = datum(los.datum);
   const n = lose.length || 24;
 
-  // ---------- Kopf: Strahlenkranz, riesiger Titel, Sterne, kleines «SimOil präsentiert»
-  const kopfH = 262;
-  strahlen(g, BREITE / 2, 150, 520, 30, 0, 0, BREITE, kopfH);
-  // weisse «Wolke» hinter dem Titel, damit er knallt
-  g.fillStyle = '#fff';
-  rundesRechteck(g, 56, 52, BREITE - 112, 190, 40); g.fill();
-  g.lineWidth = 5; g.strokeStyle = '#000'; g.stroke();
-  const titel = liste('bon.titel', ['ADVENTS-', 'RUBBEL']);
-  g.textAlign = 'center';
-  let px = 74; g.font = F(px); while (g.measureText(titel[0]).width > 420 && px > 30) g.font = F(--px);
-  konturText(g, titel[0], BREITE / 2, 128, F(px), 8);
-  g.save(); g.translate(BREITE / 2, 222); g.rotate(-0.04);
-  px = 112; g.font = F(px); while (g.measureText(titel[1] || '').width > 460 && px > 30) g.font = F(--px);
-  konturText(g, titel[1] || '', 0, 0, F(px), 10);
-  g.restore();
-  g.textAlign = 'left';
-  pille(g, TEXTE['bon.praesentiert'] || NAME + ' präsentiert', 10, 8, 30, F(17), false);
-  stern(g, 514, 52, 52, liste('bon.stern_oben', ['NEU!']), 0.25);
-  stern(g, 58, 216, 50, liste('bon.stern_unten', ['24', 'LOSE!']), -0.22);
-  stern(g, 518, 224, 44, liste('bon.stern_mitte', ['JEDEN', 'TAG!']), 0.18);
-  let y = kopfH + 10;
+  let y = kopfZeichnen(g);
 
   // ---------- Nummernband
   rundesRechteck(g, 0, y, BREITE, 52, 14); g.fillStyle = '#000'; g.fill();
@@ -365,8 +346,50 @@ function losZeichnen(los, test){
     y += 12 + h + 16;
   }
 
+  y = tankstellenQr(g, y);
+
+  // ---------- Strichcode mit Seriennummer
+  strichcode(g, 0, y, 300, 56, los.tag * 7 + 13);
+  g.font = F(17, 600); g.fillStyle = '#000';
+  g.fillText((TEXTE['bon.serie'] || 'SIMOIL-ADVENT-2026') + '-' + String(los.tag).padStart(2, '0'), 316, y + 22);
+  g.fillText('Prüfnummer ' + String((los.tag * 7919) % 10000).padStart(4, '0') + ' · ' + datumText, 316, y + 46);
+  y += 70;
+
+  y = fussZeichnen(g, y, datumText);
+
+  return { raster: rastern(g, y), warnung };
+}
+
+/** Kopf jedes Bons: Strahlenkranz, riesiger Titel, Sterne, kleines «SimOil präsentiert». Gibt y danach zurück. */
+function kopfZeichnen(g) {
+  // ---------- Kopf: Strahlenkranz, riesiger Titel, Sterne, kleines «SimOil präsentiert»
+  const kopfH = 262;
+  strahlen(g, BREITE / 2, 150, 520, 30, 0, 0, BREITE, kopfH);
+  // weisse «Wolke» hinter dem Titel, damit er knallt
+  g.fillStyle = '#fff';
+  rundesRechteck(g, 56, 52, BREITE - 112, 190, 40); g.fill();
+  g.lineWidth = 5; g.strokeStyle = '#000'; g.stroke();
+  const titel = liste('bon.titel', ['ADVENTS-', 'RUBBEL']);
+  g.textAlign = 'center';
+  let px = 74; g.font = F(px); while (g.measureText(titel[0]).width > 420 && px > 30) g.font = F(--px);
+  konturText(g, titel[0], BREITE / 2, 128, F(px), 8);
+  g.save(); g.translate(BREITE / 2, 222); g.rotate(-0.04);
+  px = 112; g.font = F(px); while (g.measureText(titel[1] || '').width > 460 && px > 30) g.font = F(--px);
+  konturText(g, titel[1] || '', 0, 0, F(px), 10);
+  g.restore();
+  g.textAlign = 'left';
+  pille(g, TEXTE['bon.praesentiert'] || NAME + ' präsentiert', 10, 8, 30, F(17), false);
+  stern(g, 514, 52, 52, liste('bon.stern_oben', ['NEU!']), 0.25);
+  stern(g, 58, 216, 50, liste('bon.stern_unten', ['24', 'LOSE!']), -0.22);
+  stern(g, 518, 224, 44, liste('bon.stern_mitte', ['JEDEN', 'TAG!']), 0.18);
+  return kopfH + 10;
+}
+
+/** Grosser QR-Code «Zur Tankstelle» mit dem persönlichen Link der Spielerin. Gibt y danach zurück. */
+function tankstellenQr(g, y) {
   // ---------- Grosser QR-Code «Zur Tankstelle» mit ihrem persönlichen Link
-  if (SPIELLINK) {
+  if (!SPIELLINK) return y;
+  {
     const q = qrcode(0, 'M');
     q.addData(SPIELLINK, 'Byte');
     q.make();
@@ -385,15 +408,15 @@ function losZeichnen(los, test){
     y += kh + 8 + 16;
   }
 
-  // ---------- Strichcode mit Seriennummer
-  strichcode(g, 0, y, 300, 56, los.tag * 7 + 13);
-  g.font = F(17, 600); g.fillStyle = '#000';
-  g.fillText((TEXTE['bon.serie'] || 'SIMOIL-ADVENT-2026') + '-' + String(los.tag).padStart(2, '0'), 316, y + 22);
-  g.fillText('Prüfnummer ' + String((los.tag * 7919) % 10000).padStart(4, '0') + ' · ' + datumText, 316, y + 46);
-  y += 70;
+  return y;
+}
 
+/** Kleingedrucktes und Perforation. Gibt y danach zurück. */
+function fussZeichnen(g, y, datumText) {
   // ---------- Kleingedrucktes (viel zu lang, wie es sich gehört)
+  g.fillStyle = '#000';
   g.textAlign = 'center';
+  y += 10;
   const klein = String(TEXTE['bon.kleingedrucktes'] || TEXTE['druck.kleingedrucktes'] || '').replace('{datum}', datumText);
   for (const z of umbrechen(g, klein, F(15, 600), BREITE - 10)) { g.font = F(15, 600); g.fillText(z, BREITE / 2, y + 14); y += 18; }
   g.textAlign = 'left';
@@ -402,6 +425,11 @@ function losZeichnen(los, test){
   for (let xx = 0; xx < BREITE; xx += 18) { g.beginPath(); g.arc(xx + 5, y + 4, 4, 0, Math.PI * 2); g.fill(); }
   y += 14;
 
+  return y;
+}
+
+/** 1-Bit-Raster, Höhe auf ein Vielfaches von 36 Punkten (dann kommt jeder Punkt 1:1 an). */
+function rastern(g, y) {
   // Höhe auf ein Vielfaches von 36 Punkten (dann kommt jeder Punkt 1:1 an), weiss aufgefüllt
   const H = Math.ceil(y / 36) * 36;
   const img = g.getImageData(0, 0, BREITE, H), p = img.data;
@@ -409,7 +437,31 @@ function losZeichnen(los, test){
   for (let j = 0, i = 0; j < BREITE * H; j++, i += 4) {
     if (0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] < SCHWELLE) bits[(j / BREITE | 0) * bpr + ((j % BREITE) >> 3)] |= 0x80 >> (j & 7);
   }
-  return { raster: { W: BREITE, H, bits }, warnung };
+  return { W: BREITE, H, bits };
+}
+
+/** Zweiter Bon am 24.: das Zusatzspiel (ohne Rubbelfelder, mit QR-Code zur Tankstelle). */
+function spielBonZeichnen(los) {
+  const c = document.createElement('canvas');
+  c.width = BREITE; c.height = 2400;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, BREITE, c.height);
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  const datumText = datum(los.datum);
+  let y = kopfZeichnen(g);
+  rundesRechteck(g, 0, y, BREITE, 52, 14); g.fillStyle = '#000'; g.fill();
+  g.fillStyle = '#fff'; g.font = F(34); g.fillText('Nr. ' + String(los.tag).padStart(2, '0') + ' · ' + (TEXTE['bon.zusatzspiel_titel'] || 'ZUSATZSPIEL'), 16, y + 39);
+  g.textAlign = 'right'; g.font = F(24); g.fillText(datumText, BREITE - 16, y + 36); g.textAlign = 'left';
+  y += 76;
+  g.fillStyle = '#000'; g.textAlign = 'center';
+  stern(g, BREITE / 2, y + 70, 70, liste('bon.zusatzspiel_stern', ['BONUS!']), -0.1, true);
+  y += 160;
+  for (const z of umbrechen(g, TEXTE['bon.zusatzspiel_text'] || '', F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+  g.textAlign = 'left';
+  y += 20;
+  y = tankstellenQr(g, y);
+  y = fussZeichnen(g, y, datumText);
+  return { raster: rastern(g, y), warnung: '' };
 }
 
 /** Raster auf die Vorschau-Leinwand. */
@@ -480,7 +532,7 @@ async function bonpost(daten){
 }
 
 // ---------------------------------------------------------------- Drucken
-const KNOEPFE = ['test', 'eins', 'alle', 'zurueck', 'vor'];
+const KNOEPFE = ['test', 'eins', 'spiel', 'alle', 'zurueck', 'vor'];
 let offen = null;   // nach einem Abbruch: Tage, die noch fehlen
 
 /** Sendet eine Liste von Bons nacheinander (jeder ein eigener Bon, das Messer schneidet jeden ab). */
@@ -492,7 +544,7 @@ async function senden(auftraege){
     window.bonProtokoll?.warten(auftraege.map(a => a.titel));
     for (const a of auftraege) {
       msg(auftraege.length === 1 ? 'Sende …' : `Sende ${gesendet + 1} von ${auftraege.length} …`);
-      const { raster } = losZeichnen(a.los, a.test);
+      const { raster } = a.spiel ? spielBonZeichnen(a.los) : losZeichnen(a.los, a.test);
       const d = await bonpost({ inhalt: await bonHtml(raster), titel: a.titel, quelle: 'website-rubbellos' });
       if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
       gesendet++;
@@ -522,7 +574,17 @@ $('alle').addEventListener('click', () => {
   const liste = lose.filter(l => l.tag >= von && l.tag <= bis);
   if (!liste.length) { msg('Keine Lose in diesem Bereich.', 'err'); return; }
   if (!confirm(`${liste.length} Bons drucken (Los ${liste[0].tag} bis ${liste[liste.length - 1].tag})?`)) return;
-  senden(liste.map(los => ({ los, test: false, titel: `Rubbellos Nr. ${los.tag} (${liste.indexOf(los) + 1}/${liste.length})` })));
+  const auftraege = [];
+  liste.forEach(los => {
+    auftraege.push({ los, test: false });
+    if (los.tag === SPIEL_TAG) auftraege.push({ los, spiel: true });    // am 24. zusätzlich der Bon fürs Zusatzspiel
+  });
+  auftraege.forEach((a2, i) => { a2.titel = `Rubbellos Nr. ${a2.los.tag}${a2.spiel ? ' Zusatzspiel' : ''} (${i + 1}/${auftraege.length})`; });
+  senden(auftraege);
+});
+$('spiel').addEventListener('click', () => {
+  const los = lose.find(l => l.tag === SPIEL_TAG) || lose[lose.length - 1];
+  senden([{ los, spiel: true, titel: `Rubbellos Nr. ${los.tag} Zusatzspiel` }]);
 });
 $('zurueck').addEventListener('click', () => { if (index > 0) { index--; neuZeichnen(); } });
 $('vor').addEventListener('click', () => { if (index < lose.length - 1) { index++; neuZeichnen(); } });

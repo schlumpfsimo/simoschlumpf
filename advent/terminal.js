@@ -207,12 +207,15 @@
     function ergebnisZeigen(e, saldo, frisch) {
       const a = art(e);
       const gross = { gewinn: t('terminal.gewinn'), niete: t('terminal.kein_gewinn'), ungueltig: t('terminal.ungueltig'), jackpot: t('terminal.jackpot') }[a];
+      // Bei einer Verwarnung zählen nur die tiefsten Felder: ► zählt, × gerubbelt, zählt aber nicht
+      const zaehlt = f => f.gerubbelt && (!e.gezaehlt || e.gezaehlt.indexOf(f.feld) >= 0);
       const felder = el('div', { class: 'lcd-felder' }, e.felder.map(f =>
-        el('div', { class: f.gerubbelt ? 'an' : 'aus' }, (f.gerubbelt ? '►' : ' ') + 'F' + f.feld + ' ' + effektText(f) + (f.richtig ? ' =RICHTIG' : ''))));
+        el('div', { class: zaehlt(f) ? 'an' : 'aus' }, (zaehlt(f) ? '►' : f.gerubbelt ? '×' : ' ') + 'F' + f.feld + ' ' + effektText(f) + (f.richtig ? ' =RICHTIG' : ''))));
       lcd(zeile(t('quittung.los', { tag: String(e.tag).padStart(2, '0') }), 'lcd-klein'),
+        e.verwarnung ? zeile(t('terminal.verwarnung'), 'lcd-mittel lcd-blink') : null,
         zeile(gross, 'lcd-gross' + (a === 'jackpot' ? ' lcd-blink' : '')),
         zeile(e.ungueltig ? t('terminal.null') : (e.total > 0 ? t('terminal.punkte', { punkte: zahl(e.total) }) : t('terminal.null')), 'lcd-mittel'),
-        ...(e.gewinne || []).map(g => zeile('+ ' + g.titel, 'lcd-klein')),
+        (e.gewinne || []).length ? zeile(t('terminal.sofortgewinn'), 'lcd-klein lcd-blink') : null,
         el('div', { class: 'lcd-trenn' }), felder);
       steuerung.hidden = true;
       unten.hidden = true;
@@ -225,9 +228,13 @@
       if (!frisch) return;
       Klang.spielen({ gewinn: 'gewinn', jackpot: 'jackpot', niete: 'niete', ungueltig: 'fehler' }[a]);
       if (a === 'gewinn' || a === 'jackpot') Konfetti.los({ jackpot: a === 'jackpot' });
-      const vars = { punkte: e.total, saldo, tag: e.tag, ware: (e.gewinne || []).map(g => g.titel).join(', ') };
-      if (a === 'gewinn' && e.gewinne && e.gewinne.length) Simo.sagen('sofortgewinn', vars);
-      else Simo.sagen(a, vars);
+      const vars = { punkte: e.total, saldo, tag: e.tag };
+      // Simo: zuerst die Verwarnung, dann das Ergebnis, dann der Hinweis auf das Paket im Regal
+      const situationen = [];
+      if (e.verwarnung) situationen.push('verwarnung');
+      situationen.push(a);
+      if (e.gewinne && e.gewinne.length) situationen.push('sofortgewinn');
+      Simo.sagen(situationen, vars);
     }
 
     function quittung(e, saldo) {
@@ -237,8 +244,11 @@
         el('div', { class: 'q-mitte' }, datum(e.spieldatum) + (String(e.zeit).length > 15 ? ', ' + e.zeit.slice(11, 13) + '.' + e.zeit.slice(14, 16) + ' Uhr' : '')),
         el('div', { class: 'q-mitte' }, t('quittung.los', { tag: String(e.tag).padStart(2, '0') })),
         el('div', { class: 'q-trenn' }));
-      e.felder.forEach(f => q.append(z2(t('quittung.feld', { feld: f.feld }) + (f.beschriftung ? ' ' + f.beschriftung : ''),
-        effektText(f), f.gerubbelt ? 'fett' : 'leise')));
+      e.felder.forEach(f => {
+        const zaehlt = f.gerubbelt && (!e.gezaehlt || e.gezaehlt.indexOf(f.feld) >= 0);
+        q.append(z2(t('quittung.feld', { feld: f.feld }) + (f.beschriftung ? ' ' + f.beschriftung : '') + (f.gerubbelt && !zaehlt ? ' (' + t('quittung.zaehlt_nicht') + ')' : ''),
+          effektText(f), zaehlt ? 'fett' : 'leise'));
+      });
       q.append(el('div', { class: 'q-trenn' }));
       if (e.ungueltig) q.append(el('div', { class: 'q-mitte' }, t('terminal.ungueltig')));
       if (e.typ === 'quiz' && !e.ungueltig) {
@@ -247,7 +257,8 @@
       }
       if (!e.ungueltig && e.multiplikator && e.multiplikator !== 1) q.append(z2(t('quittung.multiplikator', { punkte: e.punkte, faktor: String(e.multiplikator).replace('.', ',') }), zahl(e.losPunkte)));
       if (e.serienbonus) q.append(z2(t('quittung.serienbonus', { serie: e.serie }), '+' + zahl(e.serienbonus)));
-      (e.gewinne || []).forEach(g => q.append(z2(t('quittung.sofortgewinn', { ware: g.titel }), '')));
+      if (e.verwarnung) q.append(el('div', { class: 'q-mitte' }, t('quittung.verwarnung')));
+      (e.gewinne || []).forEach(() => q.append(z2(t('quittung.sofortgewinn'), '')));
       if (e.adminPunkte != null) q.append(z2(t('quittung.admin'), zahl(e.adminPunkte)));
       q.append(el('div', { class: 'q-trenn' }), z2(t('quittung.total'), zahl(e.total) + ' Pkt', 'fett'));
       if (saldo != null) q.append(z2(t('quittung.saldo'), zahl(saldo) + ' Pkt'));

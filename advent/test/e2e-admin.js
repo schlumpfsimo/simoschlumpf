@@ -15,8 +15,8 @@ const AUS = process.argv[2] || '.';
   const f1 = u.felder(1), f3 = u.felder(3);
   assert.equal(u.als('spieler', 'einreichen', { codes: [f1[0].qrId, f1[1].qrId], foto: Buffer.from('jpeg').toString('base64') }).ok, true);
   assert.equal(u.als('spieler', 'einreichen', { codes: [f3[0].qrId, f3[1].qrId] }).ok, true);
-  u.als('admin', 'admin_buchen', { betrag: 100 });
-  assert.equal(u.als('spieler', 'kaufen', { id: 'W01', preis: 30 }).ok, true);
+  u.als('admin', 'admin_buchen', { betrag: 300 });
+  assert.equal(u.als('spieler', 'kaufen', { id: 'W04', preis: 200 }).ok, true);
 
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
@@ -56,8 +56,11 @@ const AUS = process.argv[2] || '.';
 
   // Bestellungen
   await page.click('#reiter button[data-reiter="bestellungen"]');
-  await page.click('button:has-text("Erledigt")');
-  await page.waitForSelector('.meldung.gut');
+  await page.click('button:has-text("Wird geliefert")');
+  await page.waitForSelector('.meldung.gut >> text=wird geliefert');
+  assert.equal(u.tabelle('Bestellungen')[0]['Status'], 'unterwegs');
+  await page.click('button:text-is("Geliefert")');
+  await page.waitForSelector('.meldung.gut >> text=geliefert.');
   assert.equal(u.tabelle('Bestellungen')[0]['Status'], 'erledigt');
 
   // Punkte buchen

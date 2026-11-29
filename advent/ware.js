@@ -65,6 +65,32 @@
         <path d="M50 76 C40 64 28 68 30 74 C34 80 44 80 50 76" fill="${c.mint}" ${k}/>
         ${[0, 72, 144, 216, 288].map(w => `<ellipse cx="50" cy="22" rx="10" ry="14" fill="${c.rot}" ${k} transform="rotate(${w} 50 36)"/>`).join('')}
         <circle cx="50" cy="36" r="9" fill="${c.gelb}" ${k}/>${glanz(46, 32, 2.5, 2.5)}`,
+      zeitung: `${boden(90, 34)}<g transform="rotate(-6 50 50)"><rect x="16" y="20" width="66" height="64" rx="5" fill="${c.weiss}" ${k}/>
+        <g transform="translate(24 38) skewX(-14)"><text x="0" y="0" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="12" letter-spacing="-.5" fill="#000">WOZ</text></g>
+        <text x="58" y="30.5" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="700" font-size="4" fill="#000">Die</text><text x="58" y="34.8" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="700" font-size="4" fill="#000">Wochen-</text><text x="58" y="39.1" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="700" font-size="4" fill="#000">zeitung</text>
+        <rect x="24" y="45" width="22" height="18" rx="2" fill="${c.mint}" ${kd}/><path d="M52 47 h22 M52 53 h22 M52 59 h18 M24 69 h50 M24 75 h40" ${kd}/></g>${glanz(74, 72, 2.5, 5, -6)}`,
+      matcha: `${boden(90, 32)}<path d="M18 46 h64 q-2 34 -32 36 q-30 -2 -32 -36 z" fill="${c.weiss}" ${k}/>
+        <ellipse cx="50" cy="46" rx="32" ry="8" fill="#7DB86A" ${k}/><path d="M38 45 q12 6 24 0" fill="none" stroke="#B5DDA1" stroke-width="3" stroke-linecap="round"/>
+        <path d="M44 34 q-4 -5 0 -10 M56 34 q-4 -5 0 -10" fill="none" ${kd} opacity=".6"/>${glanz(28, 60, 3, 7, 0)}`,
+      bild: `${boden(90, 32)}<rect x="16" y="18" width="68" height="62" rx="5" fill="${c.gelb}" ${k}/><rect x="24" y="26" width="52" height="46" rx="3" fill="${c.cyan}" ${kd}/>
+        <circle cx="62" cy="38" r="6" fill="${c.weiss}" ${kd}/><path d="M24 64 L40 46 L52 58 L60 50 L76 66 V72 H24 Z" fill="${c.mint}" ${kd}/>${glanz(26, 28, 2.5, 5, 0)}`,
+      schale: `${boden(88, 34)}<path d="M14 50 h72 q-4 30 -36 30 q-32 0 -36 -30 z" fill="${c.mint}" ${k}/>
+        <ellipse cx="50" cy="50" rx="36" ry="9" fill="${c.weiss}" ${k}/><path d="M24 62 q8 6 16 0 q8 6 16 0 q8 6 16 0" fill="none" stroke="${c.weiss}" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="42" cy="47" r="5" fill="${c.rot}" ${kd}/><circle cx="56" cy="48" r="4" fill="${c.gelb}" ${kd}/>${glanz(26, 64, 2.5, 6, 0)}`,
+      dampfbad: `${boden(92, 32)}<path d="M24 50 h52 l-6 38 h-40 z" fill="#C98A55" ${k}/><path d="M26 62 h48 M28 76 h44" ${kd}/>
+        <path d="M22 46 h56 v6 h-56 z" fill="#B07444" ${k}/>
+        <path d="M36 38 q-6 -8 0 -16 q6 -8 0 -16 M50 38 q-6 -8 0 -16 q6 -8 0 -16 M64 38 q-6 -8 0 -16 q6 -8 0 -16" fill="none" stroke="${c.cyan}" stroke-width="4" stroke-linecap="round"/>${glanz(32, 68, 2.5, 6, 0)}`,
+      haus: `${boden(92, 34)}<path d="M18 46 L50 18 L82 46 Z" fill="${c.rot}" ${k}/><rect x="24" y="44" width="52" height="44" fill="${c.weiss}" ${k}/>
+        <rect x="32" y="54" width="12" height="12" rx="2" fill="${c.cyan}" ${kd}/><rect x="56" y="54" width="12" height="12" rx="2" fill="${c.cyan}" ${kd}/>
+        <rect x="44" y="70" width="12" height="18" rx="2" fill="${c.mint}" ${kd}/><rect x="62" y="24" width="8" height="14" fill="${c.braun}"/>${glanz(30, 50, 2.5, 6, 0)}`,
+      ueberraschung: `${boden(92, 32)}<rect x="18" y="38" width="64" height="50" rx="8" fill="${c.gelb}" ${k}/><rect x="14" y="28" width="72" height="16" rx="6" fill="#FFE27A" ${k}/>
+        <path d="M50 28 v60" stroke="${c.rot}" stroke-width="9"/>
+        <path d="M50 28 C38 12 26 18 32 26 C36 30 44 30 50 28 C56 30 64 30 68 26 C74 18 62 12 50 28 Z" fill="${c.rot}" ${k}/>
+        <text x="33" y="76" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${c.braun}">?</text>
+        <text x="67" y="76" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${c.braun}">?</text>${glanz(26, 52, 3, 7, 0)}`,
+      kiste: `${boden(92, 36)}<rect x="14" y="30" width="72" height="58" rx="5" fill="#D9A066" ${k}/>
+        <path d="M14 44 h72 M14 74 h72" ${kd}/><path d="M24 30 v58 M76 30 v58" ${kd}/><path d="M24 44 L76 74 M76 44 L24 74" ${kd} opacity=".7"/>
+        <rect x="30" y="52" width="40" height="14" rx="3" fill="${c.weiss}" ${kd}/><path d="M36 59 h28" stroke="${c.braun}" stroke-width="2" stroke-dasharray="3 3"/>${glanz(22, 38, 4, 2, 0)}`,
       gutschein: `${boden(86, 34)}<g transform="rotate(-6 50 50)"><path d="M12 30 h76 v14 a6 6 0 0 0 0 12 v14 h-76 v-14 a6 6 0 0 0 0 -12 z" fill="${c.gelb}" ${k}/>
         <path d="M34 30 v40" stroke="${c.braun}" stroke-width="2.6" stroke-dasharray="4 4"/>
         <text x="62" y="58" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="${c.rot}" stroke="${c.braun}" stroke-width="2" paint-order="stroke">%</text></g>${glanz(22, 40, 2.5, 5, 0)}`

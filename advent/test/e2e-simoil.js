@@ -79,7 +79,7 @@ if (require.main === module) (async () => {
   await page.waitForSelector('.quittung', { timeout: 30000 });
   const e = u.als('spieler', 'verlauf').lose[0].ergebnis;
   const lcd = await page.textContent('.display');
-  assert.match(lcd, e.total > 0 ? /GEWINN/ : /KEIN GEWINN/);
+  assert.match(lcd, e.jackpot ? /JACKPOT/ : e.total > 0 ? /GEWINN/ : /KEIN GEWINN/);
   assert.equal(await page.locator('.quittung .q-zeile').count() >= 5, true);
   assert.match(await page.textContent('.quittung'), new RegExp('Total\\s*' + e.total));
   await page.waitForTimeout(1500);
@@ -118,77 +118,64 @@ if (require.main === module) (async () => {
 
   await a.page.context().close();
 
-  // ---------- Regal: Punkte gutschreiben, kaufen (sichtbar und eingeschweisst), öffnen, Sofortgewinn
+  // ---------- Regal: Punkte gutschreiben, kaufen, angekündigte Kisten, Fach Gewinne, Lieferstatus
   u.jetzt('2026-12-06T09:00:00');
   u.als('admin', 'admin_buchen', { betrag: 400, grund: 'Test' });
   const r = await oeffnen(browser, port, u, 'iPhone 13', 'spieler', '#/regal');
   const p = r.page;
   await p.waitForSelector('.regal .ware');
   await simoWeg(p);
-  const titel = await p.$$eval('.ware .ware-titel', n => n.map(x => x.textContent));
-  assert.ok(titel.includes('Kaffee to go'));
-  assert.ok(titel.includes('Zimmerpflanze'), 'ab 6.12. sichtbar');
-  assert.ok(!titel.includes('Schlittschuhlaufen'), 'erst ab 13.12.');
-  assert.ok(!titel.includes('Konzertkarten'), 'eingeschweisst bleibt verborgen');
-  assert.ok(titel.includes('???'));
-  assert.ok(!titel.includes('Duftbaum Vanille'), 'versteckte Ware nicht im Regal');
-  assert.equal(await p.locator('.ware .stempel').count(), 1);
-  assert.equal(await p.locator('.ware .aktion-stern').count(), 1);
-  assert.equal(await p.locator('.ware .folie').count(), 1);
+  const titel = await p.$$eval('.regal:not(.gewinne) .ware:not(.kiste) .ware-titel', n => n.map(x => x.textContent));
+  for (const w of ['WOZ Jahresabo', 'SBB Gutschein CHF 50.–', 'Buch nach Wahl', 'Finkmüller Gutschein']) assert.ok(titel.includes(w), w + ' im Regal');
+  assert.ok(!titel.includes('Ceremony Matcha 60 g'), 'erst ab 7.12.');
+  assert.ok(!titel.some(x => /Zusatzspiel|Kinoabend|Schokolade/.test(x)), 'Gewinne nicht im Verkaufsregal');
+  // Angekündigte Ware als Kiste ohne Name und Preis
+  assert.equal(await p.locator('.ware.kiste').count(), 5);
+  assert.match(await p.locator('.ware.kiste').first().textContent(), /Lieferung am Mo 7\.12\./);
+  assert.equal(await p.locator('.ware.kiste .preisschild').count(), 0);
+  // Fach Gewinne: fünf verpackte Pakete
+  assert.equal(await p.locator('.regal.gewinne .paket-zu').count(), 5);
   await sauber(p, 'Regal');
   await p.screenshot({ path: path.join(AUS, 'simoil-5-regal.png'), fullPage: true });
-  // Kaffee kaufen
-  await p.locator('.ware', { hasText: 'Kaffee to go' }).click();
+  // Finkmüller kaufen
+  await p.locator('.ware', { hasText: 'Finkmüller' }).click();
   await p.waitForSelector('.dialog-blatt');
   await p.click('.dialog-blatt .pille.rot');
-  assert.match(await p.textContent('.dialog-blatt'), /für 30 Punkte kaufen/);
+  assert.match(await p.textContent('.dialog-blatt'), /für 200 Punkte kaufen/);
   await p.screenshot({ path: path.join(AUS, 'simoil-6-bestaetigen.png') });
   await p.click('.dialog-blatt .pille.rot');
-  await p.waitForSelector('.dialog-blatt .inhalt-box');
-  assert.match(await p.textContent('.dialog-blatt'), /Gutschein für einen Kaffee/);
+  await p.waitForSelector('.dialog-blatt .pille:text-is("Schliessen")');
   await p.waitForTimeout(800);
   await p.screenshot({ path: path.join(AUS, 'simoil-7-gekauft.png') });
   await sauber(p, 'Gekauft-Dialog');
   await p.click('.dialog-blatt .pille:text-is("Schliessen")');
   await p.waitForSelector('.band-gehoert');
-  // Gekaufte Ware: kein grosses Preisschild mehr, dafür «Öffnen»
-  const gekauft = p.locator('.ware', { hasText: 'Kaffee to go' });
+  // Gekaufte Ware: kein Preisschild, dafür Lieferstatus «bestellt»
+  const gekauft = p.locator('.ware', { hasText: 'Finkmüller' });
   assert.equal(await gekauft.locator('.preisschild').count(), 0, 'kein Preisschild bei gekaufter Ware');
-  assert.equal(await gekauft.locator('.ware-offen').count(), 1);
-  // Ware ohne Beschreibung: kein «null» im Detail
-  await p.locator('.ware', { hasText: 'Kaffee to go' }).click();
+  assert.equal(await gekauft.locator('.lieferung-neu').count(), 1);
+  await gekauft.click();
   await p.waitForSelector('.dialog-blatt');
   await sauber(p, 'Detail gekaufte Ware');
   assert.equal(await p.locator('.dialog-blatt .preisschild').count(), 0);
+  assert.equal(await p.locator('.dialog-blatt .lieferung').count(), 1);
+  assert.equal(await p.locator('.dialog-blatt .pille.rot').count(), 0, 'jede Ware nur einmal');
   await p.keyboard.press('Escape');
-  // Eingeschweisstes kaufen: Titel erst danach
-  await p.locator('.ware', { hasText: '???' }).click();
-  await p.waitForSelector('.dialog-blatt');
-  assert.match(await p.textContent('.dialog-blatt'), /Eingeschweisst/);
-  await p.click('.dialog-blatt .pille.rot');
-  await p.click('.dialog-blatt .pille.rot');
-  await p.waitForSelector('.dialog-blatt .inhalt-box');
-  assert.match(await p.textContent('.dialog-blatt h2'), /Konzertkarten/);
-  await p.click('.dialog-blatt .pille:text-is("Schliessen")');
-  await p.waitForSelector('.ware >> text=Konzertkarten');
-  // Zu teuer: Knopf gesperrt
-  const stand = u.als('spieler', 'start').saldo;
-  u.als('admin', 'admin_buchen', { betrag: 10 - stand, grund: 'Test' });
+  // Lieferstatus im Admin weiterschalten: «wird geliefert»
+  const best = u.tabelle('Bestellungen')[0];
+  u.als('admin', 'admin_bestellung', { id: best['ID'], status: 'unterwegs' });
   await p.reload();
   await p.waitForSelector('.regal .ware');
   await simoWeg(p);
+  assert.equal(await p.locator('.ware', { hasText: 'Finkmüller' }).locator('.lieferung-unterwegs').count(), 1);
+  // Zu teuer: Knopf gesperrt
   assert.ok(await p.locator('.ware-noch').count() > 0, '«Noch X Pkt» sichtbar');
-  await p.locator('.ware', { hasText: 'Massage' }).click();
+  await p.locator('.ware', { hasText: 'WOZ' }).click();
   await p.waitForSelector('.dialog-blatt');
   assert.equal(await p.locator('.dialog-blatt .pille:disabled').count(), 1);
   await p.keyboard.press('Escape');
-  assert.equal(u.tabelle('Bestellungen').length, 2);
-  assert.equal(u.mails.length, 2);
-  // Gekauftes nochmals öffnen
-  await p.locator('.ware', { hasText: 'Kaffee to go' }).click();
-  await p.click('.dialog-blatt .pille.mint');
-  await p.waitForSelector('.dialog-blatt .inhalt-box');
-  await p.keyboard.press('Escape');
+  assert.equal(u.tabelle('Bestellungen').length, 1);
+  assert.equal(u.mails.length, 1);
   await p.screenshot({ path: path.join(AUS, 'simoil-8-regal-nachher.png'), fullPage: true });
   assert.deepEqual(r.fehler, [], 'Browserfehler Regal');
 

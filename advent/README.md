@@ -20,7 +20,7 @@ Kassierer, spricht über Sprechblasen mit ihr.
 | Zeichnungen der Ware | `ware.js` (Namen: kaffee, croissant, gluehwein, konzert, herz, pflanze, schlittschuh, zug, schokolade, duftbaum, kino, brief, koffer, paket, buch, kerze, blume, gutschein) |
 | Simo, Stern, Wimpel, Logo | `grafik.js` |
 | Lose (Verteilung der Effekte) | Admin-Seite → «Lose erzeugen» (Aufbau siehe `beispiel-konfiguration.json`) |
-| Einstellungen (Nachholen, Serienbonus, Jackpot, Testdatum, E-Mail) | Admin-Seite → «Einstellungen» |
+| Einstellungen (Nachholen, Serienbonus aus, Jackpot ab 75, Testdatum, E-Mail) | Admin-Seite → «Einstellungen» |
 
 Simos Sprechblasen: Jede Situation ist eine Liste von Sätzen, die nacheinander erscheinen. Mehrere
 Varianten als Liste von Listen; dann wählt die Seite zufällig eine. Situationen: `begruessung`,
@@ -98,11 +98,11 @@ Die Website läuft schon über GitHub Pages (www.simoschlumpf.ch). Nach dem Merg
 unter `/advent/` erreichbar. Alle Seiten haben `noindex` und sind nirgends verlinkt.
 
 ### 4. Ware und Lose
-1. Admin → «Ware»: Ware anlegen. Sofortgewinne als Zustand «versteckt» mit Preis 0; sie erscheinen erst im
-   Regal, wenn sie gewonnen sind. Ihre ID (z. B. W90) kommt in die Los-Konfiguration als `S:W90`.
+1. Admin → «Ware»: Ware anlegen (Vorlage `beispiel-ware.json`). Sofortgewinne als Zustand «versteckt» mit
+   Preis 0. Ihre ID (z. B. W90) kommt in der Los-Konfiguration als `"sofortgewinn": "W90"` zum Tag.
 2. Admin → «Lose erzeugen»: Konfiguration einfügen, «Prüfen» (zeigt min./max. Punkte pro Los), dann «Erzeugen».
-3. `druck.html`: Feldgrösse auf die Rubbelkleber einstellen, zuerst das Testblatt drucken (Skalierung 100 %,
-   Hintergrundgrafiken an), mit dem Testzugang einlesen, dann alles drucken.
+3. Bon-App `bon/rubbellos/`: zuerst Test-Bon, dann «Lose drucken» 1 bis 24. Am 24. kommen zwei Bons (Los und
+   Zusatzspiel). Notfalls A4 über `druck.html`.
 4. Nach dem Testen: Admin → Testzugang → «Testdaten löschen».
 
 Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
@@ -110,10 +110,15 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 ## Spielregeln (Kurzfassung, Details oben in `gas/Spiel.gs`)
 - Ein Los gilt ab seinem Datum (Europe/Zurich). Frühere Lose dürfen nachgeholt werden (einstellbar).
 - normal und sonntag: 2 Felder. quiz: 1 Feld, nur das richtige zählt. Pro Los einstellbar.
-- Zu wenige Codes: Meldung, nichts verbraucht. Zu viele: Los ungültig, 0 Punkte.
-- Multiplikator wirkt auf die Feldpunkte desselben Loses. Serienbonus (an/aus) für Lose am eigenen Tag.
-- Jackpot: ab «Jackpot ab» Punkten aus einem Los (Standard 100).
-- Sofortgewinn: Die Ware gehört ihr sofort und steht im Regal.
+- Felder: 5, 15, 25 oder 50 Punkte. Quiz: 50 für die richtige Antwort.
+- Zu wenige Codes: Meldung, nichts verbraucht. Zu viele: beim ersten Mal Verwarnung, es zählen nur die tiefsten
+  erlaubten Felder; ab dem zweiten Mal ist das Los ungültig (0 Punkte).
+- Jackpot: Feier ab «Jackpot ab» Punkten aus einem Los (Einstellung 75 = 50 + 25), keine Zusatzpunkte.
+- Serienbonus: Einstellung «Serienbonus an» = nein.
+- Sofortgewinn gehört zum Tag (6., 9., 13., 20., 24.) und gilt auch bei ungültigem Los. Im Regal stehen fünf
+  verpackte Pakete im Fach «Gewinne»; ein gewonnenes wird ausgepackt.
+- Jede Ware ist einmal kaufbar. Lieferstatus im Admin: bestellt → wird geliefert → geliefert.
+- Ware mit späterem «Sichtbar ab» steht vorher als Kiste «Lieferung am …» im Regal, ohne Name und Preis.
 
 ## Testzugang
 Eigene Einsendungen, Punkte und Käufe. Das Testdatum (Admin → Einstellungen) gilt nur für ihn. So kannst du
