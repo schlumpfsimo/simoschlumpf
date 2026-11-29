@@ -130,20 +130,29 @@
   }
 
   /**
-   * Eine kleine Geschichte: Wetter in Basel, Rheintemperatur (beide live vom Server, falls vorhanden),
-   * Oberrheinkonferenz oder Dinosaurier (vor allem Stegosaurus). Zufällig eines der verfügbaren Themen.
+   * Eine kleine Geschichte aus Simos Alltag: sein Leben, Stegosaurus, Wetter und Rhein (live vom Server, falls vorhanden),
+   * eine Schlagzeile aus der Region oder (selten) die Oberrheinkonferenz. Oft erzählt er gleich noch eine zweite.
    */
   function geschichte(s, vars) {
     const u = s.umwelt || {};
-    const themen = ['ork', 'dino'];
-    if (u.luft != null && u.lage) themen.push('wetter', 'wetter');   // Wetter und Rhein etwas häufiger, sie ändern sich ja
-    if (u.rhein != null) themen.push('rhein', 'rhein');
+    // Gewichtung: so oft kommt ein Thema in den Topf (Simos Leben am häufigsten, ORK selten)
+    const themen = ['simo', 'simo', 'simo', 'simo', 'dino', 'dino', 'ork'];
+    if (u.luft != null && u.lage) themen.push('wetter', 'wetter');
+    if (u.rhein != null) themen.push('rhein');
     if (schlagzeilen && schlagzeilen.length) { themen.push('news', 'news'); vars.schlagzeile = schlagzeilen[Math.floor(Math.random() * schlagzeilen.length)]; }
-    const thema = themen[Math.floor(Math.random() * themen.length)];
     vars.luft = u.luft;
     vars.rhein = u.rhein;
     vars.wetter = (Advent.THEME.simo.wetter_lage || {})[u.lage] || '';
-    return eins('geschichte_' + thema);
+    const erstes = themen[Math.floor(Math.random() * themen.length)];
+    const saetze = [eins('geschichte_' + erstes)];
+    // Simo erzählt gern: oft gleich noch eine zweite Geschichte aus einem anderen Thema
+    if (Math.random() < 0.5) {
+      const andere = themen.filter(x => x !== erstes);
+      const zweites = andere[Math.floor(Math.random() * andere.length)];
+      // Übergang («Apropos:») nur, wenn die zweite Geschichte nicht schon selbst eine Einleitung hat (Schlagzeilen)
+      if (zweites) saetze.push(((zweites === 'news' ? '' : eins('uebergang') + ' ') + eins('geschichte_' + zweites)).trim());
+    }
+    return saetze;
   }
 
   /** Begrüssung aus Anrede, Kommentar, Geschichte, Tagessatz, Satz zum Los, Hinweisen und Schluss. */
@@ -153,7 +162,7 @@
       s.sonntag ? eins('hinweis_sonntag') : '',
       eins('anrede'),
       Math.random() < 0.5 ? eins('kommentar') : '',
-      geschichte(s, vars),
+      ...geschichte(s, vars),
       s.heute.slice(5, 7) === '12' ? tagSatz : '',
       s.los ? eins(s.los.status === 'offen' ? 'los_offen' : 'los_erledigt') : '',
       s.nachholbar && s.nachholbar.length ? eins('hinweis_nachholen') : '',

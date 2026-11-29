@@ -34,8 +34,9 @@ zusammen: `anrede` + `kommentar` + Satz des Tages (`tag`, 1 bis 24) + `los_offen
 macht er Pause mit Zigarette oder Espresso (`warten_zigarette`, `warten_espresso`, danach `wieder_da`).
 Zu jeder Begrüssung gehört eine kleine Geschichte (`geschichte_*`): Wetter in Basel und Rheintemperatur
 (live über deinen Google-Server von api.existenz.ch, Daten von MeteoSchweiz und BAFU, 30 Minuten zwischengespeichert),
-eine regionale Schlagzeile (aus `feed/data/news.json` der Dépêche, ohne traurige Meldungen), die
-Oberrheinkonferenz oder Dinosaurier, vor allem Stegosaurus.
+eine regionale Schlagzeile (aus `feed/data/news.json` der Dépêche, ohne traurige Meldungen), Erlebnisse aus
+Simos Alltag (Töffli, Espresso, Bondrucker …), Stegosaurus-Geschichten und selten die Oberrheinkonferenz.
+Oft erzählt er gleich noch eine zweite Geschichte.
 
 Ton (Knopf oben rechts, standardmässig aus): Klicks, leise Musik und Tankstellengeräusche (Neonröhre,
 Kühlschrank, vorbeifahrende Autos, Türgong), alles im Browser erzeugt (`klang.js`, `atmosphaere.js`).
