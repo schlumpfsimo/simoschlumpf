@@ -80,6 +80,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S12 | 1772–1811 | 50 | 39/11/0/0 | 162 | 58 | 53 | fertig, gegengelesen 29.11. |
 | S15 | 1520–1620 | 50 | 21/28/0/1 | 147 | 50 | 57 | fertig, gegengelesen 29.11. |
 | S16 | 1349–1517 | 49 | 37/8/0/4 | 115 | 37 | 52 | fertig, gegengelesen 29.11. |
+| S17 | 1000–1347 | 50 | 19/29/0/2 | 144 | 57 | 56 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -137,3 +138,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Prüfer S20: 85 Quellen, 69 b, 16 t, APA-Fehlerquote etwa 4 %. E0010 Jahr von −14500 auf −12200 berichtigt (Angabe war «vor heute»).
 - Setzer S19: 132 Rollen, 50 neue Stellungen (6 Anfangsstellungen), 53 Verbindungen, 10 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0054, E0062, E0081, E0093, E0096, E0100.
 - Setzer S18: 122 Rollen, 42 neue Stellungen (3 Anfangsstellungen), 33 Verbindungen, 17 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0101, E0106, E0112, E0122, E0139, E0142. Stichprobe Teil A gezogen: 51 von 509 b-Schritten der fertigen Stapel S01 bis S16 (Zufall, Startwert 20261129), dazu 8 schwache Alternativen.
+- S17: Jüdische Gemeinden (1096, Pestpogrome 1348/49 auch in Basel und Zürich), Kreuzzüge, Reconquista, Nubien und Äthiopien, Kilwa, Mexica, Anden (Chimú), Hebammen und Ammen; Bäuerinnen fast nie als Handelnde.
