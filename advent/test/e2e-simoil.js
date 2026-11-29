@@ -144,8 +144,19 @@ if (require.main === module) (async () => {
   assert.match(await p.textContent('.dialog-blatt'), /Gutschein für einen Kaffee/);
   await p.waitForTimeout(800);
   await p.screenshot({ path: path.join(AUS, 'simoil-7-gekauft.png') });
+  await sauber(p, 'Gekauft-Dialog');
   await p.click('.dialog-blatt .pille:text-is("Schliessen")');
   await p.waitForSelector('.band-gehoert');
+  // Gekaufte Ware: kein grosses Preisschild mehr, dafür «Öffnen»
+  const gekauft = p.locator('.ware', { hasText: 'Kaffee to go' });
+  assert.equal(await gekauft.locator('.preisschild').count(), 0, 'kein Preisschild bei gekaufter Ware');
+  assert.equal(await gekauft.locator('.ware-offen').count(), 1);
+  // Ware ohne Beschreibung: kein «null» im Detail
+  await p.locator('.ware', { hasText: 'Kaffee to go' }).click();
+  await p.waitForSelector('.dialog-blatt');
+  await sauber(p, 'Detail gekaufte Ware');
+  assert.equal(await p.locator('.dialog-blatt .preisschild').count(), 0);
+  await p.keyboard.press('Escape');
   // Eingeschweisstes kaufen: Titel erst danach
   await p.locator('.ware', { hasText: '???' }).click();
   await p.waitForSelector('.dialog-blatt');

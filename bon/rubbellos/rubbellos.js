@@ -55,6 +55,7 @@ let TEXTE = {
   'druck.kleingedrucktes': 'Gültig ab {datum}. Nur mit Foto an der SimOil-Kasse einlösbar. Keine Barauszahlung. Wer mehr rubbelt als erlaubt, verliert.'
 };
 let NAME = 'SimOil';
+let SPIELLINK = '';   // https://www.simoschlumpf.ch/advent/?t=<Spielerinnen-Token>
 let lose = [];
 let index = 0;
 
@@ -72,6 +73,12 @@ async function laden(){
   if (!r.ok) throw new Error(r.text || r.fehler || 'Fehler beim Laden der Lose');
   if (!r.lose.length) throw new Error('Noch keine Lose erzeugt. SimOil-Admin → «Lose erzeugen».');
   lose = r.lose;
+  // Persönlicher Link der Spielerin für den QR-Code «Zur Tankstelle»
+  const u = await fetch(window.ADVENT_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ aktion: 'admin_uebersicht', token, modus: 'echt' }) }).then(x => x.json());
+  if (u.ok && u.zugaenge && u.zugaenge.spieler) {
+    SPIELLINK = new URL('../../advent/', location.href).href.replace(/^http:\/\/(?!localhost|127\.)/, 'https://') + '?t=' + u.zugaenge.spieler;
+  }
 }
 
 // ---------------------------------------------------------------- Zeichnen
@@ -242,6 +249,22 @@ function losZeichnen(los, test){
   g.textAlign = 'right'; g.font = F(24); g.fillText(datumText, BREITE - 16, y + 36); g.textAlign = 'left';
   y += 64;
 
+  // ---------- Wie viele Felder? Gross und unübersehbar: Zahl im Stern, daneben zwei Zeilen
+  {
+    const anzahl = los.felderzahl;
+    const zeilen = liste(anzahl === 1 ? 'bon.anzahl_eins' : 'bon.anzahl_mehrere', ['GENAU {anzahl} FELDER', 'RUBBELN. NICHT MEHR!'])
+      .map(z => String(z).replace('{anzahl}', anzahl));
+    const h = 124;
+    rundesRechteck(g, 0, y, BREITE, h, 22); g.fillStyle = '#000'; g.fill();
+    stern(g, 70, y + h / 2, 56, [String(anzahl)], -0.12, false);
+    g.fillStyle = '#fff'; g.textAlign = 'left';
+    let p1 = 44; g.font = F(p1); while (g.measureText(zeilen[0]).width > BREITE - 150 && p1 > 20) g.font = F(--p1);
+    g.fillText(zeilen[0], 138, y + 58);
+    let p2 = 28; g.font = F(p2); while (g.measureText(zeilen[1] || '').width > BREITE - 150 && p2 > 14) g.font = F(--p2);
+    g.fillText(zeilen[1] || '', 138, y + 100);
+    y += h + 14;
+  }
+
   // ---------- Art des Loses und Laufband
   const art = TEXTE['druck.typ_' + los.typ] || TEXTE['druck.typ_normal'];
   g.textAlign = 'center'; g.fillStyle = '#000';
@@ -334,10 +357,32 @@ function losZeichnen(los, test){
       const [a, b] = String(z).split('|');
       const yy = y + 62 + i * 30;
       g.fillStyle = '#000'; g.font = F(21); g.fillText('★ ' + a, 18, yy);
+      const linksEnde = 18 + g.measureText('★ ' + a).width + 12;
       g.font = F(19, 600); g.textAlign = 'right'; g.fillText(b || '', BREITE - 18, yy); g.textAlign = 'left';
-      for (let xx = 18 + g.measureText('').width + 230; xx < BREITE - 200; xx += 10) g.fillRect(xx, yy - 5, 4, 3);
+      const rechtsAnfang = BREITE - 18 - g.measureText(b || '').width - 12;
+      for (let xx = linksEnde; xx < rechtsAnfang - 4; xx += 10) g.fillRect(xx, yy - 5, 4, 3);   // Punktlinie dazwischen
     });
     y += 12 + h + 16;
+  }
+
+  // ---------- Grosser QR-Code «Zur Tankstelle» mit ihrem persönlichen Link
+  if (SPIELLINK) {
+    const q = qrcode(0, 'M');
+    q.addData(SPIELLINK, 'Byte');
+    q.make();
+    const nm = q.getModuleCount(), s2 = 6, gr = nm * s2, ruhe = 3 * s2, kh = gr + 2 * ruhe;
+    rundesRechteck(g, 0, y, BREITE, kh + 8, 22); g.fillStyle = '#000'; g.fill();
+    g.fillStyle = '#fff'; g.fillRect(8, y + 4, gr + 2 * ruhe, kh);
+    g.fillStyle = '#000';
+    for (let i = 0; i < nm; i++) for (let j = 0; j < nm; j++) if (q.isDark(i, j)) g.fillRect(8 + ruhe + j * s2, y + 4 + ruhe + i * s2, s2, s2);
+    const tx = 8 + gr + 2 * ruhe + 20, tb = BREITE - tx - 14;
+    g.fillStyle = '#fff';
+    const titelZ = umbrechen(g, TEXTE['bon.tankstelle_titel'] || 'ZUR TANKSTELLE!', F(36), tb);
+    let yy = y + 56;
+    titelZ.forEach(z => { g.font = F(36); g.fillText(z, tx, yy); yy += 40; });
+    yy += 4;
+    umbrechen(g, TEXTE['bon.tankstelle_text'] || '', F(20, 600), tb).forEach(z => { g.font = F(20, 600); g.fillText(z, tx, yy); yy += 25; });
+    y += kh + 8 + 16;
   }
 
   // ---------- Strichcode mit Seriennummer
