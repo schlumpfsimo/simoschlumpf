@@ -61,9 +61,10 @@ def je_schritt(schritte, st, vor):
             rs = [r for r in s["rollen"] if r["rolle"] == rolle]
             if rs:
                 rollen_netto[rolle] = round(sum(netto(r["zahlen"]) for r in rs) / len(rs), 3)
-        # 3. V1: gewichtet nach groesse
+        # 3. V1: alle Tragenden zählen gleich (Entscheid Simo 29.11.2026); zum Vergleich nach groesse
         g = [(groesse(r["stellung"], st), netto(r["zahlen"])) for r in mensch]
-        v1 = sum(a * b for a, b in g) / sum(a for a, _ in g) if g and sum(a for a, _ in g) else 0.0
+        v1 = sum(b for _, b in g) / len(g) if g else 0.0
+        v1g = sum(a * b for a, b in g) / sum(a for a, _ in g) if g and sum(a for a, _ in g) else 0.0
         # 4. V2: gewichtet nach Verfügung plus Stimme vor dem Schritt
         h = [(vor[s["id"]][r["stellung"]][1] + vor[s["id"]][r["stellung"]][3], netto(r["zahlen"])) for r in mensch]
         sw = sum(a for a, _ in h)
@@ -77,7 +78,7 @@ def je_schritt(schritte, st, vor):
             sig += [sum(x[i] for x in rs) / len(rs) if rs else 0.0 for i in range(5)]
         kennung = ("Macht auf Kosten der Leben" if v2 > 0 and v1 < 0 else
                    "gegen das Gefälle" if v1 > 0 and v2 < 0 else "")
-        out[s["id"]] = {"jahr": s["jahr"], "ereignis": s["ereignis"], "v1_rechnung": round(v1, 3),
+        out[s["id"]] = {"jahr": s["jahr"], "ereignis": s["ereignis"], "v1_rechnung": round(v1, 3), "v1_nach_groesse": round(v1g, 3),
                         "v2_gefaelle": round(v2, 3), "natur": nat, "rollen_netto": rollen_netto,
                         "kennung": kennung, "signatur": [round(x, 3) for x in sig]}
     return out

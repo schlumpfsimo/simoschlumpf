@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revolution Signaturraum</title>
+<style>
+:root{--t:#111;--b:#f6f6f4;--g:#777;--p:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--t:#eee;--b:#111;--g:#999;--p:#1c1c1c}}
+:root[data-theme="dark"]{--t:#eee;--b:#111;--g:#999;--p:#1c1c1c}
+html,body{margin:0;height:100%;background:var(--b);color:var(--t);font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0}
+#p{position:fixed;left:16px;top:16px;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--p);padding:12px 14px;border-radius:6px;box-shadow:0 2px 12px #0003}
+h1{font-size:17px;margin:0 0 4px}p{margin:4px 0 8px;color:var(--g);font-size:12px}
+.h{display:flex;gap:6px;align-items:flex-start;padding:3px 0;cursor:pointer;font-size:13px}.h i{width:10px;height:10px;border-radius:50%;flex:none;margin-top:4px}
+.h.off{opacity:.35}#d{border-top:1px solid #8884;margin-top:8px;padding-top:8px;font-size:13px;display:none}
+label{font-size:12px;color:var(--g)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="p">
+<h1>Signaturraum</h1>
+<p>Jeder Punkt ist ein Schritt, gesetzt als Vektor aus 5 Rollen mal 5 Achsen, projiziert auf die drei Hauptrichtungen. Farbe: Haufen. Linien: Reime über mindestens 150 Jahre und verschiedene Regionen. Vorläufig, ganze Stufen; alle Zahlen sind Setzungen; die Projektion verzerrt.</p>
+<p id="v"></p>
+<label><input type="checkbox" id="rm" checked> Reime zeigen</label>
+<div id="hl"></div>
+<div id="d"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const FARB=["#c0392b","#2c7fb8","#27ae60","#8e44ad","#e67e22","#16a085","#b7950b","#7f8c8d"];
+const NAME={zahlt:"zahlt",gewinnt:"gewinnt",traegt:"trägt",widersteht:"widersteht",entscheidet:"entscheidet",eigene_zeit:"Zeit",verfuegung:"Verfügung",leben_bestand:"Leben/Bestand",stimme:"Stimme",erfasstheit:"Erfasstheit"};
+const nm=m=>m.split(":").map(x=>NAME[x]||x).join(" ");
+const jahr=j=>j<0?(-j).toLocaleString("de-CH")+" v. u. Z.":j;
+fetch("raum.json").then(r=>r.json()).then(D=>{
+ const cv=document.getElementById("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+ R.setPixelRatio(devicePixelRatio);const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,1000);
+ const dark=matchMedia("(prefers-color-scheme: dark)").matches;sc.background=new THREE.Color(dark?"#111":"#f6f6f4");
+ cam.position.set(9,7,11);const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;
+ const s=Math.max(...D.punkte.map(p=>Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))))/6;
+ const pos={},meshes=[],geo=new THREE.SphereGeometry(.09,10,8);
+ D.punkte.forEach(p=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:FARB[p.k],transparent:true,opacity:p.beleg=="b"?1:.45}));
+  m.position.set(p.x/s,p.y/s,p.z/s);m.userData=p;sc.add(m);meshes.push(m);pos[p.id]=m.position});
+ const lg=new THREE.BufferGeometry(),lp=[];D.reime.forEach(r=>{lp.push(...pos[r.a].toArray(),...pos[r.b].toArray())});
+ lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));
+ const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:dark?"#aaa":"#555",transparent:true,opacity:.35}));sc.add(lines);
+ const ax=new THREE.AxesHelper(3);ax.material.transparent=true;ax.material.opacity=.4;sc.add(ax);
+ document.getElementById("v").textContent="Erklärte Streuung: "+D.varianz.map((v,i)=>"Achse "+(i+1)+" "+Math.round(v*100)+" %").join(", ")+". "+D.ohne_signatur+" Schritte ohne Signatur fehlen. Achse 1: "+D.achsen[0].slice(0,2).map(x=>nm(x.merkmal)).join(", ")+".";
+ const an=new Set(D.haufen.map(h=>h.k));
+ document.getElementById("hl").innerHTML=D.haufen.map(h=>`<div class="h" data-k="${h.k}"><i style="background:${FARB[h.k]}"></i><span>${h.anzahl} Schritte: ${h.kern.slice(0,2).map(x=>nm(x.merkmal)+(x.gewicht>0?" +":" −")).join(", ")}<br><span style="color:var(--g)">${h.beispiele.slice(0,2).map(b=>b.ereignis).join("; ")}</span></span></div>`).join("");
+ document.querySelectorAll(".h").forEach(e=>e.onclick=()=>{const k=+e.dataset.k;an.has(k)?an.delete(k):an.add(k);e.classList.toggle("off");meshes.forEach(m=>m.visible=an.has(m.userData.k))});
+ document.getElementById("rm").onchange=e=>lines.visible=e.target.checked;
+ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+ cv.addEventListener("click",ev=>{mv.set(ev.clientX/innerWidth*2-1,-ev.clientY/innerHeight*2+1);ray.setFromCamera(mv,cam);
+  const h=ray.intersectObjects(meshes.filter(m=>m.visible))[0];if(!h)return;const p=h.object.userData,d=document.getElementById("d");
+  const rr=D.reime.filter(r=>r.a==p.id||r.b==p.id).map(r=>{const o=meshes.find(m=>m.userData.id==(r.a==p.id?r.b:r.a)).userData;return `${o.ereignis} (${jahr(o.jahr)}, ${r.kosinus})`});
+  d.style.display="block";d.innerHTML=`<b>${p.ereignis}</b><br>${jahr(p.jahr)} · ${p.region} · ${p.faden} · Beleg ${p.beleg}<br>Rechnung ${p.v1}, Gefälle ${p.v2}${rr.length?"<br>Reimt auf: "+rr.join("; "):""}`});
+ const rs=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener("resize",rs);rs();
+ (function loop(){ctl.update();R.render(sc,cam);requestAnimationFrame(loop)})();
+});
+</script></body></html>
