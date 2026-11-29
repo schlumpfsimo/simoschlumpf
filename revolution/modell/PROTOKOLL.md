@@ -69,6 +69,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S03 | 1986–2004 | 50 | 24/26/0/0 | 186 | 56 | 56 | fertig, gegengelesen 29.11. |
 | S04 | 1971–1984 | 50 | 15/32/3/0 | 145 | 60 | 55 | fertig, gegengelesen 29.11. |
 | S05 | 1955–1971 | 50 | 39/4/4/3 | 155 | 51 | 52 | fertig, gegengelesen 29.11. |
+| S06 | 1937–1955 | 50 | 40/10/0/0 | 151 | 35 | 68 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -85,3 +86,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Sucher S12 vergab b auch bei teilweiser Stützung (49 b von 50), entgegen Abschnitt 7. Prüfer S12 mit ausdrücklichem Auftrag zur Herabstufung.
 - Setzer S07: 141 Rollen, 44 neue Stellungen, 65 Verbindungen (2 hart), 4 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0661, E0673, E0699. Startwert-Widersprüche: WAF.bergbau.gebunden.enugu, OAS.haus.versklavt.w.trost.
 - Prüfer S12: 68 Quellen, 61 b, 6 t, Fehlerquote Quellen etwa 6 %, aber 13 von 50 Schritten mit zu hoher Belegstufe (auf t herabgestuft). Frauenrollen bei E0408, E0416, E0421, E0428 nur in Wikipedia und Popularseiten; Merkmal unbelegt, Gegenleser entscheidet.
+- S06: Es fehlen im Stapel ganz: Hiroshima und Nagasaki (nicht einmal in kandidaten.json) mit den Hibakusha, darunter Zehntausende Koreanerinnen und Koreaner; koreanische und chinesische Zwangsarbeit in Japan; Romusha in Indonesien und die indonesische Revolution 1945 bis 1949; Sétif und Guelma 1945 (Kandidat, nicht gewählt); die Marktfrauen von Lagos unter Alimotu Pelewura (Kandidat); das Staatsbürgerschaftsgesetz Ceylons gegen die tamilischen Teearbeiterinnen 1948 (Kandidat); Gesetz 116 und Massensterilisation in Puerto Rico (Kandidat); das Ehegesetz der VR China 1950 (Kandidat); der Telangana-Aufstand 1946 bis 1951; Defiance Campaign und Freiheitscharta in Südafrika (1952, 1955); Indigene Australiens und Kanadas (Stolen Generations, Internate, Atomtests von Emu Field 1953); der Koreakrieg; Dien Bien Phu und der Indochinakrieg; die Bolivianische Revolution 1952 (Kandidat); die Syphilis-Versuche in Guatemala 1946 bis 1948; HeLa-Zellen von Henrietta Lacks 1951.
