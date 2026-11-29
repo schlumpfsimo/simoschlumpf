@@ -123,3 +123,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Prüfer S17: 77 Quellen (5 ergänzt), 22 b, 49 t, 6 e, Fehlerquote etwa 10 %, 5 Schritte herabgestuft.
 - Setzer S15: 147 Rollen, 50 neue Stellungen, 57 Verbindungen, 12 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0256, E0280, E0293. thornton1998 in S15 in thornton1998virginia umbenannt.
 - Nachlauf Alternativen S01 bis S07: 26 neue Alternativen (22 b, 4 t). Schwach als «damals vorgeschlagener anderer Weg»: E0736 (Harrison und Brambell erst 1964/65), E0838 (wan xi shao vor dem Schritt), E0852 (Zwentendorf 1978 als anderer Ausgang anderswo), E0690. Diese Einträge wurden nach dem Gegenlesen ergänzt und sind nicht eigens gegengelesen; sie gehören in die Stichprobe.
+- Prüfer S19: 55 Quellen, Fehlerquote etwa 20 % (10 von 50 Schritten). 10 von 11 Erinnerungsschritten neu belegt (5 b, 4 t), E0073 und E0075 bleiben ohne tragende Quelle.
