@@ -71,6 +71,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S05 | 1955–1971 | 50 | 39/4/4/3 | 155 | 51 | 52 | fertig, gegengelesen 29.11. |
 | S06 | 1937–1955 | 50 | 40/10/0/0 | 151 | 35 | 68 | fertig, gegengelesen 29.11. |
 | S07 | 1915–1936 | 50 | 47/2/1/0 | 142 | 48 | 65 | fertig, gegengelesen 29.11. |
+| S10 | 1832–1856 | 50 | 31/15/3/1 | 173 | 52 | 76 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -95,3 +96,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Prüfer S14: 51 Quellen, 40 b, 11 t, Fehlerquote etwa 22 %. Shepherd 2016 ist laut Verlagsseite zurückgezogen; Vermerk in der Quelle, stützt nichts. E0333 bleibt e ohne tragende Quelle. 16 Schritte auf t herabgestuft.
 - Setzer S11: 150 Rollen, 71 neue Stellungen (2 Anfangsstellungen), 64 Verbindungen (7 hart), 7 Schritte Stoss von aussen. Hinweis: OSA.vieh.gebunden.khoikhoi startet wohl schon im Zustand nach E0444 (S12).
 - Prüfer S13: 71 Quellen, 47 b, 24 t, Fehlerquote Metadaten etwa 20 %, Sachfehler in Schritten 1 von 50 (E0378 Chiwa statt Chodschent).
+- S10: Aborigines Australiens, Indigene Kaliforniens und Kriegsopfer Mexikos, Maya im Kastenkrieg, Algerien unter Bugeaud, Versklavte im inneren Sklavenhandel der USA, Hausangestellte und Ammen, Sexarbeiterinnen, Frauen und Kinder unter den Kontraktarbeitern, Singpho und Khamti.
