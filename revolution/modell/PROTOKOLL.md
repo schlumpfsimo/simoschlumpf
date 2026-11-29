@@ -76,6 +76,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S09 | 1857–1886 | 50 | 42/5/3/0 | 153 | 30 | 65 | fertig, gegengelesen 29.11. |
 | S11 | 1815–1842 | 50 | 23/22/1/4 | 152 | 70 | 64 | fertig, gegengelesen 29.11. |
 | S14 | 1621–1690 | 50 | 31/16/2/1 | 163 | 61 | 46 | fertig, gegengelesen 29.11. |
+| S13 | 1690–1771 | 50 | 37/10/0/3 | 141 | 58 | 59 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -112,3 +113,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S13: 140 Rollen, 58 neue Stellungen (3 Anfangsstellungen), 59 Verbindungen (5 hart), 4 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0368, E0372. Befund an den Ankern: EUR.kapital steigt in E0374 und in E0400 je von Stufe 2 auf 3; die Begründungen der Anker nennen absolute Stufen, die über zwei Anker nicht zusammenpassen. Für den Bericht (Schema).
 - Sucher S16: E0231 verworfen (Druck Regensburg 1452 nicht belegbar). Damit fehlt ein Schritt im Zeitraum 500 bis 1500 (Soll 120, Ist 119).
 - S14: Westasien und Zentralasien ganz (Osmanen mit Kösem, Safawiden, Sibirien mit Jasak-Tribut), lateinamerikanisches Festland (Potosí, Palmares, Guaraní), Sklavenhandel im Indischen Ozean, Hexenverfolgungen 1626 bis 1631, Irland unter Cromwell, Sorgearbeit als eigener Schritt.
+- S13: Goldrausch Minas Gerais ab 1695, Ende von Palmares und Zumbis Tod 1695, Vernichtung der Dsungaren 1755–58, Pocken bei den Khoikhoi 1713, Juan Santos Atahualpa 1742, Nanny 1740, Pontiacs Krieg 1763, Donas der Prazos, Ahilyabai Holkar, Sannyasi-Aufstand, Hebammen und Hausangestellte.
