@@ -3828,7 +3828,7 @@
       "beleg_zahlen": "s",
       "rollen": [
         {
-          "stellung": "EUR.staat.frankreich",
+          "stellung": "EUR.staat.frankreich.ancien",
           "rolle": "entscheidet",
           "zahlen": [
             0,
@@ -6050,24 +6050,6 @@
       "hinweis": ""
     },
     {
-      "id": "EUR.staat.frankreich",
-      "name": "Französische Krone",
-      "art": "staat",
-      "region": "EUR",
-      "groesse": 4,
-      "startjahr": 1600,
-      "start": [
-        4,
-        4,
-        3,
-        4,
-        2
-      ],
-      "beleg_start": "s",
-      "ketten": [],
-      "hinweis": ""
-    },
-    {
       "id": "SOA.staat.ayutthaya",
       "name": "Königreich Ayutthaya (Siam)",
       "art": "staat",
@@ -6122,6 +6104,24 @@
         "reis"
       ],
       "hinweis": ""
+    },
+    {
+      "id": "EUR.staat.frankreich.ancien",
+      "name": "Französische Krone des Ancien Régime",
+      "art": "staat",
+      "region": "EUR",
+      "groesse": 4,
+      "startjahr": 1600,
+      "start": [
+        4,
+        4,
+        3,
+        4,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
     }
   ],
   "log": [
@@ -6152,6 +6152,7 @@
     "SETZER 2026-11-29: OSA.staat.suedafrika (1650, [4,4,3,4,2]) passt nicht zur Station von 1652 (noch keine Herrschaft über Regionen); für E0327 und E0329 statt dessen SOA.kapital.voc gesetzt.",
     "SETZER 2026-11-29: E0337 (CHamoru) und E0301 (Banda) mit −3 auf Leben und Stimme bzw. Leben, weil die Bevölkerung auf einen Bruchteil fiel; E0337 fasst rund dreissig Jahre zusammen. E0312 und E0305 überlappen (Kleine Eiszeit und Ming-Krise); in E0312 deshalb für Ostasien nur Japan gesetzt, China unter E0305.",
     "SETZER 2026-11-29: Unsicher, weil Inhalte nur aus Suchtreffern oder nicht eingesehen: Zahlen von E0323 (Kollur), E0328 (Salagama), E0335 (Versklavte beim Roden), E0312 (Japan), E0350 (Rolle der Frauen nach Carney). E0345 trägt das Merkmal frauen, eine eigene Wirkung auf Pueblo-Frauen ist im Stapel nicht belegt; keine eigene Stellung gesetzt. E0314: Sultaninnen nicht als eigene Stellung, Wirkung über die orang kaya.",
-    "SETZER 2026-11-29: Stoss von aussen bei E0304, E0307, E0312, E0314, E0317, E0323, E0324, E0330, E0338, E0342, E0348, E0349 (kein passender Vorgänger in kandidaten.json)."
+    "SETZER 2026-11-29: Stoss von aussen bei E0304, E0307, E0312, E0314, E0317, E0323, E0324, E0330, E0338, E0342, E0348, E0349 (kein passender Vorgänger in kandidaten.json).",
+    "SETZER 2026-11-29: S12 führt EUR.staat.frankreich mit Startjahr 1789; für E0347 (1686) deshalb EUR.staat.frankreich.ancien angelegt (Startjahr 1600), kein abweichendes Doppel."
   ]
 }
