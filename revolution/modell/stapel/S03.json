@@ -5,8 +5,8 @@
  "arbeitsschritte": {
   "recherche": "2026-11-29 Sucher",
   "quellenpruefung": "2026-11-29 Prüfer",
-  "zahlen": "",
-  "verbindungen": "",
+  "zahlen": "2026-11-29 Setzer",
+  "verbindungen": "2026-11-29 Setzer",
   "gegenlesen": ""
  },
  "schritte": [
@@ -48,7 +48,47 @@
    "beschlossen": "nein",
    "entscheider": "",
    "mehrfach_erfunden": "nein",
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.n_wasser",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Das Fischsterben über Hunderte Kilometer senkt den Bestand des Rheins von «genutzt, erholt sich» auf «deutlich vermindert» (3→2)."
+    },
+    {
+     "stellung": "EUR.haus.oberrhein",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Abgeschaltete Trinkwasserfassungen und belastetes Grundwasser treffen die Anwohnenden, verschieben ihr Leben aber unter einer Stufe."
+    },
+    {
+     "stellung": "EUR.kapital.schweiz",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Sandoz trug anfangs wenig; Entschädigungen und neue Auflagen bleiben unter einer Stufe der Verfügung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0852",
@@ -87,7 +127,71 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.haus.tschernobyl",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Evakuierung und Umsiedlung nehmen Haus und Land (Verfügung 1→0), den eigenen Rhythmus und die Sicherheit des Lebens (gesichert zu knapp gesichert); Register der Betroffenen erfassen sie dichter."
+    },
+    {
+     "stellung": "EUR.militaer.liquidatoren",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Zum Aufräumen befohlen, ganz fremdbestimmt in der Zeit, mit Strahlenschäden bei vielen: von gesichert zu knapp gesichert; Dosisregister erfassen sie."
+    },
+    {
+     "stellung": "EUR.haus.kind.tschernobyl",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Schilddrüsenerkrankungen nach Jodbelastung: eine Stufe auf Leben; Reihenuntersuchungen erfassen die Kinder."
+    },
+    {
+     "stellung": "EUR.haus.w.tschernobyl",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Frauen trugen Pflege der Erkrankten und Sorge um Schwangerschaften in Umsiedlung: eine Stufe auf Zeit und Leben."
+    },
+    {
+     "stellung": "EUR.n_wald.polesien",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -2,
+      0,
+      0
+     ],
+     "begruendung": "Der «Rote Wald» stirbt, Böden und Gewässer der Sperrzone bleiben auf Jahrzehnte verstrahlt: von genutzt zu schwer geschädigt."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0853",
@@ -129,7 +233,83 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der IWF setzte den Subventionsabbau als Bedingung; er steht schon auf der obersten Stufe."
+    },
+    {
+     "stellung": "OSA.staat.sambia",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Regierung Kaunda strich die Subvention und brach später mit dem IWF; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.haus.stadt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Der Preissprung beim Maismehl und die Toten der Unruhen drücken das Leben der städtischen Armen von knapp gesichert auf unsicher."
+    },
+    {
+     "stellung": "OSA.haus.stadt",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "begruendung": "Die Unruhen erzwingen die Rücknahme der Preiserhöhung; das Leben kehrt auf knapp gesichert zurück."
+    },
+    {
+     "stellung": "OSA.bergbau.lohn.kupfer",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Bergarbeiterfamilien zahlen den höheren Maismehlpreis: eine Stufe auf Leben."
+    },
+    {
+     "stellung": "OSA.bergbau.lohn.kupfer",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "begruendung": "Mit dem Protest im Kupfergürtel wird die Subvention wieder eingeführt; netto bleibt das Leben auf derselben Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0854",
@@ -171,7 +351,83 @@
    },
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.staat.malaysia",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Sarawak lässt räumen und macht Barrikaden strafbar; der Staat steht schon oben."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.penan",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Blockaden machen die Penan über Sarawak hinaus hörbar: eine Stufe Stimme."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.penan",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Der Einschlag geht weiter: Verfügung über Wald und Lebensgrundlage sinkt (2→1, knapp gesichert zu unsicher); das Gesetz gegen Barrikaden nimmt die gewonnene Stimme wieder, Polizei erfasst die Blockierenden."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.kayan",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "42 Verhaftete und der Verlust des Gewohnheitslands kosten die Kayan eine Stufe Verfügung und Stimme; sie werden polizeilich erfasst."
+    },
+    {
+     "stellung": "SOA.kapital.plantage",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Holzfirmen setzen den Einschlag nach der Räumung fort; ihr Gewinn bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "SOA.n_wald.borneo",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Nach der Räumung wird weiter eingeschlagen: der Regenwald fällt von «genutzt, erholt sich» auf «deutlich vermindert»."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0855",
@@ -212,7 +468,83 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAW.gemeinschaft.palaestina",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Der Aufstand von unten macht die Palästinenser zur Verhandlungspartei: Stimme von «kann bitten» zu «anerkannte Rechte, organisiert»."
+    },
+    {
+     "stellung": "NAW.gemeinschaft.palaestina",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Ausgangssperren, über tausend Tote, Zehntausende Verhaftete: eine Stufe auf Zeit und Leben, dichtere Erfassung durch die Besatzung."
+    },
+    {
+     "stellung": "NAW.haus.kind.palaestina",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Viele der Getöteten und Verletzten waren Kinder und Jugendliche: von knapp gesichert zu schweren Schäden; Verhaftete werden registriert."
+    },
+    {
+     "stellung": "NAW.haus.w.palaestina",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Frauenkomitees organisieren Versorgung und Boykott: Stimme von «kann bitten» zu «organisiert»."
+    },
+    {
+     "stellung": "NAW.haus.w.palaestina",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Unter Ausgangssperre und mit verhafteten Männern wächst die unbezahlte Sorgearbeit: eine Stufe auf Zeit."
+    },
+    {
+     "stellung": "NAW.haus.israel.zivil",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "172 getötete Israelis bis 1993: betroffen, aber unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0856",
@@ -253,7 +585,59 @@
    },
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Vertragsstaaten unter UNEP beschliessen den Ausstieg; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Hersteller und Nutzer der FCKW tragen Umstellungskosten unter einer Stufe der Verfügung."
+    },
+    {
+     "stellung": "GLO.n_luft.ozon",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "begruendung": "Mit dem Ausstieg kann sich die Ozonschicht erholen: von «deutlich vermindert» zu «genutzt, erholt sich»."
+    },
+    {
+     "stellung": "GLO.haus",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Weniger UV-Belastung senkt das Hautkrebsrisiko breit verteilt, unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0857",
@@ -292,7 +676,35 @@
    },
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die UN-Kommission setzt «nachhaltige Entwicklung» als Leitbegriff; das verschiebt keine Stufe."
+    },
+    {
+     "stellung": "GLO.staat.sueden",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Bericht verbindet Umwelt mit dem Recht auf Entwicklung; die Stimme der Südstaaten wächst unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0858",
@@ -334,7 +746,71 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.haus.ddr",
+     "rolle": "widersteht",
+     "zahlen": [
+      1,
+      0,
+      0,
+      2,
+      -1
+     ],
+     "begruendung": "Die Öffnung nach Massenprotest und Flucht bringt Reisefreiheit und freie Wahlen: Stimme von «kann bitten» zu «entscheidet mit», die lückenlose Überwachung endet."
+    },
+    {
+     "stellung": "EUR.staat.ddr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -2,
+      0,
+      -3,
+      0
+     ],
+     "begruendung": "Die SED verliert ihr Machtmonopol und bald den Staat: Verfügung und Stimme fallen wie bei einem Umsturz."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.osteuropa.ddr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mit der Treuhand schliessen Tausende Betriebe: viele verlieren den eigenen Lohn (1→0)."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.w.ddr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Frauen im Osten verlieren überproportional Arbeit und Lohn (nicht geprüft): eine Stufe Verfügung."
+    },
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Westdeutsche Unternehmen übernehmen Betriebe und Märkte der DDR: eine Stufe Verfügung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0859",
@@ -374,7 +850,47 @@
    },
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "ZAS.haus.semipalatinsk",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Bewegung macht die Betroffenen hörbar und erzwingt die Schliessung: Stimme von «kann bitten» zu «organisiert»."
+    },
+    {
+     "stellung": "ZAS.staat.sowjet",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Sowjetmacht verliert das Testgelände; das bleibt unter einer Stufe ihrer Verfügung."
+    },
+    {
+     "stellung": "ZAS.n_boden",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Belastung der Steppe bleibt; das Ende der Tests verschiebt den Bestand nicht um eine Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0860",
@@ -415,7 +931,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.staat.venezuela",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Regierung Pérez beschliesst das Sparprogramm, die Armee schlägt nieder; der Staat bleibt auf seinen Stufen."
+    },
+    {
+     "stellung": "LAK.haus.stadt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Höhere Preise und Hunderte bis Tausende Tote: Leben von knapp gesichert zu unsicher, Stimme unter Ausnahmezustand auf «rechtlos»."
+    },
+    {
+     "stellung": "LAK.haus.stadt",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Aufstand stoppt das Programm nicht; kein Gewinn von einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0861",
@@ -467,7 +1023,35 @@
     "gegenposition": ""
    },
    "beleg_zahlen": "s",
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.wissen",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Berners-Lee und das CERN entwerfen das Web und geben es frei; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "GLO.haus",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Freier Zugang zu verlinktem Wissen nützt breit, bleibt 1990 aber unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0862",
@@ -509,7 +1093,47 @@
    },
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Hersteller und Normungsgremien bringen GSM und Akku auf den Markt; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "GLO.haus",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mobiltelefon und Akku sind 1991 noch selten; Nutzen unter einer Stufe."
+    },
+    {
+     "stellung": "GLO.bergbau",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Nachfrage nach Kobalt und Lithium wirkt erst später; 1991 unter einer Stufe (nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0863",
@@ -554,7 +1178,47 @@
    "beleg_zahlen": "s",
    "entscheider": "",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.acker.frei.gruen",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kritik gibt den Kleinbauern im Punjab eine Sprache, verschiebt ihre Stimme aber nicht um eine Stufe."
+    },
+    {
+     "stellung": "SAS.n_wasser.grundwasser",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kritik benennt den Verlust des Grundwassers; der Bestand ändert sich durch sie nicht."
+    },
+    {
+     "stellung": "SAS.n_boden",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Belastung der Böden stammt aus der Grünen Revolution; die Kritik verschiebt keine Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0864",
@@ -591,7 +1255,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.staat.gus",
+     "rolle": "entscheidet",
+     "zahlen": [
+      1,
+      1,
+      0,
+      2,
+      0
+     ],
+     "begruendung": "Die Republiken werden souveräne Staaten: eigene Zeit frei, Verfügung von «wenige Abhängige» zu «Land, viele Abhängige», Stimme von «anerkannte Rechte» zu «setzt die Regeln»."
+    },
+    {
+     "stellung": "EUR.staat.russland",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Union zerfällt, Moskau verliert die Verfügung über die übrigen Republiken: eine Stufe."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.osteuropa",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Zerrissene Lieferketten und stillstehende Betriebe nehmen vielen den Lohn (1→0)."
+    },
+    {
+     "stellung": "EUR.haus.minderheit.gus",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Krieg und Vertreibung in den neuen Grenzen: Haus und Land verloren, Leben von gesichert zu knapp gesichert, Zeit fremdbestimmt."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0865",
@@ -630,7 +1346,83 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das UNHCR richtet die Lager ein; seine Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.staat.kenia",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kenia lässt die Geflüchteten nur in Lagern zu, ohne Arbeitsrecht; seine Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.haus.dadaab",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "begruendung": "Nahrung und Wasser im Lager heben das Leben der Geflüchteten von unsicher auf knapp gesichert."
+    },
+    {
+     "stellung": "OSA.haus.dadaab",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Ohne Bewegungsfreiheit und Arbeitsrecht ist der Tag ganz fremdbestimmt wie bei Internierten; Registrierung erfasst jede Person."
+    },
+    {
+     "stellung": "OSA.haus.w.dadaab",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "begruendung": "Versorgung im Lager hebt das Leben der Frauen und Mädchen auf knapp gesichert."
+    },
+    {
+     "stellung": "OSA.haus.w.dadaab",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Wasser- und Holzholen ausserhalb der Lager bringt Gewalt; die Zeit ist ganz fremdbestimmt, netto bleibt das Leben unsicher."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0866",
@@ -667,7 +1459,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.vr",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Deng setzt die Öffnung gegen innere Gegner durch; der Staat steht schon oben."
+    },
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Auslandskapital erhält neue Standorte in Südchina; Gewinn unter einer Stufe."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.w.china",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mehr Fabrikstellen für Wanderarbeiterinnen; der Lohn verschiebt ihre Lage unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0867",
@@ -705,7 +1537,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "EUR.staat.russland",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Regierung Jelzin/Gajdar gibt die Preise frei; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "EUR.haus.alt.russland",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Inflation vernichtet die Ersparnisse (Verfügung 1→0), Renten reichen kaum: Leben von gesichert zu knapp gesichert."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.osteuropa",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Reallöhne fallen, die Lebenserwartung der Männer sinkt stark (Presse): von gesichert zu knapp gesichert."
+    },
+    {
+     "stellung": "EUR.kapital.russland",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Wer Waren und Kredit kontrolliert, gewinnt in der Preisfreigabe eine Stufe Verfügung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0868",
@@ -747,7 +1631,59 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.staat.republik",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Brasilien erkennt das Yanomami-Gebiet an; der Staat bleibt auf seinen Stufen."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.amazonas",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Anerkennung sichert den Yanomami ihr Land rechtlich: Verfügung von «wenige Abhängige» zu «Land» (2→3)."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.amazonas",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Das Massaker von Haximu und die Goldsucher im Gebiet drücken das Leben von knapp gesichert auf unsicher."
+    },
+    {
+     "stellung": "LAK.n_wald.amazonas",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Goldabbau schädigt Wald und Flüsse örtlich, unter einer Stufe für den ganzen Amazonaswald."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0869",
@@ -786,7 +1722,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kanada verhängt das Fangverbot; seine Stufen bleiben."
+    },
+    {
+     "stellung": "NAM.n_tiere.kabeljau",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -2,
+      0,
+      0
+     ],
+     "begruendung": "Der Bestand fällt auf rund ein Prozent des Höchststands: von «genutzt, erholt sich» auf «schwer geschädigt»."
+    },
+    {
+     "stellung": "NAM.sammeln.frei.neufundland",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Zehntausende verlieren Boot und Fabrikarbeit als Grundlage (Verfügung 1→0) und hängen an Hilfsprogrammen, die sie registrieren; über ihre Fanggründe entscheidet Ottawa."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0870",
@@ -827,7 +1803,71 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Weltbank lässt prüfen und streicht den Kreditrest; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "SAS.staat.indien",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Indien verzichtet auf den Kredit und baut weiter; seine Stufen bleiben."
+    },
+    {
+     "stellung": "SAS.gemeinschaft.adivasi.republik",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Der Widerstand im Narmada-Tal erzwingt die unabhängige Prüfung und den Rückzug der Weltbank: Stimme von «kann bitten» zu «organisiert»."
+    },
+    {
+     "stellung": "SAS.gemeinschaft.adivasi.republik",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Das Projekt läuft weiter, die Umsiedlung nimmt den Dörfern ihr Land (Verfügung 1→0); als Projektbetroffene werden sie registriert."
+    },
+    {
+     "stellung": "SAS.n_wasser.narmada",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Der Staudamm staut und zerteilt den Fluss: von intakt zu «genutzt, erholt sich»."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0871",
@@ -869,7 +1909,47 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.fabrik.lohn.w.china",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "87 Tote hinter versperrten Ausgängen: Leben der jungen Wanderarbeiterinnen von knapp gesichert zu schweren Schäden."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.m.china",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Auch Männer starben; für ihre Stellung bleibt der Schaden unter einer Stufe."
+    },
+    {
+     "stellung": "GLO.kapital.marken",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Billige Spielzeugfertigung ohne Brandschutz; der Gewinn der Abnehmer bleibt unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0872",
@@ -913,7 +1993,35 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.gemeinschaft",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Bauernorganisationen von vier Kontinenten verbinden sich: Stimme von «organisiert» zu «entscheidet mit» in internationalen Debatten."
+    },
+    {
+     "stellung": "GLO.acker.frei.sueden",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Ernährungssouveränität gibt den Kleinbauern eine gemeinsame Forderung; unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0873",
@@ -950,7 +2058,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OSA.staat.ruanda",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kreise um die Akazu betreiben RTLM und bereiten die Gewalt vor; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.ruanda.tutsi",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Die Hetze macht Tutsi zu Freiwild: Stimme auf «rechtlos», Leben unter Angriffen von knapp gesichert zu unsicher."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.ruanda.hutu",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Gemässigte Hutu werden als Verräter genannt: eine Stufe Stimme."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0874",
@@ -990,7 +2138,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OSA.staat.ruanda",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Interimsregierung, Armee und Interahamwe organisieren den Völkermord; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.ruanda.tutsi",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Gejagt, beraubt und massenhaft getötet: Zeit ganz fremdbestimmt, Verfügung über nichts, Leben auf «massenhaft früher Tod», wie bei einer Versklavung auf den Boden des Rasters."
+    },
+    {
+     "stellung": "OSA.haus.w.tutsi",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      -2,
+      0,
+      0
+     ],
+     "begruendung": "Tutsi-Frauen und -Mädchen wurden getötet und massenhaft vergewaltigt: Zeit und Leben fallen auf 0."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.ruanda.hutu",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Gemässigte Hutu wurden mit ermordet: Leben von knapp gesichert zu unsicher."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0875",
@@ -1030,7 +2230,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OSA.staat.suedafrika",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Übergang wird ausgehandelt; der Staat bleibt, nur seine Träger wechseln."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.schwarz",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      2,
+      -1
+     ],
+     "begruendung": "Erstmals wählen alle: Stimme von «rechtlos» zu «anerkannte Rechte»; Pass- und Rassenregister fallen weg. Land und Besitz bleiben ungleich (Verfügung 0)."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.w.suedafrika",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      2,
+      -1
+     ],
+     "begruendung": "Schwarze Frauen wählen erstmals: Stimme von «kann bitten» zu «entscheidet mit»; die Passpflicht ist schon gefallen, das Rassenregister endet."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0876",
@@ -1070,7 +2310,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.vr",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Volkskongress und Regierung Li Peng setzen den Damm durch; der Staat steht schon oben."
+    },
+    {
+     "stellung": "OAS.acker.frei.jangtse",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Über eine Million müssen umziehen: Land und Haus verloren (Verfügung 1→0), der eigene Rhythmus wird zum zugewiesenen Ort."
+    },
+    {
+     "stellung": "OAS.wissen.kritik",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Kritiker werden inhaftiert: Stimme von «kann bitten» zu «rechtlos»."
+    },
+    {
+     "stellung": "OAS.n_wasser.jangtse",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Der Stau zerschneidet den Fluss und die Laichwege: von «genutzt, erholt sich» zu «deutlich vermindert»."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0877",
@@ -1109,7 +2401,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kanada und die USA beschliessen mit Mexiko den Freihandel; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "LAK.staat.republik",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mexiko öffnet den Maismarkt; der Staat bleibt auf seinen Stufen."
+    },
+    {
+     "stellung": "LAK.acker.frei.mexiko",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Billiger Importmais macht das kleine Land wertlos, viele verlassen die Landwirtschaft: Verfügung 1→0."
+    },
+    {
+     "stellung": "NAM.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "US-Agrarexporteure gewinnen den mexikanischen Markt, unter einer Stufe ihrer Verfügung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0878",
@@ -1150,7 +2494,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.gemeinschaft.chiapas",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die EZLN besetzt Orte und Land und erzwingt Verhandlungen: Verfügung über Land und Stimme je eine Stufe höher."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.chiapas",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Die Kämpfe mit über hundert Toten bleiben unter einer Stufe auf Leben; die Armee überwacht die Gemeinden."
+    },
+    {
+     "stellung": "LAK.haus.w.chiapas",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Das Revolutionäre Frauengesetz der EZLN gibt indigenen Frauen eigene Rechte in den Gemeinden: Stimme von «rechtlos» zu «kann bitten»."
+    },
+    {
+     "stellung": "LAK.staat.republik",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der mexikanische Staat verliert Kontrolle über Teile von Chiapas, unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0879",
@@ -1192,7 +2588,35 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die NSF lockert die Regeln und übergibt das Backbone; der Staat bleibt auf seinen Stufen."
+    },
+    {
+     "stellung": "NAM.kapital.tech",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Private Netzbetreiber übernehmen das Netz: Verfügung von «Kapital, viele Abhängige» zu «über Märkte»."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0880",
@@ -1234,7 +2658,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "WAF.staat.nigeria",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Militärregime Abacha lässt die Neun hängen; seine Stufen bleiben."
+    },
+    {
+     "stellung": "WAF.gemeinschaft.ogoni.mosop",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      -1,
+      -3,
+      -2,
+      1
+     ],
+     "begruendung": "Gefangen, verurteilt und hingerichtet: Zeit, Leben und Stimme fallen auf den Boden des Rasters."
+    },
+    {
+     "stellung": "WAF.gemeinschaft.ogoni",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Mit der Hinrichtung ihrer Sprecher und der Besetzung Ogonilands verlieren die Ogoni ihre Stimme (1→0) und stehen unter Militärkontrolle."
+    },
+    {
+     "stellung": "WAF.kapital.oel",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Shell bestreitet Mitschuld; der Widerstand gegen die Förderung ist gebrochen, ein Gewinn unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0881",
@@ -1276,7 +2752,35 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.textil.gebunden.kind.teppich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Mord an Iqbal trifft die Kinder in Schuldknechtschaft als Drohung; ihre Lage verschiebt sich nicht um eine Stufe."
+    },
+    {
+     "stellung": "SAS.textil.gebunden.kind.teppich",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Iqbals öffentliches Auftreten gegen die Schuldknechtschaft gibt den Kindern ein Gesicht, aber keine Stufe Stimme."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0882",
@@ -1315,7 +2819,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.staat.republik",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Landwirtschaftssekretariat Argentiniens lässt die Soja zu; der Staat bleibt auf seinen Stufen."
+    },
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Saatgut- und Herbizidkonzerne gewinnen einen grossen Markt, unter einer Stufe ihrer Verfügung."
+    },
+    {
+     "stellung": "LAK.acker.frei.chaco",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Sojagrenze verdrängt Bauernfamilien und Indigene von ihrem Land: Verfügung 1→0 (nicht geprüft)."
+    },
+    {
+     "stellung": "LAK.n_wald.chaco",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Rodung für Soja vermindert den Trockenwald von intakt auf «genutzt, erholt sich» (nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0883",
@@ -1355,7 +2911,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SOA.kapital.plantage",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Brandrodung macht Land billig frei für Plantagen; Gewinn unter einer Stufe."
+    },
+    {
+     "stellung": "SOA.n_wald.borneo",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Acht bis zwölf Millionen Hektar, vor allem Torf, verbrennen: von «deutlich vermindert» zu «schwer geschädigt»."
+    },
+    {
+     "stellung": "GLO.n_luft",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Emissionen sind gross, verschieben das Klima der Erde aber nicht um eine Stufe."
+    },
+    {
+     "stellung": "SOA.haus.dunst",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Monatelanger Rauch schädigt Atemwege bei Millionen: Leben von gesichert zu knapp gesichert."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0884",
@@ -1396,7 +3004,35 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SAS.kapital.grameen",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Grameen Bank und Grameen Telecom vergeben Telefonkredite; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "SAS.handel.frei.w.telefon",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mit Kredit und Telefon führen Frauen einen eigenen kleinen Betrieb: Verfügung von «eigener Lohn» zu «eigener Betrieb»."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0885",
@@ -1441,7 +3077,59 @@
    },
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.gemeinschaft.mirarr",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Blockade verhindert die Mine auf ihrem Land: Verfügung über das Land und Stimme je eine Stufe."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.mirarr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Verhaftungen, auch von Yvonne Margarula, belasten die Mirarr unter einer Stufe."
+    },
+    {
+     "stellung": "SOA.kapital.uran",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Bergbaufirma verliert die Mine; unter einer Stufe ihrer Verfügung."
+    },
+    {
+     "stellung": "SOA.n_boden.kakadu",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Mine wurde nie gebaut; der Bestand bleibt."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0886",
@@ -1484,7 +3172,83 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "SOA.haus.lohn.w.migrantin",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Haus- und Pflegearbeit im Norden ändert die Lage der Migrantinnen kaum gegenüber den Golfstaaten; unter einer Stufe."
+    },
+    {
+     "stellung": "SOA.haus.kind.philippinen",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Ohne Mutter fehlt die Sorge: seelische Schäden, Leben von knapp gesichert zu unsicher."
+    },
+    {
+     "stellung": "SOA.haus.kind.philippinen",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "begruendung": "Rücküberweisungen sichern Essen und Schule; netto bleibt das Leben auf derselben Stufe."
+    },
+    {
+     "stellung": "SOA.haus.w.philippinen",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Grossmütter, Schwestern und Töchter übernehmen unbezahlt die Sorge: eine Stufe auf Zeit."
+    },
+    {
+     "stellung": "NAM.haus",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Haushalte in den USA gewinnen bezahlte Sorge; für die ganze Stellung unter einer Stufe."
+    },
+    {
+     "stellung": "EUR.haus.w",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Frauen in Grossbritannien und Italien geben Sorgearbeit ab; für die ganze Stellung unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0887",
@@ -1529,7 +3293,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.gemeinschaft",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der erfolgreiche Einspruch gegen Biopiraterie stärkt die Bewegung, unter einer Stufe."
+    },
+    {
+     "stellung": "GLO.acker.frei.sueden",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Wissen über Neem bleibt frei nutzbar; keine Stufe gewonnen, aber eine verhindert verloren."
+    },
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "W. R. Grace verliert ein Patent, unter einer Stufe seiner Verfügung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0888",
@@ -1569,7 +3373,71 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OSA.militaer.kongokrieg",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Armeen und Netzwerke übernehmen Minen und Handelswege: eine Stufe Verfügung."
+    },
+    {
+     "stellung": "GLO.handel",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Händler kaufen Coltan aus dem Krieg; Gewinn unter einer Stufe."
+    },
+    {
+     "stellung": "OSA.bergbau.frei.kivu",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Schürfen unter Bewaffneten: Zeit von «eigener Rhythmus» zu «feste Zeiten», Leben von unsicher zu massenhaft früher Tod im Krieg."
+    },
+    {
+     "stellung": "OSA.haus.kivu",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Plünderung, Vertreibung und Gewalt um die Minen: eine Stufe auf Zeit, Verfügung und Leben."
+    },
+    {
+     "stellung": "OSA.n_tiere.kivu",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Schürfer und Bewaffnete jagen Gorillas und Elefanten in Kahuzi-Biega: von «genutzt, erholt sich» zu «deutlich vermindert» (nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0889",
@@ -1612,7 +3480,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.staat.republik",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Regierung Banzer vergibt die Konzession und muss sie annullieren; der Staat bleibt auf seinen Stufen."
+    },
+    {
+     "stellung": "LAK.haus.stadt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Höhere Wasserpreise und mindestens fünf Tote bei den Protesten bleiben unter einer Stufe auf Leben."
+    },
+    {
+     "stellung": "LAK.haus.stadt",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Coordinadora erzwingt die Rücknahme der Privatisierung: eine Stufe Stimme gewonnen."
+    },
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Bechtel-Konsortium verliert den Vertrag, unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0890",
@@ -1655,7 +3575,47 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.handel",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Händler in Genf und Zug stehen schon auf der obersten Stufe der Verfügung."
+    },
+    {
+     "stellung": "EUR.staat.schweiz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Steuern und Sitze der Händler stärken die Schweiz unter einer Stufe."
+    },
+    {
+     "stellung": "GLO.staat.sueden",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Kosten in den Förderländern sind nicht geprüft; ohne Beleg keine Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0891",
@@ -1696,7 +3656,83 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die WTO-Mitglieder nehmen China auf; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "OAS.staat.vr",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "China tritt bei und bindet sich an das Regelwerk; seine Stufen bleiben."
+    },
+    {
+     "stellung": "OAS.kapital.foxconn",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Exportfertiger wachsen zu Konzernen mit Hunderttausenden Beschäftigten: Verfügung von 3 zu 4."
+    },
+    {
+     "stellung": "NAM.fabrik",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Stellenverluste in Industrieregionen der USA sind konzentriert; für die ganze Stellung unter einer Stufe (nicht geprüft)."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.m.china",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mehr Arbeit unter hohem Druck; die Lage verschiebt sich unter einer Stufe (nicht geprüft)."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.w.china",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mehr Stellen in den Exportfabriken, aber lange Schichten; unter einer Stufe (nicht geprüft)."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0892",
@@ -1740,7 +3776,59 @@
    },
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
-   "alternativen": []
+   "alternativen": [],
+   "rollen": [
+    {
+     "stellung": "OSA.staat.suedafrika",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Regierung verteidigt ihr Medikamentengesetz; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.haus.hiv",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Treatment Action Campaign und weltweiter Protest zwingen die Firmen zum Rückzug: Stimme von «kann bitten» zu «organisiert»."
+    },
+    {
+     "stellung": "OSA.haus.hiv",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kosten fielen in den Jahren der Klage; der Rückzug allein hebt das Leben noch nicht um eine Stufe."
+    },
+    {
+     "stellung": "GLO.kapital",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Pharmafirmen verlieren den Prozess, unter einer Stufe ihrer Verfügung."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0893",
@@ -1781,7 +3869,59 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "LAK.fabrik.lohn.argentinien",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Gesperrte Konten und Massenarbeitslosigkeit: Ersparnisse und Lohn weg (1→0), Leben von gesichert zu knapp gesichert."
+    },
+    {
+     "stellung": "LAK.fabrik.lohn.recuperadas",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Schliessung nimmt den Belegschaften Lohn und Sicherheit."
+    },
+    {
+     "stellung": "LAK.fabrik.lohn.recuperadas",
+     "rolle": "widersteht",
+     "zahlen": [
+      1,
+      2,
+      1,
+      1,
+      0
+     ],
+     "begruendung": "Mit der Besetzung führen sie den Betrieb selbst: eigener Rhythmus, gemeinsamer Betrieb, Lohn wieder gesichert, Stimme «entscheidet mit»."
+    },
+    {
+     "stellung": "LAK.kapital",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Eigentümer verlieren einzelne Betriebe, unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0894",
@@ -1825,7 +3965,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "WAF.acker.frei.w.delta",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Besetzung erzwingt Zusagen für Arbeit und Gemeinschaftsprojekte: Stimme von «kann bitten» zu «organisiert»."
+    },
+    {
+     "stellung": "WAF.acker.frei.w.delta",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Festnahmen von 15 Frauen belasten unter einer Stufe."
+    },
+    {
+     "stellung": "WAF.kapital.oel",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Chevron macht Zusagen, unter einer Stufe seiner Verfügung."
+    },
+    {
+     "stellung": "WAF.n_wasser",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Verschmutzung des Deltas stammt aus früheren Schritten; die Besetzung ändert den Bestand nicht."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0895",
@@ -1869,7 +4061,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "WAF.staat.cotton4",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Vier arme Baumwollstaaten setzen das Thema auf die Tagesordnung der WTO: Stimme von «kann bitten» zu «organisiert»."
+    },
+    {
+     "stellung": "WAF.acker.frei.sahel",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Preisdruck durch fremde Subventionen besteht weiter; der Schritt ändert ihn nicht um eine Stufe."
+    },
+    {
+     "stellung": "WAF.acker.frei.w.sahel",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Baumwollbäuerinnen tragen denselben Preisdruck; unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0896",
@@ -1909,7 +4141,47 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OSA.staat.au",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Staaten der Afrikanischen Union nehmen das Protokoll an; ihre Stufen bleiben."
+    },
+    {
+     "stellung": "OSA.haus.w",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Rechte auf Unversehrtheit, Erbe und Mitsprache werden verbrieft: der typische Rechtsschritt, eine Stufe Stimme."
+    },
+    {
+     "stellung": "WAF.haus.w",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Dasselbe Recht gilt für Frauen in Westafrika: eine Stufe Stimme."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0897",
@@ -1949,7 +4221,59 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.vr",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Staatsrat schafft die Verwahrung ab; seine Stufen bleiben."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.m.china",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Sun Zhigangs Tod in der Verwahrung trifft einen Einzelnen; für die Stellung unter einer Stufe."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.m.china",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      -1
+     ],
+     "begruendung": "Mit dem Ende der Verwahrung dürfen Wanderarbeiter ohne Papiere nicht mehr festgehalten werden: Stimme von «rechtlos» zu «kann bitten», weniger Kontrolle."
+    },
+    {
+     "stellung": "OAS.fabrik.lohn.w.china",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      -1
+     ],
+     "begruendung": "Auch Wanderarbeiterinnen sind von der Verwahrung befreit: eine Stufe Stimme, weniger Kontrolle."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0898",
@@ -1989,7 +4313,47 @@
    "entscheider": "",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.haus.lohn.w.pflege",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Viele Erkrankte waren Pflegende, einige starben: Leben von gesichert zu knapp gesichert; Fiebermessung und Quarantäne erfassen sie."
+    },
+    {
+     "stellung": "OAS.haus.vr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "774 Tote weltweit: für die Bevölkerung Chinas unter einer Stufe."
+    },
+    {
+     "stellung": "NAM.haus",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Fälle in Toronto bleiben für die Haushalte Nordamerikas unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": true,
+   "gegengelesen": ""
   },
   {
    "id": "E0899",
@@ -2028,7 +4392,35 @@
    "beleg_zahlen": "s",
    "mehrfach_erfunden": "nein",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "OAS.staat.vr",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Ministerium für öffentliche Sicherheit baut Filter und Überwachung; der Staat steht schon oben."
+    },
+    {
+     "stellung": "OAS.haus.vr",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Gefilterter Zugang und überwachte Rede: Stimme von «kann bitten» zu «rechtlos», Erfasstheit von laufend zu lückenlos."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   },
   {
    "id": "E0900",
@@ -2069,7 +4461,35 @@
    },
    "beleg_zahlen": "s",
    "alternativen": [],
-   "geschlossen": ""
+   "geschlossen": "",
+   "rollen": [
+    {
+     "stellung": "GLO.kapital.plattform",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Plattformen bestimmen, was über Nutzende erfasst und verkauft wird: Stimme von «entscheidet mit» zu «setzt die Regeln»."
+    },
+    {
+     "stellung": "GLO.haus.nutzende",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Verhalten wird ohne wirkliche Wahl zu Daten: Erfasstheit von laufend überwacht zu lückenlos; Verhandlungsmacht verschiebt sich unter einer Stufe."
+    }
+   ],
+   "stoss_von_aussen": false,
+   "gegengelesen": ""
   }
  ],
  "quellen": [
@@ -2854,8 +5274,1492 @@
    "region_forschung": false
   }
  ],
- "verbindungen": [],
- "stellungen_neu": [],
+ "verbindungen": [
+  {
+   "von": "E0619",
+   "nach": "E0851",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0745",
+   "nach": "E0852",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0843",
+   "nach": "E0853",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0822",
+   "nach": "E0854",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0731",
+   "nach": "E0855",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0849",
+   "nach": "E0857",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0852",
+   "nach": "E0857",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0836",
+   "nach": "E0858",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0733",
+   "nach": "E0859",
+   "typ": "widerstand",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0852",
+   "nach": "E0859",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0843",
+   "nach": "E0860",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0794",
+   "nach": "E0861",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0762",
+   "nach": "E0862",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0782",
+   "nach": "E0863",
+   "typ": "widerstand",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0858",
+   "nach": "E0864",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0837",
+   "nach": "E0866",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0864",
+   "nach": "E0867",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0756",
+   "nach": "E0867",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0760",
+   "nach": "E0870",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0808",
+   "nach": "E0870",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0837",
+   "nach": "E0871",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0764",
+   "nach": "E0871",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0782",
+   "nach": "E0872",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0775",
+   "nach": "E0872",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0694",
+   "nach": "E0873",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0873",
+   "nach": "E0874",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0694",
+   "nach": "E0874",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0730",
+   "nach": "E0875",
+   "typ": "widerstand",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0795",
+   "nach": "E0875",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0843",
+   "nach": "E0877",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0877",
+   "nach": "E0878",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0638",
+   "nach": "E0878",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0794",
+   "nach": "E0879",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0861",
+   "nach": "E0879",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0755",
+   "nach": "E0880",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0798",
+   "nach": "E0880",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0821",
+   "nach": "E0884",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0862",
+   "nach": "E0884",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0786",
+   "nach": "E0885",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0814",
+   "nach": "E0886",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0863",
+   "nach": "E0887",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0874",
+   "nach": "E0888",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0862",
+   "nach": "E0888",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0843",
+   "nach": "E0889",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0545",
+   "nach": "E0890",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0864",
+   "nach": "E0890",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0866",
+   "nach": "E0891",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0842",
+   "nach": "E0892",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0875",
+   "nach": "E0892",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0843",
+   "nach": "E0893",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0798",
+   "nach": "E0894",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0775",
+   "nach": "E0895",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0732",
+   "nach": "E0896",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0764",
+   "nach": "E0897",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0879",
+   "nach": "E0899",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0879",
+   "nach": "E0900",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  }
+ ],
+ "stellungen_neu": [
+  {
+   "id": "EUR.haus.oberrhein",
+   "name": "Anwohnende am Rhein von Basel bis in die Niederlande (Trinkwasser, Grundwasser)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1986,
+   "start": [
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.tschernobyl",
+   "name": "Bevölkerung von Pripjat und den belasteten Gebieten in Ukraine, Belarus und Russland",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1986,
+   "start": [
+    2,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.w.tschernobyl",
+   "name": "Frauen in den belasteten Gebieten um Tschernobyl (Schwangerschaften, Pflege Erkrankter)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1986,
+   "start": [
+    2,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.kind.tschernobyl",
+   "name": "Kinder in den belasteten Gebieten um Tschernobyl",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1986,
+   "start": [
+    2,
+    0,
+    3,
+    0,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.militaer.liquidatoren",
+   "name": "Liquidatoren von Tschernobyl (Soldaten, Feuerwehr, Bergleute, Reservisten)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1986,
+   "start": [
+    1,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Zum Einsatz verpflichtet; unter militaer geführt, auch wo Zivile eingesetzt wurden."
+  },
+  {
+   "id": "EUR.n_wald.polesien",
+   "name": "Wälder, Böden und Gewässer von Polesien um Tschernobyl",
+   "art": "natur",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1986,
+   "start": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.staat.sambia",
+   "name": "Staat Sambia (Regierung Kaunda)",
+   "art": "staat",
+   "region": "OSA",
+   "groesse": 4,
+   "startjahr": 1964,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "kupfer"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.haus.stadt",
+   "name": "Städtische Arme in Lusaka und im Kupfergürtel",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 4,
+   "startjahr": 1980,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.gemeinschaft.kayan",
+   "name": "Kayan und Kelabit in Sarawak",
+   "art": "gemeinwesen",
+   "region": "SOA",
+   "groesse": 3,
+   "startjahr": 1980,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.staat.malaysia",
+   "name": "Malaysia und der Gliedstaat Sarawak",
+   "art": "staat",
+   "region": "SOA",
+   "groesse": 5,
+   "startjahr": 1963,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "NAW.haus.kind.palaestina",
+   "name": "Palästinensische Kinder und Jugendliche in Westjordanland und Gaza",
+   "art": "person",
+   "region": "NAW",
+   "groesse": 4,
+   "startjahr": 1987,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "NAW.haus.w.palaestina",
+   "name": "Palästinensische Frauen in Westjordanland und Gaza (Frauenkomitees)",
+   "art": "person",
+   "region": "NAW",
+   "groesse": 4,
+   "startjahr": 1987,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "NAW.haus.israel.zivil",
+   "name": "Zivilbevölkerung Israels und der Siedlungen, 1987 bis 1993",
+   "art": "person",
+   "region": "NAW",
+   "groesse": 5,
+   "startjahr": 1987,
+   "start": [
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Eigene Stellung, weil NAW.haus.israel erst 2020 beginnt."
+  },
+  {
+   "id": "GLO.n_luft.ozon",
+   "name": "Ozonschicht der Stratosphäre",
+   "art": "natur",
+   "region": "GLO",
+   "groesse": 5,
+   "startjahr": 1987,
+   "start": [
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Start 1987 bereits vermindert (Ozonloch über der Antarktis); die Abnahme davor hat keinen eigenen Schritt."
+  },
+  {
+   "id": "EUR.haus.ddr",
+   "name": "Bevölkerung der DDR",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1949,
+   "start": [
+    2,
+    1,
+    3,
+    1,
+    4
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.fabrik.lohn.osteuropa.ddr",
+   "name": "Beschäftigte der DDR-Betriebe, später der Treuhand",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1985,
+   "start": [
+    1,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Teil von EUR.fabrik.lohn.osteuropa; eigene Stellung, damit DDR und Sowjetunion nicht doppelt zählen."
+  },
+  {
+   "id": "EUR.fabrik.lohn.w.ddr",
+   "name": "Erwerbstätige Frauen in der DDR und in Ostdeutschland",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1949,
+   "start": [
+    1,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.staat.ddr",
+   "name": "DDR-Staat, SED und Staatssicherheit",
+   "art": "staat",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1949,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.staat.venezuela",
+   "name": "Staat Venezuela (Regierung Pérez, Armee)",
+   "art": "staat",
+   "region": "LAK",
+   "groesse": 5,
+   "startjahr": 1958,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "oel"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.staat.gus",
+   "name": "Neue Staaten aus der Sowjetunion (Ukraine, Belarus, Kasachstan u. a.)",
+   "art": "staat",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1945,
+   "start": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Vor 1991 Unionsrepubliken mit wenig eigener Verfügung; Kasachstan gehört zu ZAS und wird hier mitgeführt."
+  },
+  {
+   "id": "EUR.haus.minderheit.gus",
+   "name": "Minderheiten und Geflüchtete der Konflikte nach dem Ende der Sowjetunion (Bergkarabach, Transnistrien, Abchasien, Tadschikistan)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 4,
+   "startjahr": 1988,
+   "start": [
+    2,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Teils in ZAS und NAW; als eine Stellung geführt."
+  },
+  {
+   "id": "OSA.haus.w.dadaab",
+   "name": "Geflüchtete Frauen und Mädchen aus Somalia in Dadaab (Wasser, Brennholz, Gewalt)",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 4,
+   "startjahr": 1990,
+   "start": [
+    1,
+    0,
+    1,
+    0,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.staat.kenia",
+   "name": "Staat Kenia",
+   "art": "staat",
+   "region": "OSA",
+   "groesse": 5,
+   "startjahr": 1963,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.alt.russland",
+   "name": "Rentnerinnen, Rentner und Sparende in Russland",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1991,
+   "start": [
+    3,
+    1,
+    3,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.kapital.russland",
+   "name": "Neue Eigentümer, Händler und Banken in Russland («Oligarchen»)",
+   "art": "unternehmen",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1991,
+   "start": [
+    4,
+    2,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "oel"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "NAM.sammeln.frei.neufundland",
+   "name": "Fischerinnen, Fischer und Fischfabrikarbeitende in Neufundland",
+   "art": "person",
+   "region": "NAM",
+   "groesse": 3,
+   "startjahr": 1950,
+   "start": [
+    3,
+    1,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.n_wasser.narmada",
+   "name": "Narmada und ihr Tal",
+   "art": "natur",
+   "region": "SAS",
+   "groesse": 3,
+   "startjahr": 1985,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.staat.ruanda",
+   "name": "Ruandischer Staat, Akazu und Hutu-Power (Regierung, Armee, Interahamwe, RTLM)",
+   "art": "staat",
+   "region": "OSA",
+   "groesse": 4,
+   "startjahr": 1962,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.gemeinschaft.ruanda.tutsi",
+   "name": "Tutsi in Ruanda",
+   "art": "gemeinwesen",
+   "region": "OSA",
+   "groesse": 4,
+   "startjahr": 1993,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Startwert vor RTLM; die Kategorie stammt aus der Kolonialzeit (E0694)."
+  },
+  {
+   "id": "OSA.gemeinschaft.ruanda.hutu",
+   "name": "Gemässigte Hutu und Oppositionelle in Ruanda",
+   "art": "gemeinwesen",
+   "region": "OSA",
+   "groesse": 3,
+   "startjahr": 1993,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.haus.w.tutsi",
+   "name": "Tutsi-Frauen und -Mädchen in Ruanda",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 4,
+   "startjahr": 1993,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.acker.frei.jangtse",
+   "name": "Umgesiedelte Bauernfamilien und Stadtbewohnende am Jangtse (Drei Schluchten)",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 5,
+   "startjahr": 1992,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.wissen.kritik",
+   "name": "Kritikerinnen und Kritiker von Grossprojekten in der Volksrepublik (etwa Dai Qing)",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 1,
+   "startjahr": 1989,
+   "start": [
+    2,
+    1,
+    3,
+    1,
+    4
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.n_wasser.jangtse",
+   "name": "Jangtse mit Flussdelfin und Störbeständen",
+   "art": "natur",
+   "region": "OAS",
+   "groesse": 4,
+   "startjahr": 1990,
+   "start": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.gemeinschaft.chiapas",
+   "name": "Indigene Gemeinden in Chiapas (Tzeltal, Tzotzil, Ch'ol, Tojolabal)",
+   "art": "gemeinwesen",
+   "region": "LAK",
+   "groesse": 4,
+   "startjahr": 1990,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.haus.w.chiapas",
+   "name": "Indigene Frauen in Chiapas",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 4,
+   "startjahr": 1990,
+   "start": [
+    1,
+    1,
+    2,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "WAF.gemeinschaft.ogoni.mosop",
+   "name": "Ken Saro-Wiwa und die Ogoni-Neun (MOSOP)",
+   "art": "person",
+   "region": "WAF",
+   "groesse": 1,
+   "startjahr": 1990,
+   "start": [
+    3,
+    1,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "oel"
+   ],
+   "hinweis": "Neun Personen; gemeinschaft mit art person wie bei OSA.gemeinschaft.schwarz."
+  },
+  {
+   "id": "SAS.textil.gebunden.kind.teppich",
+   "name": "Kinder in Schuldknechtschaft in der Teppichknüpferei Pakistans",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 4,
+   "startjahr": 1985,
+   "start": [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.n_wald.chaco",
+   "name": "Trockenwald des Gran Chaco",
+   "art": "natur",
+   "region": "LAK",
+   "groesse": 4,
+   "startjahr": 1995,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "soja"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.haus.dunst",
+   "name": "Anwohnende in Indonesien, Singapur und Malaysia unter dem Rauch der Brände",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 5,
+   "startjahr": 1990,
+   "start": [
+    2,
+    1,
+    3,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.handel.frei.w.telefon",
+   "name": "Village Phone Ladies in Bangladesch",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 3,
+   "startjahr": 1997,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "daten"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.kapital.grameen",
+   "name": "Grameen Bank und Grameen Telecom",
+   "art": "unternehmen",
+   "region": "SAS",
+   "groesse": 2,
+   "startjahr": 1983,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.gemeinschaft.mirarr",
+   "name": "Mirarr im Kakadu-Gebiet",
+   "art": "gemeinwesen",
+   "region": "SOA",
+   "groesse": 1,
+   "startjahr": 1975,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "uran"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.n_boden.kakadu",
+   "name": "Land und Feuchtgebiete von Kakadu",
+   "art": "natur",
+   "region": "SOA",
+   "groesse": 3,
+   "startjahr": 1975,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "uran"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.kapital.uran",
+   "name": "Energy Resources of Australia (Mehrheit bei Rio Tinto)",
+   "art": "unternehmen",
+   "region": "SOA",
+   "groesse": 1,
+   "startjahr": 1980,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "uran"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.haus.kind.philippinen",
+   "name": "Zurückgelassene Kinder von Migrantinnen auf den Philippinen",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 4,
+   "startjahr": 1975,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.haus.w.philippinen",
+   "name": "Grossmütter, Schwestern und Töchter, die auf den Philippinen die Sorge übernehmen",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 4,
+   "startjahr": 1975,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.haus.kivu",
+   "name": "Zivilbevölkerung in Nord- und Südkivu",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 5,
+   "startjahr": 1996,
+   "start": [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "coltan"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.n_tiere.kivu",
+   "name": "Wildtiere der Kivu-Wälder (Grauergorillas, Elefanten in Kahuzi-Biega)",
+   "art": "natur",
+   "region": "OSA",
+   "groesse": 2,
+   "startjahr": 1995,
+   "start": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "coltan"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.militaer.kongokrieg",
+   "name": "Armeen und Netzwerke Ruandas, Ugandas, Burundis und der DR Kongo im Ostkongo",
+   "art": "staat",
+   "region": "OSA",
+   "groesse": 3,
+   "startjahr": 1998,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "coltan"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.haus.hiv",
+   "name": "Menschen mit HIV in Südafrika (Treatment Action Campaign)",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 5,
+   "startjahr": 1997,
+   "start": [
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.fabrik.lohn.argentinien",
+   "name": "Lohnabhängige und Sparende in Argentinien",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 5,
+   "startjahr": 1990,
+   "start": [
+    1,
+    1,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.fabrik.lohn.recuperadas",
+   "name": "Belegschaften besetzter Betriebe in Argentinien (empresas recuperadas, etwa Zanón)",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 2,
+   "startjahr": 2001,
+   "start": [
+    1,
+    1,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "WAF.staat.cotton4",
+   "name": "Benin, Burkina Faso, Mali und Tschad (Cotton Four)",
+   "art": "staat",
+   "region": "WAF",
+   "groesse": 5,
+   "startjahr": 1990,
+   "start": [
+    4,
+    3,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "baumwolle"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.staat.au",
+   "name": "Afrikanische Union und ihre Mitgliedstaaten",
+   "art": "staat",
+   "region": "OSA",
+   "groesse": 5,
+   "startjahr": 2002,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.haus.lohn.w.pflege",
+   "name": "Pflegerinnen und Pflegepersonal in Guangdong und Hongkong",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 4,
+   "startjahr": 2002,
+   "start": [
+    1,
+    1,
+    3,
+    2,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  }
+ ],
  "log": [
   "E0852: Datum 26.4.1986 und 116 000 Evakuierte durch WHO-Seite gestützt; Belarus als Ort der Wirkung dort nicht ausdrücklich genannt.",
   "E0856: Montrealer Protokoll, Ozone-Secretariat-Seite stützt Jahr 1987 und Inkrafttreten 1989; Tag 16.9.1987 und Ort Montreal von der Seite nicht gestützt, daher beleg_ereignis t.",
@@ -2883,6 +6787,16 @@
   "Prüfer: E0852 Strittig-Vermerk: Die WHO-Seite nennt 350 000 Liquidatoren, die Beschreibung «350 000 bis 600 000» ist nur zur unteren Zahl belegt; obere Zahl 600 000 nicht auf der WHO-Seite gefunden.",
   "Prüfer: Zahlen in Quellen nicht gefunden und aus stuetzt entfernt: Caracazo 277 bzw. 2000 bis 5000 Tote (Seite: «Hunderte»); CIFOR 11,7 Mio. ha; Iqbal-Verhaftungen von BLLF-Mitarbeitenden (nicht in Amnesty-Mitteilung).",
   "Prüfer: nicht auffindbar: tufts_ruanda (404, aus E0874 entfernt, Schritt bleibt gestützt durch HRW 1999); cern_25jahre (404, e, bleibt in E0861 gelistet, Stützung nur durch w3c_proposal1989). bafu_schweizerhalle 404 (t, nur Titel in Suchtreffer). Schrift/Verlagsangaben korrigiert: ehrenreich2002 -> 2003 (Metropolitan, laut Open Library); nature_neem2000 Autoren ergänzt (Hellerer, Jarayaman laut Crossref); giger_schweizerhalle vollständig (Crossref); cordis_neem Jahr 2005 aus Text.",
-  "Prüfer: Etwa 25 Quellen konnten wegen Cloudflare/403/429 nicht abgerufen werden und bleiben t (Existenz nur über Suchtreffer; kein Umgehen der Sperre)."
+  "Prüfer: Etwa 25 Quellen konnten wegen Cloudflare/403/429 nicht abgerufen werden und bleiben t (Existenz nur über Suchtreffer; kein Umgehen der Sperre).",
+  "Setzer 2026-11-29: Kein Ankerschritt im Stapel.",
+  "Setzer: E0863 (Idee) und E0859, E0894: zahlende_text nennt Kosten früherer Schritte (Grüne Revolution, Atomtests, Ölverschmutzung); hier mit Nullen geführt, um nicht doppelt zu zählen.",
+  "Setzer: E0868 bündelt gegenläufige Wirkungen auf die Yanomami (Anerkennung 1992, Massaker 1993); nach 5.2 wären zwei Schritte nötig. Hier gewinnt und zahlt getrennt eingetragen; jahr 1992, Massaker 1993.",
+  "Setzer: E0893 bündelt Krise und Fabrikbesetzungen (gegenläufig für die Belegschaften); zahlt und widersteht getrennt eingetragen, Teilung in zwei Schritte erwägen.",
+  "Setzer: E0858 enthält auch die Treuhand-Privatisierung bis 1994; Verluste der Beschäftigten hier eingetragen.",
+  "Setzer: Basis OSA.haus.dadaab startet 1990 bereits im Fluchtzustand [1,0,1,0,3], nicht im Zustand vor der Flucht; die Flucht aus Somalia hat keinen eigenen Schritt. Gemeldet, Basis nicht geändert.",
+  "Setzer: Basis NAW.haus.israel beginnt 2020, daher für E0855 eigene Stellung NAW.haus.israel.zivil.",
+  "Setzer: E0862 nennt Kobaltbergleute im Kongo; OSA.bergbau.frei.kivu beginnt erst 1995, daher GLO.bergbau verwendet.",
+  "Setzer: E0874 Frauenstellung OSA.haus.w.tutsi wegen Merkmal frauen; sexuelle Gewalt nicht in den Quellen des Stapels geprüft.",
+  "Setzer: Ids neuer Stellungen gegen stellungen_neu anderer Stapel auf Doppel geprüft (nur ids); keine Überschneidung."
  ]
 }

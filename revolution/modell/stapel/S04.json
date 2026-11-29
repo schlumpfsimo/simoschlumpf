@@ -5,8 +5,8 @@
   "arbeitsschritte": {
     "recherche": "2026-11-29 Sucher",
     "quellenpruefung": "2026-11-29 Prüfer",
-    "zahlen": "",
-    "verbindungen": "",
+    "zahlen": "2026-11-29 Setzer",
+    "verbindungen": "2026-11-29 Setzer",
     "gegenlesen": ""
   },
   "schritte": [
@@ -1961,7 +1961,83 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "ZAS.staat.afghanistan",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die PDPA-Regierung unter Taraki erlässt die Dekrete über Land, Schulden und Brautpreis; der Staat steht oben, seine Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "ZAS.acker.frei.afghan",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Dekret 8 teilt Land zu, aber ohne Wasserrechte, Saatgut und Kredit; die Verfügung bleibt unter einer Stufe."
+        },
+        {
+          "stellung": "ZAS.acker.frei.afghan",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Verhaftungen und Hinrichtungen von Dorfältesten und Mullahs nehmen den Dörfern das Gehör (1→0), Kader registrieren die Haushalte (1→2)."
+        },
+        {
+          "stellung": "ZAS.grundbesitz.afghan",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Khans und Grundbesitzer verlieren Land und Schuldner (3→2) und ihre Mitsprache im Dorf (3→2)."
+        },
+        {
+          "stellung": "ZAS.haus.w.afghanistan",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Dekret 7 begrenzt Brautpreis und Heiratsalter und öffnet Alphabetisierung: anerkannte Rechte auf dem Papier (1→2)."
+        },
+        {
+          "stellung": "ZAS.haus.w.afghanistan",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Die Reform von oben ruft Gegner auf den Plan, die Mädchenschulen angreifen und Frauen aus der Öffentlichkeit drängen (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0827",
@@ -2000,7 +2076,23 @@
       "strittig": {
         "wert": "ja",
         "gegenposition": "Die Darstellung als geheimer Gründungsakt gilt als später verfestigte Erzählung; Gegenbeleg nicht geprüft."
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "OAS.acker.frei.vr",
+          "rolle": "widersteht",
+          "zahlen": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Die Haushalte bewirtschaften ihr Land selbst und liefern nur noch die Quote ab: selbständig mit Abgaben (2→3), mit höheren Ernten von unsicher zu knapp gesichert (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0828",
@@ -2039,7 +2131,23 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "NAW.glaube.iran",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Billige Tonbänder tragen Khomeinis Predigten an der Zensur vorbei in Moscheen und Basare: von organisiert zu «entscheidet mit» (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0829",
@@ -2078,7 +2186,47 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "NAM.gemeinschaft.dine",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Wasser und Vieh am Puerco River werden radioaktiv belastet, Herden unverkäuflich (2→1), Krankheit und Belastung machen das Leben unsicher (2→1)."
+        },
+        {
+          "stellung": "NAM.bergbau.lohn.uran",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Uranbergleute räumen den Schlamm teils ohne Schutz; ihr Leben stand schon auf «schwere Schäden», keine weitere Stufe."
+        },
+        {
+          "stellung": "NAM.n_wasser",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "1100 t Abfall und rund 94 Mio. Gallonen radioaktives Wasser im Puerco River: von genutzt zu schwer geschädigt (3→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0830",
@@ -2117,7 +2265,47 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "EUR.staat.russland",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die sowjetische Führung unter Breschnew lässt einmarschieren und setzt Karmal ein; sie steht oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "ZAS.acker.frei.afghan",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Bombardierte Dörfer und zerstörte Kanäle nehmen Land und Ernte (1→0), Krieg und Flucht bringen massenhaften frühen Tod (2→0), Flucht in Lager nimmt den selbständigen Rhythmus (3→2)."
+        },
+        {
+          "stellung": "ZAS.haus.w.afghanistan",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Frauen tragen Flucht, Witwenschaft und die Sorge in den Lagern (2→1), Krieg, Hunger und Seuchen bringen massenhaften frühen Tod (2→0)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0831",
@@ -2160,7 +2348,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "SAS.kapital.garment",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Desh beginnt mit Daewoo den Export und baut Fabriken mit Tausenden Beschäftigten auf: von wenigen zu vielen Abhängigen (2→3)."
+        },
+        {
+          "stellung": "GLO.kapital.marken",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Abnehmer bestimmen die Preise und kaufen billiger; sie stehen schon oben, keine Stufe verschiebt sich."
+        },
+        {
+          "stellung": "SAS.fabrik.lohn.w.bangladesch",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Junge Frauen erhalten eigenen Lohn statt unbezahlter Arbeit im Elternhaus (0→1)."
+        },
+        {
+          "stellung": "SAS.fabrik.lohn.w.bangladesch",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Lange Schichten an der Nähmaschine nach der Fabrikuhr nehmen den eigenen Rhythmus (2→1); Stempelkarten und Akkordlisten erfassen sie (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0832",
@@ -2199,7 +2439,35 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "SAS.staat.pakistan",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Militärregierung Zia-ul-Haq erlässt die Hudood-Verordnungen; der Staat steht oben, seine Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "SAS.haus.w.pakistan",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Wer eine Vergewaltigung anzeigt und sie nicht mit vier männlichen Zeugen beweist, kann als Ehebrecherin verurteilt werden: von «kann bitten» zu «rechtlos, nicht gehört» vor Gericht (1→0)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0833",
@@ -2244,7 +2512,71 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "EUR.staat.england",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die britische Regierung leitet die Verhandlung und schreibt den Landkauf auf zehn Jahre fest; sie steht oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "OSA.grundbesitz.rhodesien",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die weissen Farmer behalten ihr Land, verkauft wird nur freiwillig; ihre Verfügung bleibt auf ihrer Stufe."
+        },
+        {
+          "stellung": "OSA.grundbesitz.rhodesien",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Mit der Mehrheitsregierung verlieren sie die Regelsetzung und entscheiden nur noch mit (4→3)."
+        },
+        {
+          "stellung": "OSA.acker.frei.rhodesien",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "begruendung": "Unabhängigkeit und allgemeines Wahlrecht: von «kann bitten» zu «entscheidet mit» (1→3)."
+        },
+        {
+          "stellung": "OSA.acker.frei.rhodesien",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Das Land bleibt zehn Jahre lang bei den weissen Farmern; die Landlosigkeit bleibt, die Verfügung verschiebt sich nicht, die Null ist eine Aussage."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0834",
@@ -2284,7 +2616,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "NAW.glaube.iran",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Die Geistlichkeit um Khomeini übernimmt den Staat: Verfügung über das Land (2→3) und alleinige Regelsetzung (3→4)."
+        },
+        {
+          "stellung": "NAW.haus.w.iran",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Zehntausende Frauen demonstrieren im März 1979 gegen die Kopftuchpflicht; der Protest bleibt erfolglos und verschiebt keine Stufe."
+        },
+        {
+          "stellung": "NAW.haus.w.iran",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Kopftuchpflicht und Aufhebung des Familienschutzgesetzes nehmen anerkannte Rechte (2→1), Sittenwächter überwachen die Kleidung (2→3)."
+        },
+        {
+          "stellung": "NAW.haus.iran.opposition",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            -1,
+            1
+          ],
+          "begruendung": "Hinrichtungen und Verfolgung von Linken, Kurden und Bahai machen das Leben unsicher (3→2), sie verlieren Gehör (1→0), werden laufend überwacht (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0835",
@@ -2324,7 +2708,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "EUR.staat.eu",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die EWG kauft Fangrechte für ihre Flotten; mit Senegal und Mauretanien als Vertragspartnern; sie steht oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "WAF.sammeln.frei.senegal",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Fremde Trawler fischen die Gründe der Pirogen leer: vom eigenen Betrieb zu kleinem Werkzeug ohne Fang (2→1)."
+        },
+        {
+          "stellung": "WAF.sammeln.frei.w.senegal",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Weniger Anlandungen lassen den Verarbeiterinnen und Händlerinnen weniger Fisch zum Räuchern und Verkaufen (2→1)."
+        },
+        {
+          "stellung": "WAF.n_tiere.meer",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Industrielle Fänge senken die Bestände vor Senegal und Mauretanien: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0836",
@@ -2365,7 +2801,35 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "EUR.fabrik.lohn.polen",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Der Streik erzwingt das Danziger Abkommen und die erste unabhängige Gewerkschaft: von «kann bitten» zu anerkannten Rechten, organisiert (1→2)."
+        },
+        {
+          "stellung": "EUR.fabrik.lohn.polen",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Das Kriegsrecht 1981 verbietet Solidarność und interniert Tausende (2→1); die Staatssicherheit überwacht die Aktiven lückenlos (3→4)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0837",
@@ -2406,7 +2870,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "OAS.staat.vr",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Deng Xiaoping und die Parteiführung richten die Sonderwirtschaftszone ein; der Staat steht oben, seine Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "OAS.kapital.hongkong",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Fabrikanten aus Hongkong verlagern die Fertigung und verfügen über Tausende Arbeitende (2→3)."
+        },
+        {
+          "stellung": "OAS.fabrik.lohn.w.china",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Junge Frauen vom Land erhalten eigenen Geldlohn statt Arbeitspunkten im Kollektiv (0→1)."
+        },
+        {
+          "stellung": "OAS.fabrik.lohn.w.china",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Wohnheim und Schichtplan bestimmen den Tag (2→1); ohne städtischen Hukou werden sie mit Zeitkarten und Aufenthaltsscheinen laufend erfasst (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0838",
@@ -2445,7 +2961,47 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "OAS.staat.vr",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Partei und Staat legen Geburtenquoten fest und setzen sie über Betriebe und Dörfer durch; der Staat steht oben, seine Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "OAS.haus.w.vr",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            1
+          ],
+          "begruendung": "Zwangsabtreibungen, Spiralen und Sterilisationen hinterlassen schwere Schäden (2→1), Zyklus und Schwangerschaft werden lückenlos kontrolliert (3→4)."
+        },
+        {
+          "stellung": "OAS.haus.kind.vr",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Selektive Abtreibung, Aussetzung und Vernachlässigung treffen Mädchen: von knapp gesichert zu kurz und unsicher (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0839",
@@ -2491,7 +3047,23 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "GLO.staat.sueden",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Staats- und Regierungschefs der OAU beschliessen Selbstversorgung und kollektive Eigenständigkeit; der Plan bleibt weitgehend Papier und verschiebt keine Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0840",
@@ -2530,7 +3102,47 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "OSA.n_wald",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Die Wälder im Umland von Nairobi und Dar es Salaam werden für Meiler geschlagen: von intakt zu genutzt (4→3)."
+        },
+        {
+          "stellung": "OSA.sammeln.frei.koehler",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Köhler arbeiten im Rauch für schmale Erlöse, die Händler bestimmen den Preis; keine Stufe verschiebt sich."
+        },
+        {
+          "stellung": "OSA.haus.w.stadt",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Frauen in den Stadtküchen zahlen steigende Preise für Holzkohle aus dem Haushaltsgeld; die Last bleibt unter einer Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0841",
@@ -2571,7 +3183,23 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "NAM.kapital.tech",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "IBM setzt mit Intel und Microsoft einen offenen Standard; Microsoft und Intel verfügen damit über einen Weltmarkt (3→4)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0842",
@@ -2611,7 +3239,47 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "OSA.haus.aids",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -2,
+            -1,
+            0
+          ],
+          "begruendung": "Ohne Behandlung bringt die Krankheit massenhaften frühen Tod (2→0), Kranke können nicht mehr selbständig arbeiten (3→2), Stigma nimmt ihnen das Gehör (1→0)."
+        },
+        {
+          "stellung": "OSA.haus.w.aids",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Frauen und Grossmütter pflegen Kranke und ziehen Waisen auf, stecken sich an und verarmen: von knapp gesichert zu schweren Schäden (2→1)."
+        },
+        {
+          "stellung": "OSA.haus.w.aids",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Mit TASO organisieren Noerine Kaleeba und Betroffene Pflege und Aufklärung selbst: von «kann bitten» zu organisiert (1→2)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0843",
@@ -2657,7 +3325,47 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "GLO.staat",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "IWF und US-Notenbank schnüren mit den Banken die Umschuldung gegen Strukturanpassung; sie stehen oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "LAK.haus.stadt",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Fallende Reallöhne zwingen zu zweiter Arbeit und längeren Tagen: von eigenem Rhythmus zu festen Zeiten ohne eigene Stunden (2→1)."
+        },
+        {
+          "stellung": "LAK.haus.w.krise",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Kürzungen bei Gesundheit, Bildung und Subventionen fallen auf die Sorgearbeit der Frauen, kaum noch eigene Stunden (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0844",
@@ -2697,7 +3405,35 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "SAS.haus.w.pakistan.waf",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Das Women's Action Forum organisiert Frauen landesweit gegen die Gesetze Zias und wird zur Stimme, mit der der Staat rechnen muss (2→3)."
+        },
+        {
+          "stellung": "SAS.haus.w.pakistan.waf",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Schläge und Festnahmen in Lahore treffen Einzelne und verschieben die Stufe des Lebens nicht; die Polizei erfasst die Aktivistinnen (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0845",
@@ -2738,7 +3474,71 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "WAF.staat.ghana",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Regierung Rawlings übernimmt mit IWF und Weltbank das Programm; der Staat steht oben, seine Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "GLO.staat",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "IWF und Weltbank setzen Abwertung, Kürzung und Export als Bedingung der Kredite; sie stehen oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "WAF.haus.lohn.ghana",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Entlassungen im Staatsdienst und in Staatsbetrieben nehmen vielen den eigenen Lohn (1→0)."
+        },
+        {
+          "stellung": "WAF.handel.frei.w.markt",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Bei sinkender Kaufkraft und teuren Importen verlängern Händlerinnen die Markttage, der Rhythmus wird abhängig (3→2)."
+        },
+        {
+          "stellung": "WAF.haus.ghana",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Gebühren in Spitälern und Schulen («cash and carry») halten Kranke von der Behandlung fern: von knapp gesichert zu schweren Schäden (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0846",
@@ -2784,7 +3584,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "WAF.militaer.cnr",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Sankara und der Nationale Revolutionsrat übernehmen den Staat: Verfügung über das Land (2→3) und Regelsetzung (3→4)."
+        },
+        {
+          "stellung": "WAF.militaer.cnr",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "begruendung": "1987 werden Sankara und zwölf Gefährten beim Putsch ermordet, die übrigen verlieren Macht (3→2), Sicherheit (3→2) und Regelsetzung (4→3)."
+        },
+        {
+          "stellung": "WAF.acker.frei.burkina",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "begruendung": "Die Impfkampagne erreicht in wenigen Wochen Millionen Kinder, Brunnen und Aufforstung folgen: von unsicher zu knapp gesichert (1→2); die Kampagne erfasst die Dörfer (1→2)."
+        },
+        {
+          "stellung": "WAF.haus.w.burkina",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Verbot der Genitalverstümmelung und der Zwangsheirat, Frauen in Ämtern: von «kann bitten» zu anerkannten Rechten (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0847",
@@ -2823,7 +3675,35 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "NAW.staat.osman",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Militärregierung erlässt das Gesetz 2932; der Staat steht oben, seine Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "NAW.gemeinschaft.kurden",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Bücher, Zeitungen und Musik auf Kurdisch werden strafbar: von «kann bitten» zu «nicht gehört» (1→0), Polizei und Gerichte überwachen die Sprache laufend (2→3)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0848",
@@ -2863,7 +3743,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "EUR.staat.england",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Regierung Thatcher und die Kohlebehörde schliessen Zechen und brechen den Streik mit Polizei und Kohlevorräten; sie stehen oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "EUR.bergbau.lohn.gb",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "begruendung": "Mit den Zechen verlieren viele den Lohn (1→0), die Reviere verarmen (3→2), die Gewerkschaft verliert die Mitsprache (3→2), Polizei und Geheimdienst überwachen die Streikenden (2→3)."
+        },
+        {
+          "stellung": "EUR.haus.w.revier",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Women Against Pit Closures führen Suppenküchen und Streikposten und sprechen öffentlich: von «kann bitten» zu organisiert (1→2)."
+        },
+        {
+          "stellung": "EUR.haus.w.revier",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Ein Jahr ohne Lohn tragen die Frauen mit Versorgung, Sammlungen und Küchen, kaum noch eigene Stunden (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0849",
@@ -2903,7 +3835,47 @@
       "strittig": {
         "wert": "ja",
         "gegenposition": "Die Zahl der Toten schwankt je nach Quelle stark."
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "SAS.haus.bhopal",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            1
+          ],
+          "begruendung": "Methylisocyanat tötet in einer Nacht Tausende und schädigt Hunderttausende an Lunge und Augen: von knapp gesichert zu massenhaftem frühem Tod (2→0); Entschädigungsverfahren erfassen die Geschädigten (1→2)."
+        },
+        {
+          "stellung": "SAS.haus.w.bhopal",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Frauen sterben und erleiden dazu Fehlgeburten und Zyklusstörungen; sie pflegen die Kranken: massenhafter früher Tod und schwere Schäden (2→0)."
+        },
+        {
+          "stellung": "SAS.haus.w.bhopal",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Rashida Bee, Champa Devi Shukla und andere organisieren den Kampf um Entschädigung und Aufräumung (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0850",
@@ -2940,7 +3912,59 @@
       "strittig": {
         "wert": "nein",
         "gegenposition": ""
-      }
+      },
+      "rollen": [
+        {
+          "stellung": "LAK.staat.republik",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Militärregierungen Brasiliens und Paraguays bauen das Kraftwerk gemeinsam; sie stehen oben, ihre Stufe ändert sich nicht."
+        },
+        {
+          "stellung": "LAK.gemeinschaft.guarani",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ],
+          "begruendung": "Der Stausee flutet Dörfer und Wälder der Avá-Guaraní ohne angemessenen Ersatz: abhängiger Rhythmus auf fremdem Land (3→2), Land verloren (1→0), Armut und Krankheit (2→1), Umsiedlung erfasst sie (1→2)."
+        },
+        {
+          "stellung": "LAK.acker.frei.parana",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Tausende Bauernfamilien verlieren ihr Land gegen geringe Entschädigung (1→0); Enteignungslisten erfassen sie (2→3)."
+        },
+        {
+          "stellung": "LAK.n_wasser",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Das Reservoir flutet die Wasserfälle der Sete Quedas und verwandelt den Fluss in einen See: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     }
   ],
   "quellen": [
@@ -3739,6 +4763,222 @@
       "haerte": "weich",
       "beleg": "s",
       "quelle": ""
+    },
+    {
+      "von": "E0661",
+      "nach": "E0826",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0763",
+      "nach": "E0827",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0767",
+      "nach": "E0827",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0749",
+      "nach": "E0828",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0745",
+      "nach": "E0829",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0826",
+      "nach": "E0830",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0813",
+      "nach": "E0831",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0828",
+      "nach": "E0834",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0775",
+      "nach": "E0835",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0661",
+      "nach": "E0836",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0785",
+      "nach": "E0837",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0764",
+      "nach": "E0837",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0764",
+      "nach": "E0838",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0750",
+      "nach": "E0839",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0735",
+      "nach": "E0839",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0811",
+      "nach": "E0840",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0799",
+      "nach": "E0841",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0811",
+      "nach": "E0843",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0720",
+      "nach": "E0843",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0832",
+      "nach": "E0844",
+      "typ": "widerstand",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0843",
+      "nach": "E0845",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0839",
+      "nach": "E0845",
+      "typ": "ersetzt",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0843",
+      "nach": "E0846",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0839",
+      "nach": "E0846",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0810",
+      "nach": "E0848",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0782",
+      "nach": "E0849",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0811",
+      "nach": "E0850",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
     }
   ],
   "stellungen_neu": [
@@ -4239,6 +5479,518 @@
       "beleg_start": "s",
       "ketten": [],
       "hinweis": ""
+    },
+    {
+      "id": "ZAS.staat.afghanistan",
+      "name": "Afghanischer Staat (Monarchie, Republik, ab 1978 PDPA)",
+      "art": "staat",
+      "region": "ZAS",
+      "groesse": 4,
+      "startjahr": 1970,
+      "start": [
+        4,
+        3,
+        3,
+        4,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "ZAS.grundbesitz.afghan",
+      "name": "Grundbesitzer und Khans in Afghanistan",
+      "art": "person",
+      "region": "ZAS",
+      "groesse": 2,
+      "startjahr": 1970,
+      "start": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAW.glaube.iran",
+      "name": "Schiitische Geistlichkeit Irans um Khomeini",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 2,
+      "startjahr": 1960,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAW.haus.iran.opposition",
+      "name": "Linke, Kurden und religiöse Minderheiten (Bahai) in Iran",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": 1970,
+      "start": [
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.kapital.garment",
+      "name": "Bekleidungsunternehmer in Bangladesch (Desh und Nachfolger)",
+      "art": "unternehmen",
+      "region": "SAS",
+      "groesse": 2,
+      "startjahr": 1975,
+      "start": [
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.staat.pakistan",
+      "name": "Staat Pakistan",
+      "art": "staat",
+      "region": "SAS",
+      "groesse": 4,
+      "startjahr": 1947,
+      "start": [
+        4,
+        4,
+        3,
+        4,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.haus.w.pakistan.waf",
+      "name": "Frauen im Women's Action Forum, städtische Aktivistinnen in Pakistan",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 1,
+      "startjahr": 1980,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.grundbesitz.rhodesien",
+      "name": "Weisse Farmer in Rhodesien und Simbabwe",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 2,
+      "startjahr": 1960,
+      "start": [
+        4,
+        3,
+        3,
+        4,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.acker.frei.rhodesien",
+      "name": "Schwarze Bauern in den Communal Lands Simbabwes, Landlose",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 4,
+      "startjahr": 1960,
+      "start": [
+        3,
+        1,
+        1,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "EUR.fabrik.lohn.polen",
+      "name": "Werft- und Industriearbeitende in Polen",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 4,
+      "startjahr": 1970,
+      "start": [
+        1,
+        1,
+        3,
+        1,
+        3
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OAS.kapital.hongkong",
+      "name": "Fabrikanten aus Hongkong und Taiwan in der Perlflussregion",
+      "art": "unternehmen",
+      "region": "OAS",
+      "groesse": 2,
+      "startjahr": 1975,
+      "start": [
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OAS.haus.kind.vr",
+      "name": "Kinder in der Volksrepublik China, besonders Mädchen",
+      "art": "person",
+      "region": "OAS",
+      "groesse": 5,
+      "startjahr": 1975,
+      "start": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Schliesst ungeborene und nicht registrierte Mädchen ein."
+    },
+    {
+      "id": "OSA.sammeln.frei.koehler",
+      "name": "Köhler im Umland von Nairobi und Dar es Salaam",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1970,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.haus.w.stadt",
+      "name": "Frauen in städtischen Haushalten Kenias und Tansanias",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 4,
+      "startjahr": 1970,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.haus.aids",
+      "name": "Menschen mit HIV und Aids in Uganda und Kongo",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 4,
+      "startjahr": 1980,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.haus.w.krise",
+      "name": "Frauen in städtischen Haushalten Mexikos und Lateinamerikas in der Schuldenkrise",
+      "art": "person",
+      "region": "LAK",
+      "groesse": 4,
+      "startjahr": 1980,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.staat.ghana",
+      "name": "Staat Ghana",
+      "art": "staat",
+      "region": "WAF",
+      "groesse": 4,
+      "startjahr": 1957,
+      "start": [
+        4,
+        4,
+        3,
+        4,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "kakao"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.haus.lohn.ghana",
+      "name": "Lohnabhängige in Ghanas Städten und im Staatsdienst",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1975,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.haus.ghana",
+      "name": "Haushalte in Ghana, Kranke und Schulkinder",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 4,
+      "startjahr": 1975,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.militaer.cnr",
+      "name": "Revolutionsführung um Thomas Sankara (CNR)",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 1,
+      "startjahr": 1980,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.acker.frei.burkina",
+      "name": "Bäuerinnen und Bauern in Burkina Faso",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 4,
+      "startjahr": 1975,
+      "start": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.haus.w.burkina",
+      "name": "Frauen und Mädchen in Burkina Faso",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 4,
+      "startjahr": 1975,
+      "start": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAW.gemeinschaft.kurden",
+      "name": "Kurdinnen und Kurden in der Türkei",
+      "art": "gemeinwesen",
+      "region": "NAW",
+      "groesse": 4,
+      "startjahr": 1920,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "EUR.bergbau.lohn.gb",
+      "name": "Bergarbeiter in Grossbritannien und ihre Reviere",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 3,
+      "startjahr": 1970,
+      "start": [
+        1,
+        1,
+        3,
+        3,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "kohle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "EUR.haus.w.revier",
+      "name": "Frauen in den britischen Bergbaurevieren (Women Against Pit Closures)",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 3,
+      "startjahr": 1970,
+      "start": [
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "kohle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.haus.w.bhopal",
+      "name": "Frauen in den Armenvierteln von Bhopal",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 3,
+      "startjahr": 1980,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.gemeinschaft.guarani",
+      "name": "Avá-Guaraní am oberen Paraná",
+      "art": "gemeinwesen",
+      "region": "LAK",
+      "groesse": 2,
+      "startjahr": 1970,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.acker.frei.parana",
+      "name": "Bauernfamilien am oberen Paraná (Brasilien, Paraguay)",
+      "art": "person",
+      "region": "LAK",
+      "groesse": 3,
+      "startjahr": 1970,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
     }
   ],
   "log": [
@@ -4252,6 +6004,14 @@
     "E0813: Ereignis auf 'Multifaserabkommen: Quoten lenken die Bekleidungsindustrie in neue Länder' gekürzt/umformuliert; Quelle WTO nennt nur Quoten, nicht die Standortverlagerung.",
     "reihenfolge: nach Reihenfolge der Kandidatenliste innerhalb des Jahres gesetzt, nicht nach Tagesdaten geprüft.",
     "Schlüssel einiger Quellen weichen vom Muster Nachname+Jahr ab (Institutionen: Kurzname).",
-    "Prüfer 2026-11-29: 57 Quellen; alle 43 DOI per Crossref gegen APA geprüft, 14 Webseiten abgerufen. Berichtigt: scott2017 (Autorin Gemma Scott, nicht K.), singh2023 (Autoren, Band 27(3), DOI ergänzt), schwartzman/pereira/Kapitelseiten ergänzt, Platzhalter bereinigt. Heraufgestuft: isaacman2021 t->b (Abstract nennt 6.12.1974), E0812 t->b. Herabgestuft: keine. Nicht auffindbar: keine. Webquellen stützen Datum/Kernaussage; Bhopal-Zahl 2500 steht bei singh2023 (2,500). SEWA-Seite nur mit Browser-Kennung abrufbar (12.4.1972 bestätigt). Übrige t-Quellen: Abstract/Inhalt stützt Datum nicht, bleiben t."
+    "Prüfer 2026-11-29: 57 Quellen; alle 43 DOI per Crossref gegen APA geprüft, 14 Webseiten abgerufen. Berichtigt: scott2017 (Autorin Gemma Scott, nicht K.), singh2023 (Autoren, Band 27(3), DOI ergänzt), schwartzman/pereira/Kapitelseiten ergänzt, Platzhalter bereinigt. Heraufgestuft: isaacman2021 t->b (Abstract nennt 6.12.1974), E0812 t->b. Herabgestuft: keine. Nicht auffindbar: keine. Webquellen stützen Datum/Kernaussage; Bhopal-Zahl 2500 steht bei singh2023 (2,500). SEWA-Seite nur mit Browser-Kennung abrufbar (12.4.1972 bestätigt). Übrige t-Quellen: Abstract/Inhalt stützt Datum nicht, bleiben t.",
+    "Setzer 2026-11-29: Kein Schritt des Stapels ist Ankerschritt; Grössenordnung nach ANKER.json (−1 Normalfall, −2/−3 nur bei Zwangsherrschaft, Massentod oder Umsturz).",
+    "Setzer: Startregel-Widerspruch in stellungen_basis.json (nicht geändert): SOA.fabrik (Chipmontiererinnen, 1970, [1,1,3,1,2]), SOA.haus.lohn.w.migrantin (1970, [1,1,2,0,3]), SAS.fabrik.lohn.w.bangladesch (1975, [1,1,2,1,2]) und OAS.fabrik.lohn.w.china (1978, [1,1,2,0,3]) zeigen den Zustand nach Fabrik- oder Migrationsbeginn, nicht davor. Für Penang neue Stellung SOA.fabrik.lohn.w.penang; in E0814, E0831, E0837 die Basisstellungen verwendet, die Zahlen messen die Änderung vom Zustand davor.",
+    "Setzer: E0802, E0803, E0806, E0807, E0813, E0814, E0840 haben Rollen zahlt mit lauter Nullen: betroffen, aber unter einer Stufe (wie Anker E0374).",
+    "Setzer: E0815 Sterilisation verlagerte sich nach 1977 auf Frauen; eigene Frauenstellung nicht gesetzt, weil die Wirkung erst in späteren Jahren liegt.",
+    "Setzer: E0826/E0830 rechnen fortlaufend: Stimme der afghanischen Bauern 1→0 schon in E0826, daher in E0830 keine weitere Stimme.",
+    "Setzer: E0846 zahlende «Sankara selbst»: eigene Stellung WAF.militaer.cnr mit entscheidet und zahlt (Mord 1987).",
+    "Setzer: Stoss von aussen bei E0825 (Hookers Ablagerung 1942–1953 ohne Vorgänger im Bestand), E0832 (Zias Putsch 1977 fehlt), E0833 (Befreiungskrieg in Rhodesien fehlt), E0842 (Ursprung der Epidemie), E0847 (Putsch 1980 fehlt).",
+    "Setzer: E0842 Pflegende Frauen (OSA.haus.w.aids) starten auf eigener Zeit 1; die zusätzliche Pflege steht nicht als −1, weil 0 «versklavt, interniert» heisst."
   ]
 }

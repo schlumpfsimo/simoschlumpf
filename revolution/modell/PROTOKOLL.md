@@ -55,3 +55,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S01: 142 Rollen, 33 neue Stellungen, 63 Verbindungen (4 hart), 4 Schritte Stoss von aussen. Gemeldet: ZAS.acker.gebunden.uiguren widerspricht der Startwertregel; E0984 hat gegenläufige Zahlen auf dieselbe Stellung.
 - Prüfer S07: 80 Quellen (4 ergänzt), 59 b, 16 t, Fehlerquote etwa 32 % (zwei DOI gehörten zu anderen Texten).
 - Prüfer S10: 61 Quellen, 43 b, 18 t, eine nicht auffindbar (Lahiri-Dutta 2001), Fehlerquote etwa 13 %.
+- Setzer S03: 185 Rollen, 56 neue Stellungen, 56 Verbindungen (3 hart), 9 Schritte Stoss von aussen. Gemeldet: E0868 und E0893 bündeln gegenläufige Wirkungen (Teilung nötig); OSA.haus.dadaab startet schon im Fluchtzustand; NAW.haus.israel beginnt erst 2020. Sammelliste Teilungen bisher: E0550, E0582, E0868, E0893, E0984.
