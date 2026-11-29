@@ -501,7 +501,12 @@ function spielBonZeichnen(los) {
   g.fillStyle = '#000'; g.textAlign = 'center';
   stern(g, BREITE / 2, y + 70, 70, liste('bon.zusatzspiel_stern', ['BONUS!']), -0.1, true);
   y += 160;
-  for (const z of umbrechen(g, TEXTE['bon.zusatzspiel_text'] || '', F(28), BREITE - 30)) { g.font = F(28); g.fillText(z, BREITE / 2, y); y += 36; }
+  // erste Zeile gross, weitere Zeilen (nach \n) normal
+  String(TEXTE['bon.zusatzspiel_text'] || '').split('\n').forEach((absatz, i) => {
+    const f = i === 0 ? F(52) : F(28), h = i === 0 ? 58 : 36;
+    if (i === 0) y += 34;
+    for (const z of umbrechen(g, absatz, f, BREITE - 30)) { g.font = f; g.fillText(z, BREITE / 2, y); y += h; }
+  });
   g.textAlign = 'left';
   y += 20;
   y = tankstellenQr(g, y, 'tuer');
