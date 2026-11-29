@@ -1,4 +1,6 @@
-// klang.js – leise Geräusche, im Browser erzeugt (keine Tondateien). Standardmässig aus.
+// klang.js – leise Geräusche, im Browser erzeugt (keine Tondateien).
+// Geräusche (Klicks, Terminal, Gewinn) sind von Anfang an an; Musik und Tankstellenatmosphäre erst mit dem Ton-Knopf.
+// Wer den Ton-Knopf einmal ausschaltet, hat danach ganz Ruhe.
 //   Klang.spielen('klick' | 'tipp' | 'gewinn' | 'jackpot' | 'niete' | 'kasse' | 'fehler')
 //   Klang.an  (true/false), Klang.umschalten()
 // Musik und Tankstellengeräusche: atmosphaere.js (startet und stoppt mit dem Ton-Knopf).
@@ -6,8 +8,13 @@
   'use strict';
   const SCHLUESSEL = 'simoil.ton';
   let ctx = null;
-  let an = false;
-  try { an = localStorage.getItem(SCHLUESSEL) === 'an'; } catch (e) { /* bleibt aus */ }
+  let an = false;        // Musik und Atmosphäre (Ton-Knopf)
+  let stumm = false;     // ganz still: Ton-Knopf wurde ausgeschaltet
+  try {
+    const w = localStorage.getItem(SCHLUESSEL);
+    an = w === 'an';
+    stumm = w === 'aus';
+  } catch (e) { /* Standard: Geräusche an, Musik aus */ }
 
   function audio() {
     if (!ctx) {
@@ -54,9 +61,10 @@
 
   window.Klang = {
     get an() { return an; },
-    spielen(name) { if (an && MUSTER[name]) { try { MUSTER[name](); } catch (e) { /* stumm */ } } },
+    spielen(name) { if (!stumm && MUSTER[name]) { try { MUSTER[name](); } catch (e) { /* stumm */ } } },
     umschalten() {
       an = !an;
+      stumm = !an;
       try { localStorage.setItem(SCHLUESSEL, an ? 'an' : 'aus'); } catch (e) { /* egal */ }
       if (an) { MUSTER.tipp(); if (window.Atmosphaere) Atmosphaere.start(); }
       else if (window.Atmosphaere) Atmosphaere.stop();
