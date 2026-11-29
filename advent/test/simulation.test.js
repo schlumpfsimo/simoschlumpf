@@ -26,8 +26,10 @@ function erwartetePunkte(typ, gerubbelt) {
 function simulieren(seed, wer) {
   const u = neueUmgebung();
   u.zeilen('Ware', [{ 'ID': 'W01', 'Titel': 'Kaffee', 'Preis': '40', 'Zustand': 'sichtbar' }].concat(
-    ['W90', 'W91', 'W92', 'W93'].map(id => ({ 'ID': id, 'Titel': id, 'Preis': '0', 'Zustand': 'versteckt' }))));
+    ['W90', 'W91', 'W92', 'W93', 'W94'].map(id => ({ 'ID': id, 'Titel': id, 'Preis': '0', 'Zustand': 'versteckt' }))));
   assert.equal(u.als('admin', 'admin_generieren', { konfiguration: BEISPIEL }).ok, true);
+  u.als('admin', 'admin_einstellungen', { werte: { 'Serienbonus an': 'ja' } });
+  let verwarnt = false;
   const lose = u.tabelle('Lose');
   const R = zufall(seed);
   const BONUS = 5, AB = 3;
@@ -51,9 +53,11 @@ function simulieren(seed, wer) {
     const los = lose.find(l => Number(l['Tag']) === tag);
     const felder = u.felder(tag);
     const noetig = Number(los['Felderzahl']);
-    const ungueltig = R() < 0.08;
-    const anzahl = ungueltig ? noetig + 1 : noetig;
-    const gemischt = felder.slice().sort(() => R() - 0.5).slice(0, anzahl);
+    const zuViel = R() < 0.1;
+    const ungueltig = zuViel && verwarnt;          // erstes Mal nur Verwarnung, danach ungültig
+    const anzahl = zuViel ? noetig + 1 : noetig;
+    let gemischt = felder.slice().sort(() => R() - 0.5).slice(0, anzahl);
+    if (los['Sofortgewinn']) gewonnen.add(los['Sofortgewinn']);   // Tages-Sofortgewinn, auch bei ungültig
     const codes = gemischt.map(f => (R() < 0.2 ? f.kuerzel : f.qrId));
     const r = u.als(wer, 'einreichen', { codes, manuell: codes.some(c => !c.includes('-')) });
     assert.equal(r.ok, true, `Tag ${tag}: ${r.text}`);
@@ -62,6 +66,13 @@ function simulieren(seed, wer) {
       assert.equal(r.ergebnis.ungueltig, true);
       assert.equal(r.ergebnis.total, 0);
       return r;
+    }
+    if (zuViel) {
+      assert.equal(r.ergebnis.verwarnung, true, `Tag ${tag}: Verwarnung`);
+      verwarnt = true;
+      // es zählen die tiefsten Felder
+      const wert = f => (los['Typ'] === 'quiz' && !f.richtig) ? 0 : f.effekt === 'punkte' ? f.wert : 0;
+      gemischt = gemischt.slice().sort((a, b) => wert(a) - wert(b)).slice(0, noetig);
     }
     let p = erwartetePunkte(los['Typ'], gemischt);
     if (tag === heute) {
@@ -117,8 +128,9 @@ function simulieren(seed, wer) {
   const buchungen = u.tabelle('Buchungen').filter(b => b['Modus'] === modus);
   assert.equal(buchungen.reduce((s, b) => s + Number(b['Betrag']), 0), saldo);
   assert.equal(Number(buchungen.at(-1)['Saldo']), saldo);
-  const regal = u.als(wer, 'regal').ware;
-  assert.deepEqual(regal.filter(w => w.gewonnen).map(w => w.id).sort(), [...gewonnen].sort());
+  const regal = u.als(wer, 'regal');
+  const imRegal = regal.ware.filter(w => w.gewonnen).map(w => w.id).concat(regal.gewinne.filter(g => g.gewonnen).map(g => g.id));
+  assert.deepEqual(imRegal.sort(), [...gewonnen].sort());
   // Die jeweils andere Seite ist unberührt
   const andere = wer === 'test' ? 'spieler' : 'test';
   assert.equal(u.als(andere, 'start').saldo, 0);

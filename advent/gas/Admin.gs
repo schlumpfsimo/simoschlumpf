@@ -95,7 +95,8 @@ function adminBuchen_(ctx, a) {
 /** Bestellung als erledigt/neu markieren oder stornieren (Stornieren gibt die Punkte zurück). */
 function adminBestellung_(ctx, a) {
   var status = String(a.status || '');
-  if (['neu', 'erledigt', 'storniert'].indexOf(status) < 0) throw fehler_('eingabe', 'Unbekannter Status.');
+  // Lieferstatus: neu (bestellt) → unterwegs (wird geliefert) → erledigt (geliefert); storniert gibt die Punkte zurück
+  if (['neu', 'unterwegs', 'erledigt', 'storniert'].indexOf(status) < 0) throw fehler_('eingabe', 'Unbekannter Status.');
   return gesperrt_(function () {
     var o = bestellungen_(ctx.modus).filter(function (x) { return x['ID'] === a.id; })[0];
     if (!o) throw fehler_('nicht_gefunden', 'Bestellung nicht gefunden.');
@@ -135,6 +136,10 @@ function adminZuruecksetzen_(ctx, a) {
     var z = e._roh;
     z['Status'] = STATUS.ZURUECK;
     aktualisieren_('Einsendungen', z);
+    // Bestellungen der Sofortgewinne dieses Loses stornieren (0 Punkte, nur der Lieferstatus)
+    bestellungen_(ctx.modus).forEach(function (o) {
+      if (String(o['ID']).indexOf('G-' + e.id + '-') === 0 && o['Status'] !== 'storniert') { o['Status'] = 'storniert'; aktualisieren_('Bestellungen', o); }
+    });
     if (ctx.modus === 'echt') besitzEintragen_();
     return { saldo: saldo_(ctx.modus) };
   });

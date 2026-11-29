@@ -37,7 +37,8 @@ function lose_() {
   return lesen_('Lose').map(function (o) {
     return {
       tag: zahl_(o['Tag']), datum: datumLesen_(o['Datum']), typ: o['Typ'] || 'normal',
-      regel: o['Regeltext'], felderzahl: zahl_(o['Felderzahl'], 2), frage: o['Quizfrage']
+      regel: o['Regeltext'], felderzahl: zahl_(o['Felderzahl'], 2), frage: o['Quizfrage'],
+      sofortgewinn: o['Sofortgewinn'] || ''   // Ware-ID: Geschenk, das zu diesem Tag gehört (unabhängig von den Feldern)
     };
   }).sort(function (a, b) { return a.tag - b.tag; });
 }
@@ -165,18 +166,33 @@ function wareKurz_(id) {
 
 // ------------------------------------------------------------------ Ergebnis
 
-/** Rechnet ein Los aus. gerubbelt = Liste der Feld-Objekte, die eingereicht wurden. */
-function berechnen_(los, gerubbelt) {
+/** Wert eines Feldes für die Auswahl bei einer Verwarnung (Quiz: falsche Antworten zählen 0). */
+function feldWert_(los, f) {
+  if (los.typ === 'quiz' && !f.richtig) return 0;
+  return f.effekt === 'punkte' ? f.wert : 0;
+}
+
+/**
+ * Rechnet ein Los aus. gerubbelt = Liste der Feld-Objekte, die eingereicht wurden.
+ * verwarnen = true: Zu viele Felder gelten noch nicht als ungültig (erstes Mal). Es zählen dann nur die
+ * tiefsten erlaubten Felder, damit Zuvielrubbeln nie einen Vorteil bringt.
+ */
+function berechnen_(los, gerubbelt, verwarnen) {
   var erg = {
     gerubbelt: gerubbelt.map(function (f) { return f.feld; }).sort(),
     punkte: 0, multiplikator: 1, losPunkte: 0, serie: 0, serienbonus: 0, gewinne: [], ungueltig: false
   };
   if (gerubbelt.length > los.felderzahl) {
-    erg.ungueltig = true;
-    erg.grund = 'zu_viele';
     erg.erlaubt = los.felderzahl;
     erg.erkannt = gerubbelt.length;
-    return erg;
+    if (!verwarnen) {
+      erg.ungueltig = true;
+      erg.grund = 'zu_viele';
+      return erg;
+    }
+    erg.verwarnung = true;
+    gerubbelt = gerubbelt.slice().sort(function (a, b) { return feldWert_(los, a) - feldWert_(los, b); }).slice(0, los.felderzahl);
+    erg.gezaehlt = gerubbelt.map(function (f) { return f.feld; }).sort();
   }
   var quiz = los.typ === 'quiz';
   if (quiz) erg.quizRichtig = gerubbelt.some(function (f) { return f.richtig; });
@@ -216,6 +232,7 @@ function ergebnisFuerSeite_(e, los) {
       };
     }),
     ungueltig: !!erg.ungueltig, grund: erg.grund || null, erlaubt: erg.erlaubt || null, erkannt: erg.erkannt || null,
+    verwarnung: !!erg.verwarnung, gezaehlt: erg.gezaehlt || null,
     quizRichtig: quiz ? !!erg.quizRichtig : null,
     punkte: erg.punkte || 0, multiplikator: erg.multiplikator || 1, losPunkte: erg.losPunkte || 0,
     serie: erg.serie || 0, serienbonus: erg.serienbonus || 0,
@@ -327,7 +344,11 @@ function aktionEinreichen_(ctx, a) {
   // 6. Ausrechnen und buchen, unter Sperre
   return gesperrt_(function () {
     vorEinreichenPruefen_(ctx, los); // nochmals, falls inzwischen eine Einsendung kam
-    var erg = berechnen_(los, gefunden);
+    // Zu viel gerubbelt: beim ersten Mal nur Verwarnung, danach ungültig
+    var schonVerwarnt = einsendungen_(ctx.modus).some(function (x) { return istAktiv_(x) && x.ergebnis && x.ergebnis.verwarnung; });
+    var erg = berechnen_(los, gefunden, !schonVerwarnt);
+    // Sofortgewinn des Tages: gehört zum Los, nicht zu einem Feld; gilt auch bei einem ungültigen Los
+    if (los.sofortgewinn && erg.gewinne.indexOf(los.sofortgewinn) < 0) erg.gewinne.push(los.sofortgewinn);
     var status = erg.ungueltig ? STATUS.UNGUELTIG : STATUS.GUELTIG;
     var e = {
       id: neueId_(), zeit: zeitstempel_(), modus: ctx.modus, spieldatum: ctx.heute, tag: los.tag,
@@ -349,11 +370,17 @@ function aktionEinreichen_(ctx, a) {
         buchen_(ctx.modus, 'Serienbonus (' + erg.serie + ' Tage)', bonus, bezug);
         total += bonus;
       }
-      erg.gewinne.forEach(function (gid) {
-        anhaengen_('Erhalten', { 'ID': neueId_(), 'Zeitstempel': e.zeit, 'Modus': ctx.modus,
-          'Quelle': 'los', 'Bezug': bezug, 'Ware-ID': gid });
-      });
     }
+    // Sofortgewinne: gehören ihr sofort. Dazu eine Bestellung zu 0 Punkten, damit sie denselben Lieferstatus
+    // hat wie Gekauftes, bei dir unter «Bestellungen» erscheint und du eine Mail bekommst.
+    erg.gewinne.forEach(function (gid) {
+      anhaengen_('Erhalten', { 'ID': neueId_(), 'Zeitstempel': e.zeit, 'Modus': ctx.modus,
+        'Quelle': 'los', 'Bezug': bezug, 'Ware-ID': gid });
+      var w = ware_().filter(function (x) { return x.id === gid; })[0] || { id: gid, titel: gid, preis: 0 };
+      anhaengen_('Bestellungen', { 'ID': 'G-' + e.id + '-' + gid, 'Zeitstempel': e.zeit, 'Modus': ctx.modus,
+        'Ware-ID': gid, 'Titel': 'Sofortgewinn: ' + w.titel, 'Preis': 0, 'Status': 'neu' });
+      bestellMail_(ctx, { id: gid, titel: 'Sofortgewinn: ' + w.titel + ' (Los ' + los.tag + ')', preis: 0 }, e.zeit, null);
+    });
     e.punkte = total;
     anhaengen_('Einsendungen', {
       'ID': e.id, 'Zeitstempel': e.zeit, 'Modus': e.modus, 'Spieldatum': e.spieldatum, 'Tag': e.tag,

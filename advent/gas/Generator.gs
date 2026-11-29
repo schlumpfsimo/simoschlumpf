@@ -25,6 +25,8 @@
  * Langform: { "effekt": "punkte"|"multiplikator"|"sofortgewinn"|"niete", "wert": 10, "ware": "W01",
  *             "antwort": "Text neben dem Feld (Quiz)", "richtig": true }
  * Pro Los sind auch "regel" und "felderzahl" möglich; sie überschreiben den Standard des Typs.
+ * "sofortgewinn": "W90" pro Los: Geschenk, das zu diesem Tag gehört (kommt bei jeder Einsendung, auch bei
+ * einem ungültigen Los, unabhängig von den gerubbelten Feldern). Die Ware steht im Fach «Gewinne» des Regals.
  */
 
 var FELDER_PRO_LOS = 4;
@@ -95,7 +97,10 @@ function konfigurationVerarbeiten_(k) {
     var mischen = l.mischen != null ? !!l.mischen : (k.mischen != null ? !!k.mischen : true);
     if (mischen) fs = mischen_(fs);
 
-    lose.push({ 'Tag': tag, 'Datum': datum, 'Typ': typ, 'Regeltext': regel, 'Felderzahl': felderzahl, 'Quizfrage': l.frage || '' });
+    // Sofortgewinn des Tages (Ware-ID), unabhängig von den Feldern
+    var sg = l.sofortgewinn ? String(l.sofortgewinn).trim() : '';
+    if (sg && wareIds.indexOf(sg) < 0) fehlerliste.push(wo + ': Sofortgewinn «' + sg + '» fehlt im Blatt «Ware».');
+    lose.push({ 'Tag': tag, 'Datum': datum, 'Typ': typ, 'Regeltext': regel, 'Felderzahl': felderzahl, 'Quizfrage': l.frage || '', 'Sofortgewinn': sg });
     fs.forEach(function (f, j) {
       var kz;
       do { kz = zufall_(4); } while (kuerzelGesehen[kz]);
@@ -141,7 +146,8 @@ function zusammenfassung_(lose, felder) {
     var min = Math.min.apply(null, werte), max = Math.max.apply(null, werte);
     var sg = fs.filter(function (f) { return f.effekt === 'sofortgewinn'; }).length;
     summe.minimal += min; summe.maximal += max; summe.sofortgewinne += sg;
-    return { tag: l['Tag'], datum: l['Datum'], typ: l['Typ'], felderzahl: los.felderzahl,
+    if (l['Sofortgewinn']) summe.sofortgewinne++;
+    return { tag: l['Tag'], datum: l['Datum'], typ: l['Typ'], felderzahl: los.felderzahl, sofortgewinn: l['Sofortgewinn'] || '',
              felder: fs.map(function (f) { return f.effekt === 'punkte' ? 'P' + f.wert : f.effekt === 'multiplikator' ? 'x' + f.wert :
                f.effekt === 'sofortgewinn' ? 'S:' + f.wareId : '-'; }),
              minimal: min, maximal: max, sofortgewinne: sg };
@@ -178,6 +184,8 @@ function adminGenerieren_(ctx, a) {
       throw fehler_('schon_gespielt', 'Die Spielerin hat schon ' + gespielt + ' Los(e) eingereicht. ' +
         'Neue Lose machen die gedruckten ungültig. Nur mit «trotzdem überschreiben».');
     }
+    kopfSichern_('Lose');      // neue Spalte «Sofortgewinn» bei älteren Sheets ergänzen
+    kopfSichern_('Felder');
     leeren_('Lose');
     leeren_('Felder');
     anhaengenViele_('Lose', erg.lose);
