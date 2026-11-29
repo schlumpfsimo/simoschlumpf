@@ -5,8 +5,8 @@
  "arbeitsschritte": {
   "recherche": "2026-11-29 Sucher",
   "quellenpruefung": "2026-11-29 Prüfer",
-  "zahlen": "",
-  "verbindungen": "",
+  "zahlen": "2026-11-29 Setzer",
+  "verbindungen": "2026-11-29 Setzer",
   "gegenlesen": ""
  },
  "schritte": [
@@ -46,7 +46,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "OAS.staat.qing",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Qianlong lässt sammeln und vernichten; der Hof steht schon oben auf Verfügung und Stimme, seine Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "OAS.wissen.qing",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Autoren und Besitzer verbotener Bücher werden bestraft, ihre Schriften vernichtet: von organisiert zu «kann bitten» (2→1); Bücher und Besitzer werden durchgesehen und gelistet (1→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -88,7 +113,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.kapital.eic",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Hastings zieht das Opium an die Kompanie; sie verfügt seit Plassey über Bengalen, die Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "SAS.acker.gebunden.anbauzwang.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Mohn nur noch für die Kompanie, Mengen über Vorschüsse, Strafen für freien Anbau: vom selbständigen Bauern mit Abgaben zu abhängigem eigenem Rhythmus (3→2); das kleine Land bleibt."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -130,7 +180,80 @@
     "wert": "ja",
     "gegenposition": "Deutung als Bauernkrieg gegen Leibeigenschaft und Selbstherrschaft gegenüber Deutung als Kosakenaufstand um Grenzfreiheit (Alexander, Encyclopedia of Russian History)."
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.militaer.kosaken",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Yaik-Kosaken beginnen den Aufstand und belagern Orenburg; sie gewinnen keine Stufe."
+    },
+    {
+     "stellung": "EUR.militaer.kosaken",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Niederlage und Hinrichtungen machen das Leben unsicher (2→1), mit dem Ende der Grenzfreiheit entscheiden sie nicht mehr mit (3→2), das Heer wird enger registriert (1→2)."
+    },
+    {
+     "stellung": "EUR.gemeinschaft.baschkiren",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Baschkiren kämpfen in grosser Zahl mit; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "EUR.gemeinschaft.baschkiren",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Tausende Tote der Niederschlagung machen das Leben unsicher (2→1), Bitten an die Krone werden nach dem Aufstand kaum gehört (2→1)."
+    },
+    {
+     "stellung": "EUR.acker.gebunden.russland",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Leibeigene schliessen sich dem Versprechen der Freiheit an; ihre Lage bleibt auf denselben Stufen."
+    },
+    {
+     "stellung": "EUR.staat.russland",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Katharina II. bricht die Belagerungen und lässt Pugatschow hinrichten; der Staat behauptet sich auf der obersten Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -178,7 +301,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.kapital.eic",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kompanie setzt Vorschüsse und Gomoschtas ein; sie steht schon oben, ihre Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "SAS.textil.frei.m.bengalen",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Vorschüsse und Aufseher binden die Weber an Termine und einen Käufer: vom selbständigen Arbeiten zu abhängigem eigenem Rhythmus (3→2); die Gomoschtas führen sie in Listen (1→2); der Webstuhl bleibt ihr Werkzeug."
+    },
+    {
+     "stellung": "SAS.textil.frei.m.bengalen",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Weber klagen über Übergriffe; die Klagen verschieben keine Stufe."
+    },
+    {
+     "stellung": "SAS.textil.frei.w.bengalen",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Termine der Vorschüsse drängen auch das Spinnen und Vorbereiten im Haushalt: vom eigenen Takt zu abhängigem Rhythmus (3→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -222,7 +394,20 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Lehre von Arbeitsteilung und Markt gibt Fabrikanten und Verlegern eine Rechtfertigung; als Schrift verschiebt sie keine Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -265,7 +450,68 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "LAK.gemeinschaft.aufstand",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Túpac Amaru II. lässt den Corregidor hinrichten und führt den Aufstand gegen Mita und Reparto; die Gemeinden gewinnen keine Stufe, der Aufstand wird 1781 niedergeschlagen."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.aufstand",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Krieg und Niederschlagung bringen den Aufständischen schwere Verluste: von knapp gesichert zu kurz und unsicher (2→1)."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.aufstand.w",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Micaela Bastidas und andere Frauen führen und versorgen den Aufstand mit; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.aufstand.w",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Bastidas wird 1781 mit Túpac Amaru hingerichtet, die Frauen der Gemeinden tragen Krieg und Strafen: kurz und unsicher (2→1)."
+    },
+    {
+     "stellung": "LAK.acker.gebunden.ayllu",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Zivilbevölkerung der Ayllu leidet unter Kämpfen und Vergeltung: von knapp gesichert zu kurz und unsicher (2→1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -307,7 +553,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.grundbesitz.indigo.bengalen",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Pflanzer setzen Vorschuss, Pachtdruck und Gewalt ein und verfügen nun über viele abhängige Anbauer (2→3)."
+    },
+    {
+     "stellung": "SAS.acker.gebunden.anbauzwang.indigo",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Indigo statt Nahrung auf Vorschuss und zu gedrücktem Preis: vom selbständigen Bauern zu abhängigem Rhythmus (3→2) und von knapp gesichert zu unsicher (2→1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -350,7 +621,68 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "LAK.gemeinschaft.aufstand",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Túpac Catari belagert mit einem Aymara-Heer sechs Monate La Paz; der Aufstand gewinnt keine Stufe."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.aufstand",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Gefangene werden beim Fluchtversuch getötet, Catari im November hingerichtet: weitere schwere Verluste (−1)."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.aufstand.w",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Bartolina Sisa steht neben Catari an der Belagerung (Führungsrolle nur teilweise belegt); eine Stufe gewinnen die Frauen nicht."
+    },
+    {
+     "stellung": "LAK.gemeinschaft.aufstand.w",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Gefangennahme und Hinrichtung Sisas und die Vergeltung an den Gemeinden treffen die Frauen (−1)."
+    },
+    {
+     "stellung": "LAK.haus.lapaz",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Stadtbevölkerung hungert unter der Belagerung: von knapp gesichert zu kurz und unsicher (2→1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -392,7 +724,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die spanische Kolonialregierung führt das Monopol zur Finanzierung der Kolonie ein; sie steht schon oben."
+    },
+    {
+     "stellung": "SOA.acker.gebunden.tabak",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Quote je Bauer und Ablieferung zu festen Preisen: vom selbständigen Bauern zu abhängigem Rhythmus (3→2); jede Familie wird mit ihrer Quote gelistet (2→3)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -434,7 +791,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "ZAS.vieh.frei.kasachen",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Syrym Datuly und die Ältesten erheben sich gegen Kosakenposten, Weideverbote und den Khan; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "ZAS.vieh.frei.kasachen",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Strafexpeditionen, Tote und Viehverluste machen das Leben unsicher (2→1), der Khan-Rat unter russischer Aufsicht nimmt die Mitsprache (3→2)."
+    },
+    {
+     "stellung": "ZAS.tier_nutz.kasachen",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Übergriffe und Strafzüge treiben und töten Herden, Wanderverbote nehmen Weide und Wasser: von knapp gesichert zu unsicher (2→1)."
+    },
+    {
+     "stellung": "ZAS.staat.russland",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Russland setzt den Khan-Rat unter seine Aufsicht; die Herrschaft steht schon oben, ihre Stufe ändert sich nicht."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -487,7 +893,56 @@
     "wert": "ja",
     "gegenposition": "Der Ablauf der Erfindung ist strittig: Onions' ähnliches Patent von 1783 und Jamaika-Hüttenarbeiter als Vorläufer (nicht abgerufen) gegen Cort als Erfinder (Campbell 2023)."
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Eisenhüttenbesitzer vervierfachen die Produktion mit Steinkohle; für den Knoten der Fabrikanten unter einer Stufe."
+    },
+    {
+     "stellung": "EUR.fabrik.lohn.m.puddler",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Puddeln heisst stundenlanges Rühren am glühenden Ofen in festen Schichten (2→1) und Hitze, Verbrennungen, frühe Erschöpfung (2→1)."
+    },
+    {
+     "stellung": "EUR.n_wald",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Holzkohle wird durch Steinkohle ersetzt; die Entlastung der Wälder bleibt unter einer Stufe."
+    },
+    {
+     "stellung": "EUR.n_luft",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Steinkohle in Puddel- und Hochöfen verrusst die Eisenreviere: eine Stufe weniger Bestand."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -527,7 +982,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Verfassungskonvent schafft die Union; sie beginnt oben auf Verfügung und Stimme."
+    },
+    {
+     "stellung": "NAM.grundbesitz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Drei Fünftel der Versklavten zählen für die Sitze der Halterstaaten: Die Pflanzer setzen nun die Regeln der Union mit (3→4)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Sie werden für die Macht der Halter gezählt und ihre Flucht wird Bundesrecht verfolgt; Zeit, Verfügung und Stimme stehen schon auf 0, die Last vertieft sich unter einer Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -573,7 +1065,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.gemeinschaft.abolition",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Quäker und Aufklärer gründen das Komitee gegen den Sklavenhandel und tragen Petitionen ins Parlament: von «kann bitten» zu organisiert (1→2)."
+    },
+    {
+     "stellung": "EUR.haus.w.abolition",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Frauen unterschreiben die Listen, halten 1788 eine eigene Versammlung und tragen den Zuckerboykott: von «kann bitten» zu organisiert (1→2)."
+    },
+    {
+     "stellung": "EUR.haus.w.abolition",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Verzicht auf Sklavenzucker kostet den Haushalt etwas, verschiebt aber keine Stufe."
+    },
+    {
+     "stellung": "LAK.acker.versklavt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Versklavten Westindiens bleiben bis 1807 und 1833 im System; Boykott und Petitionen ändern ihre Stufe in diesem Schritt nicht."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -617,8 +1158,45 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "OAS.haus.stadt",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Stadtbewohner stürmen an rund 20 Orten die Läden der Reishändler; die Regierung wechselt, ihre eigene Stufe nicht."
+    },
+    {
+     "stellung": "OAS.haus.stadt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Hunger und Reispreise nach der Tenmei-Hungersnot: von knapp gesichert zu kurz und unsicher (2→1)."
+    },
+    {
+     "stellung": "OAS.acker.frei.edo",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Hungersnot von 1786/87 mit bis zu 130 000 Toten trifft vor allem die Bauern: von knapp gesichert zu unsicher (2→1)."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -660,7 +1238,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "OAS.staat.tokugawa",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Matsudaira Sadanobu ordnet Sparzwang, Handelsgrenzen und Zensur an; das Shogunat steht oben, seine Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "OAS.wissen.edo",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Zensur von Schriften und Bildern: Autoren und Verleger fallen von organisiert zu «kann bitten» (2→1) und werden laufend überwacht (2→3)."
+    },
+    {
+     "stellung": "OAS.handel.edo",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Handelsbeschränkungen und Sparzwang drücken die Geschäfte, ohne die Stufe der Kaufleute zu verschieben."
+    },
+    {
+     "stellung": "OAS.haus.stadt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Spar- und Luxusverbote regeln den Alltag der Städter unter einer Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -704,8 +1331,45 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "EUR.staat.england",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Krone gründet mit der Ersten Flotte die Strafkolonie; sie steht schon oben."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.eora",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Die Kolonie nimmt das Land der Gadigal um Sydney Cove (2→1), und auf diesem Land setzen die Eora die Regeln nicht mehr allein (4→3)."
+    },
+    {
+     "stellung": "SOA.acker.gebunden.straefling.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Verbannung ans andere Ende der Welt: vom Gefängnistag mit festen Zeiten zum ganz fremdbestimmten Arbeitstag der Strafkolonie (1→0), mit Musterungen und Listen laufend überwacht (2→3)."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -749,7 +1413,80 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.handel.frankreich",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Die Abgeordneten des Bürgertums schaffen Feudalrechte ab und erklären die Menschenrechte: von organisiert zu «entscheidet mit» (2→3)."
+    },
+    {
+     "stellung": "EUR.acker.frei.frankreich",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "begruendung": "Bauernaufstände des Sommers erzwingen die Abschaffung der Feudalrechte: Land ohne Herrenabgaben wird eigener Betrieb (1→2), als Bürger haben sie anerkannte Rechte (1→2)."
+    },
+    {
+     "stellung": "EUR.grundbesitz.frankreich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Der Adel verliert Feudalrechte und Gerichtsbarkeit über die Abhängigen (3→2) und das Vorrecht, die Regeln zu setzen (4→3)."
+    },
+    {
+     "stellung": "EUR.glaube.frankreich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Die Kirche verliert Zehnt und Feudalrechte (3→2) und ihren Rang als privilegierter Stand (3→2)."
+    },
+    {
+     "stellung": "EUR.haus.w.frankreich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Erklärung spricht von Männern; Frauen bleiben ohne Bürgerrecht auf «kann bitten», während die Männer steigen."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.saintdomingue",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Erklärung gilt für die Versklavten der Kolonien nicht; ihre Stufen bleiben am Boden."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -798,7 +1535,32 @@
     "wert": "ja",
     "gegenposition": "Ursprung strittig: Pocken kamen mit der Ersten Flotte (Bradshaw et al. 2026) gegenüber makassanischer Herkunft (Butlin 1985, nur Titel geprüft)."
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.gemeinschaft.eora",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -2,
+      0,
+      0
+     ],
+     "begruendung": "Die Pocken töten einen grossen Teil der Eora um Sydney: von knapp gesichert zu massenhaftem frühem Tod (2→0)."
+    },
+    {
+     "stellung": "SOA.gemeinschaft",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Epidemie breitet sich zu Nachbargruppen aus, nach einem Modell über Tausende Kilometer (Modellwert, keine Zählung): eine Stufe Leben (−1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -841,7 +1603,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.gemeinschaft.eora",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Pemulwuy und die Bidjigal führen zwölf Jahre Guerillakrieg gegen die Siedlung; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.eora",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Vergeltungsexpeditionen, Pemulwuys Tod 1802 und sein nach England geschickter Kopf: Die Kolonie behandelt sie als Feinde, nicht als Partei (3→2); das Leben stand nach den Pocken schon am Boden."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -885,8 +1672,57 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "NAM.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Reeder in New Bedford und Nantucket holen Öl aus dem Pazifik; für den Knoten unter einer Stufe."
+    },
+    {
+     "stellung": "SOA.transport.lohn.m.walfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      0,
+      -1,
+      -1,
+      1
+     ],
+     "begruendung": "Pazifikinsulaner auf Walfängern: Wachen und Fangzeiten bestimmen den Tag (3→1), die Jagd verletzt und tötet (2→1), an Bord können sie nur bitten (2→1), Musterrollen erfassen sie (1→2); der Anteil an der Fahrt bleibt eigener Lohn."
+    },
+    {
+     "stellung": "SOA.tier_wild.pottwal",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Pottwale werden in allen Fanggründen gejagt: von «lang, im Überfluss» zu gesichert, aber bedroht (4→3)."
+    },
+    {
+     "stellung": "SOA.n_tiere.pazifik",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Bestände von Walen, Walrossen und Robben schwinden: von intakt zu genutzt (4→3)."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -933,7 +1769,68 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "LAK.acker.versklavt.saintdomingue",
+     "rolle": "widersteht",
+     "zahlen": [
+      2,
+      1,
+      1,
+      2,
+      -1
+     ],
+     "begruendung": "Die Versklavten beschliessen und führen den Aufstand selbst: vom ganz fremdbestimmten Tag zu eigenem Rhythmus unter Arbeitszwang (0→2), Gärten und Ernteanteil (0→1), Ende des tödlichen Plantagenregimes (+1), anerkannte Rechte als Bürger und Soldaten (0→2), die Plantagenregister enden (2→1)."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.saintdomingue",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Dreizehn Jahre Krieg, Hinrichtungen und die Expedition von 1802 bringen massenhaften frühen Tod (−1); mit dem Gewinn zusammen bleibt das Leben kurz und unsicher (1)."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.w.saintdomingue",
+     "rolle": "widersteht",
+     "zahlen": [
+      2,
+      1,
+      1,
+      1,
+      -1
+     ],
+     "begruendung": "Frauen kämpfen und versorgen den Aufstand und gewinnen Zeit, Garten und Leben wie die Männer, aber unter den Arbeitsregeln von 1793 und 1794 einen kleineren Ernteanteil und keinen Rang im Heer: Stimme nur bis «kann bitten» (0→1)."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.w.saintdomingue",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Krieg, Hunger und Hinrichtungen, etwa von Sanité Bélair 1802, treffen auch die Frauen (−1)."
+    },
+    {
+     "stellung": "LAK.grundbesitz.saintdomingue",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      -2,
+      -2,
+      -3,
+      0
+     ],
+     "begruendung": "Die Pflanzer verlieren Land und Versklavte bis auf das, was sie in die Emigration retten (3→1), werden getötet oder vertrieben (3→1), leben im Exil (4→3) und können nur noch bitten, bis Frankreich 1825 für sie Entschädigung erzwingt (4→1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -978,7 +1875,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.wissen.w.frankreich",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Olympe de Gouges fordert die Bürgerrechte auch für Frauen; die Schrift verschiebt die Stufe der Frauen nicht."
+    },
+    {
+     "stellung": "EUR.wissen.w.frankreich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "De Gouges wird 1793 wegen Aufruhrs hingerichtet: Für politisch schreibende Frauen wird das Leben unsicher (3→2)."
+    },
+    {
+     "stellung": "EUR.haus.w.frankreich",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Forderung gilt allen Frauen, bringt ihnen aber keine Stufe."
+    },
+    {
+     "stellung": "EUR.staat.frankreich",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Revolutionstribunal lässt de Gouges hinrichten; der Staat steht oben, seine Stufe ändert sich nicht."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1030,7 +1976,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.grundbesitz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Billig entkörnte Baumwolle macht Plantagen im Tiefen Süden lohnend: Pflanzer verfügen über Märkte und Tausende Versklavte (3→4)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Baumwollboom gibt der Sklaverei neues Leben; die Versklavten stehen schon am Boden, die Last zeigt sich in späteren Schritten."
+    },
+    {
+     "stellung": "NAM.gemeinschaft.suedost",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Hunger nach Baumwollland drängt die Nationen des Südostens zu Abtretungen (2→1; Landnahme nicht belegt)."
+    },
+    {
+     "stellung": "NAM.n_boden.sueden",
+     "rolle": "traegt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Baumwolle in Monokultur laugt die Böden des Südens aus: von genutzt zu deutlich vermindert (3→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1081,7 +2076,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Cornwallis legt die Grundsteuer für immer fest; der Kolonialstaat steht oben, seine Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "SAS.grundbesitz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Zamindare werden Eigentümer mit fester Steuer; ihre Verfügung bleibt bei viel Land und vielen Abhängigen, ihre Güter werden regelmässig registriert (1→2)."
+    },
+    {
+     "stellung": "SAS.grundbesitz.zamindar.alt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Bei Zahlungsverzug werden alte Zamindaris versteigert: von viel Land zu wenig (3→2), vom Mitentscheiden zu anerkannten Rechten ohne Gewicht (3→2)."
+    },
+    {
+     "stellung": "SAS.acker.frei.bengalen",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Die gewohnheitsrechtlichen Besitzrechte der Raiyats werden nicht festgeschrieben: von «kann bitten» zu rechtlos gegenüber dem Zamindar (1→0)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1125,7 +2169,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat.frankreich",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Nationalkonvent hebt die Sklaverei in allen Kolonien auf; der Staat steht oben."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.saintdomingue",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Dekret bestätigt, was der Aufstand erzwungen hat; die Änderung der Stufen steht in E0421."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.guadeloupe",
+     "rolle": "gewinnt",
+     "zahlen": [
+      1,
+      1,
+      0,
+      2,
+      0
+     ],
+     "begruendung": "Die Befreiten auf Guadeloupe arbeiten weiter unter Arbeitsregeln, aber nicht mehr ganz fremdbestimmt (0→1), mit eigenem Lohn (0→1) und Bürgerrechten (0→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1168,7 +2249,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat.england",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Grossbritannien annektiert das Kap für den Seeweg nach Indien; die Krone steht oben."
+    },
+    {
+     "stellung": "OSA.vieh",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Unter neuer Herrschaft lösen sich die Khoikhoi-Gemeinschaften des Südwestkaps auf: Herden und Weide gehen verloren (2→1), ihre Ältesten werden nicht mehr als Partei gehört (2→1)."
+    },
+    {
+     "stellung": "OSA.acker.versklavt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Versklavten am Kap bekommen neue Herren, ihre Stufen bleiben am Boden."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1211,8 +2329,45 @@
     "wert": "ja",
     "gegenposition": "Die Bezeichnung «Miao-Aufstand» verdeckt, dass auch Han-Siedler und andere Gruppen mitkämpften (Encyclopedia.com, Miao)."
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "OAS.gemeinschaft.miao",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Miao und Nachbarn erheben sich elf Jahre gegen die Qing; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "OAS.gemeinschaft.miao",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Niederschlagung und Landverlust: vom eigenen Land zu wenig (2→1), Tote machen das Leben unsicher (2→1)."
+    },
+    {
+     "stellung": "OAS.staat.qing",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Hof behält Westhunan und Guizhou; seine Stufe ändert sich nicht."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -1254,7 +2409,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "OAS.acker.frei.qing.grenze",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Verarmte Siedler erheben sich unter dem Weissen Lotus zuerst gegen Steuern; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "OAS.acker.frei.qing.grenze",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Acht Jahre Krieg, Miliz und Unterdrückung: von knapp gesichert zu kurz und unsicher (2→1)."
+    },
+    {
+     "stellung": "OAS.staat.qing",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Jiaqing stürzt Heshen und unterdrückt den Aufstand mit Miliz und Amnestie; der Hof bleibt oben."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1300,8 +2492,33 @@
     "wert": "ja",
     "gegenposition": "Die Lehre gilt auch als Wiederbelebung gegen Alkohol, Hexerei und Zerfall und behielt Teile der alten Ordnung (EBSCO, Seneca); Holly sieht in ihr die Entmachtung der Frauen."
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "NAM.gemeinschaft.seneca",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Seneca nehmen die Lehre Handsome Lakes an; der Landverlust bis auf 310 Quadratmeilen geht dem Schritt voraus, die Lehre selbst verschiebt die Stufen des Volkes nicht."
+    },
+    {
+     "stellung": "NAM.acker.frei.w.seneca",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Kernfamilie und männlicher Ackerbau nehmen den Frauen den Feldbau (2→1) und schwächen ihren Rat als Clanmütter (3→2; strittig)."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -1344,8 +2561,21 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "EUR.wissen",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Säule liefert zum ersten Mal stetigen Strom; das Können wächst, die Stufe der Forschenden nicht."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -1389,7 +2619,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.textil.frei.w.oberland",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Englisches Maschinengarn entwertet das Handgarn: Das Spinnrad bringt keinen eigenen Lohn mehr (1→0)."
+    },
+    {
+     "stellung": "EUR.textil.frei.oberland",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Weberfamilien verlieren das Spinnen als Zuerwerb; bis 1830 bleibt das unter einer Stufe, der Gang in die Fabrik folgt später."
+    },
+    {
+     "stellung": "EUR.kapital.schweiz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Ab 1801 gründen Unternehmer mechanische Spinnereien; für den Knoten unter einer Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1431,8 +2698,33 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "OAS.staat.tokugawa",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Shogunat lässt Ezo und die Küsten vermessen und hält die Karten geheim; seine Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "OAS.gemeinschaft.ainu",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Ezo wird vermessen und als Land des Shogunats beansprucht: Die Ainu werden zum ersten Mal kartiert und gezählt (0→1)."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -1476,7 +2768,68 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "NAW.handel",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Tripolis wird grösster Sklavenmarkt des Mittelmeers: Händler verfügen über Märkte und Tausende Menschen im Jahr (3→4)."
+    },
+    {
+     "stellung": "WAF.staat",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Bornu erhält Waffen für Gefangene; der Staat steht oben, seine Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "WAF.acker.versklavt.bornu",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      -1,
+      -2,
+      -2,
+      1
+     ],
+     "begruendung": "Vom selbständigen Bauernleben (3) zum ganz fremdbestimmten Tag (0), ohne Werkzeug (1→0), von knapp gesichert zu massenhaftem frühem Tod auf dem Weg durch die Sahara (2→0), rechtlos (2→0), auf Märkten gezählt (0→1)."
+    },
+    {
+     "stellung": "WAF.haus.versklavt.w.transsahara",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      1
+     ],
+     "begruendung": "Frauen und Mädchen auf dem längeren Weg über den Fezzan nach Tripolis: von kurz und unsicher zu massenhaftem frühem Tod (1→0), in Zoll- und Marktlisten gezählt (0→1)."
+    },
+    {
+     "stellung": "WAF.gemeinschaft.mandara",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Raubzüge zwingen zu Flucht und Wehrdörfern (3→2), Verluste machen das Leben unsicher (2→1), und niemand hört die Dörfer (2→1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1518,8 +2871,45 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "ZAS.vieh.turkmenen",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Jomud-Turkmenen verkaufen Gefangene in Chiwa; der Erlös verschiebt ihre Stufe nicht."
+    },
+    {
+     "stellung": "ZAS.haus.versklavt.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Verschleppte fallen vom selbständigen Leben (3) auf den ganz fremdbestimmten Tag (0), verlieren Land und Werkzeug (1→0), das Leben wird kurz und unsicher (2→1), sie werden rechtlos (1→0)."
+    },
+    {
+     "stellung": "ZAS.haus.versklavt.w",
+     "rolle": "zahlt",
+     "zahlen": [
+      -2,
+      -1,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Gefangene Frauen kommen in Haushalte und Konkubinat: vom eigenen Rhythmus zum ganz fremdbestimmten Tag (2→0), ohne Eigenes (1→0), unsicher (2→1), rechtlos (1→0)."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -1563,7 +2953,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "LAK.haus.brasilien",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kinder der Halter werden von versklavten Frauen gestillt; ihr Leben stand schon auf gesichert, die Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "LAK.haus.versklavt.w.amme",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Ammen werden kurz nach der Geburt vermietet oder verkauft, ihre eigenen Kinder sterben häufiger oder werden abgegeben: von kurz und unsicher zu frühem Tod (1→0)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1606,7 +3021,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SAS.kapital.eic",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kompanie lässt Lambton den Meridian messen; ihre Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "SAS.staat.kolonie",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Vermessung erleichtert Steuer und Erschliessung; der Kolonialstaat steht oben."
+    },
+    {
+     "stellung": "SAS.haus.kolonie",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Bevölkerung wird zum Gegenstand der Karte; ihre Steuerlast steigt dadurch nicht belegbar, keine Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1650,7 +3102,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "LAK.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Karl IV. schickt Balmis in die Kolonien; die Krone steht oben."
+    },
+    {
+     "stellung": "EUR.haus.kind.balmis",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Waisenknaben von drei bis neun Jahren werden von Arm zu Arm geimpft und über den Ozean gebracht: vom Waisenhaus zum ganz fremdbestimmten Tag an Bord (1→0), namentlich geführt (1→2)."
+    },
+    {
+     "stellung": "LAK.haus.neuspanien",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Die Impfung schützt einen Teil der Bevölkerung vor Pocken, unter einer Stufe Leben; Impfräte führen Listen (2→3)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1696,7 +3185,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.textil.frei.m.lyon",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Lyoner Weber zerstören 1804 Webstühle und planen Anschläge auf Jacquard; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "EUR.textil.frei.m.lyon",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Karte übernimmt das Musterwissen; die Furcht um Arbeit erfüllt sich erst später, in diesem Schritt unter einer Stufe."
+    },
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Seidenfabrikanten erhalten Muster ohne Zugjungen; für den Knoten unter einer Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1747,7 +3273,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat.frankreich",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Napoleon und die Kommission setzen den Code civil in Kraft; der Staat steht oben."
+    },
+    {
+     "stellung": "EUR.haus.w.frankreich",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Verheiratete Frauen verlieren die Handlungsfähigkeit: Lohn und Vermögen verwaltet der Mann (1→0), sie schulden Gehorsam und können nicht mehr bitten (1→0)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1789,7 +3340,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "WAF.glaube.fulbe",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      2,
+      0,
+      2,
+      0
+     ],
+     "begruendung": "Usman dan Fodio und seine Anhänger erobern die meisten Hausa-Staaten und gründen das Kalifat: von wenigen Abhängigen zu Regionen und Märkten (2→4), sie setzen die Regeln (2→4)."
+    },
+    {
+     "stellung": "WAF.staat.hausa",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -2,
+      0,
+      -2,
+      0
+     ],
+     "begruendung": "Die Hausa-Fürsten verlieren ihre Reiche: von Regionen zu einem Rest (4→2), von der Regelsetzung zu anerkannten Rechten im Exil (4→2)."
+    },
+    {
+     "stellung": "WAF.acker.frei.hausa",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Acht Jahre Krieg in Gobir und den anderen Hausa-Staaten: von knapp gesichert zu kurz und unsicher (2→1)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1831,7 +3419,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.staat.england",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Das Parlament verbietet den Sklavenhandel und setzt in Freetown ein Gericht ein; die Krone steht oben."
+    },
+    {
+     "stellung": "WAF.acker.gebunden.freetown.anfang",
+     "rolle": "gewinnt",
+     "zahlen": [
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "begruendung": "Von gekaperten Schiffen Befreite kommen aus dem ganz fremdbestimmten Tag zu festen Zeiten (0→1), erhalten Werkzeug oder Lohn (0→1), überleben die Überfahrt (0→1) und können bitten (0→1)."
+    },
+    {
+     "stellung": "WAF.acker.gebunden.freetown.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Sie werden verwaltet statt gefragt: Lehrzwang und Militärdienst halten sie unter dem freien Rhythmus, Register führen jeden Namen (1→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1873,7 +3498,32 @@
     "wert": "ja",
     "gegenposition": "Gewichtung von Musketen und Kartoffeln für den Verlauf strittig (RNZ)."
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.gemeinschaft.maori.musketen",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Iwi mit frühen Musketen erobern Land und Gefangene alter Rivalen: von eigenen Gebieten zu Regionen mit vielen Abhängigen (2→3)."
+    },
+    {
+     "stellung": "SOA.gemeinschaft.maori",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Über 30 Jahre Krieg, schätzungsweise 50 000 Getötete, Versklavte und Vertriebene: Flucht und Pā-Bau (4→3), Leben unsicher (2→1), Besiegte verlieren ihr Mitspracherecht auf dem eigenen Land (4→3)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1920,7 +3570,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.staat",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Der Kongress verbietet die Einfuhr; die Union steht oben."
+    },
+    {
+     "stellung": "NAM.grundbesitz",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Halter im Oberen Süden verkaufen, Pflanzer im Tiefen Süden kaufen; ihre Stufe stand schon oben."
+    },
+    {
+     "stellung": "NAM.acker.versklavt",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Verkauf in den Tiefen Süden, Märsche in Ketten und Rodungsarbeit auf neuen Plantagen zerreissen Gemeinschaften: von kurz und unsicher zu frühem Tod (1→0)."
+    },
+    {
+     "stellung": "NAM.acker.versklavt.w",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Frauen werden von Kindern und Verwandten getrennt verkauft: dieselbe Stufe nach unten (1→0), die Wirkung kommt über die Familie zustande."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -1960,7 +3659,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "OSA.staat.suedafrika",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die britische Kapverwaltung erlässt den Caledon-Code; ihre Stufe ändert sich nicht."
+    },
+    {
+     "stellung": "OSA.vieh.gebunden.khoikhoi.anfang",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Ohne Pass kein Farm- und Bezirkswechsel: von eigenem Rhythmus zu festen Diensten beim Farmer (2→1), rechtlos gegenüber dem Dienstherrn (1→0), jeder Pass erfasst sie (1→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -2002,7 +3726,32 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "OSA.acker.versklavt.delagoa",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      -1,
+      -2,
+      -2,
+      0
+     ],
+     "begruendung": "Vom selbständigen Leben (3) zum ganz fremdbestimmten Tag (0), ohne Werkzeug (1→0), massenhafter früher Tod auf der langen Überfahrt (2→0), rechtlos (2→0); der meist illegale Handel erfasst sie kaum."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.delagoa",
+     "rolle": "zahlt",
+     "zahlen": [
+      -1,
+      0,
+      -1,
+      -1,
+      0
+     ],
+     "begruendung": "Raub und Handel um die Delagoa-Bucht zwingen schwache Gesellschaften wie die Tembe zu Flucht und Schutz (3→2), machen das Leben unsicher (2→1) und ihre Stimme schwach (3→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -2044,7 +3793,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "LAK.acker.frei.mexiko",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Indigene und mestizische Dorfbauern folgen Hidalgos Ruf, der Sklaverei und Tribut aufheben und Land zurückgeben will; erreicht wird das in diesem Schritt nicht."
+    },
+    {
+     "stellung": "LAK.acker.frei.mexiko",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Krieg und Vergeltung gegen die Aufständischen: von knapp gesichert zu kurz und unsicher (2→1)."
+    },
+    {
+     "stellung": "LAK.haus.neuspanien",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die Zivilbevölkerung Neuspaniens trägt Plünderung und Kämpfe: eine Stufe Leben (2→1)."
+    },
+    {
+     "stellung": "LAK.staat.kolonie",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Kolonialmacht schlägt den ersten Aufstand nieder und lässt Hidalgo hinrichten; ihre Stufe ändert sich nicht."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -2088,7 +3886,56 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "SOA.staat.kolonie",
+     "rolle": "entscheidet",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Raffles führt Landsteuer und neues Landrecht ein; die Kolonialmacht steht oben."
+    },
+    {
+     "stellung": "SOA.acker.frei.java.kolonie",
+     "rolle": "gewinnt",
+     "zahlen": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Ohne feudale Dienste und Personalsteuer bestimmen die Bauern ihren Tag mit Abgaben selbst (2→3)."
+    },
+    {
+     "stellung": "SOA.acker.frei.java.kolonie",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Die Pacht wird auf zwei Fünftel der Reisernte veranschlagt und Feld für Feld festgelegt: laufend überwacht (2→3)."
+    },
+    {
+     "stellung": "SOA.grundbesitz.java",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      -1,
+      0
+     ],
+     "begruendung": "Die Herrscher dürfen keine feudalen Dienste mehr einfordern (3→2) und entscheiden über ihr Land nicht mehr mit (3→2)."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -2132,7 +3979,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "NAM.gemeinschaft.shawnee",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Tecumseh und Tenskwatawa bilden einen Bund gegen weitere Abtretungen; eine Stufe gewinnen sie in diesem Schritt nicht."
+    },
+    {
+     "stellung": "NAM.gemeinschaft.shawnee",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Harrisons Truppen zerstören Prophetstown mit Vorräten: von eigenen Gebieten zu kleinem Land (2→1)."
+    },
+    {
+     "stellung": "NAM.staat",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Union drängt den Bund zurück; ihre Stufe ändert sich nicht."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   },
@@ -2175,8 +4059,21 @@
     "wert": "ja",
     "gegenposition": "Ursache: Benachteiligung nordwestlicher Provinzen (Kim 2007) gegenüber Steuerdruck und Hungersnot (Suchtreffer Britannica, nicht abgerufen)."
    },
-   "rollen": [],
-   "stoss_von_aussen": false,
+   "rollen": [
+    {
+     "stellung": "OAS.acker.frei.korea",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Hong Gyeong-nae erhebt sich mit Bauern und Bergleuten in Pyeongan; eine Stufe gewinnen sie nicht, Opfer sind nicht belegt."
+    }
+   ],
+   "stoss_von_aussen": true,
    "gegengelesen": ""
   },
   {
@@ -2223,7 +4120,44 @@
     "wert": "nein",
     "gegenposition": ""
    },
-   "rollen": [],
+   "rollen": [
+    {
+     "stellung": "EUR.textil.lohn.m.ludditen",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Wirker und Scherer zerschlagen Maschinen, mit denen Löhne gedrückt werden; eine Stufe gewinnen sie nicht."
+    },
+    {
+     "stellung": "EUR.textil.lohn.m.ludditen",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      -1,
+      1
+     ],
+     "begruendung": "Truppen, Verhaftungen und das Sondergericht von York: Maschinenzerstörung wird Kapitalverbrechen, vom Bitten zu rechtlos (1→0), Spitzel überwachen die Dörfer (1→2)."
+    },
+    {
+     "stellung": "EUR.kapital",
+     "rolle": "gewinnt",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Maschinen bleiben; die Unternehmer behalten ihre Stufe."
+    }
+   ],
    "stoss_von_aussen": false,
    "gegengelesen": ""
   }
@@ -2911,8 +4845,1432 @@
    "ergaenzt_von": "Prüfer"
   }
  ],
- "verbindungen": [],
- "stellungen_neu": [],
+ "verbindungen": [
+  {
+   "von": "E0316",
+   "nach": "E0401",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0393",
+   "nach": "E0402",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0317",
+   "nach": "E0403",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0393",
+   "nach": "E0404",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0374",
+   "nach": "E0404",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0392",
+   "nach": "E0405",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0275",
+   "nach": "E0406",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0362",
+   "nach": "E0406",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0393",
+   "nach": "E0407",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0402",
+   "nach": "E0407",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0406",
+   "nach": "E0408",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0275",
+   "nach": "E0408",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0271",
+   "nach": "E0409",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0384",
+   "nach": "E0410",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0369",
+   "nach": "E0411",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0289",
+   "nach": "E0411",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0299",
+   "nach": "E0412",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0243",
+   "nach": "E0413",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0310",
+   "nach": "E0413",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0414",
+   "nach": "E0415",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0392",
+   "nach": "E0417",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0416",
+   "nach": "E0418",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0416",
+   "nach": "E0419",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0243",
+   "nach": "E0421",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0417",
+   "nach": "E0421",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0417",
+   "nach": "E0422",
+   "typ": "widerstand",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0396",
+   "nach": "E0423",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0393",
+   "nach": "E0424",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0398",
+   "nach": "E0424",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0421",
+   "nach": "E0425",
+   "typ": "veranlasst",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0417",
+   "nach": "E0425",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0327",
+   "nach": "E0426",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0203",
+   "nach": "E0428",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0396",
+   "nach": "E0431",
+   "typ": "ersetzt",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0136",
+   "nach": "E0433",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0243",
+   "nach": "E0435",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0393",
+   "nach": "E0436",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0376",
+   "nach": "E0437",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0392",
+   "nach": "E0438",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0417",
+   "nach": "E0439",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0379",
+   "nach": "E0440",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0413",
+   "nach": "E0441",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0416",
+   "nach": "E0442",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0412",
+   "nach": "E0443",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0423",
+   "nach": "E0443",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0426",
+   "nach": "E0444",
+   "typ": "ermoeglicht",
+   "haerte": "hart",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0441",
+   "nach": "E0445",
+   "typ": "veranlasst",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0417",
+   "nach": "E0446",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0292",
+   "nach": "E0447",
+   "typ": "ermoeglicht",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0424",
+   "nach": "E0447",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0429",
+   "nach": "E0448",
+   "typ": "uebertragung",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0400",
+   "nach": "E0450",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  },
+  {
+   "von": "E0396",
+   "nach": "E0450",
+   "typ": "widerstand",
+   "haerte": "weich",
+   "beleg": "s",
+   "quelle": ""
+  }
+ ],
+ "stellungen_neu": [
+  {
+   "id": "OAS.wissen.qing",
+   "name": "Gelehrte, Autoren und Buchbesitzer im Qing-Reich",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 3,
+   "startjahr": 1772,
+   "start": [
+    3,
+    2,
+    3,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.acker.gebunden.anbauzwang.anfang",
+   "name": "Mohnbauern in Bihar und Bengalen vor dem Opiummonopol der Kompanie",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 4,
+   "startjahr": 1770,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "opium"
+   ],
+   "hinweis": "Anfangsstellung: Der Startwert von SAS.acker.gebunden.anbauzwang (Eigene Zeit 2) zeigt schon den Zustand nach dem Anbauzwang von 1773; hier der Zustand davor wie bei SAS.acker.frei.bengalen."
+  },
+  {
+   "id": "EUR.militaer.kosaken",
+   "name": "Yaik-Kosaken am Ural",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1773,
+   "start": [
+    3,
+    2,
+    2,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.gemeinschaft.baschkiren",
+   "name": "Baschkiren im südlichen Ural",
+   "art": "gemeinwesen",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1773,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.grundbesitz.indigo.bengalen",
+   "name": "Europäische Indigopflanzer in Bengalen",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 1,
+   "startjahr": 1777,
+   "start": [
+    4,
+    2,
+    3,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "indigo"
+   ],
+   "hinweis": "Unterknoten von SAS.grundbesitz.indigo (S07, Champaran ab 1917)."
+  },
+  {
+   "id": "SAS.acker.gebunden.anbauzwang.indigo",
+   "name": "Raiyats in Bengalen unter Indigo-Anbauzwang",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 4,
+   "startjahr": 1777,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "indigo"
+   ],
+   "hinweis": "Startwert vor dem Anbauzwang, wie bei SAS.acker.frei.bengalen."
+  },
+  {
+   "id": "LAK.gemeinschaft.aufstand.w",
+   "name": "Frauen der Aufstände in den Anden (Micaela Bastidas, Bartolina Sisa und andere)",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 2,
+   "startjahr": 1780,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Handelnde Rolle der Frauen in den abgerufenen Quellen nur teilweise belegt (siehe log)."
+  },
+  {
+   "id": "LAK.haus.lapaz",
+   "name": "Stadtbevölkerung von La Paz",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 2,
+   "startjahr": 1781,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.acker.gebunden.tabak",
+   "name": "Tabakbauern in Ilocos und im Cagayan-Tal unter dem Tabakmonopol",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 3,
+   "startjahr": 1782,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "tabak"
+   ],
+   "hinweis": "Startwert vor dem Anbauzwang."
+  },
+  {
+   "id": "ZAS.tier_nutz.kasachen",
+   "name": "Herden der Kasachen im Kleinen Zhuz (Schafe, Pferde, Kamele)",
+   "art": "tier",
+   "region": "ZAS",
+   "groesse": 4,
+   "startjahr": 1783,
+   "start": [
+    3,
+    0,
+    2,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.fabrik.lohn.m.puddler",
+   "name": "Puddler und Walzer an den Eisenöfen Grossbritanniens",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1784,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "eisen",
+    "kohle"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.gemeinschaft.abolition",
+   "name": "Abolitionsbewegung in Grossbritannien (Quäker, Komitee, Petitionierende)",
+   "art": "gemeinwesen",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1787,
+   "start": [
+    3,
+    2,
+    3,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "zucker"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.w.abolition",
+   "name": "Frauen der britischen Abolitionsbewegung (Zuckerboykott, Petitionen)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1787,
+   "start": [
+    2,
+    2,
+    3,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "zucker"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.haus.stadt",
+   "name": "Städtische Bevölkerung Japans in Edo und Osaka (Handwerker, Tagelöhner, Stadtarme)",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 4,
+   "startjahr": 1787,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "reis"
+   ],
+   "hinweis": "Oberknoten zu OAS.haus.stadt.edo (S10, Stadtarme ab 1833)."
+  },
+  {
+   "id": "OAS.wissen.edo",
+   "name": "Autoren, Holzschnittkünstler und Verleger in Edo",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 1,
+   "startjahr": 1787,
+   "start": [
+    3,
+    2,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.handel.edo",
+   "name": "Kaufleute und Reishändler in Edo und Osaka",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 2,
+   "startjahr": 1787,
+   "start": [
+    3,
+    3,
+    3,
+    2,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "reis"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.acker.gebunden.straefling.anfang",
+   "name": "Zum Transport Verurteilte in Gefängnissen und Gefängnisschiffen Englands vor der Ersten Flotte",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 2,
+   "startjahr": 1787,
+   "start": [
+    1,
+    0,
+    1,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "strafkolonie"
+   ],
+   "hinweis": "Anfangsstellung: Der Startwert von SOA.acker.gebunden.straefling (Eigene Zeit 0, Erfasstheit 3) zeigt schon den Zustand in der Strafkolonie nach E0416."
+  },
+  {
+   "id": "EUR.handel.frankreich",
+   "name": "Bürgertum Frankreichs (Kaufleute, Juristen, Eigentümer) und seine Abgeordneten",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1789,
+   "start": [
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.acker.frei.frankreich",
+   "name": "Bäuerinnen und Bauern in Frankreich unter Grundherrschaft",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1789,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.grundbesitz.frankreich",
+   "name": "Adel und Grundherren Frankreichs",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1789,
+   "start": [
+    4,
+    3,
+    3,
+    4,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.glaube.frankreich",
+   "name": "Kirche Frankreichs (Klerus, Klöster, Zehnt)",
+   "art": "staat",
+   "region": "EUR",
+   "groesse": 2,
+   "startjahr": 1789,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Art staat wie EUR.glaube."
+  },
+  {
+   "id": "EUR.haus.w.frankreich",
+   "name": "Frauen in Frankreich",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1789,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.staat.frankreich",
+   "name": "Französischer Staat (Krone, Nationalversammlung, Konvent, Kaiserreich)",
+   "art": "staat",
+   "region": "EUR",
+   "groesse": 5,
+   "startjahr": 1789,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Ein Gefüge über mehrere Regime, wie EUR.staat.russland."
+  },
+  {
+   "id": "SOA.n_tiere.pazifik",
+   "name": "Bestände von Walen, Walrossen und Robben im Pazifik",
+   "art": "natur",
+   "region": "SOA",
+   "groesse": 4,
+   "startjahr": 1790,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "oel",
+    "wal"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.transport.lohn.m.walfang",
+   "name": "Pazifikinsulaner auf Walfangschiffen (Kanaka Maoli und andere)",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 2,
+   "startjahr": 1790,
+   "start": [
+    3,
+    1,
+    2,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "wal"
+   ],
+   "hinweis": "Getrennt von SOA.gemeinschaft.kanaka (ab 1840), weil die Wirkung früher beginnt und die Seeleute betrifft."
+  },
+  {
+   "id": "EUR.wissen.w.frankreich",
+   "name": "Politisch schreibende und organisierte Frauen in Frankreich (Olympe de Gouges, Frauenclubs)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 1,
+   "startjahr": 1791,
+   "start": [
+    3,
+    2,
+    3,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "SAS.grundbesitz.zamindar.alt",
+   "name": "Alte Zamindar-Häuser Bengalens",
+   "art": "person",
+   "region": "SAS",
+   "groesse": 2,
+   "startjahr": 1793,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "grundsteuer"
+   ],
+   "hinweis": "Unterknoten nach dem Hinweis bei SAS.grundbesitz (Zamindare der Kompaniezeit)."
+  },
+  {
+   "id": "LAK.acker.versklavt.guadeloupe",
+   "name": "Versklavte auf Guadeloupe",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 2,
+   "startjahr": 1794,
+   "start": [
+    0,
+    0,
+    1,
+    0,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "zucker"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OAS.acker.frei.qing.grenze",
+   "name": "Verarmte Siedler im Grenzgebirge von Sichuan, Hubei und Shaanxi",
+   "art": "person",
+   "region": "OAS",
+   "groesse": 4,
+   "startjahr": 1796,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "NAM.acker.frei.w.seneca",
+   "name": "Seneca-Frauen, Feldbäuerinnen und Clanmütter",
+   "art": "person",
+   "region": "NAM",
+   "groesse": 1,
+   "startjahr": 1799,
+   "start": [
+    3,
+    2,
+    2,
+    3,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Feld und Clan gehören zusammen; Verfügung 2 und Stimme 3 messen Feldbesitz und Rat der Clanmütter."
+  },
+  {
+   "id": "NAM.gemeinschaft.seneca",
+   "name": "Seneca",
+   "art": "gemeinwesen",
+   "region": "NAM",
+   "groesse": 2,
+   "startjahr": 1799,
+   "start": [
+    3,
+    1,
+    1,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Startwert nach Landverlust und Not, die dem Schritt vorausgehen."
+  },
+  {
+   "id": "EUR.textil.frei.w.oberland",
+   "name": "Handspinnerinnen im Zürcher Oberland und in der Ostschweiz",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1790,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "baumwolle"
+   ],
+   "hinweis": "Unterknoten von EUR.textil.frei.oberland, weil Maschinengarn die Spinnerinnen anders trifft als die Weberfamilien."
+  },
+  {
+   "id": "WAF.acker.versklavt.bornu",
+   "name": "Gefangene aus Mandara, Bagirmi und anderen Gebieten südlich von Bornu, in den Transsaharahandel verkauft",
+   "art": "person",
+   "region": "WAF",
+   "groesse": 3,
+   "startjahr": 1800,
+   "start": [
+    3,
+    1,
+    2,
+    2,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": "Startwert vor der Gefangennahme, weil der erste Schritt die Versklavung selbst ist."
+  },
+  {
+   "id": "WAF.gemeinschaft.mandara",
+   "name": "Dörfer in den Raubzonen südlich von Bornu (Mandara, Bagirmi und Nachbarn)",
+   "art": "gemeinwesen",
+   "region": "WAF",
+   "groesse": 3,
+   "startjahr": 1800,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "ZAS.haus.versklavt.anfang",
+   "name": "Iranische, russische und andere Gefangene vor der Verschleppung nach Chiwa und Buchara",
+   "art": "person",
+   "region": "ZAS",
+   "groesse": 2,
+   "startjahr": 1800,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": "Anfangsstellung: Der Startwert von ZAS.haus.versklavt zeigt schon den Zustand nach der Versklavung (E0434)."
+  },
+  {
+   "id": "ZAS.haus.versklavt.w",
+   "name": "Gefangene Frauen in Chiwa und Buchara (Haus, Konkubinat)",
+   "art": "person",
+   "region": "ZAS",
+   "groesse": 2,
+   "startjahr": 1800,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": "Startwert vor der Gefangennahme, weil der erste Schritt die Versklavung selbst ist."
+  },
+  {
+   "id": "ZAS.vieh.turkmenen",
+   "name": "Turkmenische Stämme (Jomud) als Räuber und Händler von Gefangenen",
+   "art": "person",
+   "region": "ZAS",
+   "groesse": 2,
+   "startjahr": 1800,
+   "start": [
+    4,
+    2,
+    2,
+    3,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "LAK.haus.brasilien",
+   "name": "Halterfamilien in brasilianischen Städten und ihre Kinder",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 3,
+   "startjahr": 1800,
+   "start": [
+    4,
+    2,
+    3,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.haus.kind.balmis",
+   "name": "Waisenknaben aus A Coruña und Neuspanien als Träger der Pockenimpfung",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 1,
+   "startjahr": 1803,
+   "start": [
+    1,
+    0,
+    2,
+    0,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "impfung"
+   ],
+   "hinweis": "Auch die Knaben aus Neuspanien; Region nach dem Ausgangspunkt."
+  },
+  {
+   "id": "LAK.haus.neuspanien",
+   "name": "Bevölkerung Neuspaniens",
+   "art": "person",
+   "region": "LAK",
+   "groesse": 5,
+   "startjahr": 1803,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.textil.frei.m.lyon",
+   "name": "Seidenweber in Lyon (Canuts)",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1804,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "seide"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "WAF.glaube.fulbe",
+   "name": "Usman dan Fodio und die Gemeinde der Dschihadisten (Fulbe-Gelehrte und Anhänger)",
+   "art": "gemeinwesen",
+   "region": "WAF",
+   "groesse": 3,
+   "startjahr": 1804,
+   "start": [
+    3,
+    2,
+    3,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "WAF.staat.hausa",
+   "name": "Hausa-Königtümer (Gobir, Kano, Katsina, Zaria)",
+   "art": "staat",
+   "region": "WAF",
+   "groesse": 4,
+   "startjahr": 1804,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "WAF.acker.frei.hausa",
+   "name": "Bäuerinnen und Bauern in den Hausa-Staaten",
+   "art": "person",
+   "region": "WAF",
+   "groesse": 4,
+   "startjahr": 1804,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": ""
+  },
+  {
+   "id": "WAF.acker.gebunden.freetown.anfang",
+   "name": "Verschleppte auf gekaperten Sklavenschiffen vor der Freilassung in Freetown",
+   "art": "person",
+   "region": "WAF",
+   "groesse": 2,
+   "startjahr": 1807,
+   "start": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": "Anfangsstellung: Der Startwert von WAF.acker.gebunden.freetown (Lehr- und Militärzwang) zeigt schon den Zustand nach E0441."
+  },
+  {
+   "id": "SOA.gemeinschaft.maori.musketen",
+   "name": "Iwi mit frühen Musketen (Ngāpuhi unter Hongi Hika und andere)",
+   "art": "gemeinwesen",
+   "region": "SOA",
+   "groesse": 2,
+   "startjahr": 1807,
+   "start": [
+    4,
+    2,
+    2,
+    4,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "musketen"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "OSA.vieh.gebunden.khoikhoi.anfang",
+   "name": "Khoikhoi auf den Farmen am Kap vor dem Caledon-Code",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 2,
+   "startjahr": 1805,
+   "start": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Anfangsstellung: Der Startwert von OSA.vieh.gebunden.khoikhoi zeigt schon den Zustand unter Pass- und Dienstzwang nach E0444."
+  },
+  {
+   "id": "OSA.acker.versklavt.delagoa",
+   "name": "Gefangene von der Delagoa-Bucht und aus dem Hinterland, nach Brasilien und an die Maskarenen verkauft",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 3,
+   "startjahr": 1810,
+   "start": [
+    3,
+    1,
+    2,
+    2,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": "Startwert vor der Gefangennahme, weil der erste Schritt die Versklavung selbst ist."
+  },
+  {
+   "id": "OSA.gemeinschaft.delagoa",
+   "name": "Gesellschaften um die Delagoa-Bucht (Tembe und Nachbarn)",
+   "art": "gemeinwesen",
+   "region": "OSA",
+   "groesse": 3,
+   "startjahr": 1810,
+   "start": [
+    3,
+    2,
+    2,
+    3,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "sklaven"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "SOA.grundbesitz.java",
+   "name": "Javanische Herrscher und Regenten bei der britischen Eroberung",
+   "art": "person",
+   "region": "SOA",
+   "groesse": 2,
+   "startjahr": 1811,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "grundsteuer"
+   ],
+   "hinweis": "Deckt sich teilweise mit SOA.grundbesitz.priyayi (S11, ab 1815); bei der Zusammenführung vereinen, Startjahr dann 1811."
+  },
+  {
+   "id": "NAM.gemeinschaft.shawnee",
+   "name": "Shawnee und verbündete Nationen in Tecumsehs Bund (Prophetstown)",
+   "art": "gemeinwesen",
+   "region": "NAM",
+   "groesse": 2,
+   "startjahr": 1811,
+   "start": [
+    3,
+    2,
+    2,
+    3,
+    0
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "land"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "EUR.textil.lohn.m.ludditen",
+   "name": "Strumpfwirker und Tuchscherer in den Midlands, in Yorkshire und Lancashire",
+   "art": "person",
+   "region": "EUR",
+   "groesse": 3,
+   "startjahr": 1811,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "baumwolle"
+   ],
+   "hinweis": ""
+  }
+ ],
  "log": [
   "E0401: Beginn 1772 und «Bücher, die Mandschu oder Grenzvölker herabsetzen» (Gerüst) in keiner abgerufenen Quelle bestätigt; Berg 2024 stützt nur Verbrennung, 13 862 Werke 1774–1782 und die Autorenstrafen. Wikipedia nennt 1772, daher t statt b. Siku-Jinshu-Katalog laut Wikipedia 2855 Titel (Zählung strittig).",
   "E0402: Kernaussage und Jahr 1773 durch Cederlöf 2019 gestützt; die Folgen in China (Konsumierende) nicht belegt, deshalb aus zahlende_text gelassen.",
@@ -2994,6 +6352,15 @@
   "Prüfer E0433: Oliver und Atmore (PDF) bestätigt: Tripolis grösster Sklavenmarkt des Mittelmeers, 10 000 pro Jahr, mehr als die Hälfte über Tripolis. Datum 1800–1850 und merkmal frauen nicht ausdrücklich belegt.",
   "Prüfer E0401: Bleibt t: Berg 2024 stützt 13 862 Werke 1774–1782, nicht den Beginn 1772.",
   "Prüfer E0450: Zahl 17 Hingerichtete nicht im Text, nicht übernommen.",
-  "Prüfer E0442b: RNZ-Skript (abgerufen) bestätigt «mehr als 30 Jahre», 50 000 Betroffene."
+  "Prüfer E0442b: RNZ-Skript (abgerufen) bestätigt «mehr als 30 Jahre», 50 000 Betroffene.",
+  "Setzer: Anfangsstellungen angelegt, weil der Startwert der Basisstellung schon den Zustand nach dem Schritt zeigt: SAS.acker.gebunden.anbauzwang (E0402, Eigene Zeit 2 statt 3) → .anfang; SOA.acker.gebunden.straefling (E0416, Zeit 0 und Erfasstheit 3 in der Kolonie) → .anfang; ZAS.haus.versklavt (E0434, schon versklavt) → .anfang; WAF.acker.gebunden.freetown (E0441, schon unter Lehrzwang) → .anfang; OSA.vieh.gebunden.khoikhoi (E0444, schon unter Passzwang) → .anfang. Die Zahlen führen jeweils genau auf den Basis-Startwert. Basis nicht geändert.",
+  "Setzer: Abweichende Doppel vermieden: OAS.haus.stadt als Oberknoten zu OAS.haus.stadt.edo (S10, ab 1833); SAS.grundbesitz.indigo.bengalen als Unterknoten zu SAS.grundbesitz.indigo (S07, ab 1917). SOA.grundbesitz.java (E0447, 1811) deckt sich teilweise mit SOA.grundbesitz.priyayi (S11, ab 1815); nicht nutzbar wegen Startjahr, bei der Zusammenführung vereinen. OSA.grundbesitz.kap (S10, ab 1834) hätte für E0444 die Farmer als Gewinner gegeben; wegen Startjahr nicht gesetzt.",
+  "Setzer: Teilung nötig: kein Fall. E0421 (Anker) und E0441 sowie E0447 tragen gewinnt und zahlt bei derselben Stellung, aber auf verschiedenen Achsen bzw. nach dem Muster des Ankers; E0442 mit getrennten Stellungen für Iwi mit und ohne Musketen statt gegenläufiger Wirkung in einer Stellung.",
+  "Setzer E0433: Frauen über die Basisstellung WAF.haus.versklavt.w.transsahara (Start schon versklavt, seit 750 geführt), Männer über die neue WAF.acker.versklavt.bornu mit Startwert vor der Gefangennahme; uneinheitlich, beim Gegenlesen prüfen.",
+  "Setzer E0429: Der in zahlende_text genannte Landverlust der Seneca liegt laut beschreibung vor dem Schritt; NAM.gemeinschaft.seneca deshalb nur als entscheidet ohne Änderung, Startwert nach dem Landverlust.",
+  "Setzer E0425: Saint-Domingue nur mit 0 als gewinnt, weil die Befreiung schon im Anker E0421 gezählt ist; Guadeloupe als eigene Stellung. Martinique (britisch besetzt) ohne Rolle.",
+  "Setzer E0412, E0423: Die Versklavten stehen mit 0 unter zahlt, weil Zeit, Verfügung und Stimme schon am Boden sind; die Last erscheint in E0443.",
+  "Setzer: Stoss von aussen ohne passenden Vorgänger in kandidaten.json: E0414 (Tenmei-Hungersnot), E0416, E0420, E0427, E0429, E0430, E0432 (russische Schiffe), E0434, E0449.",
+  "Setzer E0418/E0419: Leben der Eora nach den Pocken auf 0; Pemulwuys Krieg daher nur auf Stimme."
  ]
 }
