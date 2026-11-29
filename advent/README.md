@@ -109,8 +109,8 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 
 ## Spielregeln (Kurzfassung, Details oben in `gas/Spiel.gs`)
 - Ein Los gilt ab seinem Datum (Europe/Zurich). Frühere Lose dürfen nachgeholt werden (einstellbar).
-- normal und sonntag: 2 Felder. quiz: 1 Feld, nur das richtige zählt. Pro Los einstellbar.
-- Felder: 5, 15, 25 oder 50 Punkte. Quiz: 50 für die richtige Antwort.
+- Jedes Los: genau 2 von 4 Feldern rubbeln. Quiz-Lose (1 Feld, nur das richtige zählt) sind möglich, 2026 aber nicht verwendet.
+- Felder: 5, 15, 25 oder 50 Punkte.
 - Zu wenige Codes: Meldung, nichts verbraucht. Zu viele: beim ersten Mal Verwarnung, es zählen nur die tiefsten
   erlaubten Felder; ab dem zweiten Mal ist das Los ungültig (0 Punkte).
 - Jackpot: ab «Jackpot ab» Feldpunkten (75 = 50 + 25) gibt es den «Jackpot-Bonus» (25) dazu, total 100.

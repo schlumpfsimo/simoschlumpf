@@ -70,10 +70,10 @@ function pngLesen(dataUrl) {
   assert.doesNotMatch(await page.textContent('#mass'), /passt nicht/);
   await page.screenshot({ path: path.join(AUS, 'bon-app.png'), fullPage: true });
   await page.locator('#bon').screenshot({ path: path.join(AUS, 'bon-vorschau.png') });
-  // Quiz-Los (Nr. 3) anschauen
+  // Los 3 anschauen
   await page.click('#vor'); await page.click('#vor');
   await page.waitForTimeout(400);
-  await page.locator('#bon').screenshot({ path: path.join(AUS, 'bon-vorschau-quiz.png') });
+  await page.locator('#bon').screenshot({ path: path.join(AUS, 'bon-vorschau-3.png') });
 
   // ---------- Test-Bon und ein Los senden
   await page.click('#zurueck'); await page.click('#zurueck');

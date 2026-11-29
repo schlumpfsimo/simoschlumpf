@@ -2,7 +2,7 @@
 // abwechselnd auf iPhone- (ungerade Tage) und Android-Emulation (gerade Tage).
 // Jeden Tag: Tankstelle prüfen → Foto der Druckvorlage mit den gerubbelten Feldern → Terminal → Ergebnis prüfen.
 // Besondere Tage: 11. ein Feld zu viel (Verwarnung), 15. nochmals (ungültig),
-// 17. Quiz falsch, 24. Jackpot (50 + 25).
+// 24. Jackpot (50 + 25).
 // Am Schluss: Regal ohne Fach «Gewinne», Kontostand stimmt, die echte Spielerin ist unberührt.
 //   node advent/test/e2e-24tage.js [ausgabeordner]
 'use strict';
@@ -71,8 +71,7 @@ const zahl = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
     else if (tag === 24 || e.jackpot) { assert.equal(e.jackpot, true); assert.match(lcd, /JACKPOT/); if (tag === 24) assert.equal(e.total, 100); }
     else if (e.total > 0 || e.gewinne.length) assert.match(lcd, /GEWINN/);
     else assert.match(lcd, /KEIN GEWINN/);
-    if (tag === 17) assert.equal(e.quizRichtig, false);
-    if (tag === 3 || tag === 10) assert.equal(e.quizRichtig, true);
+    assert.equal(los['Typ'] === 'quiz', false, 'kein Quiz');
     assert.equal(e.gewinne.length, 0, `Tag ${tag}: keine Sofortgewinne`);
     assert.doesNotMatch(lcd, /SOFORTGEWINN/);
     assert.match(await page.textContent('.quittung'), new RegExp('Total\\s*' + zahl(e.total) + ' Pkt'));
