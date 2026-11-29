@@ -66,7 +66,7 @@ test('Generator: 24 Lose, eindeutige Kürzel, Alphabet ohne 0 O 1 I L', () => {
   assert.equal(lose[0]['Datum'], '2026-12-01');
   assert.equal(lose[23]['Datum'], '2026-12-24');
   assert.equal(lose[5]['Typ'], 'sonntag');
-  assert.equal(lose[2]['Typ'], 'quiz');
+  assert.equal(lose[2]['Typ'], 'normal');   // 2026 ohne Quiz
   const kz = felder.map(f => f['Kürzel']);
   assert.equal(new Set(kz).size, 96);
   for (const f of felder) {
@@ -346,7 +346,7 @@ test('Admin: Druckdaten enthalten keine Effekte', () => {
   const u = bereit();
   const d = u.als('admin', 'admin_druck');
   assert.equal(d.lose.length, 24);
-  assert.equal(d.lose[9].frage, 'Welcher Fluss fliesst durch Basel?');
+  assert.equal(d.lose[9].frage, '');   // 2026 ohne Quiz
   assert.deepEqual(Object.keys(d.lose[0].felder[0]).sort(), ['beschriftung', 'feld', 'kuerzel', 'qrId']);
   assert.equal(u.als('spieler', 'admin_druck').ok, false);
 });

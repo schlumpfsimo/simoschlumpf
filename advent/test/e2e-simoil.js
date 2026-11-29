@@ -118,7 +118,7 @@ if (require.main === module) (async () => {
 
   await a.page.context().close();
 
-  // ---------- Regal: Punkte gutschreiben, kaufen, angekündigte Kisten, Fach Gewinne, Lieferstatus
+  // ---------- Regal: Punkte gutschreiben, kaufen, angekündigte Kisten, Lieferstatus
   u.jetzt('2026-12-06T09:00:00');
   u.als('admin', 'admin_buchen', { betrag: 400, grund: 'Test' });
   const r = await oeffnen(browser, port, u, 'iPhone 13', 'spieler', '#/regal');
@@ -128,13 +128,12 @@ if (require.main === module) (async () => {
   const titel = await p.$$eval('.regal:not(.gewinne) .ware:not(.kiste) .ware-titel', n => n.map(x => x.textContent));
   for (const w of ['WOZ Jahresabo', 'SBB Gutschein CHF 50.–', 'Buch nach Wahl', 'Finkmüller Gutschein']) assert.ok(titel.includes(w), w + ' im Regal');
   assert.ok(!titel.includes('Ceremony Matcha 60 g'), 'erst ab 7.12.');
-  assert.ok(!titel.some(x => /Zusatzspiel|Kinoabend|Schokolade/.test(x)), 'Gewinne nicht im Verkaufsregal');
   // Angekündigte Ware als Kiste ohne Name und Preis
   assert.equal(await p.locator('.ware.kiste').count(), 5);
   assert.match(await p.locator('.ware.kiste').first().textContent(), /Lieferung am Mo 7\.12\./);
   assert.equal(await p.locator('.ware.kiste .preisschild').count(), 0);
-  // Fach Gewinne: fünf verpackte Pakete
-  assert.equal(await p.locator('.regal.gewinne .paket-zu').count(), 5);
+  // Ohne Sofortgewinne gibt es kein Fach «Gewinne»
+  assert.equal(await p.locator('.regal.gewinne').count(), 0);
   await sauber(p, 'Regal');
   await p.screenshot({ path: path.join(AUS, 'simoil-5-regal.png'), fullPage: true });
   // Finkmüller kaufen

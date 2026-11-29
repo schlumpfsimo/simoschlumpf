@@ -300,13 +300,13 @@
       catch (e) { schritt('Fehler: ' + e.message); }
       knopf.disabled = false;
       await laden();
-      if (ok) meldung('Eingerichtet. Jetzt die Quizfragen prüfen, dann drucken.', 'gut');
+      if (ok) meldung('Eingerichtet. Jetzt drucken.', 'gut');
       else meldung(startLog.trim().split('\n').pop(), 'fehler');
     } }, 'Start einrichten');
     return el('div', { class: 'karte' }, el('h2', {}, 'Start einrichten'),
       el('p', { class: 'leise' }, 'Setzt «Serienbonus an» auf nein, «Jackpot ab» auf 75 und «Jackpot-Bonus» auf 25, legt die Ware aus beispiel-ware.json an ',
         '(gleicher Titel = wird aktualisiert, alte Ware wird gelöscht oder versteckt) und erzeugt die 24 Lose neu. ',
-        'Bereits bearbeitete Quizfragen bleiben erhalten.'),
+        'Bereits bearbeitete Quizfragen bleiben erhalten (2026 ohne Quiz).'),
       el('label', { class: 'leise', style: 'display:flex;gap:6px;align-items:center' }, nullen, 'Spielerin auf null setzen (Punkte, Käufe, Einsendungen)'),
       el('div', { class: 'knoepfe', style: 'margin-top:10px' }, knopf), log);
   }

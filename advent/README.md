@@ -98,8 +98,8 @@ Die Website läuft schon über GitHub Pages (www.simoschlumpf.ch). Nach dem Merg
 unter `/advent/` erreichbar. Alle Seiten haben `noindex` und sind nirgends verlinkt.
 
 ### 4. Ware und Lose
-1. Admin → «Ware»: Ware anlegen (Vorlage `beispiel-ware.json`). Sofortgewinne als Zustand «versteckt» mit
-   Preis 0. Ihre ID (z. B. W90) kommt in der Los-Konfiguration als `"sofortgewinn": "W90"` zum Tag.
+1. Admin → «Ware»: Ware anlegen (Vorlage `beispiel-ware.json`). Sofortgewinne sind möglich (Zustand «versteckt»,
+   Preis 0, in der Los-Konfiguration `"sofortgewinn": "W…"` beim Tag), werden 2026 aber nicht verwendet.
 2. Admin → «Lose erzeugen»: Konfiguration einfügen, «Prüfen» (zeigt min./max. Punkte pro Los), dann «Erzeugen».
 3. Bon-App `bon/rubbellos/`: zuerst Test-Bon, dann «Lose drucken» 1 bis 24. Am 24. kommen zwei Bons (Los und
    Zusatzspiel). Notfalls A4 über `druck.html`.
@@ -109,14 +109,13 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 
 ## Spielregeln (Kurzfassung, Details oben in `gas/Spiel.gs`)
 - Ein Los gilt ab seinem Datum (Europe/Zurich). Frühere Lose dürfen nachgeholt werden (einstellbar).
-- normal und sonntag: 2 Felder. quiz: 1 Feld, nur das richtige zählt. Pro Los einstellbar.
-- Felder: 5, 15, 25 oder 50 Punkte. Quiz: 50 für die richtige Antwort.
+- Jedes Los: genau 2 von 4 Feldern rubbeln. Quiz-Lose (1 Feld, nur das richtige zählt) sind möglich, 2026 aber nicht verwendet.
+- Felder: 5, 15, 25 oder 50 Punkte.
 - Zu wenige Codes: Meldung, nichts verbraucht. Zu viele: beim ersten Mal Verwarnung, es zählen nur die tiefsten
   erlaubten Felder; ab dem zweiten Mal ist das Los ungültig (0 Punkte).
 - Jackpot: ab «Jackpot ab» Feldpunkten (75 = 50 + 25) gibt es den «Jackpot-Bonus» (25) dazu, total 100.
 - Serienbonus: Einstellung «Serienbonus an» = nein.
-- Sofortgewinn gehört zum Tag (6., 9., 13., 20., 24.) und gilt auch bei ungültigem Los. Im Regal stehen fünf
-  verpackte Pakete im Fach «Gewinne»; ein gewonnenes wird ausgepackt.
+- Keine Sofortgewinne (2026 bewusst weggelassen). Ohne Sofortgewinne erscheint kein Fach «Gewinne».
 - Jede Ware ist einmal kaufbar. Lieferstatus im Admin: bestellt → wird geliefert → geliefert.
 - Ware mit späterem «Sichtbar ab» steht vorher als Kiste «Lieferung am …» im Regal, ohne Name und Preis.
 

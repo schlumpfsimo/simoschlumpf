@@ -133,6 +133,7 @@
    * Eine kleine Geschichte aus Simos Alltag: sein Leben, Stegosaurus, Wetter und Rhein (live vom Server, falls vorhanden),
    * eine Schlagzeile aus der Region oder (selten) die Oberrheinkonferenz. Oft erzählt er gleich noch eine zweite.
    */
+  const ZWEITE = 0;   // Anteil Begrüssungen mit einer zweiten Geschichte
   function geschichte(s, vars) {
     const u = s.umwelt || {};
     // Gewichtung: so oft kommt ein Thema in den Topf (Simos Leben am häufigsten, ORK selten)
@@ -145,8 +146,8 @@
     vars.wetter = (Advent.THEME.simo.wetter_lage || {})[u.lage] || '';
     const erstes = themen[Math.floor(Math.random() * themen.length)];
     const saetze = [eins('geschichte_' + erstes)];
-    // Simo erzählt gern: oft gleich noch eine zweite Geschichte aus einem anderen Thema
-    if (Math.random() < 0.5) {
+    // Früher oft eine zweite Geschichte; jetzt bewusst nur eine (ZWEITE = 0)
+    if (Math.random() < ZWEITE) {
       const andere = themen.filter(x => x !== erstes);
       const zweites = andere[Math.floor(Math.random() * andere.length)];
       // Übergang («Apropos:») nur, wenn die zweite Geschichte nicht schon selbst eine Einleitung hat (Schlagzeilen)
@@ -155,15 +156,16 @@
     return saetze;
   }
 
-  /** Begrüssung aus Anrede, Kommentar, Geschichte, Tagessatz, Satz zum Los, Hinweisen und Schluss. */
+  /** Begrüssung aus Anrede und Frage (nach Tageszeit), Tagessatz oder Geschichte, Satz zum Los und Hinweisen. */
   function begruessung(s, vars) {
     const tagSatz = (Advent.THEME.simo.tag || {})[String(Number(s.heute.slice(8, 10)))];
+    // Kurz: Anrede und Frage je nach Tageszeit, dann der Satz des Tages (wo es einen gibt) oder ein Satz aus Simos Alltag, dann das Los
+    const h = new Date().getHours();
+    const zeit = h >= 5 && h < 11 ? 'morgen' : h >= 11 && h < 17 ? 'tag' : h >= 17 && h < 23 ? 'abend' : 'nacht';
     const teile = [
       s.sonntag ? eins('hinweis_sonntag') : '',
-      eins('anrede'),
-      Math.random() < 0.5 ? eins('kommentar') : '',
-      ...geschichte(s, vars),
-      s.heute.slice(5, 7) === '12' ? tagSatz : '',
+      [eins('anrede_' + zeit) || eins('anrede'), eins('frage_' + zeit)].filter(Boolean).join(' '),
+      ...(s.heute.slice(5, 7) === '12' && tagSatz ? [tagSatz] : geschichte(s, vars)),
       s.los ? eins(s.los.status === 'offen' ? 'los_offen' : 'los_erledigt') : '',
       s.nachholbar && s.nachholbar.length ? eins('hinweis_nachholen') : '',
       s.neueWare ? eins('hinweis_neue_ware') : '',

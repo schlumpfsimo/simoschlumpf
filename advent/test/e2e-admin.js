@@ -135,34 +135,19 @@ const AUS = process.argv[2] || '.';
   assert.equal(u.tabelle('Einsendungen').filter(e => e['Modus'] === 'echt' && e['Status'] !== 'zurückgesetzt').length, 0);
   const ware = u.tabelle('Ware');
   assert.ok(!ware.some(w => w['Titel'] === 'Testware' && w['Zustand'] !== 'versteckt'), 'Testware weg');
-  assert.equal(ware.filter(w => w['Zustand'] !== 'versteckt' || /^Matcha im|^Schokolade|^Architektur|^Kinoabend|^Zusatzspiel/.test(w['Titel'])).length, 14);
+  assert.equal(ware.filter(w => w['Zustand'] !== 'versteckt').length, 10);
+  assert.ok(ware.some(w => w['Titel'] === 'Abendessen bei Simo'));
   const lose24 = u.tabelle('Lose');
   assert.equal(lose24.length, 24);
-  const w24 = lose24[23]['Sofortgewinn'];
-  assert.equal(ware.find(w => w['ID'] === w24)['Titel'], 'Zusatzspiel');
-  assert.equal(u.als('spieler', 'regal').gewinne.length, 5);
+  assert.ok(lose24.every(l => !l['Sofortgewinn']), 'keine Sofortgewinne');
+  assert.equal(u.als('spieler', 'regal').gewinne.length, 0);
   await page.screenshot({ path: path.join(AUS, 'admin-6-start.png'), fullPage: true });
 
-  // Quizfragen bearbeiten
-  await page.click('#reiter button[data-reiter="quiz"]');
-  await page.waitForSelector('.formular textarea');
-  assert.equal(await page.locator('.formular').count(), 4);
-  const q1 = page.locator('.formular').first();
-  await q1.locator('textarea').fill('Wie heisst die Katze?');
-  await q1.locator('input[type=text]').nth(0).fill('Minka');
-  await q1.locator('input[type=radio]').nth(0).check();
-  await page.screenshot({ path: path.join(AUS, 'admin-7-quiz.png'), fullPage: true });
-  await page.click('button:has-text("Speichern und Lose neu erzeugen")');
-  await page.waitForSelector('.meldung.gut >> text=Quizfragen gespeichert', { timeout: 60000 });
-  assert.equal(u.tabelle('Lose')[2]['Quizfrage'], 'Wie heisst die Katze?');
-  const f3neu = u.tabelle('Felder').filter(f => f['Tag'] === '3');
-  assert.equal(f3neu.find(f => f['Feld'] === '1')['Beschriftung'], 'Minka');
-  assert.equal(f3neu.find(f => f['Feld'] === '1')['Richtig'], 'ja');
-  // Start einrichten nochmals: die eigene Quizfrage bleibt
+  // Start einrichten nochmals: keine doppelte Ware, kein Quiz-Reiter
+  assert.equal(await page.locator('#reiter button[data-reiter="quiz"]').count(), 0);
   await page.click('#reiter button[data-reiter="uebersicht"]');
   await page.click('button:text-is("Start einrichten")');
   await page.waitForSelector('.meldung.gut >> text=Eingerichtet', { timeout: 60000 });
-  assert.equal(u.tabelle('Lose')[2]['Quizfrage'], 'Wie heisst die Katze?');
   assert.equal(u.tabelle('Ware').length, ware.length, 'keine doppelte Ware');
 
   assert.deepEqual(fehler, []);

@@ -1,9 +1,9 @@
 // Gesamttest im Browser: alle 24 Tage mit dem Testzugang und simuliertem Datum (Testdatum),
 // abwechselnd auf iPhone- (ungerade Tage) und Android-Emulation (gerade Tage).
 // Jeden Tag: Tankstelle prüfen → Foto der Druckvorlage mit den gerubbelten Feldern → Terminal → Ergebnis prüfen.
-// Besondere Tage: Sofortgewinne am 6., 9., 13., 20., 24.; 11. ein Feld zu viel (Verwarnung), 15. nochmals (ungültig),
-// 17. Quiz falsch, 24. Jackpot (50 + 25).
-// Am Schluss: Fach «Gewinne» zeigt alle fünf ausgepackt, Kontostand stimmt, die echte Spielerin ist unberührt.
+// Besondere Tage: 11. ein Feld zu viel (Verwarnung), 15. nochmals (ungültig),
+// 24. Jackpot (50 + 25).
+// Am Schluss: Regal ohne Fach «Gewinne», Kontostand stimmt, die echte Spielerin ist unberührt.
 //   node advent/test/e2e-24tage.js [ausgabeordner]
 'use strict';
 const { chromium } = require('playwright');
@@ -15,7 +15,6 @@ const { oeffnen, sauber, simoWeg } = require('./e2e-simoil');
 
 const AUS = process.argv[2] || '.';
 const ZUVIEL = [11, 15];
-const SOFORT = { 6: 'W90', 9: 'W91', 13: 'W92', 20: 'W93', 24: 'W94' };
 const zahl = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
 
 (async () => {
@@ -72,24 +71,21 @@ const zahl = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
     else if (tag === 24 || e.jackpot) { assert.equal(e.jackpot, true); assert.match(lcd, /JACKPOT/); if (tag === 24) assert.equal(e.total, 100); }
     else if (e.total > 0 || e.gewinne.length) assert.match(lcd, /GEWINN/);
     else assert.match(lcd, /KEIN GEWINN/);
-    if (tag === 17) assert.equal(e.quizRichtig, false);
-    if (tag === 3 || tag === 10) assert.equal(e.quizRichtig, true);
-    if (SOFORT[tag]) { assert.equal(e.gewinne[0].id, SOFORT[tag], `Tag ${tag}: Sofortgewinn`); assert.match(lcd, /SOFORTGEWINN/); }
-    else assert.equal(e.gewinne.length, 0);
+    assert.equal(los['Typ'] === 'quiz', false, 'kein Quiz');
+    assert.equal(e.gewinne.length, 0, `Tag ${tag}: keine Sofortgewinne`);
+    assert.doesNotMatch(lcd, /SOFORTGEWINN/);
     assert.match(await page.textContent('.quittung'), new RegExp('Total\\s*' + zahl(e.total) + ' Pkt'));
     saldo += e.total;
     protokoll.push(`${tag}:${e.total}${e.serienbonus ? '+B' : ''}${e.ungueltig ? '(ungültig)' : ''}${e.jackpot ? '(Jackpot)' : ''}${e.gewinne.length ? '(Sofortgewinn)' : ''}`);
     if (tag === 24) { await page.waitForTimeout(1500); await page.screenshot({ path: path.join(AUS, 'tag24-jackpot.png'), fullPage: true }); }
   }
 
-  // Nach Tag 24: Regal mit Sofortgewinnen, Tafel mit Endstand, Simo sagt «ende»
+  // Nach Tag 24: Regal, Tafel mit Endstand, Simo sagt «ende»
   u.als('admin', 'admin_einstellungen', { werte: { 'Testdatum': '2026-12-26' } });
   const { page, fehler } = geraete['iPhone 13'];
   await page.goto(`http://localhost:${port}/advent/?ende=1#/regal`);
-  await page.waitForSelector('.regal.gewinne .ware');
-  const gewonnen = await page.$$eval('.regal.gewinne .ware-titel', n => n.map(x => x.textContent));
-  assert.deepEqual(gewonnen.sort(), ['Architekturspaziergang', 'Kinoabend', 'Matcha im Café', 'Schokolade', 'Zusatzspiel']);
-  assert.equal(await page.locator('.regal.gewinne .paket-zu').count(), 0, 'alle ausgepackt');
+  await page.waitForSelector('.regal .ware');
+  assert.equal(await page.locator('.regal.gewinne').count(), 0, 'kein Fach Gewinne');
   await page.screenshot({ path: path.join(AUS, 'tag26-regal.png'), fullPage: true });
   await page.goto(`http://localhost:${port}/advent/?ende=2#/`);
   await page.waitForSelector('.tankstelle');
