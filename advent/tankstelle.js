@@ -177,16 +177,19 @@
    * Bei der nächsten Berührung ist er wieder ganz da.
    */
   const PAUSE_NACH = 10000;     // ms ohne Berührung
+  const ZIGARETTE = 0.15;       // Anteil der Pausen mit Zigarette (selten)
   function pauseEinrichten(fenster, grundAusdruck) {
-    let uhr = null, inPause = false, nr = Math.floor(Math.random() * 2);
+    let uhr = null, inPause = false, mitSatz = false;
     const zeichnen = extra => { fenster.innerHTML = Grafik.simo(grundAusdruck, extra ? { extra } : {}); };
     function pause() {
       if (!fenster.isConnected) return aufraeumen();
-      const extra = nr++ % 2 ? 'espresso' : 'zigarette';
+      // Meistens Espresso, nur ganz selten eine Zigarette, und dazu sagt er nichts
+      const extra = Math.random() < ZIGARETTE ? 'zigarette' : 'espresso';
       inPause = true;
       zeichnen(extra);
       fenster.classList.add('pause');
-      Simo.sagenText([Advent.fuellen(eins(extra === 'espresso' ? 'warten_espresso' : 'warten_zigarette'), {})]);
+      mitSatz = extra === 'espresso';
+      if (mitSatz) Simo.sagenText([Advent.fuellen(eins('warten_espresso'), {})]);
     }
     function wach() {
       if (!fenster.isConnected) return aufraeumen();
@@ -195,7 +198,7 @@
         inPause = false;
         zeichnen(null);
         fenster.classList.remove('pause');
-        Simo.sagenText([eins('wieder_da')]);
+        if (mitSatz) Simo.sagenText([eins('wieder_da')]);
       }
       uhr = setTimeout(pause, PAUSE_NACH);
     }

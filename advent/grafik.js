@@ -93,9 +93,10 @@
       extra = `<g transform="rotate(-14 66 90)"><rect x="64" y="88" width="22" height="4.4" rx="1.8" fill="#fff" stroke="${c.braun}" stroke-width="1.8"/>
           <rect x="64" y="88" width="6" height="4.4" rx="1.5" fill="#E7A050" stroke="${c.braun}" stroke-width="1.8"/>
           <rect x="84" y="88.4" width="3" height="3.6" fill="${c.rot}"/></g>
-        <g class="rauch"><circle cx="92" cy="76" r="3.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".85"/>
-          <circle cx="97" cy="66" r="4.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".7"/>
-          <circle cx="93" cy="55" r="5.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".5"/></g>`;
+        <circle class="glut" cx="86" cy="85.6" r="2.4" fill="${c.gelb}" opacity=".9"/>
+        <g class="rauch"><circle cx="92" cy="79" r="4.2" fill="#fff" stroke="${c.braun}" stroke-width="1.6"/>
+          <circle cx="92" cy="79" r="4.2" fill="#fff" stroke="${c.braun}" stroke-width="1.6"/>
+          <circle cx="92" cy="79" r="4.2" fill="#fff" stroke="${c.braun}" stroke-width="1.6"/></g>`;
     } else if (opt.extra === 'espresso') {
       extra = `<g class="dampf"><path d="M56 78 q-3 -5 0 -10 M63 78 q3 -5 0 -10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></g>
         <path d="M70 88 h4 a4.5 4.5 0 0 1 0 9 h-4" fill="none" ${k} stroke-width="2.6"/>
