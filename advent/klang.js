@@ -1,6 +1,7 @@
 // klang.js – leise Geräusche, im Browser erzeugt (keine Tondateien). Standardmässig aus.
 //   Klang.spielen('klick' | 'tipp' | 'gewinn' | 'jackpot' | 'niete' | 'kasse' | 'fehler')
 //   Klang.an  (true/false), Klang.umschalten()
+// Musik und Tankstellengeräusche: atmosphaere.js (startet und stoppt mit dem Ton-Knopf).
 (function () {
   'use strict';
   const SCHLUESSEL = 'simoil.ton';
@@ -45,14 +46,22 @@
     fehler: () => { ton(196, 0, 0.12, 'sawtooth', 0.04); ton(185, 0.13, 0.18, 'sawtooth', 0.04); }
   };
 
+  // War der Ton beim letzten Besuch an: Musik bei der ersten Berührung starten (Browser erlauben Ton erst dann)
+  if (an) {
+    const los = () => { if (an && window.Atmosphaere) Atmosphaere.start(); window.removeEventListener('pointerdown', los, true); };
+    window.addEventListener('pointerdown', los, true);
+  }
+
   window.Klang = {
     get an() { return an; },
     spielen(name) { if (an && MUSTER[name]) { try { MUSTER[name](); } catch (e) { /* stumm */ } } },
     umschalten() {
       an = !an;
       try { localStorage.setItem(SCHLUESSEL, an ? 'an' : 'aus'); } catch (e) { /* egal */ }
-      if (an) MUSTER.tipp();
+      if (an) { MUSTER.tipp(); if (window.Atmosphaere) Atmosphaere.start(); }
+      else if (window.Atmosphaere) Atmosphaere.stop();
       return an;
-    }
+    },
+    audio
   };
 })();

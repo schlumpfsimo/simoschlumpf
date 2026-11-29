@@ -74,6 +74,7 @@
     App.zeigen(el('div', { class: 'tankstelle' }, dach, wimpel, brett,
       el('div', { class: 'platz' }, laden, tafel), thekenBlase, notiz, knoepfe, asphalt));
     Simo.ziel(thekenBlase);
+    if (window.Atmosphaere) Atmosphaere.tuer();          // Türgong beim Betreten (nur wenn der Ton an ist)
 
     // Ziffern: vom zuletzt gesehenen Stand aus hochklappen
     let vorher = 0;
@@ -85,7 +86,10 @@
     const vars = { tag: s.los ? s.los.tag : '', saldo: s.saldo, datum: s.erstes, liste: App.kurzListe(s.nachholbar || []) };
     if (!s.los && s.erstes && s.heute < s.erstes) Simo.sagen('vor_start', { datum: s.erstes, saldo: s.saldo });
     else if (!s.los && !s.naechstes) Simo.sagen('ende', vars);
-    else Simo.sagenText(begruessung(s, vars), s.sonntag ? 'freude' : 'normal');
+    else {
+      await schlagzeilenLaden();                         // höchstens kurz warten, sonst ohne News
+      Simo.sagenText(begruessung(s, vars), s.sonntag ? 'freude' : 'normal');
+    }
 
     pauseEinrichten(fenster, grundAusdruck);
   }
@@ -96,13 +100,60 @@
     return Array.isArray(l) && l.length ? l[Math.floor(Math.random() * l.length)] : '';
   }
 
-  /** Begrüssung aus Anrede, Kommentar, Tagessatz, Satz zum Los, Hinweisen und Schluss. */
+  // ---------------------------------------------------------------- Tagesnews
+  // Schlagzeilen kommen von der eigenen Website (feed/data/news.json, stündlich von der Dépêche aufgefrischt).
+  // Nur regionale Quellen auf Deutsch, traurige Meldungen werden ausgelassen. Im Browser 3 Stunden gemerkt,
+  // damit das Handy die grosse Datei nicht bei jedem Besuch lädt.
+  const NEWS_QUELLEN = s2 => s2.sourceLabel === 'bz Basel' || s2.sourceLabel === 'Kanton Basel-Stadt' ||
+    (s2.sourceLabel === 'SRF' && s2.section === 'Schweiz');
+  const NEWS_TRAURIG = /(tot|tote|tod|stirbt|sterben|gestorben|unfall|mord|krieg|angriff|opfer|brand|feuer|verletz|gewalt|anschlag|missbrauch|leiche|prozess|verurteil|festgenommen|polizei|terror|radon|explosion|vermisst|krank|absturz|tötung|drogen|betrug|entlass|streik|krise)/i;
+  let schlagzeilen = null;
+
+  async function schlagzeilenLaden() {
+    if (schlagzeilen) return;
+    try {
+      const gemerkt = JSON.parse(localStorage.getItem('simoil.news') || 'null');
+      if (gemerkt && Date.now() - gemerkt.zeit < 3 * 3600 * 1000) { schlagzeilen = gemerkt.liste; return; }
+    } catch (e) { /* neu laden */ }
+    try {
+      const ctrl = new AbortController();
+      const uhr = setTimeout(() => ctrl.abort(), 1500);
+      const d = await fetch('../feed/data/news.json', { signal: ctrl.signal }).then(r2 => r2.json());
+      clearTimeout(uhr);
+      const gesehen = {};
+      schlagzeilen = (d.items || []).filter(i => i.lang === 'de' && NEWS_QUELLEN(i) && !NEWS_TRAURIG.test(i.title + ' ' + (i.summary || '')))
+        .map(i => i.title.replace(/^[^–]{0,40} – /, '').trim())       // SRF: «Thema – Titel» → «Titel»
+        .filter(t2 => t2.length > 12 && t2.length < 110 && !gesehen[t2] && (gesehen[t2] = true))
+        .slice(0, 30);
+      try { localStorage.setItem('simoil.news', JSON.stringify({ zeit: Date.now(), liste: schlagzeilen })); } catch (e) { /* egal */ }
+    } catch (e) { schlagzeilen = []; }
+  }
+
+  /**
+   * Eine kleine Geschichte: Wetter in Basel, Rheintemperatur (beide live vom Server, falls vorhanden),
+   * Oberrheinkonferenz oder Dinosaurier (vor allem Stegosaurus). Zufällig eines der verfügbaren Themen.
+   */
+  function geschichte(s, vars) {
+    const u = s.umwelt || {};
+    const themen = ['ork', 'dino'];
+    if (u.luft != null && u.lage) themen.push('wetter', 'wetter');   // Wetter und Rhein etwas häufiger, sie ändern sich ja
+    if (u.rhein != null) themen.push('rhein', 'rhein');
+    if (schlagzeilen && schlagzeilen.length) { themen.push('news', 'news'); vars.schlagzeile = schlagzeilen[Math.floor(Math.random() * schlagzeilen.length)]; }
+    const thema = themen[Math.floor(Math.random() * themen.length)];
+    vars.luft = u.luft;
+    vars.rhein = u.rhein;
+    vars.wetter = (Advent.THEME.simo.wetter_lage || {})[u.lage] || '';
+    return eins('geschichte_' + thema);
+  }
+
+  /** Begrüssung aus Anrede, Kommentar, Geschichte, Tagessatz, Satz zum Los, Hinweisen und Schluss. */
   function begruessung(s, vars) {
     const tagSatz = (Advent.THEME.simo.tag || {})[String(Number(s.heute.slice(8, 10)))];
     const teile = [
       s.sonntag ? eins('hinweis_sonntag') : '',
       eins('anrede'),
-      eins('kommentar'),
+      Math.random() < 0.5 ? eins('kommentar') : '',
+      geschichte(s, vars),
       s.heute.slice(5, 7) === '12' ? tagSatz : '',
       s.los ? eins(s.los.status === 'offen' ? 'los_offen' : 'los_erledigt') : '',
       s.nachholbar && s.nachholbar.length ? eins('hinweis_nachholen') : '',
@@ -116,7 +167,7 @@
    * Wartet sie eine Weile, ohne etwas anzutippen, macht Simo Pause: Zigarette oder Espresso (abwechselnd).
    * Bei der nächsten Berührung ist er wieder ganz da.
    */
-  const PAUSE_NACH = 25000;     // ms ohne Berührung
+  const PAUSE_NACH = 10000;     // ms ohne Berührung
   function pauseEinrichten(fenster, grundAusdruck) {
     let uhr = null, inPause = false, nr = Math.floor(Math.random() * 2);
     const zeichnen = extra => { fenster.innerHTML = Grafik.simo(grundAusdruck, extra ? { extra } : {}); };

@@ -30,8 +30,16 @@ Platzhalter: `{punkte}`, `{saldo}`, `{tag}`, `{ware}`, `{fehlend}`, `{datum}`.
 
 Auf der Tankstelle spricht Simo aus einer Blase hinter der Theke und setzt seine Begrüssung jedes Mal neu
 zusammen: `anrede` + `kommentar` + Satz des Tages (`tag`, 1 bis 24) + `los_offen`/`los_erledigt` + Hinweise +
-`schluss`. Mit 25 × 40 × 20 Teilen gibt es 20’000 Varianten; einfach Sätze ergänzen. Wartet sie 25 Sekunden,
+`schluss`. Mit 25 × 40 × 20 Teilen gibt es 20’000 Varianten; einfach Sätze ergänzen. Wartet sie 10 Sekunden,
 macht er Pause mit Zigarette oder Espresso (`warten_zigarette`, `warten_espresso`, danach `wieder_da`).
+Zu jeder Begrüssung gehört eine kleine Geschichte (`geschichte_*`): Wetter in Basel und Rheintemperatur
+(live über deinen Google-Server von api.existenz.ch, Daten von MeteoSchweiz und BAFU, 30 Minuten zwischengespeichert),
+eine regionale Schlagzeile (aus `feed/data/news.json` der Dépêche, ohne traurige Meldungen), die
+Oberrheinkonferenz oder Dinosaurier, vor allem Stegosaurus.
+
+Ton (Knopf oben rechts, standardmässig aus): Klicks, leise Musik und Tankstellengeräusche (Neonröhre,
+Kühlschrank, vorbeifahrende Autos, Türgong), alles im Browser erzeugt (`klang.js`, `atmosphaere.js`).
+
 Sein Aussehen wechselt täglich (`tagesLook` in `grafik.js`): am 6. und 24. Samichlauskappe, sonntags Wollmütze
 mit Schal, sonst Dächlikappe, kurze Haare oder Wollmütze.
 

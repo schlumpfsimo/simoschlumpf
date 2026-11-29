@@ -240,17 +240,17 @@
       "1": "Erster Dezember! Ich habe extra früh aufgemacht.",
       "2": "Tag zwei. Ich habe mich schon fast an den Kalender gewöhnt.",
       "3": "Heute gibt es ein Quiz. Ich habe nachgezählt, ehrlich.",
-      "4": "Am 4. ist Barbaratag. Ich habe einen Kirschzweig ins Wasser gestellt.",
+      "4": "Ich habe heute einen Stegosaurus ins Schaufenster gemalt. Er sieht aus wie ein Igel mit Ambitionen.",
       "5": "Morgen kommt der Samichlaus. Ich habe meine Stiefel geputzt.",
       "6": "Heute ist Samichlaus! Ich habe mir die Kappe ausgeliehen.",
       "7": "Eine Woche Advent geschafft. Respekt.",
       "8": "Am 8. ist Feiertag in manchen Kantonen. Hier nicht. Hier ist SimOil.",
-      "9": "Ich habe gestern Guetzli gebacken. Die Zimtsterne sind eher Zimtkleckse.",
+      "9": "Ich habe gestern Guetzli gebacken. Die Zimtsterne sehen aus wie kleine Stegosaurier.",
       "10": "Heute ist Quiztag. Ich weiss die Antwort, aber ich sage nichts.",
       "11": "Noch dreizehn Tage. Ich zähle mit.",
       "12": "Halbzeit naht. Die Lose werden nicht schlechter.",
       "13": "Dritter Advent. Ich habe drei Kerzen angezündet. Eine im Hinterzimmer.",
-      "14": "Heute ist ein ganz normaler Tag. Das finde ich besonders.",
+      "14": "Heute tagt irgendwo eine Arbeitsgruppe der Oberrheinkonferenz. Ich tage hier allein.",
       "15": "Ich habe den Glühwein im Regal probiert. Für dich. Zur Qualitätskontrolle.",
       "16": "Noch acht Tage. Mein Schnauz wird langsam festlich.",
       "17": "Quiz! Ich habe die Antwort auf einen Zettel geschrieben und ihn gegessen.",
@@ -278,6 +278,57 @@
       "Oh, da bist du ja wieder!",
       "Bin wieder ganz bei dir.",
       "Pause vorbei. Was darf’s sein?"
+    ],
+    "_geschichten_hinweis": "Bei jeder Begrüssung erzählt Simo eine kleine Geschichte aus einem dieser Themen (zufällig). Wetter und Rhein kommen live vom Server ({luft} = Lufttemperatur Basel, {wetter} = Wetterlage, {rhein} = Rheintemperatur); fehlen die Werte, lässt er diese Themen aus. «geschichte_news» nimmt eine regionale Schlagzeile aus feed/data/news.json ({schlagzeile}).",
+    "geschichte_wetter": [
+      "Draussen in Basel: {luft} Grad, und {wetter}. Perfektes Rubbelwetter.",
+      "Mein Thermometer sagt {luft} Grad, und {wetter}. Ich bleibe drinnen bei der Kasse.",
+      "{luft} Grad, und {wetter}. Die Zapfsäule friert schon.",
+      "Wetterbericht von SimOil: {luft} Grad, und {wetter}. Die Lose bleiben trocken."
+    ],
+    "geschichte_rhein": [
+      "Der Rhein hat heute {rhein} Grad. Ich schwimme dann im Juli wieder.",
+      "Rheintemperatur: {rhein} Grad. Der Wickelfisch bleibt im Schrank.",
+      "Der Rhein bei Basel hat {rhein} Grad. Kälter als mein Espresso.",
+      "{rhein} Grad im Rhein. Selbst die Enten tragen heute Schal."
+    ],
+    "geschichte_ork": [
+      "Die Oberrheinkonferenz bringt Deutschland, Frankreich und die Schweiz an einen Tisch. Ich bringe Lose an die Kasse.",
+      "Das Gemeinsame Sekretariat der Oberrheinkonferenz sitzt in der Villa Rehfus in Kehl. Meins sitzt hinter dieser Kasse.",
+      "Die Oberrheinkonferenz hat zwölf Arbeitsgruppen. SimOil hat eine: mich.",
+      "Bei der Oberrheinkonferenz wechselt das Präsidium jedes Jahr das Land. Bei SimOil bleibt der Kassierer.",
+      "Die Oberrheinkonferenz arbeitet zweisprachig. Ich kann ‹Bonjour›, ‹Merci› und ‹Jackpot›.",
+      "Fast 40 Expertenausschüsse hat die Oberrheinkonferenz. Ich bin Experte für Rubbellose.",
+      "Am Oberrhein ist man schnell in drei Ländern. Ich schaffe es in der gleichen Zeit bis zum Kaffeeautomaten und zurück.",
+      "Wenn die Oberrheinkonferenz tagt, wird übersetzt. Bei mir wird gerubbelt."
+    ],
+    "geschichte_dino": [
+      "Stegosaurus ist mein Lieblingsdinosaurier. Keine Diskussion.",
+      "Wusstest du, dass Tyrannosaurus zeitlich näher bei uns lebte als beim Stegosaurus? Das beschäftigt mich seit Wochen.",
+      "Die Stacheln am Schwanz des Stegosaurus heissen ‹Thagomizer›. Den Namen hat ein Comiczeichner erfunden.",
+      "Stegosaurus heisst ‹Dachechse›. Unser Dach hier ist auch nicht mehr ganz dicht.",
+      "Ein Stegosaurus war bis zu neun Meter lang. Länger als unser Laden.",
+      "Stegosaurus lebte vor rund 150 Millionen Jahren. Ungefähr so lange wartet man hier auf den Kaffee.",
+      "Die Platten auf dem Rücken des Stegosaurus standen in zwei Reihen, versetzt. Wie meine Preisschilder.",
+      "Das Gehirn des Stegosaurus war kaum grösser als eine Limette. Trotzdem hätte er schön gerubbelt.",
+      "Früher dachte man, Stegosaurus hätte ein zweites Gehirn im Becken. Stimmt nicht. Schade eigentlich.",
+      "Stegosaurus frass Pflanzen. Ich esse Schoggi aus dem Regal. Jeder hat seine Diät.",
+      "In Frick im Aargau hat man Plateosaurier gefunden. Kein Stegosaurus, aber fast um die Ecke.",
+      "Wenn ein Stegosaurus hier tanken wollte, müsste er durch die Waschanlage. Die ist zu klein."
+    ],
+    "wetter_lage": {
+      "sonne": "die Sonne scheint",
+      "regen": "es regnet",
+      "schnee": "es schneit vielleicht",
+      "wind": "es bläst ordentlich",
+      "dunkel": "es ist dunkel",
+      "grau": "es ist grau"
+    },
+    "geschichte_news": [
+      "Ich habe vorhin in der Zeitung gelesen: «{schlagzeile}».",
+      "Neues aus der Region: «{schlagzeile}».",
+      "Im Radio kam gerade: «{schlagzeile}».",
+      "Hast du das gesehen? «{schlagzeile}»."
     ]
   },
   "texte": {

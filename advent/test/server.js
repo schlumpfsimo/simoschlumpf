@@ -43,8 +43,10 @@ function starten(u, port = 0) {
       });
       return;
     }
-    let datei = path.join(WURZEL, decodeURIComponent(url.pathname.replace(/^\/advent/, '')));
-    if (!datei.startsWith(WURZEL)) { res.statusCode = 403; res.end(); return; }
+    // /feed/… (Schlagzeilen der Dépêche) liegt eine Ebene höher im Repo
+    let datei = url.pathname.startsWith('/feed/') ? path.join(WURZEL, '..', decodeURIComponent(url.pathname))
+      : path.join(WURZEL, decodeURIComponent(url.pathname.replace(/^\/advent/, '')));
+    if (!datei.startsWith(path.join(WURZEL, '..'))) { res.statusCode = 403; res.end(); return; }
     if (fs.existsSync(datei) && fs.statSync(datei).isDirectory()) datei = path.join(datei, 'index.html');
     fs.readFile(datei, (err, data) => {
       if (err) { res.statusCode = 404; res.end('nicht gefunden'); return; }

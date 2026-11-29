@@ -247,6 +247,7 @@ function aktionStart_(ctx) {
     anzahlLose: lose.length,
     erstes: lose.length ? lose[0].datum : null,
     // Sonntagsverkauf nur innerhalb der Adventszeit (zwischen erstem und letztem Los)
+    umwelt: umwelt_(),   // Wetter Basel und Rheintemperatur für Simos Geschichten (oder null)
     sonntag: wochentag_(ctx.heute) === 0 && lose.length > 0 && ctx.heute >= lose[0].datum && ctx.heute <= lose[lose.length - 1].datum,
     neueWare: neueWare_(ctx)
   };
@@ -365,6 +366,44 @@ function aktionEinreichen_(ctx, a) {
 }
 
 /** Kürzel aus einer QR-ID (K7QX-9F3HZP2W → K7QX), damit Fehlermeldungen nichts Geheimes zeigen. */
+/**
+ * Wetter in Basel (MeteoSchweiz-Station Basel-Binningen) und Rheintemperatur (BAFU, Weil/Palmrainbrücke,
+ * sonst Rheinfelden) über api.existenz.ch. Wird 30 Minuten zwischengespeichert. Bei einem Fehler: null-Werte,
+ * Simo erzählt dann eben etwas anderes. Liefert { luft: 3, lage: 'grau', rhein: 8 }.
+ */
+function umwelt_() {
+  var cache = CacheService.getScriptCache();
+  var alt = cache.get('umwelt');
+  if (alt) { try { return JSON.parse(alt); } catch (x) { /* neu holen */ } }
+  var u = { luft: null, lage: null, rhein: null };
+  try {
+    var antworten = UrlFetchApp.fetchAll([
+      { url: 'https://api.existenz.ch/apiv1/smn/latest?locations=BAS&parameters=tt,rr,ss,ff', muteHttpExceptions: true },
+      { url: 'https://api.existenz.ch/apiv1/hydro/latest?locations=2613,2091&parameters=temperature', muteHttpExceptions: true }
+    ]);
+    if (antworten[0].getResponseCode() === 200) {
+      var w = {};
+      (JSON.parse(antworten[0].getContentText()).payload || []).forEach(function (x) { w[x.par] = x.val; });
+      if (typeof w.tt === 'number') {
+        u.luft = Math.round(w.tt);
+        var stunde = Number(Utilities.formatDate(jetzt_(), zeitzone_(), 'HH'));
+        u.lage = w.rr > 0 ? (w.tt <= 1 ? 'schnee' : 'regen') : w.ff >= 30 ? 'wind' : w.ss >= 5 ? 'sonne'
+          : (stunde < 7 || stunde >= 17) ? 'dunkel' : 'grau';
+      }
+    }
+    if (antworten[1].getResponseCode() === 200) {
+      var r = {};
+      (JSON.parse(antworten[1].getContentText()).payload || []).forEach(function (x) { r[x.loc] = x.val; });
+      var t = typeof r['2613'] === 'number' ? r['2613'] : r['2091'];
+      if (typeof t === 'number') u.rhein = Math.round(t);
+    }
+  } catch (x) {
+    console.warn('Umweltdaten nicht geladen: ' + x.message);
+  }
+  try { cache.put('umwelt', JSON.stringify(u), 1800); } catch (x) { /* egal */ }
+  return u;
+}
+
 /** 0 = Sonntag … 6 = Samstag, für ein Datum yyyy-MM-dd. */
 function wochentag_(iso) {
   var p = iso.split('-').map(Number);
