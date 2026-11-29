@@ -189,25 +189,25 @@ if (require.main === module) (async () => {
   assert.deepEqual(r.fehler, [], 'Browserfehler Ton');
   await r.ctx.close();
 
-  // Garage (#/spiel): bis zum 24. zu, mit Countdown; im Testzugang mit Testdatum 24.12. offen
+  // Türchen 24 (#/spiel): bis zum 24. zu, mit Countdown; im Testzugang mit Testdatum 24.12. offen
   const gz = await oeffnen(browser, port, u, 'iPhone 13', 'spieler', '#/spiel');
-  await gz.page.waitForSelector('.garage');
-  assert.equal(await gz.page.locator('.garage.offen').count(), 0, 'Garage am 6.12. zu');
-  assert.equal((await gz.page.textContent('.garage-countdown strong')).trim(), '18');
-  assert.match(await gz.page.textContent('.garage-zettel'), /Komm am 24\. vorbei/);
-  await gz.page.click('.garage-schloss', { force: true });
+  await gz.page.waitForSelector('.tz');
+  assert.equal(await gz.page.locator('.tz.offen').count(), 0, 'Türchen am 6.12. zu');
+  assert.equal((await gz.page.textContent('.tz-countdown strong')).trim(), '18');
+  assert.match(await gz.page.textContent('.tz-zettel'), /Komm am 24\. vorbei/);
+  await gz.page.click('.tz-fluegel', { force: true });
   await gz.page.waitForTimeout(600);
-  await gz.page.screenshot({ path: path.join(AUS, 'simoil-9-garage-zu.png') });
-  await sauber(gz.page, 'Garage');
-  assert.deepEqual(gz.fehler, [], 'Browserfehler Garage');
+  await gz.page.screenshot({ path: path.join(AUS, 'simoil-9-tuer-zu.png') });
+  await sauber(gz.page, 'Türchen');
+  assert.deepEqual(gz.fehler, [], 'Browserfehler Türchen');
   await gz.ctx.close();
   u.als('admin', 'admin_einstellungen', { werte: { 'Testdatum': '2026-12-24' } });
   const go = await oeffnen(browser, port, u, 'iPhone 13', 'test', '#/spiel');
-  await go.page.waitForSelector('.garage.offen');
-  assert.equal(await go.page.locator('.garage-countdown').count(), 0);
+  await go.page.waitForSelector('.tz.offen');
+  assert.equal(await go.page.locator('.tz-countdown').count(), 0);
   await go.page.waitForTimeout(2600);
-  await go.page.screenshot({ path: path.join(AUS, 'simoil-10-garage-offen.png') });
-  assert.deepEqual(go.fehler, [], 'Browserfehler Garage offen');
+  await go.page.screenshot({ path: path.join(AUS, 'simoil-10-tuer-offen.png') });
+  assert.deepEqual(go.fehler, [], 'Browserfehler Türchen offen');
   await go.ctx.close();
   u.als('admin', 'admin_einstellungen', { werte: { 'Testdatum': '' } });
 

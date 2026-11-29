@@ -510,25 +510,24 @@ img, svg { display: block; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 
-/* ---------- Garage hinter der Tankstelle (#/spiel) */
-.garage{max-width:420px;margin:0 auto;position:relative}
-.garage-svg{display:block;width:100%;height:auto;overflow:visible}
-.garage-tor{transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
-.garage.offen .garage-tor{transform:translateY(-156px);animation:tor-hoch 1.8s cubic-bezier(.5,0,.3,1) .4s both}
-@keyframes tor-hoch{from{transform:translateY(0)}to{transform:translateY(-156px)}}
-.garage-innen{opacity:0}
-.garage.offen .garage-innen{opacity:1;transition:opacity .6s 1.6s}
-.garage-schloss{cursor:pointer}
-.garage.ruettelt .garage-tor{animation:ruetteln .4s}
-@keyframes ruetteln{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-.garage-zettel{max-width:300px;margin:-8px auto 0;position:relative;transform:rotate(-2.5deg);background:var(--weiss);
+/* ---------- Türchen 24 (#/spiel) */
+.tz{max-width:400px;margin:0 auto;position:relative}
+.tz-svg{display:block;width:100%;height:auto;overflow:visible}
+.tz-fluegel{transform-box:view-box;transform-origin:100px 150px;cursor:pointer}
+.tz.offen .tz-fluegel{animation:tuer-auf 1.6s cubic-bezier(.5,0,.3,1) .4s both}
+@keyframes tuer-auf{from{transform:scaleX(1)}to{transform:scaleX(-.18)}}
+.tz-innen{opacity:0}
+.tz.offen .tz-innen{opacity:1;transition:opacity .6s 1.2s}
+.tz.wackelt .tz-fluegel{animation:wackeln .45s}
+@keyframes wackeln{25%{transform:scaleX(.96)}50%{transform:scaleX(1)}75%{transform:scaleX(.98)}}
+.tz-zettel{max-width:300px;margin:4px auto 0;position:relative;transform:rotate(-2.5deg);background:var(--weiss);
   border:var(--kontur) solid var(--braun);border-radius:6px;padding:14px 16px;text-align:center;font-weight:700;font-size:20px;
   line-height:1.25;color:var(--braun);box-shadow:var(--schatten-klein)}
-.garage-zettel::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:18px;margin-left:-28px;
+.tz-zettel::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:18px;margin-left:-28px;
   background:var(--gelb);opacity:.85;transform:rotate(3deg);border-radius:2px}
-.garage-countdown{display:flex;flex-direction:column;align-items:center;margin:4px auto 14px;color:var(--braun)}
-.garage-luft{height:190px}
-.garage-countdown strong{font-size:56px;line-height:1;font-family:"VT323",monospace;background:var(--lcd-grund);color:var(--lcd-text);
+.tz-countdown{display:flex;flex-direction:column;align-items:center;margin:4px auto 14px;color:var(--braun)}
+.tz-countdown strong{font-size:56px;line-height:1;font-family:"VT323",monospace;background:var(--lcd-grund);color:var(--lcd-text);
   padding:4px 18px;border-radius:10px;border:var(--kontur) solid var(--braun)}
-.garage-countdown span{margin-top:8px;font-weight:600}
-@media (prefers-reduced-motion:reduce){.garage.offen .garage-tor{animation:none}.garage.ruettelt .garage-tor{animation:none}}
+.tz-countdown span{margin-top:8px;font-weight:600}
+.tz-luft{height:190px}
+@media (prefers-reduced-motion:reduce){.tz.offen .tz-fluegel{animation:none;transform:scaleX(-.18)}.tz.wackelt .tz-fluegel{animation:none}}
