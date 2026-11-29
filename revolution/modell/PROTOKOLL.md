@@ -65,3 +65,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | Stapel | Jahre | Schritte | b/t/e/g | Rollen | neue Stellungen | Verbindungen | Stand |
 |---|---|---|---|---|---|---|---|
 | S01 | 2016–2025 | 50 | 45/4/0/1 | 149 | 37 | 63 | fertig, gegengelesen 29.11. |
+
+### Frage 8 je Stapel (wer fehlt)
+
+- Gegenleser S01 (Frage 8, wer fehlt): Tigray und Sudan, Kobaltschürfende DR Kongo, Wandernde an Mittelmeer und US-Grenze, indische Wanderarbeitende im Lockdown 2020, ermordete Landverteidigerinnen (Berta Cáceres), queere Menschen (Uganda 2023), Menschen mit Behinderung, Tiere (Nerzkeulung), Ni Una Menos, Amazonas unter Bolsonaro.
