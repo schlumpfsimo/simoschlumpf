@@ -161,6 +161,17 @@ def pruefe_schritt(s, wo, quellen, stellungen, ohne_zahlen=False):
 
 KEIN_DOPPEL = [set(p) for p in (laden("werkzeug/kein_doppel.json", {"paare": []})["paare"])]
 
+def titel_worte(apa):
+    m = re.search(r"\)\.\s*(.+)", apa)
+    s = (m.group(1) if m else apa)[:120].lower()
+    return {w for w in re.findall(r"[a-zà-ÿ]{4,}", s)}
+
+def titel_gleich(a, b):
+    wa, wb = titel_worte(a), titel_worte(b)
+    if not wa or not wb:
+        return True
+    return len(wa & wb) / min(len(wa), len(wb)) >= 0.5
+
 def doppelte(schritte, wo):
     nach_jahr = collections.defaultdict(list)
     for s in schritte:
@@ -249,6 +260,9 @@ def main():
                 F(f"{st['stapel']} Quelle {q.get('schluessel')}: b ohne Abrufdatum")
             if q.get("pruefstatus") == "b" and "wikipedia.org" in (q.get("url") or ""):
                 F(f"{st['stapel']} Quelle {q.get('schluessel')}: Wikipedia als b")
+            alt = quellen.get(q["schluessel"])
+            if alt is not None and alt is not q and not titel_gleich(alt.get("apa", ""), q.get("apa", "")):
+                (F if st.get("status") == "fertig" else W)(f"{st['stapel']} Quelle {q['schluessel']}: Schlüssel bezeichnet in einem anderen Stapel ein anderes Werk")
             quellen.setdefault(q["schluessel"], q)
     fertige = []
     alle_ids = {}
