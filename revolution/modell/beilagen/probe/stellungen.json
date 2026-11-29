@@ -1,0 +1,2374 @@
+{
+ "schema": {
+  "achsen": [
+   "eigene_zeit",
+   "verfuegung",
+   "leben_bestand",
+   "stimme",
+   "erfasstheit"
+  ],
+  "skala": "0 bis 4",
+  "id": "Region.Tätigkeit.Status.Geschlecht; tiefere Ebenen nur, wo eine Quelle oder ein Ereignis sie verlangt",
+  "groesse": "1 bis 5, grobe Stufe der Zahl der Leben",
+  "start": "Zustand unmittelbar vor dem ersten Ereignis, das die Stellung betrifft",
+  "beleg": "Alle Startwerte und Grössen sind geschätzt (s).",
+  "vererbung": "Nicht gesetzte Stellungen erben vom nächsthöheren gesetzten Knoten."
+ },
+ "ebene1_regionen": {
+  "SAS": "Südasien",
+  "OAS": "Ostasien",
+  "SOA": "Südostasien und Ozeanien",
+  "ZAS": "Zentralasien",
+  "NAW": "Westasien und Nordafrika",
+  "WAF": "Westafrika",
+  "OSA": "Ost-, Zentral- und Südafrika",
+  "EUR": "Europa",
+  "NAM": "Nordamerika",
+  "LAK": "Lateinamerika und Karibik",
+  "GLO": "überregional"
+ },
+ "ebene2_taetigkeiten": {
+  "sammeln": "Sammeln, Jagen, Fischen",
+  "acker": "Ackerbau",
+  "vieh": "Viehhaltung",
+  "textil": "Textilhandwerk",
+  "bergbau": "Bergbau",
+  "fabrik": "Fabrikarbeit",
+  "haus": "Haus- und Sorgearbeit, Konsum",
+  "handel": "Handel und Kredit",
+  "grundbesitz": "Grundbesitz",
+  "kapital": "Unternehmen und Kapital",
+  "staat": "Staat und Verwaltung",
+  "militaer": "Militär",
+  "wissen": "Schrift, Wissen, Forschung",
+  "transport": "Transport",
+  "klick": "Plattform- und Klickarbeit",
+  "gemeinschaft": "Gemeinwesen ohne Staat, indigene Nationen",
+  "n_boden": "Natur: Boden",
+  "n_wald": "Natur: Wald",
+  "n_wasser": "Natur: Gewässer",
+  "n_luft": "Natur: Atmosphäre",
+  "n_tiere": "Natur: Tiere"
+ },
+ "ebene3_status": {
+  "frei": "selbständig",
+  "lohn": "Lohnarbeit",
+  "gebunden": "gebunden (Fron, Kontrakt, Schuld, Anbauzwang)",
+  "versklavt": "versklavt"
+ },
+ "ebene4_geschlecht": {
+  "w": "Frauen",
+  "m": "Männer",
+  "kind": "Kinder"
+ },
+ "ebene2_alle": [
+  {
+   "id": "SAS.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.acker",
+   "name": "Ackerbau, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.vieh",
+   "name": "Viehhaltung, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.textil",
+   "name": "Textilhandwerk, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.bergbau",
+   "name": "Bergbau, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.fabrik",
+   "name": "Fabrikarbeit, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.handel",
+   "name": "Handel und Kredit, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.grundbesitz",
+   "name": "Grundbesitz, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.kapital",
+   "name": "Unternehmen und Kapital, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.staat",
+   "name": "Staat und Verwaltung, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.militaer",
+   "name": "Militär, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.wissen",
+   "name": "Schrift, Wissen, Forschung, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.transport",
+   "name": "Transport, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.klick",
+   "name": "Plattform- und Klickarbeit, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.n_boden",
+   "name": "Natur: Boden, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.n_wald",
+   "name": "Natur: Wald, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.n_wasser",
+   "name": "Natur: Gewässer, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.n_luft",
+   "name": "Natur: Atmosphäre, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SAS.n_tiere",
+   "name": "Natur: Tiere, Südasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.acker",
+   "name": "Ackerbau, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.vieh",
+   "name": "Viehhaltung, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.textil",
+   "name": "Textilhandwerk, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.bergbau",
+   "name": "Bergbau, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.fabrik",
+   "name": "Fabrikarbeit, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.handel",
+   "name": "Handel und Kredit, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.grundbesitz",
+   "name": "Grundbesitz, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.kapital",
+   "name": "Unternehmen und Kapital, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.staat",
+   "name": "Staat und Verwaltung, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.militaer",
+   "name": "Militär, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.wissen",
+   "name": "Schrift, Wissen, Forschung, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.transport",
+   "name": "Transport, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.klick",
+   "name": "Plattform- und Klickarbeit, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.n_boden",
+   "name": "Natur: Boden, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.n_wald",
+   "name": "Natur: Wald, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.n_wasser",
+   "name": "Natur: Gewässer, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.n_luft",
+   "name": "Natur: Atmosphäre, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OAS.n_tiere",
+   "name": "Natur: Tiere, Ostasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.acker",
+   "name": "Ackerbau, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.vieh",
+   "name": "Viehhaltung, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.textil",
+   "name": "Textilhandwerk, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.bergbau",
+   "name": "Bergbau, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.fabrik",
+   "name": "Fabrikarbeit, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.handel",
+   "name": "Handel und Kredit, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.grundbesitz",
+   "name": "Grundbesitz, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.kapital",
+   "name": "Unternehmen und Kapital, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.staat",
+   "name": "Staat und Verwaltung, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.militaer",
+   "name": "Militär, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.wissen",
+   "name": "Schrift, Wissen, Forschung, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.transport",
+   "name": "Transport, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.klick",
+   "name": "Plattform- und Klickarbeit, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.n_boden",
+   "name": "Natur: Boden, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.n_wald",
+   "name": "Natur: Wald, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.n_wasser",
+   "name": "Natur: Gewässer, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.n_luft",
+   "name": "Natur: Atmosphäre, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "SOA.n_tiere",
+   "name": "Natur: Tiere, Südostasien und Ozeanien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.acker",
+   "name": "Ackerbau, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.vieh",
+   "name": "Viehhaltung, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.textil",
+   "name": "Textilhandwerk, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.bergbau",
+   "name": "Bergbau, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.fabrik",
+   "name": "Fabrikarbeit, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.handel",
+   "name": "Handel und Kredit, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.grundbesitz",
+   "name": "Grundbesitz, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.kapital",
+   "name": "Unternehmen und Kapital, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.staat",
+   "name": "Staat und Verwaltung, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.militaer",
+   "name": "Militär, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.wissen",
+   "name": "Schrift, Wissen, Forschung, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.transport",
+   "name": "Transport, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.klick",
+   "name": "Plattform- und Klickarbeit, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.n_boden",
+   "name": "Natur: Boden, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.n_wald",
+   "name": "Natur: Wald, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.n_wasser",
+   "name": "Natur: Gewässer, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.n_luft",
+   "name": "Natur: Atmosphäre, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "ZAS.n_tiere",
+   "name": "Natur: Tiere, Zentralasien",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.acker",
+   "name": "Ackerbau, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.vieh",
+   "name": "Viehhaltung, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.textil",
+   "name": "Textilhandwerk, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.bergbau",
+   "name": "Bergbau, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.fabrik",
+   "name": "Fabrikarbeit, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.handel",
+   "name": "Handel und Kredit, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.grundbesitz",
+   "name": "Grundbesitz, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.kapital",
+   "name": "Unternehmen und Kapital, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.staat",
+   "name": "Staat und Verwaltung, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.militaer",
+   "name": "Militär, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.wissen",
+   "name": "Schrift, Wissen, Forschung, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.transport",
+   "name": "Transport, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.klick",
+   "name": "Plattform- und Klickarbeit, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.n_boden",
+   "name": "Natur: Boden, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.n_wald",
+   "name": "Natur: Wald, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.n_wasser",
+   "name": "Natur: Gewässer, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.n_luft",
+   "name": "Natur: Atmosphäre, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAW.n_tiere",
+   "name": "Natur: Tiere, Westasien und Nordafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.acker",
+   "name": "Ackerbau, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.vieh",
+   "name": "Viehhaltung, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.textil",
+   "name": "Textilhandwerk, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.bergbau",
+   "name": "Bergbau, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.fabrik",
+   "name": "Fabrikarbeit, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.handel",
+   "name": "Handel und Kredit, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.grundbesitz",
+   "name": "Grundbesitz, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.kapital",
+   "name": "Unternehmen und Kapital, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.staat",
+   "name": "Staat und Verwaltung, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.militaer",
+   "name": "Militär, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.wissen",
+   "name": "Schrift, Wissen, Forschung, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.transport",
+   "name": "Transport, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.klick",
+   "name": "Plattform- und Klickarbeit, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.n_boden",
+   "name": "Natur: Boden, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.n_wald",
+   "name": "Natur: Wald, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.n_wasser",
+   "name": "Natur: Gewässer, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.n_luft",
+   "name": "Natur: Atmosphäre, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "WAF.n_tiere",
+   "name": "Natur: Tiere, Westafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.acker",
+   "name": "Ackerbau, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.vieh",
+   "name": "Viehhaltung, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.textil",
+   "name": "Textilhandwerk, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.bergbau",
+   "name": "Bergbau, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.fabrik",
+   "name": "Fabrikarbeit, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.handel",
+   "name": "Handel und Kredit, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.grundbesitz",
+   "name": "Grundbesitz, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.kapital",
+   "name": "Unternehmen und Kapital, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.staat",
+   "name": "Staat und Verwaltung, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.militaer",
+   "name": "Militär, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.wissen",
+   "name": "Schrift, Wissen, Forschung, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.transport",
+   "name": "Transport, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.klick",
+   "name": "Plattform- und Klickarbeit, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.n_boden",
+   "name": "Natur: Boden, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.n_wald",
+   "name": "Natur: Wald, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.n_wasser",
+   "name": "Natur: Gewässer, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.n_luft",
+   "name": "Natur: Atmosphäre, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "OSA.n_tiere",
+   "name": "Natur: Tiere, Ost-, Zentral- und Südafrika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.acker",
+   "name": "Ackerbau, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.vieh",
+   "name": "Viehhaltung, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.textil",
+   "name": "Textilhandwerk, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.bergbau",
+   "name": "Bergbau, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.fabrik",
+   "name": "Fabrikarbeit, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.handel",
+   "name": "Handel und Kredit, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.grundbesitz",
+   "name": "Grundbesitz, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.kapital",
+   "name": "Unternehmen und Kapital, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.staat",
+   "name": "Staat und Verwaltung, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.militaer",
+   "name": "Militär, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.wissen",
+   "name": "Schrift, Wissen, Forschung, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.transport",
+   "name": "Transport, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.klick",
+   "name": "Plattform- und Klickarbeit, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.n_boden",
+   "name": "Natur: Boden, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.n_wald",
+   "name": "Natur: Wald, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.n_wasser",
+   "name": "Natur: Gewässer, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.n_luft",
+   "name": "Natur: Atmosphäre, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "EUR.n_tiere",
+   "name": "Natur: Tiere, Europa",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.acker",
+   "name": "Ackerbau, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.vieh",
+   "name": "Viehhaltung, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.textil",
+   "name": "Textilhandwerk, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.bergbau",
+   "name": "Bergbau, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.fabrik",
+   "name": "Fabrikarbeit, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.handel",
+   "name": "Handel und Kredit, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.grundbesitz",
+   "name": "Grundbesitz, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.kapital",
+   "name": "Unternehmen und Kapital, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.staat",
+   "name": "Staat und Verwaltung, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.militaer",
+   "name": "Militär, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.wissen",
+   "name": "Schrift, Wissen, Forschung, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.transport",
+   "name": "Transport, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.klick",
+   "name": "Plattform- und Klickarbeit, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.n_boden",
+   "name": "Natur: Boden, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.n_wald",
+   "name": "Natur: Wald, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.n_wasser",
+   "name": "Natur: Gewässer, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.n_luft",
+   "name": "Natur: Atmosphäre, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "NAM.n_tiere",
+   "name": "Natur: Tiere, Nordamerika",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.sammeln",
+   "name": "Sammeln, Jagen, Fischen, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.acker",
+   "name": "Ackerbau, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.vieh",
+   "name": "Viehhaltung, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.textil",
+   "name": "Textilhandwerk, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.bergbau",
+   "name": "Bergbau, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.fabrik",
+   "name": "Fabrikarbeit, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.handel",
+   "name": "Handel und Kredit, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.grundbesitz",
+   "name": "Grundbesitz, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.kapital",
+   "name": "Unternehmen und Kapital, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.staat",
+   "name": "Staat und Verwaltung, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.militaer",
+   "name": "Militär, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.wissen",
+   "name": "Schrift, Wissen, Forschung, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.transport",
+   "name": "Transport, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.klick",
+   "name": "Plattform- und Klickarbeit, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.n_boden",
+   "name": "Natur: Boden, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.n_wald",
+   "name": "Natur: Wald, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.n_wasser",
+   "name": "Natur: Gewässer, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.n_luft",
+   "name": "Natur: Atmosphäre, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "LAK.n_tiere",
+   "name": "Natur: Tiere, Lateinamerika und Karibik",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.sammeln",
+   "name": "Sammeln, Jagen, Fischen, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.acker",
+   "name": "Ackerbau, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.vieh",
+   "name": "Viehhaltung, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.textil",
+   "name": "Textilhandwerk, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.bergbau",
+   "name": "Bergbau, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.fabrik",
+   "name": "Fabrikarbeit, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.haus",
+   "name": "Haus- und Sorgearbeit, Konsum, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.handel",
+   "name": "Handel und Kredit, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.grundbesitz",
+   "name": "Grundbesitz, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.kapital",
+   "name": "Unternehmen und Kapital, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.staat",
+   "name": "Staat und Verwaltung, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.militaer",
+   "name": "Militär, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.wissen",
+   "name": "Schrift, Wissen, Forschung, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.transport",
+   "name": "Transport, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.klick",
+   "name": "Plattform- und Klickarbeit, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.gemeinschaft",
+   "name": "Gemeinwesen ohne Staat, indigene Nationen, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.n_boden",
+   "name": "Natur: Boden, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.n_wald",
+   "name": "Natur: Wald, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.n_wasser",
+   "name": "Natur: Gewässer, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.n_luft",
+   "name": "Natur: Atmosphäre, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  },
+  {
+   "id": "GLO.n_tiere",
+   "name": "Natur: Tiere, überregional",
+   "ebene": 2,
+   "gesetzt": false
+  }
+ ],
+ "gesetzt": [
+  {
+   "id": "SAS.textil",
+   "name": "Textilschaffende Südasien, Frühzeit",
+   "ebene": 2,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 2,
+   "startjahr": -5500,
+   "start": [
+    3,
+    1,
+    2,
+    2,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.textil.frei.w",
+   "name": "Spinnerinnen Südasien (Bengalen, Gujarat)",
+   "ebene": 4,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1650,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.textil.frei.m",
+   "name": "Weber Südasien",
+   "ebene": 4,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1650,
+   "start": [
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.acker.frei",
+   "name": "Baumwollbauern Südasien",
+   "ebene": 3,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 5,
+   "startjahr": 1650,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.handel",
+   "name": "Händler und Bankiers Südasien",
+   "ebene": 2,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 2,
+   "startjahr": 1650,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.kapital",
+   "name": "Fabrikbesitzer Bombay",
+   "ebene": 2,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1850,
+   "start": [
+    4,
+    2,
+    3,
+    2,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.fabrik.lohn.m",
+   "name": "Fabrikarbeiter Bombay",
+   "ebene": 4,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1850,
+   "start": [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "SAS.fabrik.lohn.w",
+   "name": "Näherinnen Bangladesch, vor der Fabrik Landfrauen",
+   "ebene": 4,
+   "region": "SAS",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1975,
+   "start": [
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.textil.frei.w",
+   "name": "Handspinnerinnen Europa",
+   "ebene": 4,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1700,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.textil.frei.m",
+   "name": "Handweber Europa (Wolle, Seide, Baumwolle; auch Heimweber im Zürcher Oberland)",
+   "ebene": 4,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1680,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.fabrik.lohn.w",
+   "name": "Fabrikarbeiterinnen Europa, vor der Fabrik Landarme",
+   "ebene": 4,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1770,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.fabrik.lohn.kind",
+   "name": "Fabrikkinder Europa",
+   "ebene": 4,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1770,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.kapital",
+   "name": "Fabrikanten und Manufakturbesitzer Europa",
+   "ebene": 2,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1680,
+   "start": [
+    4,
+    2,
+    3,
+    2,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.handel",
+   "name": "Handelsgesellschaften, Kaufleute, Gläubiger Europa",
+   "ebene": 2,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1650,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.staat",
+   "name": "Parlamente, Kronen, Kolonialstaaten Europas",
+   "ebene": 2,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1650,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "EUR.haus.w",
+   "name": "Konsumentinnen und Hausangestellte Europa",
+   "ebene": 3,
+   "region": "EUR",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1700,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.acker.versklavt.w",
+   "name": "Versklavte Frauen auf Baumwollplantagen",
+   "ebene": 4,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1790,
+   "start": [
+    0,
+    0,
+    1,
+    0,
+    3
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.acker.versklavt.m",
+   "name": "Versklavte Männer auf Baumwollplantagen",
+   "ebene": 4,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1790,
+   "start": [
+    0,
+    0,
+    1,
+    0,
+    3
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.grundbesitz",
+   "name": "Pflanzer und Grundbesitzer im US-Süden",
+   "ebene": 2,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1790,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.gemeinschaft",
+   "name": "Indigene Nationen des Südostens (Cherokee, Muscogee, Choctaw, Chickasaw, Seminole)",
+   "ebene": 2,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 2,
+   "startjahr": 1790,
+   "start": [
+    4,
+    2,
+    2,
+    2,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.fabrik.lohn.w",
+   "name": "Fabrikarbeiterinnen und Näherinnen USA, vor der Fabrik Farmtöchter und Eingewanderte",
+   "ebene": 4,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1820,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.acker.gebunden",
+   "name": "Pächter in Ernteteilung im US-Süden",
+   "ebene": 3,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1865,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.kapital",
+   "name": "Fabrikanten und Händler USA",
+   "ebene": 2,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1790,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.staat",
+   "name": "Bundesstaat und Einzelstaaten USA",
+   "ebene": 2,
+   "region": "NAM",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1790,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAM.n_boden",
+   "name": "Böden des US-Südens",
+   "ebene": 2,
+   "region": "NAM",
+   "art": "natur",
+   "groesse": 3,
+   "startjahr": 1790,
+   "start": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "WAF.textil.frei",
+   "name": "Weber und Färber Westafrika",
+   "ebene": 3,
+   "region": "WAF",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1000,
+   "start": [
+    3,
+    1,
+    2,
+    2,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "WAF.gemeinschaft",
+   "name": "Gesellschaften im Einzugsgebiet des Sklavenhandels",
+   "ebene": 2,
+   "region": "WAF",
+   "art": "mensch",
+   "groesse": 5,
+   "startjahr": 1650,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "WAF.handel",
+   "name": "Afrikanische Händler und Herrscher",
+   "ebene": 2,
+   "region": "WAF",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1650,
+   "start": [
+    4,
+    3,
+    3,
+    4,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "WAF.acker.gebunden",
+   "name": "Bauern unter Anbaudruck in Togo",
+   "ebene": 3,
+   "region": "WAF",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1900,
+   "start": [
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "WAF.acker.frei",
+   "name": "Baumwollbauern in Benin, Burkina Faso, Mali, Tschad",
+   "ebene": 3,
+   "region": "WAF",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1990,
+   "start": [
+    3,
+    1,
+    2,
+    0,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OSA.acker.gebunden.w",
+   "name": "Bäuerinnen unter Anbauzwang in Mosambik",
+   "ebene": 4,
+   "region": "OSA",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1935,
+   "start": [
+    3,
+    1,
+    2,
+    0,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OSA.acker.gebunden.m",
+   "name": "Bauern unter Anbauzwang in Mosambik",
+   "ebene": 4,
+   "region": "OSA",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 1935,
+   "start": [
+    3,
+    1,
+    2,
+    0,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAW.acker.gebunden",
+   "name": "Fellachen in Ägypten",
+   "ebene": 3,
+   "region": "NAW",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1810,
+   "start": [
+    2,
+    1,
+    2,
+    0,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAW.fabrik.gebunden",
+   "name": "Zwangsrekrutierte in ägyptischen Staatsfabriken, vorher Fellachen und Handwerker",
+   "ebene": 3,
+   "region": "NAW",
+   "art": "mensch",
+   "groesse": 2,
+   "startjahr": 1810,
+   "start": [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "NAW.staat",
+   "name": "Ägyptischer Staat",
+   "ebene": 2,
+   "region": "NAW",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1810,
+   "start": [
+    4,
+    3,
+    3,
+    3,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OAS.textil.frei.w",
+   "name": "Spinnerinnen und Weberinnen in China",
+   "ebene": 4,
+   "region": "OAS",
+   "art": "mensch",
+   "groesse": 5,
+   "startjahr": 1290,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OAS.gemeinschaft",
+   "name": "Li auf Hainan",
+   "ebene": 2,
+   "region": "OAS",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1290,
+   "start": [
+    3,
+    2,
+    2,
+    1,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OAS.fabrik.lohn.w",
+   "name": "Fabrikmädchen in Japan, vorher Pächtertöchter",
+   "ebene": 4,
+   "region": "OAS",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1880,
+   "start": [
+    2,
+    0,
+    2,
+    0,
+    1
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OAS.kapital",
+   "name": "Fabrikbesitzer Ostasien",
+   "ebene": 2,
+   "region": "OAS",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1880,
+   "start": [
+    4,
+    2,
+    3,
+    2,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OAS.staat",
+   "name": "Staaten Ostasiens (Yuan, Meiji, Volksrepublik)",
+   "ebene": 2,
+   "region": "OAS",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1290,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "OAS.acker.gebunden",
+   "name": "Uigurinnen und Uiguren in staatlichen Arbeitsprogrammen",
+   "ebene": 3,
+   "region": "OAS",
+   "art": "mensch",
+   "groesse": 3,
+   "startjahr": 2016,
+   "start": [
+    2,
+    1,
+    2,
+    0,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "ZAS.acker.gebunden",
+   "name": "Zur Ernte Verpflichtete in Usbekistan, auch Kinder",
+   "ebene": 3,
+   "region": "ZAS",
+   "art": "mensch",
+   "groesse": 4,
+   "startjahr": 1960,
+   "start": [
+    1,
+    0,
+    2,
+    0,
+    3
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "ZAS.staat",
+   "name": "Sowjetstaat, später Usbekistan",
+   "ebene": 2,
+   "region": "ZAS",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1960,
+   "start": [
+    4,
+    4,
+    3,
+    4,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "ZAS.n_wasser",
+   "name": "Aralsee",
+   "ebene": 2,
+   "region": "ZAS",
+   "art": "natur",
+   "groesse": 1,
+   "startjahr": 1960,
+   "start": [
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "LAK.textil.frei",
+   "name": "Textilschaffende der Andenküste",
+   "ebene": 3,
+   "region": "LAK",
+   "art": "mensch",
+   "groesse": 2,
+   "startjahr": -4300,
+   "start": [
+    3,
+    1,
+    2,
+    2,
+    0
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  },
+  {
+   "id": "GLO.kapital",
+   "name": "Marken und Handelsketten",
+   "ebene": 2,
+   "region": "GLO",
+   "art": "mensch",
+   "groesse": 1,
+   "startjahr": 1970,
+   "start": [
+    4,
+    3,
+    4,
+    3,
+    2
+   ],
+   "beleg": "s",
+   "ketten": [
+    "baumwolle"
+   ]
+  }
+ ]
+}
