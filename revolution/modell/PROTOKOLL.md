@@ -109,3 +109,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S12: 157 Rollen, 52 neue Stellungen (5 Anfangsstellungen), 53 Verbindungen, 9 Schritte Stoss von aussen. Zu vereinen: SOA.grundbesitz.java (S12) und priyayi (S11).
 - Setzer S14: 159 Rollen, 59 neue Stellungen (9 Tiere oder Natur, 2 Anfangsstellungen), 46 Verbindungen, 12 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0315, E0318, E0341.
 - Setzer S13: 140 Rollen, 58 neue Stellungen (3 Anfangsstellungen), 59 Verbindungen (5 hart), 4 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0368, E0372. Befund an den Ankern: EUR.kapital steigt in E0374 und in E0400 je von Stufe 2 auf 3; die Begründungen der Anker nennen absolute Stufen, die über zwei Anker nicht zusammenpassen. Für den Bericht (Schema).
+- Sucher S16: E0231 verworfen (Druck Regensburg 1452 nicht belegbar). Damit fehlt ein Schritt im Zeitraum 500 bis 1500 (Soll 120, Ist 119).
