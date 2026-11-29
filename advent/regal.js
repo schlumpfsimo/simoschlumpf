@@ -47,28 +47,77 @@
     return b;
   }
 
+  /**
+   * Kopiert Text in die Zwischenablage. Funktioniert auch dort, wo die moderne Zwischenablage gesperrt ist
+   * (ältere iPhones, eingebaute Browser von WhatsApp, Gmail, Instagram): dann über ein verstecktes Textfeld.
+   * Gibt true zurück, wenn es geklappt hat.
+   */
+  function kopierenAlt(text) {
+    const ta = el('textarea', { readonly: true, 'aria-hidden': 'true',
+      style: 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px' });
+    ta.value = text;
+    document.body.append(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  async function inZwischenablage(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* weiter mit dem alten Weg */ }
+    }
+    return kopierenAlt(text);
+  }
+
+  /** Text im Element markieren, damit sie es von Hand kopieren kann (lange drücken). */
+  function markieren(knoten) {
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(knoten);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    } catch (e) { /* egal */ }
+  }
+
+  /** Knopf «Kopieren» mit Rückmeldung. ziel = Element mit dem Text (zum Markieren, falls Kopieren nicht geht). */
+  function kopierKnopf(text, ziel) {
+    const knopf = el('button', { class: 'pille creme klein', style: 'margin:12px auto 0' }, t('regal.kopieren'));
+    const hinweis = el('p', { class: 'info', style: 'margin:8px 0 0', 'aria-live': 'polite' });
+    knopf.addEventListener('click', async () => {
+      const ok = await inZwischenablage(text);
+      if (ok) { knopf.textContent = t('regal.kopiert'); hinweis.textContent = ''; Klang.spielen('tipp'); }
+      else { markieren(ziel); hinweis.textContent = t('regal.kopieren_hand'); }
+    });
+    return [knopf, hinweis];
+  }
+
   /** Inhalt einer Ware, die ihr gehört (Text, Code, Link oder Bild). */
   function inhaltEl(x) {
     if (!x.inhalt && !x.hatBild) return el('p', { class: 'info' }, t('regal.ohne_inhalt'));
     if (x.art === 'code') {
-      const kopieren = el('button', { class: 'pille creme klein', style: 'margin:12px auto 0' }, t('regal.kopieren'));
-      kopieren.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(x.inhalt); kopieren.textContent = t('regal.kopiert'); Klang.spielen('tipp'); } catch (e) { /* von Hand kopieren */ }
-      });
-      return el('div', { class: 'inhalt-box' }, el('div', { class: 'inhalt-code' }, x.inhalt), kopieren);
+      const code = el('div', { class: 'inhalt-code' }, x.inhalt);
+      return el('div', { class: 'inhalt-box' }, code, ...kopierKnopf(x.inhalt, code));
     }
     if (x.art === 'link') {
+      const adresse = el('div', { class: 'inhalt-link' }, x.inhalt);
       return el('div', { class: 'inhalt-box', style: 'text-align:center' },
-        el('a', { class: 'pille', href: x.inhalt, target: '_blank', rel: 'noopener noreferrer' }, t('regal.link')));
+        el('a', { class: 'pille', href: x.inhalt, target: '_blank', rel: 'noopener noreferrer' }, t('regal.link')),
+        adresse, ...kopierKnopf(x.inhalt, adresse));
     }
     if (x.art === 'bild') {
       const box = el('div', { class: 'inhalt-box' }, el('div', { class: 'laden-punkte', style: 'padding:20px' }, '…'));
       Advent.api('bild', { id: x.id }, { zeit: 45 })
-        .then(r => { box.textContent = ''; box.append(el('img', { src: r.bild, alt: x.titel || '' })); })
+        .then(r => { box.textContent = ''; box.append(el('img', { src: r.bild, alt: x.titel || '' }), el('p', { class: 'info', style: 'margin:8px 0 0' }, t('regal.bild_speichern'))); })
         .catch(e => { box.textContent = e.message; });
       return box;
     }
-    return el('div', { class: 'inhalt-box' }, x.inhalt);
+    const text = el('div', { class: 'inhalt-text' }, x.inhalt);
+    return el('div', { class: 'inhalt-box' }, text, ...kopierKnopf(x.inhalt, text));
   }
 
   async function regal() {
