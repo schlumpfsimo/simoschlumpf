@@ -69,12 +69,13 @@
       kopf = `<path d="M29.5 60 Q27 30 60 29.5 Q93 30 90.5 60 Q88 50 84 47 Q74 42 60 42 Q46 42 36 47 Q32 50 29.5 60 Z" fill="#A9774F" ${k}/>
         ${stoppeln}<ellipse cx="46" cy="36" rx="7" ry="3" fill="#fff" opacity=".18" transform="rotate(-20 46 36)"/>`;
     } else if (opt.kopf === 'wollmuetze') {
+      // Simos blaue Strickmütze: ohne Bommel, Krempe umgeschlagen und gerippt
       kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
-        <circle cx="60" cy="13" r="8.5" fill="${c.weiss}" ${k}/>
-        <path d="M28 50 Q27 19 60 19 Q93 19 92 50 Z" fill="${c.mint}" ${k}/>
-        <path d="M33 34 Q60 28 87 34" fill="none" stroke="${c.gelb}" stroke-width="5"/>
-        <rect x="24" y="43" width="72" height="14" rx="7" fill="${c.rot}" ${k}/>
-        <path d="M34 45 v10 M42 45 v10 M50 45 v10 M58 45 v10 M66 45 v10 M74 45 v10 M82 45 v10 M90 45 v10" stroke="${c.braun}" stroke-width="1.4" opacity=".35"/>`;
+        <path d="M28 50 Q27 20 60 19 Q93 20 92 50 Z" fill="#3A64B8" ${k}/>
+        <path d="M40 24 Q38 36 39 46 M50 21 Q49 34 50 46 M60 20 V46 M70 21 Q71 34 70 46 M80 24 Q82 36 81 46" fill="none" stroke="${c.braun}" stroke-width="1.3" opacity=".22"/>
+        <ellipse cx="45" cy="28" rx="7" ry="3.2" fill="#fff" opacity=".22" transform="rotate(-25 45 28)"/>
+        <rect x="24" y="42" width="72" height="15" rx="7" fill="#2F55A3" ${k}/>
+        <path d="M32 44 v11 M38 44 v11 M44 44 v11 M50 44 v11 M56 44 v11 M62 44 v11 M68 44 v11 M74 44 v11 M80 44 v11 M86 44 v11" stroke="${c.braun}" stroke-width="1.3" opacity=".28"/>`;
     } else if (opt.kopf === 'samichlaus') {
       kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
         <path d="M27 50 Q30 18 62 15 Q88 13 100 32 Q108 44 103 60 L96 58 Q97 46 88 38 Q90 44 92 50 Z" fill="${c.rot}" ${k}/>
@@ -92,9 +93,10 @@
       extra = `<g transform="rotate(-14 66 90)"><rect x="64" y="88" width="22" height="4.4" rx="1.8" fill="#fff" stroke="${c.braun}" stroke-width="1.8"/>
           <rect x="64" y="88" width="6" height="4.4" rx="1.5" fill="#E7A050" stroke="${c.braun}" stroke-width="1.8"/>
           <rect x="84" y="88.4" width="3" height="3.6" fill="${c.rot}"/></g>
-        <g class="rauch"><circle cx="92" cy="76" r="3.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".85"/>
-          <circle cx="97" cy="66" r="4.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".7"/>
-          <circle cx="93" cy="55" r="5.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".5"/></g>`;
+        <circle class="glut" cx="86" cy="85.6" r="2.4" fill="${c.gelb}" opacity=".9"/>
+        <g class="rauch"><circle cx="92" cy="79" r="4.2" fill="#fff" stroke="${c.braun}" stroke-width="1.6"/>
+          <circle cx="92" cy="79" r="4.2" fill="#fff" stroke="${c.braun}" stroke-width="1.6"/>
+          <circle cx="92" cy="79" r="4.2" fill="#fff" stroke="${c.braun}" stroke-width="1.6"/></g>`;
     } else if (opt.extra === 'espresso') {
       extra = `<g class="dampf"><path d="M56 78 q-3 -5 0 -10 M63 78 q3 -5 0 -10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></g>
         <path d="M70 88 h4 a4.5 4.5 0 0 1 0 9 h-4" fill="none" ${k} stroke-width="2.6"/>
@@ -127,7 +129,7 @@
 
   /**
    * So sieht Simo an einem Tag aus (immer gleich für dasselbe Datum, damit es nicht bei jedem Neuladen wechselt).
-   * 6. und 24. Dezember: Samichlauskappe. Sonntag: Wollmütze mit Schal. Sonst gemischt.
+   * 6. und 24. Dezember: Samichlauskappe. Sonntag: blaue Strickmütze mit Schal. Sonst gemischt.
    */
   function tagesLook(iso) {
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -206,6 +208,16 @@
       'ton-an': `<svg viewBox="0 0 40 40" class="sym" aria-hidden="true"><path d="M6 15 h7 l9 -8 v26 l-9 -8 h-7 z" fill="${c.gelb}" ${k}/><path d="M27 14 q5 6 0 12 M31 9 q10 11 0 22" fill="none" ${k}/></svg>`,
       'ton-aus': `<svg viewBox="0 0 40 40" class="sym" aria-hidden="true"><path d="M6 15 h7 l9 -8 v26 l-9 -8 h-7 z" fill="${c.creme}" ${k}/><path d="M27 15 l9 10 M36 15 l-9 10" fill="none" ${k}/></svg>`,
       zurueck: `<svg viewBox="0 0 40 40" class="sym" aria-hidden="true"><path d="M24 9 L12 20 L24 31" fill="none" ${k} stroke-width="5"/></svg>`,
+      // Simo auf seinem Töffli (Lieferung unterwegs): rundes Mofa, ohne Marke
+      toeffli: `<svg viewBox="0 0 64 46" class="sym sym-toeffli" aria-hidden="true">
+        <circle cx="14" cy="36" r="8" fill="${c.weiss}" ${k}/><circle cx="14" cy="36" r="2.5" fill="${c.braun}"/>
+        <circle cx="50" cy="36" r="8" fill="${c.weiss}" ${k}/><circle cx="50" cy="36" r="2.5" fill="${c.braun}"/>
+        <path d="M14 36 L24 24 H40 L50 36" fill="none" ${k}/><path d="M22 28 h20 q4 0 4 4 v2 h-26 z" fill="#B9BCB0" ${k}/>
+        <path d="M44 24 L48 14 h6" fill="none" ${k}/><circle cx="55" cy="18" r="3" fill="${c.gelb}" ${k} stroke-width="2"/>
+        <rect x="22" y="20" width="12" height="5" rx="2.5" fill="${c.braun}"/>
+        <path d="M27 20 v-6 q0 -4 4 -4 h3 l6 10" fill="${c.navy}" ${k} stroke-width="2.4"/>
+        <circle cx="33" cy="8" r="5.5" fill="${c.haut}" ${k} stroke-width="2.4"/><path d="M27.5 7 q5.5 -6 11 0 z" fill="${c.navy}" ${k} stroke-width="2"/>
+        <path d="M4 28 h6 M2 33 h6" stroke="${c.braun}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>`,
       regal: `<svg viewBox="0 0 48 44" class="sym" aria-hidden="true"><rect x="5" y="4" width="38" height="36" rx="7" fill="${c.mint}" ${k}/><path d="M5 22 h38" ${k}/><rect x="11" y="10" width="9" height="12" rx="3" fill="${c.gelb}" ${k} stroke-width="2.5"/><circle cx="31" cy="16" r="5.5" fill="${c.rot}" ${k} stroke-width="2.5"/><rect x="12" y="28" width="22" height="12" rx="3" fill="${c.weiss}" ${k} stroke-width="2.5"/></svg>`,
       los: `<svg viewBox="0 0 48 44" class="sym" aria-hidden="true"><rect x="5" y="5" width="38" height="34" rx="7" fill="${c.weiss}" ${k}/><rect x="11" y="11" width="11" height="10" rx="3" fill="#C9BFB0" ${k} stroke-width="2.5"/><rect x="26" y="11" width="11" height="10" rx="3" fill="${c.gelb}" ${k} stroke-width="2.5"/><rect x="11" y="24" width="11" height="10" rx="3" fill="#C9BFB0" ${k} stroke-width="2.5"/><rect x="26" y="24" width="11" height="10" rx="3" fill="#C9BFB0" ${k} stroke-width="2.5"/></svg>`
     };

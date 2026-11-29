@@ -11,7 +11,7 @@
 
 /** Spalten jedes Tabellenblatts. Reihenfolge = Reihenfolge im Blatt. */
 var BLAETTER = {
-  Lose: ['Tag', 'Datum', 'Typ', 'Regeltext', 'Felderzahl', 'Quizfrage'],
+  Lose: ['Tag', 'Datum', 'Typ', 'Regeltext', 'Felderzahl', 'Quizfrage', 'Sofortgewinn'],
   Felder: ['Tag', 'Feld', 'QR-ID', 'Kürzel', 'Beschriftung', 'Effekt', 'Wert', 'Ware-ID', 'Richtig'],
   Einsendungen: ['ID', 'Zeitstempel', 'Modus', 'Spieldatum', 'Tag', 'Codes', 'Manuell', 'Foto-ID',
                  'Punkte', 'Ergebnis', 'Status', 'Notiz'],
@@ -72,6 +72,13 @@ function zeileAus_(name, obj) {
 function platz_(sh, bis) {
   var max = sh.getMaxRows();
   if (bis > max) sh.insertRowsAfter(max, bis - max + 50);
+}
+
+/** Schreibt die Kopfzeile eines Blatts neu (falls eine neue Spalte dazugekommen ist). */
+function kopfSichern_(name) {
+  var sh = blatt_(name), kopf = BLAETTER[name];
+  var ist = sh.getRange(1, 1, 1, kopf.length).getDisplayValues()[0];
+  if (ist.join('|') !== kopf.join('|')) { sh.getRange(1, 1, 1, kopf.length).setValues([kopf]); delete _cache[name]; }
 }
 
 /** Hängt eine Zeile an. */
@@ -139,10 +146,10 @@ var EINSTELLUNGEN_STANDARD = [
   ['Zeitzone', 'Europe/Zurich', 'Zeitzone für das Tagesdatum.'],
   ['Testdatum', '', 'Simuliertes Datum (z. B. 2026-12-05). Gilt nur für den Testzugang, nie für die Spielerin.'],
   ['Nachholen erlaubt', 'ja', 'ja/nein: Dürfen frühere Lose nachgeholt werden?'],
-  ['Serienbonus an', 'ja', 'ja/nein: Serienbonus für aufeinanderfolgende Tage.'],
+  ['Serienbonus an', 'nein', 'ja/nein: Serienbonus für aufeinanderfolgende Tage.'],
   ['Serienbonus', '5', 'Bonuspunkte pro Los, wenn die Serie lang genug ist.'],
   ['Serienbonus ab', '3', 'Ab so vielen Tagen in Folge gibt es den Serienbonus.'],
-  ['Jackpot ab', '100', 'Ab so vielen Punkten aus einem Los zeigt das Terminal den Jackpot.'],
+  ['Jackpot ab', '75', 'Ab so vielen Punkten aus einem Los feiert das Terminal einen Jackpot (75 = die zwei besten Felder 50 + 25).'],
   ['E-Mail', '', 'Empfänger der Bestell-Mails. Leer = Konto, unter dem das Skript läuft.']
 ];
 

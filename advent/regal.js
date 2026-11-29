@@ -41,11 +41,47 @@
     b.append(bild);
     if (w.gehoert) b.append(el('span', { class: 'band-gehoert' }, t('regal.gehoert')));
     if (w.neu) b.append(el('span', { class: 'marke-neu' }, t('regal.neu')));
-    // Grosses Preisschild nur bei Ware, die ihr noch nicht gehört; sonst ein kleines «Öffnen»
+    // Grosses Preisschild nur bei Ware, die ihr noch nicht gehört; sonst der Lieferstatus
     b.append(el('div', { class: 'ware-titel' }, w.titel || '???'),
-      w.gehoert ? el('div', { class: 'ware-offen' }, t('regal.oeffnen')) : preisschild(w));
+      w.gehoert ? lieferEl(w.lieferung) : preisschild(w));
     if (!w.gehoert && w.kaufbar && w.fehlend > 0) b.append(el('div', { class: 'ware-noch' }, t('regal.noch', { fehlend: zahl(w.fehlend) })));
     b.addEventListener('click', () => { Klang.spielen('klick'); offen(w); });
+    return b;
+  }
+
+  /** Lieferstatus: bestellt → wird geliefert (Simo auf dem Töffli) → geliefert. */
+  function lieferEl(status) {
+    const s2 = status || 'erledigt';
+    const e = el('div', { class: 'lieferung lieferung-' + s2 });
+    if (s2 === 'unterwegs') e.innerHTML = Grafik.symbol('toeffli');
+    e.append(t('lieferung.' + s2));
+    return e;
+  }
+
+  /** Verdeckte Kiste: Ware, die erst später kommt («Lieferung am Mo 7.12.»). */
+  function kisteEl(k, i) {
+    const b = el('div', { class: 'ware kiste', style: '--n:' + Math.min(i, 6) });
+    const bild = el('div', { class: 'ware-bild' });
+    bild.innerHTML = Ware.svg('kiste');
+    b.append(bild, el('div', { class: 'ware-titel' }, t('regal.lieferung_am', { wann: Advent.datum(k.angekuendigt, true) })));
+    return b;
+  }
+
+  /** Fach «Gewinne»: verpackte Pakete mit Fragezeichen, gewonnene ausgepackt. */
+  function gewinnEl(g, i, offen) {
+    if (g.verpackt) {
+      const b = el('div', { class: 'ware paket-zu', 'aria-label': t('regal.gewinn_verpackt') });
+      const bild = el('div', { class: 'ware-bild' });
+      bild.innerHTML = Ware.svg('ueberraschung');
+      b.append(bild, el('div', { class: 'ware-titel' }, '?'));
+      return b;
+    }
+    const b = el('button', { class: 'ware', 'aria-label': g.titel + ', ' + t('regal.gehoert') });
+    const bild = bildEl(g);
+    if (g.neu) bild.classList.add('auspacken');          // frisch gewonnen: packt sich aus
+    b.append(bild, el('span', { class: 'band-gehoert' }, t('regal.gewonnen')),
+      el('div', { class: 'ware-titel' }, g.titel), lieferEl(g.lieferung));
+    b.addEventListener('click', () => { Klang.spielen('klick'); offen(g); });
     return b;
   }
 
@@ -136,16 +172,28 @@
     const rang = w => (w.neu ? 0 : 1) * 10 + (w.gehoert ? 2 : 0) + (w.ausverkauft && !w.gehoert ? 4 : 0);
     const ware = r.ware.slice().sort((a, b) => rang(a) - rang(b) || a.preis - b.preis);
 
+    // Regal: Ware zum Kaufen, danach die verdeckten Kisten (kommt später)
+    const stuecke = ware.map((w, i) => wareKnopf(w, i, offen)).concat((r.kisten || []).map((k, i) => kisteEl(k, ware.length + i)));
     const regalEl = el('section', { class: 'regal', 'aria-label': t('regal.titel') });
-    if (!ware.length) regalEl.append(el('div', { class: 'regal-leer' }, t('regal.leer')));
-    for (let i = 0; i < ware.length; i += 2) {
-      regalEl.append(el('div', { class: 'fach' }, ...ware.slice(i, i + 2).map((w, j) => wareKnopf(w, i + j, offen))));
+    if (!stuecke.length) regalEl.append(el('div', { class: 'regal-leer' }, t('regal.leer')));
+    for (let i = 0; i < stuecke.length; i += 2) regalEl.append(el('div', { class: 'fach' }, ...stuecke.slice(i, i + 2)));
+
+    // Fach «Gewinne»: ein Paket pro Sofortgewinn
+    const gewinne = r.gewinne || [];
+    let gewinnEl2 = null;
+    if (gewinne.length) {
+      gewinnEl2 = el('section', { class: 'regal gewinne', 'aria-label': t('regal.gewinne') });
+      const teile = gewinne.map((g, i) => gewinnEl(g, i, offen));
+      for (let i = 0; i < teile.length; i += 3) gewinnEl2.append(el('div', { class: 'fach drei' }, ...teile.slice(i, i + 3)));
     }
 
     App.zeigen(App.leiste({ zurueck: true, mitte: konto }),
-      el('div', { class: 'regal-kopf' }, el('h1', { class: 'regal-schild' }, t('regal.titel'))), regalEl);
+      el('div', { class: 'regal-kopf' }, el('h1', { class: 'regal-schild' }, t('regal.titel'))), regalEl,
+      gewinnEl2 ? el('div', { class: 'regal-kopf', style: 'margin-top:30px' }, el('h2', { class: 'regal-schild klein' }, t('regal.gewinne'))) : null,
+      gewinnEl2);
 
-    if (ware.some(w => w.neu)) Simo.sagen('neue_ware', { saldo });
+    if (gewinne.some(g => g.neu)) Simo.sagen('gewinn_ausgepackt', { saldo, ware: gewinne.filter(g => g.neu).map(g => g.titel).join(', ') });
+    else if (ware.some(w => w.neu)) Simo.sagen('neue_ware', { saldo });
     else App.simoEinmal('regal', { saldo });
 
     // ---------- Detail, Kauf, Öffnen
@@ -161,6 +209,7 @@
           el('h2', {}, w.titel || t('regal.eingeschweisst')),
           w.beschreibung ? el('p', {}, w.beschreibung) : (w.eingeschweisst ? el('p', {}, t('regal.eingeschweisst_text')) : null),
           w.gehoert ? null : preisschild(w, true)].filter(Boolean));
+        if (w.gehoert) b.append(lieferEl(w.lieferung));
         const info = [];
         if (w.aktionBis && !w.gehoert) info.push(t('regal.aktion') + ' ' + t('regal.aktion_bis', { datum: w.aktionBis }));
         if (w.rest != null && w.rest > 0 && !w.gehoert) info.push(t('regal.rest', { rest: w.rest }));

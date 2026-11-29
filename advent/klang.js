@@ -28,8 +28,8 @@
     const g = a.createGain();
     o.type = form || 'square';
     o.frequency.setValueAtTime(f, t0);
-    g.gain.setValueAtTime(0, t0);
-    g.gain.linearRampToValueAtTime(laut || 0.06, t0 + 0.005);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(laut || 0.06, t0 + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dauer);
     o.connect(g).connect(a.destination);
     o.start(t0);

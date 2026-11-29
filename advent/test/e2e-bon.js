@@ -82,7 +82,13 @@ function pngLesen(dataUrl) {
   await page.click('#eins');
   await page.waitForFunction(() => bons => true);
   await page.waitForTimeout(800);
-  assert.equal(bons.length, 2);
+  // Bon fürs Zusatzspiel am 24.
+  await page.click('#spiel');
+  await page.waitForFunction(() => /Gesendet/.test(document.getElementById('msg').textContent));
+  await page.waitForTimeout(800);
+  assert.equal(bons.length, 3);
+  assert.equal(bons[2].titel, 'Rubbellos Nr. 24 Zusatzspiel');
+  fs.writeFileSync(path.join(AUS, 'bon-zusatzspiel.png'), Buffer.from(bons[2].inhalt.match(/src="data:image\/png;base64,([^"]+)"/)[1], 'base64'));
   assert.equal(bons[0].titel, 'Rubbellos Test-Bon Nr. 1');
   assert.equal(bons[0].key.startsWith('web_'), true);
   const protokoll = await page.evaluate(() => JSON.parse(localStorage.getItem('bon.protokoll') || '{}').eintraege?.length || 0);

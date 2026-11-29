@@ -9,8 +9,8 @@ const { neueUmgebung } = require('./gas-umgebung');
 const BEISPIEL = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'beispiel-konfiguration.json'), 'utf8'));
 
 /** Ware, die nur als Sofortgewinn vorkommt (Zustand «versteckt»). */
-const WARE_GEWINNE = ['W90', 'W91', 'W92', 'W93'].map((id, i) => ({
-  'ID': id, 'Titel': ['Kinogutschein', 'Brief', 'Glühwein', 'Reise'][i], 'Illustration': 'kino', 'Preis': '0',
+const WARE_GEWINNE = ['W90', 'W91', 'W92', 'W93', 'W94'].map((id, i) => ({
+  'ID': id, 'Titel': ['Kinogutschein', 'Brief', 'Glühwein', 'Reise', 'Zusatzspiel'][i], 'Illustration': 'kino', 'Preis': '0',
   'Zustand': 'versteckt', 'Inhalt-Art': i === 0 ? 'code' : 'text', 'Inhalt': i === 0 ? 'KINO-1234' : 'Ein langer Brief.'
 }));
 
@@ -172,18 +172,27 @@ test('Zu wenige Felder: abgelehnt, nichts verbraucht', () => {
   assert.equal(einreichen(u, 'spieler', [f[0].qrId, f[1].qrId]).ok, true);
 });
 
-test('Zu viele Felder: ungültig, 0 Punkte, Los verbraucht', () => {
-  const u = bereit(fest([{ tag: 1, felder: ['P10', 'P5', 'x3', '-'] }]));
+test('Zu viele Felder: erstes Mal Verwarnung (es zählen die tiefsten), danach ungültig', () => {
+  const u = bereit(fest([1, 2, 3].map(tag => ({ tag, felder: ['P5', 'P15', 'P25', 'P50'] }))));
   u.jetzt('2026-12-01T09:00:00');
-  const f = u.felder(1);
-  const r = einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]);
+  let f = u.felder(1);
+  let r = einreichen(u, 'spieler', [f[1].qrId, f[2].qrId, f[3].qrId]);     // 15, 25, 50 gerubbelt
   assert.equal(r.ok, true);
-  assert.equal(r.ergebnis.ungueltig, true);
-  assert.equal(r.ergebnis.status, 'ungültig');
-  assert.equal(r.ergebnis.total, 0);
-  assert.equal(r.saldo, 0);
-  assert.equal(r.ergebnis.felder.length, 4);  // trotzdem alles aufdecken
+  assert.equal(r.ergebnis.verwarnung, true);
+  assert.equal(r.ergebnis.ungueltig, false);
+  assert.equal(r.ergebnis.total, 40, 'nur die zwei tiefsten: 15 + 25');
+  assert.deepEqual(r.ergebnis.gezaehlt, [2, 3]);
   assert.equal(einreichen(u, 'spieler', [f[0].qrId, f[1].qrId]).fehler, 'schon_eingereicht');
+  u.jetzt('2026-12-02T09:00:00');
+  f = u.felder(2);
+  r = einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]);
+  assert.equal(r.ergebnis.ungueltig, true, 'zweites Mal: ungültig');
+  assert.equal(r.ergebnis.total, 0);
+  assert.equal(r.ergebnis.felder.length, 4);
+  // Test-Zugang hat seine eigene Verwarnung
+  u.jetzt('2026-12-03T09:00:00');
+  f = u.felder(3);
+  assert.equal(einreichen(u, 'test', [f[0].qrId, f[1].qrId, f[2].qrId]).ergebnis.verwarnung, true);
 });
 
 test('Unbekannte, gemischte und falsche Codes', () => {
@@ -232,10 +241,12 @@ test('Quiz: nur die richtige Antwort zählt', () => {
   assert.equal(r.ergebnis.losPunkte, 0);
   assert.equal(r.ergebnis.felder[0].richtig, true);    // Auflösung zeigt die richtige Antwort
   assert.equal(r.ergebnis.felder[0].beschriftung, 'Rhein');
-  // Quiz mit 2 Feldern ist ungültig
+  // Quiz mit 2 Feldern: erstes Mal Verwarnung, es zählt das tiefere (die falsche Antwort = 0)
   const u2 = bereit(fest([q]));
   u2.jetzt('2026-12-01T09:00:00');
-  assert.equal(einreichen(u2, 'spieler', [u2.felder(1)[0].qrId, u2.felder(1)[1].qrId]).ergebnis.ungueltig, true);
+  const v = einreichen(u2, 'spieler', [u2.felder(1)[0].qrId, u2.felder(1)[1].qrId]).ergebnis;
+  assert.equal(v.verwarnung, true);
+  assert.equal(v.total, 0);
 });
 
 test('Sofortgewinn: Ware gehört ihr sofort und steht im Regal', () => {
@@ -260,6 +271,7 @@ test('Sofortgewinn: Ware gehört ihr sofort und steht im Regal', () => {
 test('Serie und Serienbonus (ab 3 Tagen, nur am eigenen Tag)', () => {
   const lose = [1, 2, 3, 4, 5].map(tag => ({ tag, felder: ['P10', 'P10', '-', '-'] }));
   const u = bereit(fest(lose));
+  u.als('admin', 'admin_einstellungen', { werte: { 'Serienbonus an': 'ja' } });
   const tagEinreichen = (tag) => {
     u.jetzt(`2026-12-0${tag}T09:00:00`);
     const f = u.felder(tag);
@@ -447,15 +459,15 @@ test('Kauf: Bestätigung, Preisprüfung, Saldo, Bestand pro Zugang, Mail, Öffne
 test('Admin: Ware anlegen, ändern, löschen', () => {
   const u = mitWare();
   let r = u.als('admin', 'admin_ware_speichern', { ware: { titel: 'Neu', preis: '25', zustand: 'sichtbar', illustration: 'pflanze', ab: '6.12.2026' } });
-  assert.equal(r.id, 'W94');
-  assert.equal(u.tabelle('Ware').find(w => w['ID'] === 'W94')['Sichtbar ab'], '2026-12-06');
-  r = u.als('admin', 'admin_ware_speichern', { ware: { id: 'W94', titel: 'Neu 2', preis: 30, zustand: 'eingeschweisst' } });
-  assert.equal(u.tabelle('Ware').find(w => w['ID'] === 'W94')['Titel'], 'Neu 2');
+  assert.equal(r.id, 'W95');
+  assert.equal(u.tabelle('Ware').find(w => w['ID'] === 'W95')['Sichtbar ab'], '2026-12-06');
+  r = u.als('admin', 'admin_ware_speichern', { ware: { id: 'W95', titel: 'Neu 2', preis: 30, zustand: 'eingeschweisst' } });
+  assert.equal(u.tabelle('Ware').find(w => w['ID'] === 'W95')['Titel'], 'Neu 2');
   assert.equal(u.als('admin', 'admin_ware_speichern', { ware: { titel: 'x', preis: 'viel' } }).fehler, 'eingabe');
   assert.equal(u.als('admin', 'admin_ware_speichern', { ware: { titel: 'x', preis: 1, zustand: 'kaputt' } }).fehler, 'eingabe');
-  assert.equal(u.als('admin', 'admin_ware').ware.length, 11);
-  assert.equal(u.als('admin', 'admin_ware_loeschen', { id: 'W94' }).ok, true);
-  assert.equal(u.tabelle('Ware').length, 10);
+  assert.equal(u.als('admin', 'admin_ware').ware.length, 12);
+  assert.equal(u.als('admin', 'admin_ware_loeschen', { id: 'W95' }).ok, true);
+  assert.equal(u.tabelle('Ware').length, 11);
 });
 
 test('Jackpot und Serienbonus aus', () => {
@@ -503,10 +515,11 @@ test('Serie zeigt 0, wenn das heutige Los ungültig war', () => {
   const u = bereit(fest([1, 2].map(tag => ({ tag, felder: ['P10', 'P10', '-', '-'] }))));
   u.jetzt('2026-12-01T09:00:00');
   let f = u.felder(1);
-  einreichen(u, 'spieler', [f[0].qrId, f[1].qrId]);
+  assert.equal(einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]).ergebnis.verwarnung, true);
+  assert.equal(u.als('spieler', 'start').serie, 1, 'Verwarnung zählt für die Serie');
   u.jetzt('2026-12-02T09:00:00');
   f = u.felder(2);
-  einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]);
+  assert.equal(einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]).ergebnis.ungueltig, true);
   assert.equal(u.als('spieler', 'start').serie, 0);
 });
 
@@ -529,4 +542,70 @@ test('Umweltdaten: Wetter Basel und Rhein, zwischengespeichert, Fehler stören n
   s = u.als('spieler', 'start');
   assert.equal(s.ok, true);
   assert.deepEqual(s.umwelt, { luft: null, lage: null, rhein: null });
+});
+
+// ------------------------------------------------------------------ Übergabe: Tages-Sofortgewinn, Kisten, Lieferstatus
+
+test('Sofortgewinn gehört zum Tag: kommt bei jeder Einsendung, auch ungültig, mit Bestellung und Mail', () => {
+  const u = bereit(fest([
+    { tag: 1, felder: ['P5', 'P15', 'P25', 'P50'] },
+    { tag: 2, sofortgewinn: 'W90', felder: ['P5', 'P15', 'P25', 'P50'] },
+    { tag: 3, sofortgewinn: 'W91', felder: ['P5', 'P15', 'P25', 'P50'] }
+  ]));
+  assert.equal(u.tabelle('Lose')[1]['Sofortgewinn'], 'W90');
+  u.jetzt('2026-12-01T09:00:00');
+  let f = u.felder(1);
+  einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]);                 // Verwarnung verbraucht
+  let regal = u.als('spieler', 'regal');
+  assert.deepEqual(regal.gewinne, [{ verpackt: true }, { verpackt: true }], 'zwei verpackte Pakete, nichts verraten');
+  u.jetzt('2026-12-02T09:00:00');
+  f = u.felder(2);
+  let r = einreichen(u, 'spieler', [f[0].qrId, f[3].qrId]);
+  assert.equal(r.ergebnis.total, 55, 'Punkte zählen normal');
+  assert.equal(r.ergebnis.gewinne[0].id, 'W90');
+  u.jetzt('2026-12-03T09:00:00');
+  f = u.felder(3);
+  r = einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]);               // ungültig (zweites Mal)
+  assert.equal(r.ergebnis.ungueltig, true);
+  assert.equal(r.ergebnis.gewinne[0].id, 'W91', 'Sofortgewinn auch bei ungültigem Los');
+  regal = u.als('spieler', 'regal');
+  assert.equal(regal.gewinne.length, 2);
+  assert.equal(regal.gewinne[0].titel, 'Kinogutschein');
+  assert.equal(regal.gewinne[0].lieferung, 'neu');
+  assert.ok(!regal.ware.some(w => w.id === 'W90'), 'Sofortgewinne nicht im normalen Regal');
+  const best = u.tabelle('Bestellungen');
+  assert.equal(best.length, 2);
+  assert.ok(best.every(b => b['Preis'] === '0' && b['ID'].startsWith('G-')));
+  assert.ok(u.mails.some(m => /Sofortgewinn/.test(m.betreff)));
+  // Lieferstatus über den Admin
+  const id = best[0]['ID'];
+  assert.equal(u.als('admin', 'admin_bestellung', { id, status: 'unterwegs' }).ok, true);
+  assert.equal(u.als('spieler', 'regal').gewinne[0].lieferung, 'unterwegs');
+  u.als('admin', 'admin_bestellung', { id, status: 'erledigt' });
+  assert.equal(u.als('spieler', 'regal').gewinne[0].lieferung, 'erledigt');
+  // Los zurücksetzen: Gewinn und Bestellung weg
+  u.als('admin', 'admin_zuruecksetzen', { tag: 2 });
+  assert.deepEqual(u.als('spieler', 'regal').gewinne[0], { verpackt: true });
+  assert.equal(u.tabelle('Bestellungen').find(b => b['ID'] === id)['Status'], 'storniert');
+});
+
+test('Angekündigte Ware: Kiste mit Lieferdatum, ohne Name und Preis; gekaufte Ware mit Lieferstatus', () => {
+  const u = bereit(fest([{ tag: 1, felder: ['P5', 'P15', 'P25', 'P50'] }]));
+  u.zeilen('Ware', [
+    { 'ID': 'W01', 'Titel': 'WOZ Jahresabo', 'Illustration': 'zeitung', 'Preis': '1000', 'Zustand': 'sichtbar', 'Bestand': '1' },
+    { 'ID': 'W05', 'Titel': 'Ceremony Matcha', 'Illustration': 'matcha', 'Preis': '500', 'Zustand': 'sichtbar', 'Sichtbar ab': '2026-12-07', 'Bestand': '1' }
+  ]);
+  u.jetzt('2026-12-01T09:00:00');
+  let r = u.als('spieler', 'regal');
+  assert.deepEqual(r.kisten, [{ angekuendigt: '2026-12-07' }]);
+  assert.doesNotMatch(JSON.stringify(r), /Matcha|500/);
+  u.als('admin', 'admin_buchen', { betrag: 1000 });
+  assert.equal(u.als('spieler', 'kaufen', { id: 'W01', preis: 1000 }).saldo, 0);
+  r = u.als('spieler', 'regal');
+  assert.equal(r.ware.find(w => w.id === 'W01').lieferung, 'neu');
+  assert.equal(u.als('spieler', 'kaufen', { id: 'W01', preis: 1000 }).fehler, 'ausverkauft', 'nur einmal kaufbar');
+  u.jetzt('2026-12-07T09:00:00');
+  r = u.als('spieler', 'regal');
+  assert.deepEqual(r.kisten, []);
+  assert.ok(r.ware.some(w => w.id === 'W05'));
 });

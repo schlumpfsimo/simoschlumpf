@@ -1,12 +1,10 @@
 <!doctype html><html lang="de-CH"><head><meta charset="utf-8"><link rel="stylesheet" href="../farben.css">
 <style>body{background:var(--creme);font-family:var(--schrift);color:var(--braun);margin:16px}
-.g{display:flex;flex-wrap:wrap;gap:14px}.z{width:150px;text-align:center;font-size:13px}.z svg{width:150px;height:160px}</style></head><body>
-<div class="g" id="simo"></div>
-<script src="../grafik.js"></script>
+.g{display:flex;flex-wrap:wrap;gap:14px}.z{width:110px;text-align:center;font-size:13px}.z svg{width:100px;height:100px}</style></head><body>
+<div class="g" id="ware"></div>
+<script src="../grafik.js"></script><script src="../ware.js"></script>
 <script>
 document.fonts.load('700 20px Fredoka').then(()=>{
-const v=[['normal',{kopf:'kappe'}],['normal',{kopf:'ohne'}],['freude',{kopf:'wollmuetze',schal:true}],['normal',{kopf:'samichlaus'}],
-['normal',{kopf:'kappe',extra:'zigarette'}],['normal',{kopf:'ohne',extra:'espresso',schal:true}],['staunen',{kopf:'samichlaus'}],['normal',{kopf:'wollmuetze',extra:'zigarette'}]];
-simo.innerHTML=v.map(([a,o])=>'<div class="z">'+Grafik.simo(a,o)+'<br>'+o.kopf+' '+(o.extra||'')+'</div>').join('');
-document.body.dataset.fertig=1;});
+ware.innerHTML=['zeitung','matcha','bild','schale','dampfbad','haus','ueberraschung','kiste'].map(n=>'<div class="z">'+Ware.svg(n)+'<br>'+n+'</div>').join('')+'<div class="z"><div style="width:100px">'+Grafik.symbol('toeffli')+'</div>toeffli</div>';
+});
 </script></body></html>

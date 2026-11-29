@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const LAUT = { gesamt: 0.9, musik: 0.14, summen: 0.010, kuehlschrank: 0.008, auto: 0.05, tuer: 0.06 };
+  const LAUT = { gesamt: 0.8, musik: 0.11, summen: 0.006, kuehlschrank: 0.006, auto: 0.04, tuer: 0.05 };
   const TEMPO = 74;                       // Schläge pro Minute
   const SCHLAG = 60 / TEMPO;
 
@@ -63,12 +63,12 @@
   /** E-Piano-artiger Ton mit weichem Anschlag. */
   function epiano(note, t, dauer, laut) {
     const g = a.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(laut, t + 0.015);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(laut, t + 0.04);          // weicher Anschlag, sonst knackt es
     g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
     const o1 = a.createOscillator(); o1.type = 'sine'; o1.frequency.value = hz(note);
-    const o2 = a.createOscillator(); o2.type = 'triangle'; o2.frequency.value = hz(note) * 2.001;
-    const g2 = a.createGain(); g2.gain.value = 0.18;
+    const o2 = a.createOscillator(); o2.type = 'sine'; o2.frequency.value = hz(note) * 2.001;
+    const g2 = a.createGain(); g2.gain.value = 0.12;
     o1.connect(g); o2.connect(g2); g2.connect(g);
     g.connect(musik); g.connect(hall);
     o1.start(t); o2.start(t); o1.stop(t + dauer + 0.05); o2.stop(t + dauer + 0.05);
@@ -77,10 +77,10 @@
   /** Celesta-artige Melodienote (glockig). */
   function glocke(note, t, dauer, laut) {
     const g = a.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(laut, t + 0.005);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(laut, t + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
-    [[1, 1], [3, 0.25], [6.2, 0.06]].forEach(([mal, anteil]) => {
+    [[1, 1], [3, 0.18]].forEach(([mal, anteil]) => {
       const o = a.createOscillator(); o.type = 'sine'; o.frequency.value = hz(note) * mal;
       const ga = a.createGain(); ga.gain.value = anteil;
       o.connect(ga); ga.connect(g); o.start(t); o.stop(t + dauer + 0.05);
@@ -90,8 +90,8 @@
 
   function bass(note, t, dauer, laut) {
     const g = a.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(laut, t + 0.02);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(laut, t + 0.05);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
     const o = a.createOscillator(); o.type = 'sine'; o.frequency.value = hz(note);
     o.connect(g); g.connect(musik); o.start(t); o.stop(t + dauer + 0.05);
@@ -122,7 +122,6 @@
     f.akkord.forEach((n, i) => { epiano(n, t + i * 0.012, SCHLAG * 3.6, 0.045); epiano(n, t + 2 * SCHLAG + i * 0.012, SCHLAG * 1.8, 0.03); });
     bass(f.bass, t, SCHLAG * 1.8, 0.12);
     bass(f.bass + 7, t + 2 * SCHLAG, SCHLAG * 1.6, 0.09);
-    for (let i = 0; i < 8; i++) schelle(t + i * SCHLAG / 2, i % 2 ? 0.006 : 0.011);
     if (takt >= FOLGE.length) {   // Melodie erst ab der zweiten Runde, damit es ruhig beginnt
       melodie[takt % FOLGE.length].forEach(m => glocke(m.note, t + m.achtel * SCHLAG / 2, SCHLAG * (m.lang + 0.8), 0.05));
     }
@@ -138,8 +137,8 @@
 
   /** Summen der Neonröhre und des Kühlschranks: läuft dauernd, ganz leise. */
   function summen() {
-    const o = a.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 100;
-    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+    const o = a.createOscillator(); o.type = 'triangle'; o.frequency.value = 100;
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300;
     const g = a.createGain(); g.gain.value = LAUT.summen;
     o.connect(lp); lp.connect(g); g.connect(umgebung); o.start();
     const k = a.createOscillator(); k.type = 'sine'; k.frequency.value = 55;
@@ -156,7 +155,7 @@
     const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
     bp.frequency.setValueAtTime(220, t); bp.frequency.linearRampToValueAtTime(700, t + dauer / 2); bp.frequency.linearRampToValueAtTime(260, t + dauer);
     const g = a.createGain();
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(LAUT.auto, t + dauer / 2); g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(LAUT.auto, t + dauer / 2);   // langsam an und ab g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
     let ziel = umgebung;
     if (a.createStereoPanner) {
       const p = a.createStereoPanner(), links = Math.random() < 0.5 ? -1 : 1;
@@ -174,7 +173,12 @@
     if (!a) return;
     laeuft = true;
     melodie = melodie || melodieBauen();
-    master = a.createGain(); master.gain.value = 0.0001; master.connect(a.destination);
+    // Begrenzer vor dem Lautsprecher: verhindert Übersteuern (Knacken), wenn viele Töne zusammenkommen
+    const begrenzer = a.createDynamicsCompressor();
+    begrenzer.threshold.value = -18; begrenzer.knee.value = 12; begrenzer.ratio.value = 8;
+    begrenzer.attack.value = 0.005; begrenzer.release.value = 0.25;
+    begrenzer.connect(a.destination);
+    master = a.createGain(); master.gain.value = 0.0001; master.connect(begrenzer);
     master.gain.exponentialRampToValueAtTime(LAUT.gesamt, a.currentTime + 2.5);
     musik = a.createGain(); musik.gain.value = LAUT.musik; musik.connect(master);
     umgebung = a.createGain(); umgebung.gain.value = 1; umgebung.connect(master);
@@ -203,7 +207,7 @@
     const t = a.currentTime + 0.05;
     [[76, 0], [72, 0.45]].forEach(([n, d]) => {
       const g = a.createGain();
-      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(LAUT.tuer, t + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 1.6);
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(LAUT.tuer, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 1.6);
       const o = a.createOscillator(); o.type = 'sine'; o.frequency.value = hz(n);
       o.connect(g); g.connect(master); o.start(t + d); o.stop(t + d + 1.7);
     });

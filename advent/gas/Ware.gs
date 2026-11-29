@@ -44,9 +44,30 @@ function bestellungen_(modus) {
 function verkauft_(modus) {
   var m = {};
   bestellungen_(modus).forEach(function (o) {
-    if (o['Status'] !== 'storniert') m[o['Ware-ID']] = (m[o['Ware-ID']] || 0) + 1;
+    if (o['Status'] !== 'storniert' && !istGewinnBestellung_(o)) m[o['Ware-ID']] = (m[o['Ware-ID']] || 0) + 1;
   });
   return m;
+}
+
+/** Bestellung, die zu einem Sofortgewinn gehört (nur für den Lieferstatus). */
+function istGewinnBestellung_(o) { return String(o['ID']).indexOf('G-') === 0; }
+
+/** Lieferstatus pro Ware: neu (bestellt) → unterwegs (wird geliefert) → erledigt (geliefert). Neueste Bestellung zählt. */
+function lieferung_(modus) {
+  var m = {};
+  bestellungen_(modus).forEach(function (o) {
+    if (o['Status'] === 'storniert') return;
+    var alt = m[o['Ware-ID']];
+    if (!alt || o['Zeitstempel'] >= alt.zeit) m[o['Ware-ID']] = { zeit: o['Zeitstempel'], status: o['Status'] || 'neu' };
+  });
+  var out = {};
+  Object.keys(m).forEach(function (k) { out[k] = m[k].status; });
+  return out;
+}
+
+/** Ware-IDs, die als Sofortgewinn zu einem Los gehören (die stehen im Fach «Gewinne», nicht im Regal). */
+function gewinnIds_() {
+  return lose_().filter(function (l) { return l.sofortgewinn; }).map(function (l) { return l.sofortgewinn; });
 }
 
 /** Was gehört ihr? { 'W01': { kauf: 1, gewinn: 0, seit: '2026-12-03 …' } } */
@@ -58,7 +79,8 @@ function besitz_(modus) {
     m[id][art]++;
     if (zeit < m[id].seit) m[id].seit = zeit;
   }
-  bestellungen_(modus).forEach(function (o) { if (o['Status'] !== 'storniert') dazu(o['Ware-ID'], 'kauf', o['Zeitstempel']); });
+  // Gekauftes (Sofortgewinne haben auch eine Bestellung «G-…», sie zählen unten über «Erhalten»)
+  bestellungen_(modus).forEach(function (o) { if (o['Status'] !== 'storniert' && !istGewinnBestellung_(o)) dazu(o['Ware-ID'], 'kauf', o['Zeitstempel']); });
   var aktiv = {};
   einsendungen_(modus).forEach(function (e) { if (istAktiv_(e)) aktiv['E:' + e.id] = true; });
   lesen_('Erhalten').forEach(function (o) {
@@ -96,8 +118,8 @@ function gesehen_(ctx) {
 }
 
 function neueWare_(ctx) {
-  var g = gesehen_(ctx), b = besitz_(ctx.modus);
-  return wareImRegal_(ctx, b).filter(function (w) { return !b[w.id] && g.indexOf(w.id) < 0; }).length;
+  var g = gesehen_(ctx), b = besitz_(ctx.modus), gewinnIds = gewinnIds_();
+  return wareImRegal_(ctx, b).filter(function (w) { return !b[w.id] && g.indexOf(w.id) < 0 && gewinnIds.indexOf(w.id) < 0; }).length;
 }
 
 /** Eine Ware so, wie das Regal sie zeigen darf. Eingeschweisstes bleibt verborgen, bis es ihr gehört. */
@@ -123,12 +145,33 @@ function aktionRegal_(ctx) {
   var saldo = saldo_(ctx.modus);
   var besitz = besitz_(ctx.modus);
   var verkauft = verkauft_(ctx.modus);
+  var lieferung = lieferung_(ctx.modus);
   var g = gesehen_(ctx);
-  var liste = wareImRegal_(ctx, besitz);
-  var ware = liste.map(function (w) { return wareFuerRegal_(w, ctx, saldo, besitz, verkauft, g.indexOf(w.id) < 0); });
-  var neu = g.concat(liste.map(function (w) { return w.id; }).filter(function (id) { return g.indexOf(id) < 0; }));
+  var gewinnIds = gewinnIds_();
+  var alle = ware_();
+  // Regal: was heute zu haben ist oder ihr gehört, ohne die Sofortgewinne (die haben ihr eigenes Fach)
+  var liste = wareImRegal_(ctx, besitz).filter(function (w) { return gewinnIds.indexOf(w.id) < 0; });
+  var ware = liste.map(function (w) {
+    var e = wareFuerRegal_(w, ctx, saldo, besitz, verkauft, g.indexOf(w.id) < 0);
+    if (e.gehoert) e.lieferung = lieferung[w.id] || 'erledigt';
+    return e;
+  });
+  // Angekündigte Ware: verdeckte Kiste «Lieferung am …», ohne Name, Bild und Preis
+  var kisten = alle.filter(function (w) {
+    return !besitz[w.id] && w.zustand !== 'versteckt' && gewinnIds.indexOf(w.id) < 0 && w.ab && w.ab > ctx.heute && (!w.bis || w.bis >= w.ab);
+  }).map(function (w) { return { angekuendigt: w.ab }; })
+    .sort(function (a, b) { return a.angekuendigt < b.angekuendigt ? -1 : 1; });
+  // Fach «Gewinne»: ein Paket pro Sofortgewinn, verpackt, bis er gewonnen ist
+  var gewinne = gewinnIds.map(function (id) {
+    if (!besitz[id]) return { verpackt: true };
+    var w = alle.filter(function (x) { return x.id === id; })[0] || { id: id, titel: id, illustration: 'paket' };
+    return { id: w.id, titel: w.titel, beschreibung: w.beschreibung, illustration: w.illustration, gehoert: true,
+             gewonnen: true, neu: g.indexOf(w.id) < 0, lieferung: lieferung[w.id] || 'neu', hatInhalt: !!w.inhalt };
+  });
+  var sichtbar = liste.map(function (w) { return w.id; }).concat(gewinnIds.filter(function (id) { return besitz[id]; }));
+  var neu = g.concat(sichtbar.filter(function (id) { return g.indexOf(id) < 0; }));
   PropertiesService.getScriptProperties().setProperty(gesehenSchluessel_(ctx), JSON.stringify(neu));
-  return { ware: ware, saldo: saldo };
+  return { ware: ware, kisten: kisten, gewinne: gewinne, saldo: saldo };
 }
 
 /** Kaufen. Ohne «preis» in der Anfrage: nur Preis zurückgeben (Fehler «bestaetigen»). */
@@ -192,7 +235,7 @@ function bestellMail_(ctx, w, zeit, saldo) {
       'Ware: ' + w.titel + ' (' + w.id + ')\n' +
       'Preis: ' + w.preis + ' Punkte\n' +
       'Zeitpunkt: ' + zeit + '\n' +
-      'Restguthaben: ' + saldo + ' Punkte\n' +
+      (saldo != null ? 'Restguthaben: ' + saldo + ' Punkte\n' : '') +
       'Zugang: ' + (ctx.modus === 'test' ? 'Testzugang' : 'Spielerin') + '\n\n' +
       'Auf der Admin-Seite unter «Bestellungen» als erledigt markieren.');
   } catch (x) {
