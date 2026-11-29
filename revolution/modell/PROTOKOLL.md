@@ -65,8 +65,12 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | Stapel | Jahre | Schritte | b/t/e/g | Rollen | neue Stellungen | Verbindungen | Stand |
 |---|---|---|---|---|---|---|---|
 | S01 | 2016–2025 | 50 | 45/4/0/1 | 149 | 37 | 63 | fertig, gegengelesen 29.11. |
+| S02 | 2005–2016 | 50 | 3/42/1/4 | 159 | 48 | 49 | fertig, gegengelesen 29.11. |
+| S03 | 1986–2004 | 50 | 24/26/0/0 | 186 | 56 | 56 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
 - Gegenleser S01 (Frage 8, wer fehlt): Tigray und Sudan, Kobaltschürfende DR Kongo, Wandernde an Mittelmeer und US-Grenze, indische Wanderarbeitende im Lockdown 2020, ermordete Landverteidigerinnen (Berta Cáceres), queere Menschen (Uganda 2023), Menschen mit Behinderung, Tiere (Nerzkeulung), Ni Una Menos, Amazonas unter Bolsonaro.
 - Setzer S05: 153 Rollen, 50 neue Stellungen, 52 Verbindungen (5 hart), 9 Schritte Stoss von aussen. Startwert-Widersprüche: EUR.fabrik.lohn.gastarbeit, LAK.fabrik.lohn.w. Entscheid: Vor der Rechnung läuft ein Durchgang über alle Startwerte (erster betreffender Schritt je Stellung), weil sonst Stellungen unter 0 fallen und abgeschnitten werden.
+- S02: Elektroschrott in Ghana, Pflegemigrantinnen, Leihmütter, Indigene Nordamerikas (Standing Rock, Idle No More), Landnahme in Afrika nach 2008, Baustellen in Katar, Schweizer Rohstoffhandel.
+- S03: Beijing 1995 und Kairo 1994, Ciudad Juárez, Halabja und Anfal, Srebrenica, Akayesu-Urteil, «fehlende Frauen», Asienkrise, Hausangestellte am Golf, Dalits, Roma, Uigurinnen; keine einzige Tier-Stellung im Stapel.
