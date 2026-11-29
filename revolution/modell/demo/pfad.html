@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revolution Pfad</title>
+<style>
+:root{--t:#111;--b:#f6f6f4;--g:#666;--p:#fff;--l:#8884}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--t:#eee;--b:#111;--g:#9a9a9a;--p:#1c1c1c}}
+:root[data-theme="dark"]{--t:#eee;--b:#111;--g:#9a9a9a;--p:#1c1c1c}
+html,body{margin:0;height:100%;background:var(--b);color:var(--t);font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;touch-action:none}
+#p{position:fixed;left:16px;top:16px;width:min(370px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--p);padding:12px 14px;border-radius:6px;box-shadow:0 2px 12px #0003;box-sizing:border-box}
+h1{font-size:17px;margin:0 0 4px}p{margin:4px 0 8px;color:var(--g);font-size:12px}
+label{font-size:12px;color:var(--g);display:block;margin:3px 0}select{font:inherit;font-size:12px}
+.r{display:inline-flex;gap:4px;align-items:center;font-size:12px;margin:2px 8px 2px 0;cursor:pointer}.r i{width:9px;height:9px;border-radius:50%}
+.r.off{opacity:.35}
+#d{border-top:1px solid var(--l);margin-top:8px;padding-top:8px;font-size:13px;display:none}
+#d ol{margin:4px 0 0 18px;padding:0;font-size:12px}#d li{margin:2px 0;cursor:pointer}
+details{margin:6px 0;font-size:12px}summary{cursor:pointer;color:var(--g)}
+#zu{float:right;border:0;background:none;color:var(--g);font-size:16px;cursor:pointer}
+.k{font-size:12px;color:var(--g)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="p">
+<button id="zu" title="Tafel ein- und ausklappen">–</button>
+<h1>Pfad der Geschichte</h1>
+<div id="inhalt">
+<p>Jeder Punkt ist ein Schritt. Der Weg zeigt den Weltzustand nach jedem Schritt. Längsachse: Zeit. Höhe: mittleres Leben/Bestand. Tiefe: Gefälle der Verfügung (oberes minus unteres Viertel). Alle Zahlen sind Setzungen; vorläufig, ganze Stufen.</p>
+<label>Ansicht <select id="ans"><option value="welt">Welt und Regionen (Gefälle, Leben)</option><option value="st">Stellungen (Verfügung, Leben)</option></select></label>
+<label>Zeitachse <select id="zt"><option value="mix">gemischt: halb Reihenfolge, halb logarithmisch</option><option value="rang">jeder Schritt gleich lang</option><option value="log">logarithmisch (Abstand zu 2030)</option></select></label>
+<label><input type="checkbox" id="ab" checked> Abzweigungen ohne den Schritt (gestrichelt), Abweichung <select id="vg"><option value="1">wahr (×1)</option><option value="10" selected>×10</option><option value="50">×50</option></select></label>
+<label><input type="checkbox" id="bl" checked> Schritte mit Beleg t, g, e blass</label>
+<div id="rg"></div>
+<details id="stw"><summary>Stellungen wählen</summary><div id="stl"></div></details>
+<p id="v"></p>
+<div class="k" id="leg"></div>
+<div id="d"></div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const FADEN={energie:"#e67e22",information:"#2c7fb8",nahrung_land:"#27ae60",arbeit:"#c0392b",sorge:"#8e44ad",staat:"#7f8c8d",ketten:"#b7950b",natur:"#16a085"};
+const FNAME={energie:"Energie",information:"Information",nahrung_land:"Nahrung und Land",arbeit:"Arbeit",sorge:"Sorge",staat:"Staat",ketten:"Ketten",natur:"Natur"};
+const RFARB=["#d35400","#2980b9","#16a085","#8e44ad","#c0392b","#27ae60","#b7950b","#34495e","#e84393","#00a8a8","#7f8c8d"];
+const jahr=j=>j<0?(-j).toLocaleString("de-CH")+" v. u. Z.":String(j);
+const zahl=(x,n=2)=>x.toFixed(n).replace("-","−");
+const L=34,HALB=6;
+fetch("pfad.json").then(r=>r.json()).then(D=>{
+ const S=D.schritte,N=S.length;
+ const cv=document.getElementById("c"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+ R.setPixelRatio(devicePixelRatio);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,2000);
+ const root=document.documentElement;
+ const dunkel=()=>root.dataset.theme=="dark"||(root.dataset.theme!="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+ const dark=dunkel(),BG=dark?"#111111":"#f6f6f4",FG=dark?"#dddddd":"#222222",GR=dark?"#777777":"#999999";
+ sc.background=new THREE.Color(BG);
+ const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;
+ const ansicht=()=>{const schmal=innerWidth<700;ctl.target.set(schmal?0:-L*.09,0,0);cam.position.set(schmal?-4:-L*.2,9,schmal?66:33)};ansicht();
+
+ // Zeit
+ const lt=S.map(s=>Math.log(2030-s.jahr)),lmax=Math.max(...lt),lmin=Math.min(...lt);
+ const tpos=(mode,n,jr)=>{const r=n/(N-1),g=(lmax-Math.log(2030-jr))/(lmax-lmin);
+  const u=mode=="rang"?r:mode=="log"?g:(r+g)/2;return(u-.5)*L};
+ let ZM="mix";const T=n=>tpos(ZM,n,S[n].jahr);
+
+ // Weltwerte (absolut): Start plus Summe der Wirkungen
+ const cum=(start,d)=>{let a=[...start];return d.map(x=>{if(x)a=a.map((v,i)=>v+(x[i]||0));return[...a]})};
+ const welt=cum(D.start_absolut,S.map(s=>s.d));
+ const reg={};for(const r in D.regionen){if(!D.regionen_start[r])continue;reg[r]=cum(D.regionen_start[r].slice(0,2),D.regionen[r].map(x=>x||[0,0]))}
+ // Abzweigungen
+ const abz=D.abzweigungen.map(a=>{const m={};a.anders.forEach(([i,g,l])=>m[i]=[g,l]);
+  let p=a.bei>0?welt[a.bei-1].slice(0,2):D.start_absolut.slice(0,2);const pts=[{n:a.bei-1,v:[...p]}];
+  for(let k=a.bei;k<N;k++){const d=m[k]||S[k].d;p=[p[0]+d[0],p[1]+d[1]];pts.push({n:k,v:[...p]})}return{...a,pts}});
+
+ // Skala: beide Raumachsen in Stufen, gleicher Massstab
+ let MX={c:[0,0],s:1};
+ const setzeSkala=()=>{let v=[];if(ANS=="welt"){welt.forEach(w=>v.push([w[0],w[1]]));for(const r in reg)reg[r].forEach(w=>v.push(w))}
+  else{welt.forEach(w=>v.push([w[2],w[1]]));Object.values(D.stellungen).forEach(s=>s.punkte.forEach(p=>v.push([p[1],p[2]])))}
+  const a0=v.map(x=>x[0]),a1=v.map(x=>x[1]);const lo=[Math.min(...a0),Math.min(...a1)],hi=[Math.max(...a0),Math.max(...a1)];
+  MX={c:[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],s:2*HALB/Math.max(hi[0]-lo[0],hi[1]-lo[1],.5),lo,hi}};
+ // Raumpunkt: x Zeit, y Leben, z Gefälle (oder Verfügung)
+ const P=(n,tief,leben,t)=>new THREE.Vector3(t!==undefined?t:T(n),(leben-MX.c[1])*MX.s,(tief-MX.c[0])*MX.s);
+
+ const grp=new THREE.Group();sc.add(grp);
+ let ANS="welt";const RAN=new Set();
+ const blass=c=>new THREE.Color(c).lerp(new THREE.Color(BG),.62);
+ const tex=(txt,farbe,gr=28)=>{const c=document.createElement("canvas"),x=c.getContext("2d");x.font=`${gr}px system-ui,sans-serif`;
+  const w=Math.ceil(x.measureText(txt).width)+8;c.width=w;c.height=gr+10;x.font=`${gr}px system-ui,sans-serif`;x.fillStyle=farbe;x.textBaseline="middle";x.fillText(txt,4,c.height/2);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(w/c.height*.55,.55,1);s.center.set(0,.5);return s};
+ let kugeln,basisFarbe=[],weltPos=[];
+ const geo=new THREE.SphereGeometry(.07,10,8);
+ const dummy=new THREE.Object3D();
+
+ function bauen(){
+  while(grp.children.length){const o=grp.children.pop();o.geometry&&o.geometry.dispose()}
+  setzeSkala();
+  const tz=ANS=="welt"?0:2;
+  weltPos=welt.map((w,n)=>P(n,w[tz],w[1]));
+  // Weltpfad: Linie mit Farben je Faden
+  const lp=[],lc=[];const st=P(0,ANS=="welt"?D.start_absolut[0]:D.start_absolut[2],D.start_absolut[1],T(0)-.3);
+  let vor=st;
+  weltPos.forEach((p,n)=>{const c=new THREE.Color(document.getElementById("bl").checked&&S[n].beleg!="b"?blass(FADEN[S[n].faden]):FADEN[S[n].faden]);
+   lp.push(...vor.toArray(),...p.toArray());lc.push(c.r,c.g,c.b,c.r,c.g,c.b);vor=p});
+  const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));lg.setAttribute("color",new THREE.Float32BufferAttribute(lc,3));
+  grp.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true})));
+  // Kugeln je Schritt
+  kugeln=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial(),N);basisFarbe=[];
+  weltPos.forEach((p,n)=>{dummy.position.copy(p);dummy.scale.setScalar(S[n].rang==1?1.5:1);dummy.updateMatrix();kugeln.setMatrixAt(n,dummy.matrix);
+   const c=new THREE.Color(document.getElementById("bl").checked&&S[n].beleg!="b"?blass(FADEN[S[n].faden]):FADEN[S[n].faden]);basisFarbe.push(c);kugeln.setColorAt(n,c)});
+  kugeln.instanceColor.needsUpdate=true;grp.add(kugeln);
+  if(ANS=="welt"){
+   // Regionen
+   let nr=0;for(const r in reg)if(RAN.has(r)){const pts=[];let an=false;
+    reg[r].forEach((w,n)=>{if(D.regionen[r][n])an=true;if(an)pts.push(P(n,w[0],w[1]))});
+    const g=new THREE.BufferGeometry().setFromPoints(pts),f=RFARB[Object.keys(D.regionen_namen).indexOf(r)];
+    grp.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:f,transparent:true,opacity:.75})));
+    const s=tex(r,f,24);s.position.copy(pts[pts.length-1]).add(new THREE.Vector3(.3+.9*(nr%3),0,0));nr++;grp.add(s)}
+   // Abzweigungen
+   const VG=+document.getElementById("vg").value;
+   if(document.getElementById("ab").checked)abz.forEach(a=>{const pts=a.pts.map(q=>{const w=q.n<0?D.start_absolut:welt[q.n];return P(q.n<0?0:q.n,w[0]+VG*(q.v[0]-w[0]),w[1]+VG*(q.v[1]-w[1]),q.n<0?T(0)-.3:undefined)});
+    const g=new THREE.BufferGeometry().setFromPoints(pts);const l=new THREE.Line(g,new THREE.LineDashedMaterial({color:GR,dashSize:.18,gapSize:.14,transparent:true,opacity:.55}));
+    l.computeLineDistances();l.userData.abz=a;grp.add(l);a.linie=l});
+  }else{
+   // Stellungen: Zustand bleibt bis zum nächsten Schritt, an dem sie beteiligt ist
+   let ns=0;Object.entries(D.stellungen).forEach(([id,s],i)=>{if(!STW.has(id))return;const pts=[];let alt=null;
+    s.punkte.forEach(q=>{const t=T(q[0]);if(alt)pts.push(P(0,alt[1],alt[2],t));pts.push(P(0,q[1],q[2],t));alt=q});pts.push(P(0,alt[1],alt[2],T(N-1)));
+    const f=RFARB[i%RFARB.length];grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:f})));
+    const lab=tex(s.name.length>38?s.name.slice(0,36)+"…":s.name,f,22);lab.position.copy(pts[pts.length-1]).add(new THREE.Vector3(.3,-.45*(ns%2),0));ns++;grp.add(lab)});
+  }
+  // Achsen und Jahresmarken
+  const am=new THREE.LineBasicMaterial({color:GR,transparent:true,opacity:.5});
+  const y0=-HALB-.6,z0=-HALB-.6;
+  grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-L/2,y0,z0),new THREE.Vector3(L/2,y0,z0)]),am));
+  grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-L/2-.5,-HALB,z0),new THREE.Vector3(-L/2-.5,HALB,z0)]),am));
+  grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-L/2-.5,y0,-HALB),new THREE.Vector3(-L/2-.5,y0,HALB)]),am));
+  let xv=-1e9;[-1000000,-100000,-10000,-3000,0,1000,1500,1750,1850,1945,2000].forEach(j=>{const n=S.findIndex(s=>s.jahr>=j);if(n<0)return;
+   const x=tpos(ZM,n,S[n].jahr);if(x-xv<1.6)return;xv=x;const s=tex(j<0?(-j).toLocaleString("de-CH")+" v.":String(j),FG,22);s.position.set(x,y0-.35,z0);grp.add(s);
+   grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y0,z0),new THREE.Vector3(x,y0+.25,z0)]),am))});
+  const hl=tex("Leben/Bestand ↑ ("+zahl(MX.lo[1])+" bis "+zahl(MX.hi[1])+")",FG,22);hl.position.set(-L/2-.5,HALB+.4,z0);grp.add(hl);
+  const tl=tex((ANS=="welt"?"Gefälle der Verfügung":"Verfügung")+" → ("+zahl(MX.lo[0])+" bis "+zahl(MX.hi[0])+")",FG,22);tl.position.set(-L/2-.5,y0,HALB+.4);grp.add(tl);
+  if(WAHL!=null)markiere(WAHL);
+ }
+
+ // Tafel
+ const rn=D.regionen_namen;
+ document.getElementById("rg").innerHTML='<div class="k">Regionen (eigenes Gefälle und Leben, nur Ansicht Welt):</div>'+Object.keys(rn).filter(r=>reg[r]).map(r=>`<span class="r off" data-r="${r}" title="${rn[r]}, ${D.regionen_menge[r]} Stellungen"><i style="background:${RFARB[Object.keys(rn).indexOf(r)]}"></i>${r}</span>`).join("");
+ document.querySelectorAll(".r").forEach(e=>e.onclick=()=>{const r=e.dataset.r;RAN.has(r)?RAN.delete(r):RAN.add(r);e.classList.toggle("off");bauen()});
+ const STW=new Set(["SAS.textil.frei.w.bengalen","EUR.kapital","ZAS.vieh.frei.kasachen","ZAS.vieh.frei.kasachen.sowjet"]);
+ document.getElementById("stl").innerHTML=Object.entries(D.stellungen).sort((a,b)=>STW.has(b[0])-STW.has(a[0])).map(([id,s])=>`<label><input type="checkbox" data-s="${id}" ${STW.has(id)?"checked":""}> ${s.name} <span class="k">(${s.punkte.length-1})</span></label>`).join("");
+ document.querySelectorAll("[data-s]").forEach(e=>e.onchange=()=>{e.checked?STW.add(e.dataset.s):STW.delete(e.dataset.s);if(ANS=="st")bauen()});
+ document.getElementById("leg").innerHTML="Farbe: Faden. "+Object.entries(FNAME).map(([k,v])=>`<span class="r"><i style="background:${FADEN[k]}"></i>${v}</span>`).join("");
+ const da=D.ende_absolut,ds=D.start_absolut;
+ document.getElementById("v").textContent=`Menge: ${D.menge} menschliche Stellungen, fest von Anfang an mit Startwert; alle zählen gleich. Welt am Anfang: Gefälle ${zahl(ds[0])}, Leben ${zahl(ds[1])}; am Ende: Gefälle ${zahl(da[0])}, Leben ${zahl(da[1])} (Stufen 0 bis 4). Gestrichelt: der Weg ohne diesen Schritt und ohne die hart abhängigen Folgeschritte. Das zeigt nicht, was mit der Alternative geschehen wäre; dafür gibt es noch keine Zahlen.`;
+ document.getElementById("ans").onchange=e=>{ANS=e.target.value;document.getElementById("stw").open=ANS=="st";bauen()};
+ document.getElementById("zt").onchange=e=>{ZM=e.target.value;bauen()};
+ document.getElementById("ab").onchange=bauen;document.getElementById("vg").onchange=bauen;document.getElementById("bl").onchange=bauen;
+ document.getElementById("zu").onclick=e=>{const i=document.getElementById("inhalt");const zu=i.style.display!="none";i.style.display=zu?"none":"";e.target.textContent=zu?"+":"–"};
+
+ // Überfahren und Wahl
+ let WAHL=null;const hell=new THREE.Color(dark?"#ffffff":"#000000"),reimF=new THREE.Color("#ff3b8d");
+ function markiere(n){
+  for(let i=0;i<N;i++){kugeln.setColorAt(i,basisFarbe[i]);dummy.position.copy(weltPos[i]);dummy.scale.setScalar(S[i].rang==1?1.5:1);dummy.updateMatrix();kugeln.setMatrixAt(i,dummy.matrix)}
+  abz.forEach(a=>{if(a.linie){a.linie.material.opacity=.55;a.linie.material.color.set(GR)}});
+  if(n==null){kugeln.instanceColor.needsUpdate=true;kugeln.instanceMatrix.needsUpdate=true;return}
+  const setz=(i,c,s)=>{kugeln.setColorAt(i,c);dummy.position.copy(weltPos[i]);dummy.scale.setScalar(s);dummy.updateMatrix();kugeln.setMatrixAt(i,dummy.matrix)};
+  D.reime[n].forEach(([i,k])=>setz(i,reimF,1.6+(k-.9)*20));setz(n,hell,3);
+  kugeln.instanceColor.needsUpdate=true;kugeln.instanceMatrix.needsUpdate=true;
+  const a=abz.find(a=>a.bei==n);if(a&&a.linie){a.linie.material.opacity=1;a.linie.material.color.set(hell)}
+ }
+ function zeige(n,fest){
+  const s=S[n],d=document.getElementById("d"),a=abz.find(a=>a.bei==n),w=welt[n];
+  const rr=D.reime[n].map(([i,k])=>`<li data-n="${i}">${S[i].ereignis} (${jahr(S[i].jahr)}, ${S[i].region}): Kosinus ${zahl(k,3)}, ${Math.round(Math.acos(Math.min(1,k))*180/Math.PI)}°</li>`).join("");
+  d.style.display="block";
+  d.innerHTML=`<b>${s.ereignis}</b><br>${jahr(s.jahr)} · ${s.region} · ${FNAME[s.faden]} · Rang ${s.rang} · Beleg ${s.beleg} · ${s.id}`+
+   `<br>Wirkung auf die Welt: Gefälle ${s.d[0]>=0?"+":""}${zahl(s.d[0],4)}, Leben ${s.d[1]>=0?"+":""}${zahl(s.d[1],4)}. Danach: Gefälle ${zahl(w[0],3)}, Leben ${zahl(w[1],3)}. Rechnung ${s.v1}.`+
+   (a?`<br><br>Alternative (Beleg ${a.beleg}): ${a.alternative}<br>Ohne den Schritt fallen ${a.faellt_mit} Folgeschritte mit, ${a.unsicher} werden unsicher. Endpunkt ohne den Schritt: Gefälle ${zahl(a.pts[a.pts.length-1].v[0],3)}, Leben ${zahl(a.pts[a.pts.length-1].v[1],3)}.`:"")+
+   (rr?`<br><br>Ähnliche Schritte (Kosinus der Signaturen ab 0,9, mindestens 30 Jahre entfernt; rosa):<ol>${rr}</ol>`:`<br><br><span class="k">Keine Reime: Signatur zu dünn oder kein Schritt mit Kosinus ab 0,9.</span>`)+
+   (fest?`<br><span class="k">Festgehalten. Klick ins Leere löst.</span>`:"");
+  d.querySelectorAll("li").forEach(li=>li.onclick=()=>{WAHL=+li.dataset.n;markiere(WAHL);zeige(WAHL,true)});
+ }
+ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let zuletzt=-1;
+ const treffer=ev=>{mv.set(ev.clientX/innerWidth*2-1,-ev.clientY/innerHeight*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObject(kugeln)[0];return h?h.instanceId:null};
+ cv.addEventListener("pointermove",ev=>{if(WAHL!=null||ev.pointerType=="touch")return;const n=treffer(ev);if(n===zuletzt)return;zuletzt=n;
+  if(n==null){markiere(null);document.getElementById("d").style.display="none";return}markiere(n);zeige(n,false)});
+ let unten=null;cv.addEventListener("pointerdown",ev=>unten=[ev.clientX,ev.clientY]);
+ cv.addEventListener("pointerup",ev=>{if(!unten||Math.hypot(ev.clientX-unten[0],ev.clientY-unten[1])>5)return;const n=treffer(ev);
+  WAHL=n;markiere(n);if(n==null){document.getElementById("d").style.display="none"}else zeige(n,true)});
+
+ bauen();
+ const rs=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+ if(innerWidth<700){document.getElementById("inhalt").style.display="none";document.getElementById("zu").textContent="+"}addEventListener("resize",rs);rs();
+ (function loop(){ctl.update();R.render(sc,cam);requestAnimationFrame(loop)})();
+});
+</script></body></html>
