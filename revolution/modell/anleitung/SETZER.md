@@ -27,3 +27,7 @@ Du setzt die Zahlen und Verbindungen eines Stapels. Lies zuerst `anleitung/GRUND
 4. Lieber wenige gute Verbindungen als viele schwache. Im Schnitt ein bis drei je Schritt.
 
 Zum Schluss `cd revolution/modell && python3 werkzeug/pruefen.py --stapel Sxx` und alle Fehler in deinem Bereich beheben. `arbeitsschritte.zahlen` und `arbeitsschritte.verbindungen` auf `"2026-11-29 Setzer"` setzen. Antwort höchstens acht Zeilen: Rollen gesamt, neue Stellungen, Verbindungen, Schritte mit Stoss von aussen, Unsicherheiten.
+
+## Startwerte bei Statusstellungen
+
+Der Startwert einer Stellung ist der Zustand unmittelbar vor dem ersten Schritt, der sie betrifft. Bekommt eine Stellung ihren Status erst durch diesen Schritt (etwa `versklavt` durch Gefangennahme, `gebunden` durch Kontrakt), ist der Startwert der Zustand davor, und der Schritt trägt die volle Änderung. Neue Stellungen legst du nach dieser Regel an. Findest du in `stellungen_basis.json` einen Widerspruch zu dieser Regel, melde ihn im `log`, ändere die Basis nicht.
