@@ -171,3 +171,9 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 4. Teilschritte E1001 ff. bleiben.
 5. Kalinga-Krieg und Pestpogrome Basel und Zürich 1348/49 werden aufgenommen (noch nicht umgesetzt).
 6. Abschnitte mit vorwiegend t und g werden im Werkzeug markiert.
+
+## Nachtrag So 29.11.2026: Entscheid 3 und Signaturraum
+
+- Entscheid 3 umgesetzt: V1 zählt alle Tragenden gleich. Die Gewichtung nach `groesse` steht zum Vergleich als `v1_nach_groesse` in `rechnung.json`. Summe V1 von −456 auf −510; Macht auf Kosten der Leben 22 (vorher 32), gegen das Gefälle 12 (vorher 25).
+- `werkzeug/raum.py`: Hauptkomponenten der 25-dimensionalen Signaturen (857 Schritte mit Signatur, 178 ohne). Erklärte Streuung 33 %, 13 %, 10 %. Acht Haufen (k-means auf Richtungen, fester Zufall 20261129): erfasst werden (120), Stimme und Verfügung entzogen (109), Leben und Bestand (155), Zeit genommen (197), Widerstand um Stimme (113), Stimme gewonnen (76), Verfügung gewonnen (43), Verfügung entzogen (44). Die Zahl acht ist gesetzt, nicht ermittelt; ob die Haufen M1 bis M8 entsprechen, ist offen.
+- `demo/raum.html`: 3D-Ansicht des Signaturraums mit Reimen (107, mind. 150 Jahre, andere Region, Kosinus ab 0,9). Vorläufig auf ganzen Stufen.
