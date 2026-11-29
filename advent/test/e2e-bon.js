@@ -94,6 +94,10 @@ function pngLesen(dataUrl) {
   await page.waitForTimeout(1200);
   assert.equal(bons.length, 4);
   assert.equal(bons[3].titel, 'Rubbellos Startbon');
+  {
+    const hoehe = src => { const b2 = Buffer.from(src.match(/src="data:image\/png;base64,([^"]+)"/)[1], 'base64'); return b2.readUInt32BE(20); };
+    assert.equal(hoehe(bons[3].inhalt), hoehe(bons[1].inhalt), 'Startbon so lang wie ein Tagesbon');
+  }
   fs.writeFileSync(path.join(AUS, 'bon-start.png'), Buffer.from(bons[3].inhalt.match(/src="data:image\/png;base64,([^"]+)"/)[1], 'base64'));
   assert.equal(bons[0].titel, 'Rubbellos Test-Bon Nr. 1');
   assert.equal(bons[0].key.startsWith('web_'), true);
