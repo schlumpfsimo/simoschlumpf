@@ -51,3 +51,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Prüfer S06: 60 Quellen, 43 b, 17 t, alle auffindbar, Fehlerquote etwa 7 %.
 - S10: Sucher meldet E0550 als zwei Ereignisse (Bessemer-Verfahren, Perkins Anilinfarbe). Teilung nach der Quellenprüfung vorgesehen; der zweite Teil erhält eine neue id ab E1001.
 - Prüfer S08: 74 Quellen (4 ergänzt), 46 b, 28 t, Fehlerquote etwa 17 % (u. a. falsche DOI bei strachan2001).
+- S09: Sucher meldet E0582 als zwei Ereignisse (Telefon, Viertaktmotor). Teilung wie bei E0550 vorgesehen.
