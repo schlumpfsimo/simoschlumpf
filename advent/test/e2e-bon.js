@@ -162,6 +162,27 @@ function pngLesen(dataUrl) {
   assert.deepEqual(erkannt, [f1[0].kuerzel, f1[2].kuerzel].sort(), 'Felder 1 und 3 vom Bon-Foto erkannt: ' + erkannt);
   console.log('Bon-Foto im Terminal erkannt:', erkannt.join(', '));
 
+  // ---------- Drei freie Felder (nur Feld 4 abgedeckt): alle drei müssen erkannt werden, Warnung «zu viele»
+  const fs3 = await browser.newPage({ viewport: { width: 700, height: 1400 }, deviceScaleFactor: 2 });
+  await fs3.setContent(`<html><body style="margin:0;background:#8a7a68;padding:40px">
+    <div style="position:relative;width:576px;transform:rotate(5deg);background:#fff;padding:30px 0">
+      <img src="${losSrc}" style="display:block;width:576px;image-rendering:pixelated">
+      <div style="position:absolute;right:0;top:${30 + kasten[3]}px;width:300px;height:152px;background:linear-gradient(135deg,#9a9a9a,#c8c8c8 40%,#8d8d8d);border-radius:8px"></div>
+      <div style="position:absolute;left:0;top:${30 + kasten[1] - 40}px;width:576px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(40,30,20,.35))"></div>
+    </div></body></html>`);
+  const foto3 = path.join(AUS, 'bon-foto-drei.jpg');
+  await fs3.screenshot({ path: foto3, type: 'jpeg', quality: 75 });
+  await fs3.close();
+  await h.goto(`http://localhost:${port}/advent/?x=3#/terminal`);
+  await h.waitForSelector('#foto-kamera', { state: 'attached' });
+  await h.setInputFiles('#foto-kamera', foto3);
+  await h.waitForFunction(() => document.querySelectorAll('.code').length >= 1, null, { timeout: 30000 });
+  await h.waitForTimeout(400);
+  const drei = await h.$$eval('.code', n => n.map(x => x.firstChild.textContent).sort());
+  assert.deepEqual(drei, [f1[0].kuerzel, f1[1].kuerzel, f1[2].kuerzel].sort(), 'drei freie Felder erkannt: ' + drei);
+  assert.match(await h.textContent('.display'), /ZU VIELE/);
+  console.log('Drei freie Felder (eines im Schatten): alle erkannt, Warnung «zu viele»');
+
   // ---------- Test-Bon: alle vier QR-Grössen (3–6 Punkte) erkennbar?
   const testSrc = bons[0].inhalt.match(/src="([^"]+)"/)[1];
   const fs2 = await browser.newPage({ viewport: { width: 700, height: 1400 }, deviceScaleFactor: 2 });
