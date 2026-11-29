@@ -1,0 +1,39 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revolution/Revolution, Demo</title>
+<style>
+:root{--t:#111;--b:#fff;--g:#888;--neg:#b00;--pos:#060}
+@media(prefers-color-scheme:dark){:root{--t:#eee;--b:#111;--g:#999;--neg:#f66;--pos:#6c6}}
+body{font:14px/1.4 system-ui,sans-serif;color:var(--t);background:var(--b);margin:0;padding:16px;max-width:1000px}
+h1{font-size:20px;margin:0 0 4px}p{margin:4px 0 12px;color:var(--g)}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}select,input{font:inherit;padding:4px}
+.s{border-top:1px solid #8884;padding:6px 0;display:grid;grid-template-columns:70px 1fr 160px;gap:8px;cursor:pointer}
+.s.u{opacity:.55}.j{color:var(--g);text-align:right}.bar{height:8px;background:#8883;position:relative;margin-top:4px}
+.bar i{position:absolute;top:0;height:8px}.d{grid-column:2/4;font-size:13px;display:none}.s.o .d{display:block}
+.k{font-size:11px;color:var(--g)}table{border-collapse:collapse}td{padding:1px 6px;font-size:12px}
+</style></head><body>
+<h1>Revolution/Revolution</h1>
+<p>Demo der Daten. Alle Zahlen sind Setzungen. Balken: Rechnung V1 (oben) und Gefälle V2 (unten), Bereich −3 bis +3. Blass: Beleg t, g oder e.</p>
+<div class="f"><select id="z"></select><select id="r"></select><select id="k"><option value="">alle</option><option>Macht auf Kosten der Leben</option><option>gegen das Gefälle</option></select><input id="q" placeholder="Suche"></div>
+<div id="n" class="k"></div><div id="l"></div>
+<script>
+const Z=[["vor 3000 v. u. Z.",-1e9,-3000],["3000 v. u. Z. bis 500",-3000,500],["500 bis 1500",500,1500],["1500 bis 1750",1500,1750],["1750 bis 1850",1750,1850],["1850 bis 1945",1850,1945],["1945 bis 1990",1945,1990],["1990 bis 2026",1990,1e6]];
+const R={SAS:"Südasien",OAS:"Ostasien",SOA:"Südostasien, Ozeanien",ZAS:"Zentralasien",NAW:"Westasien, Nordafrika",WAF:"Westafrika",OSA:"Ost-, Zentral-, Südafrika",EUR:"Europa",NAM:"Nordamerika",LAK:"Lateinamerika, Karibik",GLO:"überregional"};
+const $=i=>document.getElementById(i);
+$("z").innerHTML='<option value="">alle Zeiten</option>'+Z.map((z,i)=>`<option value=${i}>${z[0]}</option>`).join("");
+$("r").innerHTML='<option value="">alle Regionen</option>'+Object.entries(R).map(([k,v])=>`<option value=${k}>${v}</option>`).join("");
+const bar=(v,c)=>{const w=Math.min(Math.abs(v),3)/3*50;return `<i style="left:${v<0?50-w:50}%;width:${w}%;background:var(${c})"></i>`};
+Promise.all(["../schritte.json","../rechnung.json"].map(u=>fetch(u).then(r=>r.json()))).then(([S,Rr])=>{
+ const J=Rr.je_schritt,sch=S.schritte;
+ const show=()=>{const z=$("z").value,r=$("r").value,k=$("k").value,q=$("q").value.toLowerCase();
+  const L=sch.filter(s=>(z===""||(s.jahr>=Z[z][1]&&s.jahr<Z[z][2]))&&(!r||s.region==r)&&(!k||(J[s.id]||{}).kennung==k)&&(!q||(s.ereignis+s.beschreibung).toLowerCase().includes(q)));
+  $("n").textContent=L.length+" Schritte";
+  $("l").innerHTML=L.slice(0,400).map(s=>{const j=J[s.id]||{v1_rechnung:0,v2_gefaelle:0};
+   return `<div class="s ${s.beleg_ereignis=="b"?"":"u"}"><div class="j">${s.jahr<0?(-s.jahr).toLocaleString("de-CH")+" v.":s.jahr}</div>
+   <div><b>${s.ereignis}</b> <span class="k">${s.id} · ${R[s.region]} · ${s.faden} · Rang ${s.rang} · Beleg ${s.beleg_ereignis}</span></div>
+   <div><div class="bar">${bar(j.v1_rechnung,j.v1_rechnung<0?"--neg":"--pos")}</div><div class="bar">${bar(j.v2_gefaelle,j.v2_gefaelle<0?"--neg":"--pos")}</div><div class="k">${j.kennung||""}</div></div>
+   <div class="d">${s.beschreibung}<br><span class="k">Zahlende: ${s.zahlende_text||s.zahlende}</span>
+   <table>${s.rollen.map(r=>`<tr><td>${r.rolle}</td><td>${r.stellung}</td><td>${r.zahlen.join(" ")}</td><td class="k">${r.begruendung}</td></tr>`).join("")}</table>
+   <span class="k">${(s.quellen_apa||[]).join("<br>")}</span></div></div>`}).join("");
+  document.querySelectorAll(".s").forEach(e=>e.onclick=()=>e.classList.toggle("o"))};
+ ["z","r","k","q"].forEach(i=>$(i).oninput=show);show()});
+</script></body></html>
