@@ -260,8 +260,8 @@ function losZeichnen(los, test){
   band.forEach((t, i) => { pille(g, t, Math.round(x), y, 30, F(19), i % 2 === 0); x += breiten[i] + luft; });
   y += 46;
 
-  // ---------- SO GEHT'S: Regel und Schritte
-  const regel = umbrechen(g, los.regel, F(25), BREITE - 36);
+  // ---------- SO GEHT'S: nur die Schritte (die Felderzahl steht schon gross oben)
+  const regel = [];
   const schritte = liste('bon.schritte', []).map((s2, i) => (i + 1) + '. ' + s2);
   const schrittZeilen = schritte.flatMap(s2 => umbrechen(g, s2, F(19, 600), BREITE - 36));
   const kastenH = 44 + regel.length * 30 + 6 + schrittZeilen.length * 24 + 12;
@@ -322,11 +322,7 @@ function losZeichnen(los, test){
     g.textAlign = 'left';
     y += fh + 2 * rand + Math.round(masse.abstand * MM);
   });
-  // Hinweis «Nur 2!» als schräger Stempel
-  g.save(); g.translate(BREITE / 2 - 60, y + 26); g.rotate(-0.05);
-  pille(g, '★ ' + String(TEXTE['bon.nur'] || 'Nur {anzahl}!').replace('{anzahl}', los.felderzahl) + ' ★', -10, -22, 40, F(26), true);
-  g.restore();
-  y += 62;
+  y += 16;
 
   // ---------- Gewinnplan
   const plan = liste('bon.gewinnplan_zeilen', []);
