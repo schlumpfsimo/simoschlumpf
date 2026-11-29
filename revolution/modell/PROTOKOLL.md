@@ -68,6 +68,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S02 | 2005–2016 | 50 | 3/42/1/4 | 159 | 48 | 49 | fertig, gegengelesen 29.11. |
 | S03 | 1986–2004 | 50 | 24/26/0/0 | 186 | 56 | 56 | fertig, gegengelesen 29.11. |
 | S04 | 1971–1984 | 50 | 15/32/3/0 | 145 | 60 | 55 | fertig, gegengelesen 29.11. |
+| S05 | 1955–1971 | 50 | 39/4/4/3 | 155 | 51 | 52 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -79,3 +80,5 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Teilung nötig, Sammelliste ergänzt: E0815, E0826, E0836, E0842 (zwei Ereignisse 1982 und 1987), E0846. Gegenleser S04 löste drei Startwert-Widersprüche mit eigenen Anfangsstellungen (….anfang).
 - Prüfer S11: 73 Quellen, 38 b, 34 t, 1 e (bouzidi2026 nicht auffindbar, entfernt), Fehlerquote etwa 19 %. E0499 Usterbrand jetzt b (HLS-Artikel 016530). E0490 Glarner Batik: HLS und Wronska-Friend 2017 stützen den Export «ab 1830» nicht; bleibt e und strittig.
 - Setzer S06: 147 Rollen, 33 neue Stellungen, 68 Verbindungen, kein Stoss von aussen. Teilung nötig zusätzlich: E0716, E0742 (Missbrauch ab 1953 gegen Urteil 2022), E0748. Startwert-Widersprüche: SAS.staat.indien, SAS.staat.pakistan, Kijichon-Frauen.
+- S05: Algerienkrieg mit den kämpfenden Frauen, Vietnamkrieg und Agent Orange, Contergan, Zwangssterilisationen (Puerto Rico, indigene Frauen), Bandung 1955, «Silent Spring», Amazonien ab 1970, Stolen Generations, unbezahlte Hausarbeit und Hausangestellte, Versuchstiere.
+- Teilung nötig zusätzlich: E0770 (Unabhängigkeit Kongo +1, Sturz Lumumbas −1).
