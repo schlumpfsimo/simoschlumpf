@@ -86,6 +86,29 @@ const AUS = process.argv[2] || '.';
   assert.ok(u.tabelle('Ware').some(w => w['Titel'] === 'Testware' && w['Preis'] === '55' && w['Illustration'] === 'kerze'));
   await page.screenshot({ path: path.join(AUS, 'admin-5-ware.png'), fullPage: true });
 
+  // Mehrere Waren auf einmal: eine neue, eine bestehende (gleicher Titel) wird aktualisiert, Kommentar übersprungen
+  await page.click('summary:has-text("Mehrere Waren")');
+  await page.fill('details textarea', '# Kommentar\nBlumenstrauss | 100 | Frisch vom Markt. | blume | eingeschweisst | 7.12.2026\nTestware | 1’200\nKaputt | viel');
+  await page.click('button:text-is("Alle speichern")');
+  await page.waitForSelector('.meldung.fehler >> text=Kaputt');
+  await page.fill('details textarea', '# Kommentar\nBlumenstrauss | 100 | Frisch vom Markt. | blume | eingeschweisst | 7.12.2026\nTestware | 1’200');
+  await page.click('button:text-is("Alle speichern")');
+  await page.waitForSelector('.meldung.gut >> text=2 Waren gespeichert');
+  const blumen = u.tabelle('Ware').find(w => w['Titel'] === 'Blumenstrauss');
+  assert.equal(blumen['Preis'], '100');
+  assert.equal(blumen['Zustand'], 'eingeschweisst');
+  assert.equal(blumen['Sichtbar ab'], '2026-12-07');
+  assert.equal(blumen['Illustration'], 'blume');
+  assert.equal(u.tabelle('Ware').filter(w => w['Titel'] === 'Testware').length, 1, 'aktualisiert, nicht doppelt');
+  assert.equal(u.tabelle('Ware').find(w => w['Titel'] === 'Testware')['Preis'], '1200');
+  // aus dem Sheet kopiert (Tabulatoren mit Kopfzeile)
+  await page.waitForSelector('summary:has-text("Mehrere Waren")');
+  await page.click('summary:has-text("Mehrere Waren")');
+  await page.fill('details textarea', 'ID\tTitel\tBeschreibung\tIllustration\tPreis\tZustand\nW77\tKinoabend\tStadtkino\tkino\t120\tsichtbar');
+  await page.click('button:text-is("Alle speichern")');
+  await page.waitForSelector('.meldung.gut >> text=1 Waren gespeichert');
+  assert.equal(u.tabelle('Ware').find(w => w['Titel'] === 'Kinoabend')['Preis'], '120');
+
   // Einstellungen: Testdatum
   await page.click('#reiter button[data-reiter="einstellungen"]');
   await page.fill('input[type=date]', '2026-12-20');
