@@ -69,3 +69,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 ### Frage 8 je Stapel (wer fehlt)
 
 - Gegenleser S01 (Frage 8, wer fehlt): Tigray und Sudan, Kobaltschürfende DR Kongo, Wandernde an Mittelmeer und US-Grenze, indische Wanderarbeitende im Lockdown 2020, ermordete Landverteidigerinnen (Berta Cáceres), queere Menschen (Uganda 2023), Menschen mit Behinderung, Tiere (Nerzkeulung), Ni Una Menos, Amazonas unter Bolsonaro.
+- Setzer S05: 153 Rollen, 50 neue Stellungen, 52 Verbindungen (5 hart), 9 Schritte Stoss von aussen. Startwert-Widersprüche: EUR.fabrik.lohn.gastarbeit, LAK.fabrik.lohn.w. Entscheid: Vor der Rechnung läuft ein Durchgang über alle Startwerte (erster betreffender Schritt je Stellung), weil sonst Stellungen unter 0 fallen und abgeschnitten werden.
