@@ -84,3 +84,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Teilung nötig zusätzlich: E0770 (Unabhängigkeit Kongo +1, Sturz Lumumbas −1).
 - Sucher S12 vergab b auch bei teilweiser Stützung (49 b von 50), entgegen Abschnitt 7. Prüfer S12 mit ausdrücklichem Auftrag zur Herabstufung.
 - Setzer S07: 141 Rollen, 44 neue Stellungen, 65 Verbindungen (2 hart), 4 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0661, E0673, E0699. Startwert-Widersprüche: WAF.bergbau.gebunden.enugu, OAS.haus.versklavt.w.trost.
+- Prüfer S12: 68 Quellen, 61 b, 6 t, Fehlerquote Quellen etwa 6 %, aber 13 von 50 Schritten mit zu hoher Belegstufe (auf t herabgestuft). Frauenrollen bei E0408, E0416, E0421, E0428 nur in Wikipedia und Popularseiten; Merkmal unbelegt, Gegenleser entscheidet.
