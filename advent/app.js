@@ -14,11 +14,13 @@
     /** Daten für Tankstelle und Terminal. neu = true: sicher frisch vom Server holen. */
     async startDaten(neu) {
       if (!App.start || neu) App.start = await Advent.api('start');
+      Grafik.lookSetzen(App.start.heute);        // so sieht Simo heute aus (Kappe, Wollmütze, Samichlaus …)
       return App.start;
     },
 
     /** Ansicht anzeigen (ersetzt den ganzen Inhalt der Bühne). */
     zeigen(...knoten) {
+      Simo.ziel(null);                             // Sprechblase wieder unten, bis eine Ansicht etwas anderes will
       buehne.textContent = '';
       const a = el('div', { class: 'ansicht' });
       a.append(...knoten.filter(k => k != null && k !== false));

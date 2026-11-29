@@ -48,8 +48,12 @@ if (require.main === module) (async () => {
   // ---------- Tankstelle
   const { page, fehler } = await oeffnen(browser, port, u, 'iPhone 13');
   await page.waitForSelector('.tankstelle');
-  await page.waitForSelector('.blase');
-  assert.match(await page.textContent('.blase-name'), /Simo/);
+  // Auf der Tankstelle spricht Simo aus der Blase hinter der Theke, nicht unten
+  await page.waitForSelector('.theken-blase');
+  assert.equal(await page.locator('.blase-platz .blase').count(), 0, 'keine Blase unten auf der Tankstelle');
+  await page.waitForFunction(() => document.querySelector('.theken-blase .blase-text').textContent.length > 3);
+  // Simo im Fenster trägt den Tageslook (1.12.: Datum bestimmt Kappe/Haare/Mütze)
+  assert.equal(await page.locator('.fenster .simo-svg').count(), 1);
   assert.ok(!page.url().includes('t='), 'Token aus der Adresse entfernt');
   await page.waitForTimeout(1600);
   assert.equal(await page.locator('.klapp').nth(1).getAttribute('aria-label'), '1');
@@ -144,8 +148,19 @@ if (require.main === module) (async () => {
   assert.match(await p.textContent('.dialog-blatt'), /Gutschein für einen Kaffee/);
   await p.waitForTimeout(800);
   await p.screenshot({ path: path.join(AUS, 'simoil-7-gekauft.png') });
+  await sauber(p, 'Gekauft-Dialog');
   await p.click('.dialog-blatt .pille:text-is("Schliessen")');
   await p.waitForSelector('.band-gehoert');
+  // Gekaufte Ware: kein grosses Preisschild mehr, dafür «Öffnen»
+  const gekauft = p.locator('.ware', { hasText: 'Kaffee to go' });
+  assert.equal(await gekauft.locator('.preisschild').count(), 0, 'kein Preisschild bei gekaufter Ware');
+  assert.equal(await gekauft.locator('.ware-offen').count(), 1);
+  // Ware ohne Beschreibung: kein «null» im Detail
+  await p.locator('.ware', { hasText: 'Kaffee to go' }).click();
+  await p.waitForSelector('.dialog-blatt');
+  await sauber(p, 'Detail gekaufte Ware');
+  assert.equal(await p.locator('.dialog-blatt .preisschild').count(), 0);
+  await p.keyboard.press('Escape');
   // Eingeschweisstes kaufen: Titel erst danach
   await p.locator('.ware', { hasText: '???' }).click();
   await p.waitForSelector('.dialog-blatt');

@@ -509,3 +509,24 @@ test('Serie zeigt 0, wenn das heutige Los ungültig war', () => {
   einreichen(u, 'spieler', [f[0].qrId, f[1].qrId, f[2].qrId]);
   assert.equal(u.als('spieler', 'start').serie, 0);
 });
+
+test('Umweltdaten: Wetter Basel und Rhein, zwischengespeichert, Fehler stören nicht', () => {
+  const u = bereit(fest([{ tag: 1, felder: ['P10', 'P5', 'x3', '-'] }]));
+  u.jetzt('2026-12-01T10:00:00');
+  let s = u.als('spieler', 'start');
+  assert.deepEqual(s.umwelt, { luft: 3, lage: 'grau', rhein: 8 });
+  const n = u.abrufe.length;
+  u.als('spieler', 'start');
+  assert.equal(u.abrufe.length, n, 'zweiter Aufruf aus dem Zwischenspeicher');
+  // Regen bei 5 Grad, abends
+  for (const k of Object.keys(u.cache)) delete u.cache[k];
+  Object.assign(u.umweltDaten, { luft: 5, rr: 0.3 });
+  u.jetzt('2026-12-01T19:00:00');
+  assert.equal(u.als('spieler', 'start').umwelt.lage, 'regen');
+  // Dienst kaputt: Start funktioniert trotzdem
+  for (const k of Object.keys(u.cache)) delete u.cache[k];
+  u.umweltDaten.fehler = true;
+  s = u.als('spieler', 'start');
+  assert.equal(s.ok, true);
+  assert.deepEqual(s.umwelt, { luft: null, lage: null, rhein: null });
+});

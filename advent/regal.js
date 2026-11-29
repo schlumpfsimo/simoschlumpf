@@ -41,7 +41,9 @@
     b.append(bild);
     if (w.gehoert) b.append(el('span', { class: 'band-gehoert' }, t('regal.gehoert')));
     if (w.neu) b.append(el('span', { class: 'marke-neu' }, t('regal.neu')));
-    b.append(el('div', { class: 'ware-titel' }, w.titel || '???'), preisschild(w));
+    // Grosses Preisschild nur bei Ware, die ihr noch nicht gehört; sonst ein kleines «Öffnen»
+    b.append(el('div', { class: 'ware-titel' }, w.titel || '???'),
+      w.gehoert ? el('div', { class: 'ware-offen' }, t('regal.oeffnen')) : preisschild(w));
     if (!w.gehoert && w.kaufbar && w.fehlend > 0) b.append(el('div', { class: 'ware-noch' }, t('regal.noch', { fehlend: zahl(w.fehlend) })));
     b.addEventListener('click', () => { Klang.spielen('klick'); offen(w); });
     return b;
@@ -123,7 +125,10 @@
   async function regal() {
     App.laden();
     let r;
-    try { r = await Advent.api('regal'); } catch (e) { App.fehlerAnzeigen(e, regal); return; }
+    try {
+      // Regal laden; die Startdaten nur fürs Datum (Simos Tageslook), ein Fehler dort stört nicht
+      [r] = await Promise.all([Advent.api('regal'), App.startDaten().catch(() => null)]);
+    } catch (e) { App.fehlerAnzeigen(e, regal); return; }
     let saldo = r.saldo;
     const konto = el('span', { class: 'kontostand', 'aria-live': 'polite' }, zahl(saldo), el('small', {}, 'Pkt'));
 
@@ -152,10 +157,10 @@
       function zeigeDetail() {
         const b = d.blatt;
         b.textContent = '';
-        b.append(bildEl(w, true),
+        b.append(...[bildEl(w, true),
           el('h2', {}, w.titel || t('regal.eingeschweisst')),
           w.beschreibung ? el('p', {}, w.beschreibung) : (w.eingeschweisst ? el('p', {}, t('regal.eingeschweisst_text')) : null),
-          preisschild(w, true));
+          w.gehoert ? null : preisschild(w, true)].filter(Boolean));
         const info = [];
         if (w.aktionBis && !w.gehoert) info.push(t('regal.aktion') + ' ' + t('regal.aktion_bis', { datum: w.aktionBis }));
         if (w.rest != null && w.rest > 0 && !w.gehoert) info.push(t('regal.rest', { rest: w.rest }));
@@ -233,8 +238,8 @@
         b.textContent = '';
         const bild = bildEl({ illustration: x.illustration }, true);
         if (frisch) bild.classList.add('ausgepackt');
-        b.append(bild, el('h2', {}, x.titel), x.beschreibung ? el('p', {}, x.beschreibung) : null, inhaltEl(x),
-          el('div', { class: 'dialog-knoepfe' }, App.knopf(t('regal.schliessen'), 'creme', d.schliessen)));
+        b.append(...[bild, el('h2', {}, x.titel), x.beschreibung ? el('p', {}, x.beschreibung) : null, inhaltEl(x),
+          el('div', { class: 'dialog-knoepfe' }, App.knopf(t('regal.schliessen'), 'creme', d.schliessen))].filter(Boolean));
       }
     }
   }

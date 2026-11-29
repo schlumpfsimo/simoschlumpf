@@ -1,4 +1,6 @@
-// simo.js – Simos Sprechblase unten am Bildschirm.
+// simo.js – Simos Sprechblasen.
+//   Unten am Bildschirm (Terminal, Geschenkregal) oder, wenn ein Ziel gesetzt ist, in einer Blase hinter der
+//   Theke der Tankstelle: Simo.ziel(element). Dort laufen die Sätze von selbst weiter und die Blase bleibt offen.
 //   Simo.sagen('gewinn', { punkte: 30 })   Situation aus texte.json («simo»), Platzhalter werden ersetzt
 //   Simo.sagenText(['Satz 1', 'Satz 2'], 'freude')
 // Der Text läuft Buchstabe für Buchstabe ein. Antippen: Satz sofort ganz zeigen, dann nächster Satz.
@@ -11,7 +13,8 @@
     ungueltig: 'staunen', sonntag: 'freude', neue_ware: 'freude', ende: 'freude'
   };
 
-  let platz = null, blase = null, textEl = null, gesicht = null;
+  let platz = null, blase = null, textEl = null, gesicht = null, zielEl = null, weiterUhr = null;
+  const WEITER_NACH = 2600;             // ms: in der Theken-Blase kommt der nächste Satz von selbst
   const ZU_NACH = 8000;                 // ms: so lange bleibt der letzte Satz stehen, dann schliesst die Blase
   let saetze = [], index = 0, uhr = null, laeuft = false, ausdruck = 'normal', letzte = null, zuUhr = null;
   const ruhig = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,6 +27,21 @@
   }
 
   function zeigenBlase() {
+    if (zielEl) {
+      // Blase hinter der Theke: nur Text, Zipfel zeigt auf Simo im Fenster
+      zielEl.textContent = '';
+      blase = document.createElement('div');
+      blase.className = 'theken-blase';
+      blase.setAttribute('role', 'status');
+      blase.setAttribute('aria-live', 'polite');
+      blase.tabIndex = 0;
+      blase.innerHTML = '<p class="blase-text"></p><span class="blase-weiter" aria-hidden="true"></span>';
+      textEl = blase.querySelector('.blase-text');
+      blase.addEventListener('click', weiter);
+      blase.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); weiter(); } });
+      zielEl.append(blase);
+      return;
+    }
     platz.textContent = '';
     blase = document.createElement('div');
     blase.className = 'blase';
@@ -73,6 +91,12 @@
     blase.classList.remove('spricht');
     blase.classList.toggle('mehr', index < saetze.length - 1);
     clearTimeout(zuUhr);
+    clearTimeout(weiterUhr);
+    if (zielEl) {
+      // Theke: nächster Satz von selbst, der letzte bleibt stehen
+      if (index < saetze.length - 1) { const b = blase; weiterUhr = setTimeout(() => { if (b === blase && b.isConnected) { index++; tippen(); } }, WEITER_NACH); }
+      return;
+    }
     if (index >= saetze.length - 1) zuUhr = setTimeout(schliessen, ZU_NACH);
   }
 
@@ -85,14 +109,16 @@
   }
 
   function weiter() {
+    clearTimeout(weiterUhr);
     if (laeuft) { fertig(); return; }
     if (index < saetze.length - 1) { index++; tippen(); return; }
-    schliessen();
+    if (!zielEl) schliessen();
   }
 
   /** Zeigt Sätze an. */
   function sagenText(liste, ausdr) {
     bauen();
+    clearTimeout(weiterUhr);
     saetze = (liste || []).filter(Boolean);
     if (!saetze.length) return;
     index = 0;
@@ -118,5 +144,14 @@
     sagenText(s, AUSDRUCK[liste[0]] || 'normal');
   }
 
-  window.Simo = { sagen, sagenText, saetzeVon };
+  /** Ziel für die Theken-Blase setzen (Tankstelle) oder mit null wieder unten sprechen. Leert die untere Blase. */
+  function ziel(element) {
+    bauen();
+    clearInterval(uhr); clearTimeout(weiterUhr); clearTimeout(zuUhr);
+    zielEl = element || null;
+    if (zielEl) platz.textContent = '';
+    blase = null;
+  }
+
+  window.Simo = { sagen, sagenText, saetzeVon, ziel };
 })();

@@ -23,9 +23,18 @@
   // ---------------------------------------------------------------- Simo
   // Nach den Fotos: kurze Haare, Schnauz, blaue Augen, dunkelblaue Mütze mit weisser Sonne,
   // dunkelblaue Arbeitsjacke über weissem T-Shirt. Grosser runder Kopf, Punktaugen, rote Bäckchen.
-  function simo(ausdruck) {
+  /**
+   * Simo, gezeichnet nach den Fotos: kurze Haare, Schnauz, blaue Augen, dunkelblaue Arbeitsjacke über weissem T-Shirt.
+   *   ausdruck  'normal' | 'freude' | 'staunen'
+   *   opt.kopf  'kappe' (dunkelblaue Mütze mit Sonne) | 'ohne' (kurze Haare) | 'wollmuetze' | 'samichlaus'
+   *   opt.schal true = roter Schal
+   *   opt.extra 'zigarette' | 'espresso' (wenn er wartet)
+   */
+  function simo(ausdruck, opt) {
+    opt = Object.assign({ kopf: 'kappe' }, aktuellerLook, opt || {});
     const c = farben();
     const k = `stroke="${c.braun}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
+    if (opt.extra === 'espresso') ausdruck = 'freude';      // beim Trinken: Augen zu, geniessen
     let augen, mund;
     if (ausdruck === 'freude') {
       augen = `<path d="M43 69 q5 -6 10 0 M67 69 q5 -6 10 0" fill="none" ${k}/>`;
@@ -39,20 +48,71 @@
                <ellipse cx="72" cy="69" rx="4.2" ry="5.2" fill="#3D6FB6" ${k} stroke-width="2.4"/><circle cx="73.6" cy="67.2" r="1.5" fill="#fff"/>`;
       mund = `<path d="M54 90 q6 4.5 12 0" fill="none" ${k} stroke-width="2.6"/>`;
     }
-    const sonne = Array.from({ length: 8 }, (_, i) => {
-      const w = i * Math.PI / 4, x1 = 60 + Math.cos(w) * 5.2, y1 = 34 + Math.sin(w) * 5.2, x2 = 60 + Math.cos(w) * 8, y2 = 34 + Math.sin(w) * 8;
-      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`;
-    }).join('');
+    if (opt.extra === 'zigarette') mund = `<path d="M54 90 q5 2 9 0" fill="none" ${k} stroke-width="2.6"/>`;
+
+    // Kopfbedeckung
+    let kopf = '';
+    if (opt.kopf === 'kappe') {
+      const sonne = Array.from({ length: 8 }, (_, i) => {
+        const w = i * Math.PI / 4, x1 = 60 + Math.cos(w) * 5.2, y1 = 34 + Math.sin(w) * 5.2, x2 = 60 + Math.cos(w) * 8, y2 = 34 + Math.sin(w) * 8;
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`;
+      }).join('');
+      kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
+        <path d="M27 52 Q26 21 60 21 Q94 21 93 52 Z" fill="${c.navy}" ${k}/>
+        <path d="M25 52 Q60 44 95 52 Q94 60 60 58.5 Q26 60 25 52 Z" fill="#26345C" ${k}/>
+        <ellipse cx="44" cy="31" rx="7" ry="3.5" fill="#fff" opacity=".22" transform="rotate(-25 44 31)"/>
+        <circle cx="60" cy="34" r="3.6" fill="#fff"/>${sonne}`;
+    } else if (opt.kopf === 'ohne') {
+      // kurze Haare (wie auf dem zweiten Foto): Haaransatz rund um die Stirn, Stoppeln angedeutet
+      const stoppeln = [[44, 38], [52, 35], [60, 34], [68, 35], [76, 38], [48, 42], [56, 40], [64, 40], [72, 42], [38, 44], [82, 44]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".9" fill="${c.braun}" opacity=".45"/>`).join('');
+      kopf = `<path d="M29.5 60 Q27 30 60 29.5 Q93 30 90.5 60 Q88 50 84 47 Q74 42 60 42 Q46 42 36 47 Q32 50 29.5 60 Z" fill="#A9774F" ${k}/>
+        ${stoppeln}<ellipse cx="46" cy="36" rx="7" ry="3" fill="#fff" opacity=".18" transform="rotate(-20 46 36)"/>`;
+    } else if (opt.kopf === 'wollmuetze') {
+      kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
+        <circle cx="60" cy="13" r="8.5" fill="${c.weiss}" ${k}/>
+        <path d="M28 50 Q27 19 60 19 Q93 19 92 50 Z" fill="${c.mint}" ${k}/>
+        <path d="M33 34 Q60 28 87 34" fill="none" stroke="${c.gelb}" stroke-width="5"/>
+        <rect x="24" y="43" width="72" height="14" rx="7" fill="${c.rot}" ${k}/>
+        <path d="M34 45 v10 M42 45 v10 M50 45 v10 M58 45 v10 M66 45 v10 M74 45 v10 M82 45 v10 M90 45 v10" stroke="${c.braun}" stroke-width="1.4" opacity=".35"/>`;
+    } else if (opt.kopf === 'samichlaus') {
+      kopf = `<path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
+        <path d="M27 50 Q30 18 62 15 Q88 13 100 32 Q108 44 103 60 L96 58 Q97 46 88 38 Q90 44 92 50 Z" fill="${c.rot}" ${k}/>
+        <ellipse cx="44" cy="28" rx="7" ry="3.2" fill="#fff" opacity=".25" transform="rotate(-25 44 28)"/>
+        <rect x="22" y="43" width="76" height="15" rx="7.5" fill="${c.weiss}" ${k}/>
+        <circle cx="101" cy="62" r="8" fill="${c.weiss}" ${k}/>`;
+    }
+
+    const schal = opt.schal ? `<path d="M41 92 Q60 106 79 92 L82 102 Q60 116 38 102 Z" fill="${c.rot}" ${k} stroke-width="2.6"/>
+      <path d="M48 98 l-2 8 M56 101 l-1 8 M64 101 l1 8 M72 98 l2 8" stroke="${c.gelb}" stroke-width="2.4"/>
+      <path d="M66 103 l5 21 l10 -3 l-5 -20 Z" fill="${c.rot}" ${k} stroke-width="2.6"/>` : '';
+
+    let extra = '';
+    if (opt.extra === 'zigarette') {
+      extra = `<g transform="rotate(-14 66 90)"><rect x="64" y="88" width="22" height="4.4" rx="1.8" fill="#fff" stroke="${c.braun}" stroke-width="1.8"/>
+          <rect x="64" y="88" width="6" height="4.4" rx="1.5" fill="#E7A050" stroke="${c.braun}" stroke-width="1.8"/>
+          <rect x="84" y="88.4" width="3" height="3.6" fill="${c.rot}"/></g>
+        <g class="rauch"><circle cx="92" cy="76" r="3.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".85"/>
+          <circle cx="97" cy="66" r="4.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".7"/>
+          <circle cx="93" cy="55" r="5.5" fill="#fff" stroke="${c.braun}" stroke-width="1.5" opacity=".5"/></g>`;
+    } else if (opt.extra === 'espresso') {
+      extra = `<g class="dampf"><path d="M56 78 q-3 -5 0 -10 M63 78 q3 -5 0 -10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></g>
+        <path d="M70 88 h4 a4.5 4.5 0 0 1 0 9 h-4" fill="none" ${k} stroke-width="2.6"/>
+        <path d="M48 84 h24 v8 a12 12 0 0 1 -24 0 z" fill="${c.weiss}" ${k} stroke-width="2.8"/>
+        <path d="M50 86 h20" stroke="#6B4226" stroke-width="3"/>
+        <ellipse cx="60" cy="104" rx="17" ry="3.5" fill="${c.weiss}" ${k} stroke-width="2.4"/>`;
+    }
+
     return `<svg viewBox="0 0 120 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="simo-svg">
       <path d="M12 128 C14 104 34 95 60 95 C86 95 106 104 108 128 Z" fill="${c.navy}" ${k}/>
       <path d="M45 97 Q60 113 75 97 Z" fill="${c.weiss}" ${k} stroke-width="2.6"/>
       <path d="M45 96 L36 110 L52 105 Z M75 96 L84 110 L68 105 Z" fill="#40548F" ${k} stroke-width="2.6"/>
       <rect x="31" y="113" width="12" height="9" rx="2" fill="${c.weiss}" ${k} stroke-width="2"/>
       <path d="M50 82 h20 v14 q-10 6 -20 0 z" fill="${c['haut-tief']}" ${k} stroke-width="2.6"/>
+      ${schal}
       <circle cx="29" cy="67" r="7.5" fill="${c.haut}" ${k}/>
       <circle cx="91" cy="67" r="7.5" fill="${c.haut}" ${k}/>
       <ellipse cx="60" cy="63" rx="31" ry="33" fill="${c.haut}" ${k}/>
-      <path d="M30 52 Q29 62 33 66 L37 52 Z M90 52 Q91 62 87 66 L83 52 Z" fill="${c.haar}"/>
       <ellipse cx="40" cy="80" rx="5.5" ry="3.2" fill="${c.wange}" opacity=".75"/>
       <ellipse cx="80" cy="80" rx="5.5" ry="3.2" fill="${c.wange}" opacity=".75"/>
       <path d="M42 59 q6 -4 12 -1 M66 58 q6 -3 12 1" fill="none" stroke="${c.haar}" stroke-width="3.4" stroke-linecap="round"/>
@@ -60,12 +120,29 @@
       <ellipse cx="60" cy="77" rx="4.6" ry="3.4" fill="${c['haut-tief']}"/><ellipse cx="58.8" cy="76" rx="1.4" ry="1" fill="#fff" opacity=".6"/>
       <path d="M43 86 C47 79 55 79 60 82.5 C65 79 73 79 77 86 C72 84 66 86.5 60 85.5 C54 86.5 48 84 43 86 Z" fill="#9A6A45" ${k} stroke-width="2.6"/>
       ${mund}
-      <path d="M27 52 Q26 21 60 21 Q94 21 93 52 Z" fill="${c.navy}" ${k}/>
-      <path d="M25 52 Q60 44 95 52 Q94 60 60 58.5 Q26 60 25 52 Z" fill="#26345C" ${k}/>
-      <ellipse cx="44" cy="31" rx="7" ry="3.5" fill="#fff" opacity=".22" transform="rotate(-25 44 31)"/>
-      <circle cx="60" cy="34" r="3.6" fill="#fff"/>${sonne}
+      ${kopf}
+      ${extra}
     </svg>`;
   }
+
+  /**
+   * So sieht Simo an einem Tag aus (immer gleich für dasselbe Datum, damit es nicht bei jedem Neuladen wechselt).
+   * 6. und 24. Dezember: Samichlauskappe. Sonntag: Wollmütze mit Schal. Sonst gemischt.
+   */
+  function tagesLook(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return { kopf: 'kappe', schal: false };
+    const tag = +m[3], monat = +m[2];
+    const wochentag = new Date(Date.UTC(+m[1], monat - 1, tag)).getUTCDay();
+    if (monat === 12 && (tag === 6 || tag === 24 || tag === 25)) return { kopf: 'samichlaus', schal: false };
+    if (wochentag === 0) return { kopf: 'wollmuetze', schal: true };
+    const kopf = ['kappe', 'ohne', 'kappe', 'wollmuetze', 'kappe', 'ohne', 'kappe'][(tag * 5 + monat) % 7];
+    return { kopf, schal: tag % 3 === 0 };
+  }
+
+  let aktuellerLook = {};
+  /** Legt fest, wie Simo heute überall aussieht (wird von app.js mit dem Spieldatum gesetzt). */
+  function lookSetzen(iso) { aktuellerLook = tagesLook(iso); }
 
   // ---------------------------------------------------------------- Stern
   /** Sternaufkleber mit zwei Zeilen Text. Leicht unregelmässig, damit er billig wirkt. */
@@ -153,5 +230,5 @@
     </svg>`;
   }
 
-  window.Grafik = { simo, stern, wimpel, logo, symbol, farben, zapfsaeule };
+  window.Grafik = { simo, tagesLook, lookSetzen, stern, wimpel, logo, symbol, farben, zapfsaeule };
 })();

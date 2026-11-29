@@ -123,7 +123,7 @@ function pngLesen(dataUrl) {
   // ---------- «Foto» des Los-Bons: Felder 2 und 4 mit grauem Kleber abgedeckt, im Terminal einlesen
   const { server, port } = await starten(u);
   const f1 = u.felder(1);
-  const fotoSeite = await browser.newPage({ viewport: { width: 700, height: 1400 }, deviceScaleFactor: 2 });
+  const fotoSeite = await browser.newPage({ viewport: { width: 700, height: 2600 }, deviceScaleFactor: 2 });
   const losSrc = bons[1].inhalt.match(/src="([^"]+)"/)[1];
   const soll = pngLesen(losSrc);
   // Lage der Felder auf dem Bon finden: Zeilen mit dem dicken Rahmen rechts
@@ -168,7 +168,7 @@ function pngLesen(dataUrl) {
   console.log('Bon-Foto im Terminal erkannt:', erkannt.join(', '));
 
   // ---------- Drei freie Felder (nur Feld 4 abgedeckt): alle drei müssen erkannt werden, Warnung «zu viele»
-  const fs3 = await browser.newPage({ viewport: { width: 700, height: 1400 }, deviceScaleFactor: 2 });
+  const fs3 = await browser.newPage({ viewport: { width: 700, height: 2600 }, deviceScaleFactor: 2 });
   await fs3.setContent(`<html><body style="margin:0;background:#8a7a68;padding:40px">
     <div style="position:relative;width:576px;transform:rotate(5deg);background:#fff;padding:30px 0">
       <img src="${losSrc}" style="display:block;width:576px;image-rendering:pixelated">
@@ -190,7 +190,7 @@ function pngLesen(dataUrl) {
 
   // ---------- Test-Bon: alle vier QR-Grössen (3–6 Punkte) erkennbar?
   const testSrc = bons[0].inhalt.match(/src="([^"]+)"/)[1];
-  const fs2 = await browser.newPage({ viewport: { width: 700, height: 1400 }, deviceScaleFactor: 2 });
+  const fs2 = await browser.newPage({ viewport: { width: 700, height: 2600 }, deviceScaleFactor: 2 });
   await fs2.setContent(`<html><body style="margin:0;background:#8a7a68;padding:40px"><img src="${testSrc}" style="display:block;width:576px;transform:rotate(3deg);background:#fff;padding:20px"></body></html>`);
   const foto2 = path.join(AUS, 'bon-test-foto.jpg');
   await fs2.screenshot({ path: foto2, type: 'jpeg', quality: 80 });

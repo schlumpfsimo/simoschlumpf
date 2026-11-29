@@ -31,7 +31,8 @@
 
     // Laden mit Fenster (Simo an der Kasse), Tür mit Türschild, Sternaufkleber
     const fenster = el('div', { class: 'fenster' });
-    fenster.innerHTML = Grafik.simo(s.sonntag ? 'freude' : 'normal');
+    const grundAusdruck = s.sonntag ? 'freude' : 'normal';
+    fenster.innerHTML = Grafik.simo(grundAusdruck);      // Tageslook (Kappe, Wollmütze, Samichlaus …) kommt aus app.js
     const tuerText = t('schild.tuer').split(' ');
     const tuer = el('div', { class: 'tuer' },
       el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' ')));
@@ -67,8 +68,13 @@
     zapf.innerHTML = Grafik.zapfsaeule(t('schild.zapfsaeule'));
     const asphalt = el('div', { class: 'asphalt', 'aria-hidden': 'true' }, zapf, markierung);
 
+    // Sprechblase hinter der Theke: Simo spricht aus dem Fenster
+    const thekenBlase = el('div', { class: 'theken-platz' });
+
     App.zeigen(el('div', { class: 'tankstelle' }, dach, wimpel, brett,
-      el('div', { class: 'platz' }, laden, tafel), notiz, knoepfe, asphalt));
+      el('div', { class: 'platz' }, laden, tafel), thekenBlase, notiz, knoepfe, asphalt));
+    Simo.ziel(thekenBlase);
+    if (window.Atmosphaere) Atmosphaere.tuer();          // Türgong beim Betreten (nur wenn der Ton an ist)
 
     // Ziffern: vom zuletzt gesehenen Stand aus hochklappen
     let vorher = 0;
@@ -76,17 +82,121 @@
     Klappziffern.setzen(punkte, s.saldo, { von: Math.min(vorher, s.saldo), verzoegerung: 250, fuellen: '0' });
     Klappziffern.setzen(losNr, s.los ? s.los.tag : (s.naechstes ? s.naechstes.tag : null), { fuellen: '0', von: 0, verzoegerung: 500 });
 
-    // Simo begrüsst passend zur Lage
-    const vars = { tag: s.los ? s.los.tag : '', saldo: s.saldo, datum: s.erstes };
-    if (!s.los && s.erstes && s.heute < s.erstes) App.simoEinmal('vor_start', { datum: s.erstes, saldo: s.saldo });
-    else if (!s.los && !s.naechstes) App.simoEinmal('ende', vars);
+    // Simo begrüsst passend zur Lage, jedes Mal ein bisschen anders (Satzbaukasten in texte.json)
+    const vars = { tag: s.los ? s.los.tag : '', saldo: s.saldo, datum: s.erstes, liste: App.kurzListe(s.nachholbar || []) };
+    if (!s.los && s.erstes && s.heute < s.erstes) Simo.sagen('vor_start', { datum: s.erstes, saldo: s.saldo });
+    else if (!s.los && !s.naechstes) Simo.sagen('ende', vars);
     else {
-      // Hauptsatz je nach Lage, danach Sonntag und neue Ware als weitere Sätze
-      const folge = [s.los && s.los.status !== 'offen' ? 'begruessung_erledigt' : 'begruessung'];
-      if (s.sonntag) folge.unshift('sonntag');
-      if (s.neueWare) folge.push('neue_ware');
-      App.simoEinmal(folge, vars, folge.join('+'));
+      await schlagzeilenLaden();                         // höchstens kurz warten, sonst ohne News
+      Simo.sagenText(begruessung(s, vars), s.sonntag ? 'freude' : 'normal');
     }
+
+    pauseEinrichten(fenster, grundAusdruck);
+  }
+
+  /** Zufälliges Element einer Liste aus texte.json («simo»). */
+  function eins(name) {
+    const l = Advent.THEME.simo[name];
+    return Array.isArray(l) && l.length ? l[Math.floor(Math.random() * l.length)] : '';
+  }
+
+  // ---------------------------------------------------------------- Tagesnews
+  // Schlagzeilen kommen von der eigenen Website (feed/data/news.json, stündlich von der Dépêche aufgefrischt).
+  // Nur regionale Quellen auf Deutsch, traurige Meldungen werden ausgelassen. Im Browser 3 Stunden gemerkt,
+  // damit das Handy die grosse Datei nicht bei jedem Besuch lädt.
+  const NEWS_QUELLEN = s2 => s2.sourceLabel === 'bz Basel' || s2.sourceLabel === 'Kanton Basel-Stadt' ||
+    (s2.sourceLabel === 'SRF' && s2.section === 'Schweiz');
+  const NEWS_TRAURIG = /(tot|tote|tod|stirbt|sterben|gestorben|unfall|mord|krieg|angriff|opfer|brand|feuer|verletz|gewalt|anschlag|missbrauch|leiche|prozess|verurteil|festgenommen|polizei|terror|radon|explosion|vermisst|krank|absturz|tötung|drogen|betrug|entlass|streik|krise)/i;
+  let schlagzeilen = null;
+
+  async function schlagzeilenLaden() {
+    if (schlagzeilen) return;
+    try {
+      const gemerkt = JSON.parse(localStorage.getItem('simoil.news') || 'null');
+      if (gemerkt && Date.now() - gemerkt.zeit < 3 * 3600 * 1000) { schlagzeilen = gemerkt.liste; return; }
+    } catch (e) { /* neu laden */ }
+    try {
+      const ctrl = new AbortController();
+      const uhr = setTimeout(() => ctrl.abort(), 1500);
+      const d = await fetch('../feed/data/news.json', { signal: ctrl.signal }).then(r2 => r2.json());
+      clearTimeout(uhr);
+      const gesehen = {};
+      schlagzeilen = (d.items || []).filter(i => i.lang === 'de' && NEWS_QUELLEN(i) && !NEWS_TRAURIG.test(i.title + ' ' + (i.summary || '')))
+        .map(i => i.title.replace(/^[^–]{0,40} – /, '').trim())       // SRF: «Thema – Titel» → «Titel»
+        .filter(t2 => t2.length > 12 && t2.length < 110 && !gesehen[t2] && (gesehen[t2] = true))
+        .slice(0, 30);
+      try { localStorage.setItem('simoil.news', JSON.stringify({ zeit: Date.now(), liste: schlagzeilen })); } catch (e) { /* egal */ }
+    } catch (e) { schlagzeilen = []; }
+  }
+
+  /**
+   * Eine kleine Geschichte: Wetter in Basel, Rheintemperatur (beide live vom Server, falls vorhanden),
+   * Oberrheinkonferenz oder Dinosaurier (vor allem Stegosaurus). Zufällig eines der verfügbaren Themen.
+   */
+  function geschichte(s, vars) {
+    const u = s.umwelt || {};
+    const themen = ['ork', 'dino'];
+    if (u.luft != null && u.lage) themen.push('wetter', 'wetter');   // Wetter und Rhein etwas häufiger, sie ändern sich ja
+    if (u.rhein != null) themen.push('rhein', 'rhein');
+    if (schlagzeilen && schlagzeilen.length) { themen.push('news', 'news'); vars.schlagzeile = schlagzeilen[Math.floor(Math.random() * schlagzeilen.length)]; }
+    const thema = themen[Math.floor(Math.random() * themen.length)];
+    vars.luft = u.luft;
+    vars.rhein = u.rhein;
+    vars.wetter = (Advent.THEME.simo.wetter_lage || {})[u.lage] || '';
+    return eins('geschichte_' + thema);
+  }
+
+  /** Begrüssung aus Anrede, Kommentar, Geschichte, Tagessatz, Satz zum Los, Hinweisen und Schluss. */
+  function begruessung(s, vars) {
+    const tagSatz = (Advent.THEME.simo.tag || {})[String(Number(s.heute.slice(8, 10)))];
+    const teile = [
+      s.sonntag ? eins('hinweis_sonntag') : '',
+      eins('anrede'),
+      Math.random() < 0.5 ? eins('kommentar') : '',
+      geschichte(s, vars),
+      s.heute.slice(5, 7) === '12' ? tagSatz : '',
+      s.los ? eins(s.los.status === 'offen' ? 'los_offen' : 'los_erledigt') : '',
+      s.nachholbar && s.nachholbar.length ? eins('hinweis_nachholen') : '',
+      s.neueWare ? eins('hinweis_neue_ware') : '',
+      eins('schluss')
+    ];
+    return teile.filter(Boolean).map(x => Advent.fuellen(x, vars));
+  }
+
+  /**
+   * Wartet sie eine Weile, ohne etwas anzutippen, macht Simo Pause: Zigarette oder Espresso (abwechselnd).
+   * Bei der nächsten Berührung ist er wieder ganz da.
+   */
+  const PAUSE_NACH = 10000;     // ms ohne Berührung
+  function pauseEinrichten(fenster, grundAusdruck) {
+    let uhr = null, inPause = false, nr = Math.floor(Math.random() * 2);
+    const zeichnen = extra => { fenster.innerHTML = Grafik.simo(grundAusdruck, extra ? { extra } : {}); };
+    function pause() {
+      if (!fenster.isConnected) return aufraeumen();
+      const extra = nr++ % 2 ? 'espresso' : 'zigarette';
+      inPause = true;
+      zeichnen(extra);
+      fenster.classList.add('pause');
+      Simo.sagenText([Advent.fuellen(eins(extra === 'espresso' ? 'warten_espresso' : 'warten_zigarette'), {})]);
+    }
+    function wach() {
+      if (!fenster.isConnected) return aufraeumen();
+      clearTimeout(uhr);
+      if (inPause) {
+        inPause = false;
+        zeichnen(null);
+        fenster.classList.remove('pause');
+        Simo.sagenText([eins('wieder_da')]);
+      }
+      uhr = setTimeout(pause, PAUSE_NACH);
+    }
+    function aufraeumen() {
+      clearTimeout(uhr);
+      ['pointerdown', 'keydown', 'scroll'].forEach(e => window.removeEventListener(e, wach, true));
+    }
+    ['pointerdown', 'keydown', 'scroll'].forEach(e => window.addEventListener(e, wach, { capture: true, passive: true }));
+    window.addEventListener('hashchange', aufraeumen, { once: true });
+    uhr = setTimeout(pause, PAUSE_NACH);
   }
 
   App.ansichten.tankstelle = tankstelle;

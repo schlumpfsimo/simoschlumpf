@@ -76,6 +76,9 @@ function neueUmgebung({ einrichten = true } = {}) {
   const props = {};
   const dateien = {};
   const mails = [];
+  const cache = {};
+  const abrufe = [];
+  const umweltDaten = { luft: 2.8, rr: 0, ss: 0, rhein: 8.42, fehler: false };
   let jetztMs = Date.parse('2026-11-25T10:00:00Z');
 
   const ss = {
@@ -129,6 +132,17 @@ function neueUmgebung({ einrichten = true } = {}) {
       }
     },
     MailApp: { sendEmail: (an, betreff, text) => mails.push({ an, betreff, text }) },
+    CacheService: { getScriptCache: () => ({ get: k => cache[k] || null, put: (k, v) => { cache[k] = v; } }) },
+    UrlFetchApp: {
+      // Nachgebaute Antworten von api.existenz.ch (Wetter Basel und Rheintemperatur)
+      fetchAll: anfragen => anfragen.map(a => {
+        abrufe.push(a.url);
+        const smn = /\/smn\//.test(a.url);
+        const body = smn ? { payload: [{ par: 'tt', val: umweltDaten.luft }, { par: 'rr', val: umweltDaten.rr }, { par: 'ss', val: umweltDaten.ss }, { par: 'ff', val: 8 }] }
+          : { payload: [{ loc: '2613', par: 'temperature', val: umweltDaten.rhein }] };
+        return { getResponseCode: () => (umweltDaten.fehler ? 500 : 200), getContentText: () => JSON.stringify(body) };
+      })
+    },
     Session: { getEffectiveUser: () => ({ getEmail: () => 'ich@example.org' }) },
     ContentService: {
       MimeType: { JSON: 'json' },
@@ -143,7 +157,7 @@ function neueUmgebung({ einrichten = true } = {}) {
   kontext.jetzt_ = () => new Date(jetztMs);
 
   const u = {
-    kontext, sheets, props, dateien, mails,
+    kontext, sheets, props, dateien, mails, cache, abrufe, umweltDaten,
     /** Zürcher Ortszeit setzen, z. B. '2026-12-01T08:00:00' (Winterzeit = UTC+1). */
     jetzt(lokal) { jetztMs = Date.parse(lokal + '+01:00'); },
     token: wer => props[{ spieler: 'SPIELER_TOKEN', test: 'TEST_TOKEN', admin: 'ADMIN_TOKEN' }[wer]],
