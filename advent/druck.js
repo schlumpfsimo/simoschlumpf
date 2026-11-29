@@ -151,7 +151,7 @@
     const z = n => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join('');
     return Array.from({ length: 24 }, (_, i) => {
       const tag = i + 1;
-      const quiz = [3, 10, 17].includes(tag);
+      const quiz = false;   // 2026 ohne Quiz
       const antworten = ['Rhein', 'Aare', 'Limmat', 'Reuss'];
       return {
         tag, datum: `2026-12-${String(tag).padStart(2, '0')}`, typ: quiz ? 'quiz' : ([6, 13, 20].includes(tag) ? 'sonntag' : 'normal'),

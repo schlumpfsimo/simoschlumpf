@@ -1,6 +1,6 @@
 // app.js – Gerüst der Seite: drei Ansichten (Tankstelle, Terminal, Regal), Wechsel über die Adresse.
 //   #/          Tankstelle (tankstelle.js)
-//   #/terminal  Lotto-Terminal (terminal.js)
+//   #/terminal  Terminal zum Einlösen (terminal.js)
 //   #/regal     Regal (regal.js)
 //   #/spiel     Türchen 24, Zusatzspiel am 24. (tuerchen.js)
 (function () {

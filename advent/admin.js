@@ -81,7 +81,7 @@
           ausfuehren(() => api('admin_ergebnis', { einsendung: e.id, punkte: p, notiz }), 'Ergebnis geändert.');
         } }, 'Ergebnis ändern'));
         knoepfe.append(el('button', { class: 'knopf klein zweit', onclick: () => {
-          if (confirm('Los ' + e.tag + ' zurücksetzen? Punkte und Sofortgewinne dieses Loses werden storniert, das Los kann neu eingereicht werden.')) {
+          if (confirm('Los ' + e.tag + ' zurücksetzen? Die Punkte dieses Loses werden storniert, das Los kann neu eingereicht werden.')) {
             ausfuehren(() => api('admin_zuruecksetzen', { tag: e.tag }), 'Los ' + e.tag + ' zurückgesetzt.');
           }
         } }, 'Zurücksetzen'));
@@ -207,7 +207,7 @@
         ergebnis.append(
           el('div', { class: 'meldung gut' }, nur ? 'Konfiguration in Ordnung.' : r.lose + ' Lose mit ' + r.felder + ' Feldern erzeugt. Jetzt neu drucken.'),
           el('p', {}, 'Summe aller Lose bei Pech: ', el('strong', {}, zahl(u.summe.minimal)), ' Punkte, bei Glück: ',
-            el('strong', {}, zahl(u.summe.maximal)), ' Punkte (ohne Serienbonus). Sofortgewinne: ', String(u.summe.sofortgewinne), '.'),
+            el('strong', {}, zahl(u.summe.maximal)), ' Punkte (ohne Jackpot-Bonus).', u.summe.sofortgewinne ? ' Sofortgewinne: ' + u.summe.sofortgewinne + '.' : ''),
           tabelle(['Tag', 'Datum', 'Typ', 'Felder', 'min', 'max'], u.lose.map(l => el('tr', {},
             el('td', { class: 'z' }, l.tag), el('td', {}, datum(l.datum)), el('td', {}, l.typ + ' · ' + l.felderzahl),
             el('td', { class: 'effekte' }, l.felder.join('  ')), el('td', { class: 'z' }, l.minimal), el('td', { class: 'z' }, l.maximal)))));
@@ -238,8 +238,67 @@
     });
     zeigen(el('div', { class: 'knoepfe', style: 'margin-bottom:14px' },
       el('button', { class: 'knopf klein', onclick: () => formular({ zustand: 'sichtbar', illustration: 'paket', inhaltArt: 'text' }) }, 'Neue Ware')),
-      el('p', { class: 'leise' }, 'Zustand «versteckt»: nur als Sofortgewinn, erscheint erst im Regal, wenn sie es gewonnen hat. Die ID (z. B. W90) steht in der Los-Konfiguration als S:W90.'),
+      importKarte(r.ware),
+      el('p', { class: 'leise' }, 'Zustand «versteckt»: erscheint nicht im Regal.'),
       liste);
+  }
+
+  // ---------------------------------------------------------------- Ware: mehrere auf einmal einfügen
+  // Eine Zeile pro Ware, Felder mit | getrennt:
+  //   Titel | Preis | Beschreibung | Illustration | Zustand | Sichtbar ab | Inhalt
+  // Oder direkt aus dem Google Sheet kopiert (Tabulatoren, erste Zeile mit den Spaltennamen).
+  const IMPORT_SPALTEN = ['titel', 'preis', 'beschreibung', 'illustration', 'zustand', 'ab', 'inhalt'];
+  const SHEET_SPALTEN = { 'Titel': 'titel', 'Preis': 'preis', 'Beschreibung': 'beschreibung', 'Illustration': 'illustration',
+    'Zustand': 'zustand', 'Sichtbar ab': 'ab', 'Aktion bis': 'bis', 'Bestand': 'bestand', 'Inhalt-Art': 'inhaltArt', 'Inhalt': 'inhalt' };
+
+  function importLesen(text) {
+    const zeilen = text.split(/\r?\n/).map(z => z.replace(/\s+$/, '')).filter(z => z.trim() && !z.trim().startsWith('#'));
+    if (!zeilen.length) return [];
+    let spalten = IMPORT_SPALTEN, trenner = '|';
+    if (zeilen[0].includes('\t') && /(^|\t)Titel(\t|$)/.test(zeilen[0])) {
+      spalten = zeilen.shift().split('\t').map(k => SHEET_SPALTEN[k.trim()] || null);
+      trenner = '\t';
+    } else if (!zeilen[0].includes('|') && zeilen[0].includes('\t')) trenner = '\t';
+    return zeilen.map(z => {
+      const teile = z.split(trenner).map(x => x.trim());
+      const w = {};
+      spalten.forEach((k, i) => { if (k && teile[i] != null && teile[i] !== '') w[k] = teile[i]; });
+      return w;
+    }).filter(w => w.titel);
+  }
+
+  function importKarte(bestehend) {
+    const feld = el('textarea', { rows: '8', spellcheck: 'false', placeholder: 'Titel | Preis | Beschreibung | Illustration | Zustand | Sichtbar ab | Inhalt' });
+    const info = el('div');
+    const knopf = el('button', { class: 'knopf klein', onclick: async () => {
+      const liste = importLesen(feld.value);
+      if (!liste.length) { meldung('Keine Ware gefunden. Pro Zeile: Titel | Preis | …', 'fehler'); return; }
+      const fehlerhaft = liste.filter(w => isNaN(Number(String(w.preis || '').replace(/[’'\s]/g, ''))));
+      if (fehlerhaft.length) { meldung('Preis fehlt oder ist keine Zahl bei: ' + fehlerhaft.map(w => w.titel).join(', '), 'fehler'); return; }
+      const neu = liste.filter(w => !bestehend.some(b => b.titel === w.titel)).length;
+      if (!confirm(liste.length + ' Waren speichern? ' + neu + ' neu, ' + (liste.length - neu) + ' mit gleichem Titel werden aktualisiert.')) return;
+      knopf.disabled = true;
+      let ok = 0; const fehler = [];
+      for (const w of liste) {
+        const alt = bestehend.find(b => b.titel === w.titel);
+        const x = Object.assign({ zustand: 'sichtbar', illustration: 'paket', inhaltArt: 'text', bestand: '1' }, alt || {}, w);
+        x.preis = String(x.preis).replace(/[’'\s]/g, '');
+        x.id = alt ? alt.id : '';
+        info.textContent = 'Speichere ' + (ok + fehler.length + 1) + ' von ' + liste.length + ' …';
+        try { await api('admin_ware_speichern', { ware: x }); ok++; }
+        catch (e) { fehler.push(w.titel + ': ' + e.message); }
+      }
+      knopf.disabled = false;
+      if (fehler.length) meldung(ok + ' gespeichert. Fehler: ' + fehler.join(' · '), 'fehler');
+      else meldung(ok + ' Waren gespeichert.', 'gut');
+      ware();
+    } }, 'Alle speichern');
+    return el('details', { class: 'karte' },
+      el('summary', {}, 'Mehrere Waren auf einmal einfügen'),
+      el('p', { class: 'leise' }, 'Eine Zeile pro Ware: Titel | Preis | Beschreibung | Illustration | Zustand | Sichtbar ab | Inhalt. ',
+        'Nur Titel und Preis sind nötig. Gleicher Titel = bestehende Ware wird aktualisiert. Zeilen mit # werden übersprungen. ',
+        'Du kannst auch Zeilen direkt aus dem Google Sheet einfügen (mit Kopfzeile). Illustrationen: ' + Ware.namen().join(', ') + '.'),
+      feld, el('div', { class: 'knoepfe', style: 'margin-top:10px' }, knopf), info);
   }
 
   function formular(w) {
@@ -257,7 +316,7 @@
       feld('Titel', el('input', { type: 'text', value: w.titel || '' })),
       feld('Beschreibung', el('textarea', { rows: '2', class: 'kurz' }, w.beschreibung || '')),
       feld('Illustration', illu),
-      feld('Preis', el('input', { type: 'number', min: '0', step: '1', value: w.preis != null ? w.preis : '' }), 'in Punkten; Sofortgewinne: 0'),
+      feld('Preis', el('input', { type: 'number', min: '0', step: '1', value: w.preis != null ? w.preis : '' }), 'in Punkten'),
       feld('Zustand', sel(w.zustand, ['sichtbar', 'eingeschweisst', 'ausverkauft', 'versteckt'])),
       feld('Sichtbar ab', el('input', { type: 'date', value: w.ab || '' }), 'leer = sofort'),
       feld('Aktion bis', el('input', { type: 'date', value: w.bis || '' }), 'Stern «AKTION!»; danach verschwindet die Ware'),
@@ -306,7 +365,7 @@
     return el('div', { class: 'karte' }, el('h2', {}, 'Start einrichten'),
       el('p', { class: 'leise' }, 'Setzt «Serienbonus an» auf nein, «Jackpot ab» auf 75 und «Jackpot-Bonus» auf 25, legt die Ware aus beispiel-ware.json an ',
         '(gleicher Titel = wird aktualisiert, alte Ware wird gelöscht oder versteckt) und erzeugt die 24 Lose neu. ',
-        'Bereits bearbeitete Quizfragen bleiben erhalten (2026 ohne Quiz).'),
+        'Achtung: überschreibt Ware mit gleichem Titel und löscht andere Ware.'),
       el('label', { class: 'leise', style: 'display:flex;gap:6px;align-items:center' }, nullen, 'Spielerin auf null setzen (Punkte, Käufe, Einsendungen)'),
       el('div', { class: 'knoepfe', style: 'margin-top:10px' }, knopf), log);
   }
