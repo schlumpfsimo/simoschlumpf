@@ -54,3 +54,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - S09: Sucher meldet E0582 als zwei Ereignisse (Telefon, Viertaktmotor). Teilung wie bei E0550 vorgesehen.
 - Setzer S01: 142 Rollen, 33 neue Stellungen, 63 Verbindungen (4 hart), 4 Schritte Stoss von aussen. Gemeldet: ZAS.acker.gebunden.uiguren widerspricht der Startwertregel; E0984 hat gegenläufige Zahlen auf dieselbe Stellung.
 - Prüfer S07: 80 Quellen (4 ergänzt), 59 b, 16 t, Fehlerquote etwa 32 % (zwei DOI gehörten zu anderen Texten).
+- Prüfer S10: 61 Quellen, 43 b, 18 t, eine nicht auffindbar (Lahiri-Dutta 2001), Fehlerquote etwa 13 %.
