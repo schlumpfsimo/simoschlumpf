@@ -134,9 +134,14 @@ function pngLesen(dataUrl) {
   // Felder suchen: schwarze Rahmen rechts (Spalte x=570) von oben nach unten
   const spalte = [];
   for (let y = 0; y < soll.H; y++) spalte.push(soll.px[y * 576 + 572] === 0);
-  const felder = [];
-  for (let y = 1; y < soll.H; y++) if (spalte[y] && !spalte[y - 1]) felder.push(y);
-  const kasten = felder.slice(-4);   // die letzten vier schwarzen Abschnitte sind die Rubbelfelder
+  // Rubbelfelder: schwarze Abschnitte von genau Feldhöhe + 2 × Rahmen (17,5 mm + 10 Punkte = 150 Punkte)
+  const kasten = [];
+  for (let y = 1; y < soll.H; y++) if (spalte[y] && !spalte[y - 1]) {
+    let l = 0; while (spalte[y + l]) l++;
+    if (l >= 140 && l <= 160 && y > 330) kasten.push(y);   // unterhalb des Kopfs mit dem Strahlenkranz
+  }
+  kasten.splice(0, kasten.length - 4);   // die letzten vier sind die Rubbelfelder (davor z. B. der «So geht's»-Kasten)
+  assert.equal(kasten.length, 4, 'vier Rubbelfelder gefunden');
   await fotoSeite.evaluate(({ kasten, fh }) => {
     for (const i of [1, 3]) {
       const d = document.createElement('div');

@@ -52,7 +52,7 @@ function adminToken(){
 let TEXTE = {
   'druck.typ_normal': 'RUBBELLOS', 'druck.typ_quiz': 'QUIZ-LOS', 'druck.typ_sonntag': 'SONNTAGSVERKAUF',
   'schild.stern': ['NEU:', 'ADVENTSRUBBEL'],
-  'druck.kleingedrucktes': 'Gültig ab {datum}. Nur mit Foto an der SimOil-Kasse einlösbar. Keine Barauszahlung. Wer mehr rubbelt als erlaubt, verliert. Benzin leider ausverkauft.'
+  'druck.kleingedrucktes': 'Gültig ab {datum}. Nur mit Foto an der SimOil-Kasse einlösbar. Keine Barauszahlung. Wer mehr rubbelt als erlaubt, verliert.'
 };
 let NAME = 'SimOil';
 let lose = [];
@@ -98,7 +98,7 @@ function umbrechen(g, text, font, w){
 }
 
 /** Schräger Stern mit zwei Zeilen Text (weiss gefüllt, dicker Rand). */
-function stern(g, cx, cy, R, zeilen, winkel){
+function stern(g, cx, cy, R, zeilen, winkel, schwarz){
   g.save(); g.translate(cx, cy); g.rotate(winkel);
   const n = 14;
   g.beginPath();
@@ -107,8 +107,8 @@ function stern(g, cx, cy, R, zeilen, winkel){
     g.lineTo(Math.cos(w) * r, Math.sin(w) * r);
   }
   g.closePath();
-  g.fillStyle = '#fff'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#000'; g.lineJoin = 'round'; g.stroke();
-  g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = schwarz ? '#000' : '#fff'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#000'; g.lineJoin = 'round'; g.stroke();
+  g.fillStyle = schwarz ? '#fff' : '#000'; g.textAlign = 'center'; g.textBaseline = 'middle';
   // Lange Wörter umbrechen, damit die Schrift auf dem Bon gross genug bleibt («ADVENTS-» / «RUBBEL»)
   zeilen = zeilen.flatMap(t => {
     if (t.length <= 9) return [t];
@@ -117,10 +117,11 @@ function stern(g, cx, cy, R, zeilen, winkel){
     return [t.slice(0, k) + '-', t.slice(k)];
   });
   zeilen.forEach((t, i) => {
-    let px = i === 0 ? 24 : 21; g.font = F(px);
+    let px = zeilen.length === 1 ? Math.round(R * 0.62) : i === 0 ? Math.round(R * 0.46) : Math.round(R * 0.4); g.font = F(px);
     while (g.measureText(t).width > R * 1.5 && px > 9) g.font = F(--px);
-    g.fillText(t, 0, (i - (zeilen.length - 1) / 2) * 21 + 2);
+    g.fillText(t, 0, (i - (zeilen.length - 1) / 2) * R * 0.42 + 2);
   });
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   g.restore();
 }
 
@@ -148,95 +149,213 @@ function qr(g, text, x, y, s){
 
 const qrModule = text => { const q = qrcode(0, 'H'); q.addData(text, 'Alphanumeric'); q.make(); return q.getModuleCount(); };
 
+/** Text mit dicker weisser Kontur (lesbar auf Strahlen und Mustern). */
+function konturText(g, t, x, y, font, kontur){
+  g.font = font; g.lineJoin = 'round'; g.miterLimit = 2;
+  g.lineWidth = kontur; g.strokeStyle = '#fff'; g.strokeText(t, x, y);
+  g.fillStyle = '#000'; g.fillText(t, x, y);
+}
+
+/** Strahlenkranz wie auf echten Losen (abwechselnd schwarze Keile). */
+function strahlen(g, cx, cy, r, n, x, y, w, h){
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.fillStyle = '#000';
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, b = (i + 0.5) / n * Math.PI * 2;
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); g.lineTo(cx + Math.cos(b) * r, cy + Math.sin(b) * r); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+
+/** Pille mit Text; schwarz = weisse Schrift auf Schwarz. Gibt die Breite zurück. */
+function pille(g, t, x, y, h, font, schwarz){
+  g.font = font;
+  const w = Math.ceil(g.measureText(t).width) + h;
+  rundesRechteck(g, x, y, w, h, h / 2);
+  if (schwarz) { g.fillStyle = '#000'; g.fill(); } else { g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#000'; g.stroke(); }
+  g.fillStyle = schwarz ? '#fff' : '#000'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillText(t, x + h / 2, y + h * 0.72);
+  return w;
+}
+
+/** Falscher Strichcode aus einer Zahl (nur Zierde, kein lesbarer Code). */
+function strichcode(g, x, y, w, h, seed){
+  let s = seed * 9301 + 49297;
+  const z = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  let px = x;
+  g.fillStyle = '#000';
+  while (px < x + w - 4) { const b = 1 + Math.floor(z() * 4); g.fillRect(px, y, b * 2, h); px += b * 2 + 2 + Math.floor(z() * 4) * 2; }
+}
+
+/** Kleiner Pfeil nach rechts. */
+function pfeil(g, x1, x2, y){
+  g.fillStyle = '#000';
+  g.fillRect(x1, y - 3, x2 - x1 - 14, 6);
+  g.beginPath(); g.moveTo(x2, y); g.lineTo(x2 - 18, y - 12); g.lineTo(x2 - 18, y + 12); g.closePath(); g.fill();
+}
+
+/** Liste aus texte.json (Array) oder ein Text als Liste. */
+const liste = (k, std) => { const v = TEXTE[k]; return Array.isArray(v) ? v : v ? [String(v)] : std; };
+
 /**
- * Zeichnet ein Los. test = true: jedes Feld mit einer anderen Modulgrösse (TEST_MODULE).
- * Gibt { raster, warnung } zurück.
+ * Zeichnet ein Los als Bon: laut, voll und ein bisschen zu viel, wie echte Rubbellose.
+ * test = true: jedes Feld mit einer anderen Modulgrösse (TEST_MODULE). Gibt { raster, warnung } zurück.
  */
 function losZeichnen(los, test){
   const c = document.createElement('canvas');
-  c.width = BREITE; c.height = 2400;
+  c.width = BREITE; c.height = 3200;
   const g = c.getContext('2d', { willReadFrequently: true });
   g.fillStyle = '#fff'; g.fillRect(0, 0, BREITE, c.height);
-  g.fillStyle = '#000'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   let warnung = '';
-  let y = 6;
+  const datumText = datum(los.datum);
+  const n = lose.length || 24;
 
-  // Kopf: Schild «SimOil» links, Stern in der Mitte, Nummer rechts
-  rundesRechteck(g, 0, y, 236, 78, 22); g.fillStyle = '#000'; g.fill();
-  tropfen(g, 16, y + 16, 46, '#fff');
-  g.fillStyle = '#fff'; g.font = F(50); g.fillText(NAME, 60, y + 58);
-  const st = TEXTE['schild.stern'];
-  stern(g, 312, y + 44, 62, Array.isArray(st) ? st : [String(st)], -0.18);
-  g.fillStyle = '#000'; g.textAlign = 'right';
-  g.font = F(60); g.fillText('Nr. ' + String(los.tag).padStart(2, '0'), BREITE, y + 54);
-  g.font = F(22, 600); g.fillText('/ ' + lose.length + ' · ' + datum(los.datum), BREITE, y + 82);
+  // ---------- Kopf: Strahlenkranz, riesiger Titel, Sterne, kleines «SimOil präsentiert»
+  const kopfH = 262;
+  strahlen(g, BREITE / 2, 150, 520, 30, 0, 0, BREITE, kopfH);
+  // weisse «Wolke» hinter dem Titel, damit er knallt
+  g.fillStyle = '#fff';
+  rundesRechteck(g, 56, 52, BREITE - 112, 190, 40); g.fill();
+  g.lineWidth = 5; g.strokeStyle = '#000'; g.stroke();
+  const titel = liste('bon.titel', ['ADVENTS-', 'RUBBEL']);
+  g.textAlign = 'center';
+  let px = 74; g.font = F(px); while (g.measureText(titel[0]).width > 420 && px > 30) g.font = F(--px);
+  konturText(g, titel[0], BREITE / 2, 128, F(px), 8);
+  g.save(); g.translate(BREITE / 2, 222); g.rotate(-0.04);
+  px = 112; g.font = F(px); while (g.measureText(titel[1] || '').width > 460 && px > 30) g.font = F(--px);
+  konturText(g, titel[1] || '', 0, 0, F(px), 10);
+  g.restore();
   g.textAlign = 'left';
-  y += 102;
+  pille(g, TEXTE['bon.praesentiert'] || NAME + ' präsentiert', 10, 8, 30, F(17), false);
+  stern(g, 514, 52, 52, liste('bon.stern_oben', ['NEU!']), 0.25);
+  stern(g, 58, 216, 50, liste('bon.stern_unten', ['24', 'LOSE!']), -0.22);
+  stern(g, 518, 224, 44, liste('bon.stern_mitte', ['JEDEN', 'TAG!']), 0.18);
+  let y = kopfH + 10;
 
-  // Balken mit der Art des Loses
+  // ---------- Nummernband
+  rundesRechteck(g, 0, y, BREITE, 52, 14); g.fillStyle = '#000'; g.fill();
+  const nr = 'LOS Nr. ' + String(los.tag).padStart(2, '0');
+  g.fillStyle = '#fff'; g.font = F(34); g.fillText(nr, 16, y + 39);
+  const nrB = g.measureText(nr).width;
+  g.font = F(20, 600); g.fillText('/ ' + n, 16 + nrB + 8, y + 39);
+  g.textAlign = 'right'; g.font = F(24); g.fillText(datumText, BREITE - 16, y + 36); g.textAlign = 'left';
+  y += 64;
+
+  // ---------- Art des Loses und Laufband
   const art = TEXTE['druck.typ_' + los.typ] || TEXTE['druck.typ_normal'];
-  rundesRechteck(g, 0, y, BREITE, 40, 20); g.fillStyle = '#000'; g.fill();
-  g.fillStyle = '#fff'; g.font = F(24); g.textAlign = 'center';
-  g.fillText(test ? 'TEST-BON · ' + art : art, BREITE / 2, y + 29);
-  g.textAlign = 'left'; g.fillStyle = '#000';
-  y += 54;
+  g.textAlign = 'center'; g.fillStyle = '#000';
+  konturText(g, (test ? 'TEST-BON · ' : '') + '★ ' + art + ' ★', BREITE / 2, y + 36, F(36), 0);
+  g.textAlign = 'left';
+  y += 50;
+  const band = liste('bon.laufband', ['SOFORTGEWINNE!', 'MULTIPLIKATOR!', 'JACKPOT!']);
+  g.font = F(19);
+  const breiten = band.map(t => Math.ceil(g.measureText(t).width) + 30);
+  const luft = Math.max(6, (BREITE - breiten.reduce((a, b) => a + b, 0)) / Math.max(1, band.length - 1));
+  let x = 0;
+  band.forEach((t, i) => { pille(g, t, Math.round(x), y, 30, F(19), i % 2 === 0); x += breiten[i] + luft; });
+  y += 46;
 
-  // Regel und Quizfrage
-  for (const z of umbrechen(g, los.regel, F(24, 600), BREITE)) { g.fillText(z, 0, y + 22); y += 30; }
+  // ---------- SO GEHT'S: Regel und Schritte
+  const regel = umbrechen(g, los.regel, F(25), BREITE - 36);
+  const schritte = liste('bon.schritte', []).map((s2, i) => (i + 1) + '. ' + s2);
+  const schrittZeilen = schritte.flatMap(s2 => umbrechen(g, s2, F(19, 600), BREITE - 36));
+  const kastenH = 44 + regel.length * 30 + 6 + schrittZeilen.length * 24 + 12;
+  rundesRechteck(g, 2, y + 12, BREITE - 4, kastenH, 18); g.lineWidth = 4; g.strokeStyle = '#000'; g.stroke();
+  pille(g, TEXTE['bon.so_gehts'] || 'SO GEHT’S:', 18, y, 30, F(19), true);
+  let ty = y + 56;
+  g.fillStyle = '#000'; g.font = F(25);
+  regel.forEach(z => { g.fillText(z, 18, ty); ty += 30; });
+  ty += 4; g.font = F(19, 600);
+  schrittZeilen.forEach(z => { g.fillText(z, 18, ty); ty += 24; });
+  y += 12 + kastenH + 14;
+
+  // ---------- Quizfrage
   if (los.frage) {
-    y += 8;
-    const zeilen = umbrechen(g, los.frage, F(26), BREITE - 32);
-    const h = zeilen.length * 32 + 18;
-    rundesRechteck(g, 2, y, BREITE - 4, h, 16); g.lineWidth = 4; g.strokeStyle = '#000'; g.stroke();
-    g.font = F(26);
-    zeilen.forEach((z, i) => g.fillText(z, 16, y + 34 + i * 32));
-    y += h;
+    const zeilen = umbrechen(g, los.frage, F(28), BREITE - 36);
+    const h = zeilen.length * 34 + 26;
+    rundesRechteck(g, 0, y + 12, BREITE, h, 18); g.fillStyle = '#000'; g.fill();
+    pille(g, TEXTE['bon.quizfrage'] || 'QUIZFRAGE:', 18, y, 30, F(19), false);
+    g.fillStyle = '#fff'; g.font = F(28);
+    zeilen.forEach((z, i) => g.fillText(z, 18, y + 54 + i * 34));
+    y += 12 + h + 14;
   }
-  y += 18;
 
-  // Die vier Felder untereinander: links Nummer (und Antwort), rechts das Rubbelfeld mit QR und Kürzel
+  // ---------- Die vier Felder: links Nummer, «RUBBEL HIER!» und Pfeil (bzw. die Antwort), rechts das Rubbelfeld
   const fb = Math.round(masse.feldB * MM), fh = Math.round(masse.feldH * MM), rand = 5;
   const fx = BREITE - fb - rand;
+  y += 4;
   los.felder.forEach((f, i) => {
     const s = test ? TEST_MODULE[i % TEST_MODULE.length] : masse.modul;
     const fy = y + rand;
-    // Nummer im schwarzen Kreis
-    g.beginPath(); g.arc(30, fy + 30, 28, 0, Math.PI * 2); g.fillStyle = '#000'; g.fill();
-    g.fillStyle = '#fff'; g.font = F(36); g.textAlign = 'center'; g.fillText(String(f.feld), 30, fy + 43);
-    g.textAlign = 'left'; g.fillStyle = '#000';
-    const textB = fx - rand - 16 - 70;
-    let ty = fy + 22;
+    // Nummer im Stern
+    stern(g, 38, fy + fh / 2, 36, [String(f.feld)], i % 2 ? 0.2 : -0.15, true);
+    // Text links: Antwort (Quiz) oder «RUBBEL HIER!»
+    const links = 84, textB = fx - rand - 26 - links;
+    g.fillStyle = '#000';
     if (f.beschriftung) {
-      for (const z of umbrechen(g, f.beschriftung, F(28), textB).slice(0, 3)) { g.font = F(28); g.fillText(z, 70, ty + 18); ty += 32; }
+      const zeilen = umbrechen(g, f.beschriftung, F(30), textB).slice(0, 2);
+      zeilen.forEach((z, j) => { g.font = F(30); g.fillText(z, links, fy + fh / 2 - (zeilen.length - 1) * 17 + j * 34 + 2); });
+    } else {
+      g.font = F(24); g.fillText(TEXTE['bon.rubbel_hier'] || 'RUBBEL HIER!', links, fy + fh / 2 - 4);
     }
-    if (test) { g.font = F(18, 600); g.fillText(`QR ${s} Punkte`, 70, Math.max(ty, fy + 40) + 18); }
+    pfeil(g, links, fx - rand - 8, fy + fh / 2 + 18);
+    if (test) { g.font = F(16, 600); g.fillText(`QR ${s} Punkte`, links, fy + fh / 2 + 46); }
     // Rubbelfeld: dicker runder Rahmen aussen, innen weiss (dort kommt der Kleber hin)
     rundesRechteck(g, fx - rand, fy - rand, fb + 2 * rand, fh + 2 * rand, 14); g.fillStyle = '#000'; g.fill();
     rundesRechteck(g, fx, fy, fb, fh, 10); g.fillStyle = '#fff'; g.fill();
     // QR links mit Ruhezone, Kürzel rechts daneben
-    const n = qrModule(f.qrId), gr = n * s, ruhe = 2 * s;
+    const nMod = qrModule(f.qrId), gr = nMod * s, ruhe = 2 * s;
     if (gr + 2 * ruhe > fh || gr + 2 * ruhe > fb * 0.62) warnung = `QR mit ${s} Punkten passt nicht ins Feld. Feld grösser oder Modul kleiner wählen.`;
     const qx = fx + ruhe + 4, qy = fy + Math.round((fh - gr) / 2);
     qr(g, f.qrId, qx, qy, s);
     const kx = qx + gr + ruhe + 4, kb = fx + fb - kx - 8;
-    let px = Math.round(fh * 0.62);
-    g.font = PIXEL(px);
-    while (g.measureText(f.kuerzel).width > kb && px > 14) g.font = PIXEL(--px);
+    let kp = Math.round(fh * 0.62);
+    g.font = PIXEL(kp);
+    while (g.measureText(f.kuerzel).width > kb && kp > 14) g.font = PIXEL(--kp);
     g.fillStyle = '#000'; g.textAlign = 'center';
-    g.fillText(f.kuerzel, kx + kb / 2, fy + fh / 2 + px * 0.32);
+    g.fillText(f.kuerzel, kx + kb / 2, fy + fh / 2 + kp * 0.32);
     g.textAlign = 'left';
     y += fh + 2 * rand + Math.round(masse.abstand * MM);
   });
+  // Hinweis «Nur 2!» als schräger Stempel
+  g.save(); g.translate(BREITE / 2 - 60, y + 26); g.rotate(-0.05);
+  pille(g, '★ ' + String(TEXTE['bon.nur'] || 'Nur {anzahl}!').replace('{anzahl}', los.felderzahl) + ' ★', -10, -22, 40, F(26), true);
+  g.restore();
+  y += 62;
 
-  // Kleingedrucktes
-  y += 4;
-  for (let x = 0; x < BREITE; x += 16) g.fillRect(x, y, 8, 3);
-  y += 14;
-  g.font = F(17, 600); g.textAlign = 'center';
-  const klein = String(TEXTE['druck.kleingedrucktes'] || '').replace('{datum}', datum(los.datum));
-  for (const z of umbrechen(g, klein, F(17, 600), BREITE - 20)) { g.fillText(z, BREITE / 2, y + 16); y += 21; }
+  // ---------- Gewinnplan
+  const plan = liste('bon.gewinnplan_zeilen', []);
+  if (plan.length) {
+    const h = 44 + plan.length * 30 + 10;
+    rundesRechteck(g, 2, y + 12, BREITE - 4, h, 18); g.lineWidth = 4; g.strokeStyle = '#000'; g.setLineDash([10, 6]); g.stroke(); g.setLineDash([]);
+    pille(g, TEXTE['bon.gewinnplan'] || 'GEWINNPLAN', 18, y, 30, F(19), true);
+    plan.forEach((z, i) => {
+      const [a, b] = String(z).split('|');
+      const yy = y + 62 + i * 30;
+      g.fillStyle = '#000'; g.font = F(21); g.fillText('★ ' + a, 18, yy);
+      g.font = F(19, 600); g.textAlign = 'right'; g.fillText(b || '', BREITE - 18, yy); g.textAlign = 'left';
+      for (let xx = 18 + g.measureText('').width + 230; xx < BREITE - 200; xx += 10) g.fillRect(xx, yy - 5, 4, 3);
+    });
+    y += 12 + h + 16;
+  }
+
+  // ---------- Strichcode mit Seriennummer
+  strichcode(g, 0, y, 300, 56, los.tag * 7 + 13);
+  g.font = F(17, 600); g.fillStyle = '#000';
+  g.fillText((TEXTE['bon.serie'] || 'SIMOIL-ADVENT-2026') + '-' + String(los.tag).padStart(2, '0'), 316, y + 22);
+  g.fillText('Prüfnummer ' + String((los.tag * 7919) % 10000).padStart(4, '0') + ' · ' + datumText, 316, y + 46);
+  y += 70;
+
+  // ---------- Kleingedrucktes (viel zu lang, wie es sich gehört)
+  g.textAlign = 'center';
+  const klein = String(TEXTE['bon.kleingedrucktes'] || TEXTE['druck.kleingedrucktes'] || '').replace('{datum}', datumText);
+  for (const z of umbrechen(g, klein, F(15, 600), BREITE - 10)) { g.font = F(15, 600); g.fillText(z, BREITE / 2, y + 14); y += 18; }
   g.textAlign = 'left';
   y += 10;
+  // Perforation
+  for (let xx = 0; xx < BREITE; xx += 18) { g.beginPath(); g.arc(xx + 5, y + 4, 4, 0, Math.PI * 2); g.fill(); }
+  y += 14;
 
   // Höhe auf ein Vielfaches von 36 Punkten (dann kommt jeder Punkt 1:1 an), weiss aufgefüllt
   const H = Math.ceil(y / 36) * 36;
