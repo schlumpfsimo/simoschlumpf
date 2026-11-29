@@ -79,6 +79,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S13 | 1690–1771 | 50 | 37/10/0/3 | 141 | 58 | 59 | fertig, gegengelesen 29.11. |
 | S12 | 1772–1811 | 50 | 39/11/0/0 | 162 | 58 | 53 | fertig, gegengelesen 29.11. |
 | S15 | 1520–1620 | 50 | 21/28/0/1 | 147 | 50 | 57 | fertig, gegengelesen 29.11. |
+| S16 | 1349–1517 | 49 | 37/8/0/4 | 115 | 37 | 52 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -132,3 +133,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Abweichungen über eine Stufe: E0280 (Ming-Bauern, Ein-Peitschen-Steuer: −1 Zeit gegen +1 Zeit, −1 Verfügung), E0340 (Verschleppte: ursprünglich 0, weil im Anker E0243 schon gezählt; blind auf Ankerhöhe −3/−1/−2/−2), E0760 (Bhakra: Verfügung 0 gegen −2). E0340 zeigt eine offene Regelfrage: Zählt ein Folgeschritt die Kosten derselben Kette nochmals oder nicht?
 - Setzer S17: 145 Rollen, 57 neue Stellungen (3 Anfangsstellungen), 56 Verbindungen (3 hart), 8 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0154, E0170, E0177, E0181, E0182, E0199. Erste −4 im Datensatz: Moa (ausgerottet).
 - Kappungsprüfung (werkzeug/grenzen.py) über S01 bis S17: 31 Stellungen, 54 Fälle, 58 verlorene Stufen. Ein Teil ist die Obergrenze des Rasters bei Kapital- und Staatsstellungen (EUR.kapital, NAM.kapital, Foxconn), kein Fehler. Echte Startwertfälle wenige (u. a. ZAS.vieh.frei.kasachen, LAK.gemeinschaft.aufstand, OSA.acker.frei.kongo, EUR.haus.w.hexerei, NAM.gemeinschaft.wampanoag). Werden im Schlussdurchgang mit den Teilungen bereinigt.
+- S16: Frauen als Handelnde ausserhalb Europas, Swahili-Küste, Äthiopien, Südasien ausser über Portugal, Ozeanien und Australien, Amazonien, Orang Laut, Kinder als eigene Zahlende, Nonnen bei der Reformation, Versklavte in Lissabon und Sevilla, Söldnerfamilien, Tiere und Flusslandschaften.
