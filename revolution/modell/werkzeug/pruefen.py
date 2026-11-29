@@ -256,6 +256,9 @@ def main():
             if s.get("id") in alle_ids:
                 F(f"{st['stapel']}: id {s.get('id')} doppelt (auch in {alle_ids[s['id']]})")
             alle_ids[s.get("id")] = st["stapel"]
+            if s.get("verworfen"):
+                W(f"{st['stapel']} {s.get('id')}: verworfen ({s['verworfen']})")
+                continue
             if eids and s.get("id") not in eids:
                 F(f"{st['stapel']} {s.get('id')}: nicht in der Auswahl von kandidaten.json")
             if streng:
@@ -288,6 +291,8 @@ def main():
                 eingehend[b] += 1
             ein_global = collections.Counter(v["nach"] for x in alle_stapel for v in x.get("verbindungen", []))
             for s in st.get("schritte", []):
+                if s.get("verworfen"):
+                    continue
                 if not ein_global[s["id"]] and not s.get("stoss_von_aussen") and s["jahr"] > -1000000:
                     F(f"{st['stapel']} {s['id']}: keine eingehende Verbindung und kein Stoss von aussen")
     doppelte(fertige, "Fertige Schritte")

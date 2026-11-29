@@ -38,7 +38,10 @@ def main():
             else:
                 quellen[k] = dict(q, stapel=[st["stapel"]])
         for s in st.get("schritte", []):
-            s = dict(s); s["stapel"] = st["stapel"]
+            if s.get("verworfen"):
+                continue
+            s = {k: v for k, v in s.items() if k not in ("notiz_kandidat", "zahlende_kandidat", "hinweise_altbestand")}
+            s["stapel"] = st["stapel"]
             schritte.append(s)
         verbindungen.extend(dict(v, stapel=st["stapel"]) for v in st.get("verbindungen", []))
     for s in schritte:
