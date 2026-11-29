@@ -72,6 +72,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S06 | 1937–1955 | 50 | 40/10/0/0 | 151 | 35 | 68 | fertig, gegengelesen 29.11. |
 | S07 | 1915–1936 | 50 | 47/2/1/0 | 142 | 48 | 65 | fertig, gegengelesen 29.11. |
 | S10 | 1832–1856 | 50 | 31/15/3/1 | 173 | 52 | 76 | fertig, gegengelesen 29.11. |
+| S08 | 1886–1914 | 50 | 35/15/0/0 | 162 | 47 | 65 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -97,3 +98,5 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S11: 150 Rollen, 71 neue Stellungen (2 Anfangsstellungen), 64 Verbindungen (7 hart), 7 Schritte Stoss von aussen. Hinweis: OSA.vieh.gebunden.khoikhoi startet wohl schon im Zustand nach E0444 (S12).
 - Prüfer S13: 71 Quellen, 47 b, 24 t, Fehlerquote Metadaten etwa 20 %, Sachfehler in Schritten 1 von 50 (E0378 Chiwa statt Chodschent).
 - S10: Aborigines Australiens, Indigene Kaliforniens und Kriegsopfer Mexikos, Maya im Kastenkrieg, Algerien unter Bugeaud, Versklavte im inneren Sklavenhandel der USA, Hausangestellte und Ammen, Sexarbeiterinnen, Frauen und Kinder unter den Kontraktarbeitern, Singpho und Khamti.
+- S08: Hawaii 1893, Philippinisch-Amerikanischer Krieg, Boxeraufstand mit den Roten Laternen, Putumayo, Kontraktarbeit aus Indien und China (Komagata Maru 1914), Hausangestellte und unbezahlte Sorgearbeit, Frauenstimmrecht Finnland 1906, Bison und Wandertaube, Kolonialsoldaten und Arbeitskorps in Europa.
+- Teilung nötig zusätzlich: E0616, E0626, E0636.

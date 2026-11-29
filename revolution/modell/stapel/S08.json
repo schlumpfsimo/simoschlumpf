@@ -1,13 +1,13 @@
 {
  "stapel": "S08",
  "zeitraum": "1886 bis 1914",
- "status": "in_arbeit",
+ "status": "fertig",
  "arbeitsschritte": {
   "recherche": "2026-11-29 Sucher",
   "quellenpruefung": "2026-11-29 Prüfer",
   "zahlen": "2026-11-29 Setzer",
   "verbindungen": "2026-11-29 Setzer",
-  "gegenlesen": ""
+  "gegenlesen": "2026-11-29 Gegenleser"
  },
  "schritte": [
   {
@@ -20,7 +20,7 @@
    "ort": "DE",
    "region": "EUR",
    "ereignis": "Benz-Motorwagen mit Verbrennungsmotor",
-   "rang": 2,
+   "rang": 3,
    "faden": "energie",
    "art": "material",
    "merkmale": [
@@ -97,7 +97,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0602",
@@ -191,7 +191,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0603",
@@ -221,7 +221,7 @@
    "alternativen": [],
    "geschlossen": "",
    "zahlende": "benannt",
-   "zahlende_text": "Die Twinza-Familien mit erblichem Brunnenrecht, deren Rechte auf Reservate beschränkt wurden; Zahlungen und Verluste im Einzelnen nicht geprüft.",
+   "zahlende_text": "Die Twinza-Familien mit erblichem Brunnenrecht, deren Rechte auf Reservate beschränkt wurden; Zahlungen und Verluste im Einzelnen nicht geprüft. An den Handbrunnen zogen Männer und Frauen Öl und Brunnengräber hoch (noetling1889). Die Firma bohrte im Feld, das die Twinza über Generationen erschlossen hatten; ihr Wissen ging ungenannt in die Konzession ein (Deutung, s).",
    "quellen": [
     "pandaw_irrawaddy",
     "corley1984",
@@ -273,7 +273,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0604",
@@ -288,7 +288,9 @@
    "rang": 3,
    "faden": "nahrung_land",
    "art": "material",
-   "merkmale": [],
+   "merkmale": [
+    "frauen"
+   ],
    "notiz_kandidat": "Gemeinschaftsland wird in Parzellen aufgeteilt, der Rest an Siedler verkauft.",
    "zahlende_kandidat": "Indigene Nationen verlieren rund zwei Drittel ihres Landes bis 1934",
    "hinweise_altbestand": [],
@@ -301,7 +303,7 @@
    "alternativen": [],
    "geschlossen": "",
    "zahlende": "benannt",
-   "zahlende_text": "Indigene Nationen verloren grosse Landflächen; die Zahl «rund zwei Drittel bis 1934» ist in der abgerufenen Quelle nicht belegt und nicht geprüft.",
+   "zahlende_text": "Indigene Nationen verloren grosse Landflächen; die Zahl «rund zwei Drittel bis 1934» ist in der abgerufenen Quelle nicht belegt und nicht geprüft. Das Gesetz teilte Parzellen Familienoberhäuptern, Ledigen und Waisen zu, verheirateten Frauen keine eigene (nara_dawes, Abschnitt 1).",
    "quellen": [
     "nara_dawes"
    ],
@@ -335,10 +337,22 @@
       1
      ],
      "begruendung": "Gemeinschaftsland wird zu Einzelparzellen in Treuhand und der Rest an Nicht-Indigene verkauft: vom gemeinsamen Betrieb zu kleinem Land (2→1); über Land und Verkauf entscheidet das Bureau, nicht die Nation (1→0); jede Person kommt auf eine Zuteilungsliste (2→3)."
+    },
+    {
+     "stellung": "NAM.gemeinschaft.w.reservation",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      0,
+      0,
+      1
+     ],
+     "begruendung": "Parzellen gehen an Familienoberhäupter, Ledige und Waisen, verheiratete Frauen erhalten keine eigene: Ihr Nutzungsrecht am Gemeinschaftsland fällt weg (1→0), die Zuteilungslisten erfassen sie über den Mann (2→3)."
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0605",
@@ -360,7 +374,7 @@
    "notiz_kandidat": "Nach Fluchten und Quilombos endet die Sklaverei als letzte der Amerikas, Land erhalten die Befreiten nicht.",
    "zahlende_kandidat": "Befreite ohne Land und Entschädigung",
    "hinweise_altbestand": [],
-   "beschreibung": "Das Gesetz Nr. 3353 (Lei Áurea) vom 13.5.1888 schaffte die Sklaverei in Brasilien ab, nachdem viele Versklavte geflohen waren. Land, Lohn oder Bildung erhielten die Befreiten nicht; viele wurden Teilpächter in Schuldbindung.",
+   "beschreibung": "Das Gesetz Nr. 3353 (Lei Áurea) vom 13.5.1888 schaffte die Sklaverei in Brasilien ab, nachdem Versklavte massenhaft von den Fazendas geflohen waren, etwa ins Jabaquara bei Santos unter dem ehemals Versklavten Quintino de Lacerda. Land, Lohn oder Bildung erhielten die Befreiten nicht; viele wurden Teilpächter in Schuldbindung.",
    "ketten": [
     "zucker"
    ],
@@ -373,7 +387,8 @@
    "zahlende": "benannt",
    "zahlende_text": "Die Befreiten ohne Land, Lohn und Bildung; Einwanderer aus Europa verdrängten sie zunehmend vom Arbeitsmarkt.",
    "quellen": [
-    "brownlib_abolition"
+    "brownlib_abolition",
+    "pereira2016"
    ],
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
@@ -453,10 +468,34 @@
       0
      ],
      "begruendung": "Die Halter verlieren das Eigentum an Menschen ohne Entschädigung, behalten aber das Land: von Kapital mit vielen Abhängigen zu einem Betrieb mit wenigen (3→2)."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.brasilien",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Die Versklavten fliehen massenhaft und organisieren mit Abolitionisten wie Quintino de Lacerda Zufluchtsorte; die Stufen, die das erzwingt, stehen unter gewinnt."
+    },
+    {
+     "stellung": "LAK.acker.versklavt.w.brasilien",
+     "rolle": "widersteht",
+     "zahlen": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "begruendung": "Auch Frauen fliehen von den Fazendas; die Stufen stehen unter gewinnt, eine eigene Rolle der Frauen in den Fluchten ist nicht geprüft."
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0606",
@@ -540,7 +579,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0607",
@@ -617,7 +656,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0608",
@@ -695,7 +734,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0609",
@@ -760,7 +799,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0610",
@@ -837,7 +876,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0611",
@@ -928,7 +967,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0612",
@@ -951,7 +990,7 @@
    "notiz_kandidat": "Menelik II. und Taytu Betul schlagen Italien; Äthiopien bleibt unabhängig.",
    "zahlende_kandidat": "Gefallene beider Seiten, Schätzungen um 10'000 Tote auf äthiopischer Seite",
    "hinweise_altbestand": [],
-   "beschreibung": "Am 1.3.1896 schlug das Heer Meneliks II. bei Adwa die italienischen Truppen; rund 3000 Italiener gerieten in Gefangenschaft. Äthiopien blieb unabhängig. Kaiserin Taytu Betul drängte zum Krieg und führte eigene Truppen.",
+   "beschreibung": "Am 1.3.1896 schlug das Heer Meneliks II. bei Adwa die italienischen Truppen; rund 3000 Italiener gerieten in Gefangenschaft. Äthiopien blieb unabhängig. Kaiserin Taytu Betul drängte zum Krieg und führte eigene Truppen; viele Frauen verteilten Wasser und pflegten Verwundete.",
    "ketten": [],
    "koennen": 0,
    "beschlossen": "ja",
@@ -960,7 +999,7 @@
    "alternativen": [],
    "geschlossen": "Die Kolonisierung Äthiopiens durch Italien unterblieb bis 1935.",
    "zahlende": "benannt",
-   "zahlende_text": "Gefallene und Gefangene der italienischen Armee; Verluste der äthiopischen Seite und Zahlen der Toten in den abgerufenen Quellen nicht genannt.",
+   "zahlende_text": "Gefallene und Gefangene der italienischen Armee und ihre afrikanischen Hilfstruppen, denen nach der Schlacht angeblich die rechte Hand und der linke Fuss abgehackt wurden; die äthiopische Seite hatte «relativ schwere Verluste», Zahlen sind in den abgerufenen Quellen nicht genannt (greenspan_adwa).",
    "quellen": [
     "greenspan_adwa",
     "loc_taytu"
@@ -1007,10 +1046,22 @@
       0
      ],
      "begruendung": "Tausende Gefallene und rund 3000 Gefangene: von knapp gesichert zu schweren Schäden (2→1)."
+    },
+    {
+     "stellung": "OSA.militaer.lohn.m.askari",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "begruendung": "Die afrikanischen Hilfstruppen Italiens fallen oder werden gefangen, Gefangenen wird angeblich die rechte Hand und der linke Fuss abgehackt: von knapp gesichert zu schweren Schäden (2→1)."
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0613",
@@ -1092,7 +1143,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0614",
@@ -1181,7 +1232,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0615",
@@ -1210,7 +1261,7 @@
    "mehrfach_erfunden": "nein",
    "alternativen": [],
    "geschlossen": "",
-   "zahlende": "nicht bekannt",
+   "zahlende": "benannt",
    "zahlende_text": "Temne und Mende zahlten mit der Steuer und im Krieg; Opferzahlen nicht geprüft.",
    "quellen": [
     "hargreaves1956"
@@ -1260,7 +1311,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0616",
@@ -1339,7 +1390,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0617",
@@ -1418,7 +1469,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0618",
@@ -1497,7 +1548,7 @@
     }
    ],
    "stoss_von_aussen": true,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0619",
@@ -1590,7 +1641,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0620",
@@ -1655,7 +1706,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0621",
@@ -1749,7 +1800,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0622",
@@ -1805,7 +1856,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0623",
@@ -1836,7 +1887,7 @@
    "alternativen": [],
    "geschlossen": "",
    "zahlende": "benannt",
-   "zahlende_text": "Herero (rund 80 %) und Nama (rund 50 %); Zahlen sind Schätzung des Mémorial de la Shoah, andere Schätzungen weichen ab.",
+   "zahlende_text": "Herero (rund 80 %) und Nama (rund 50 %); Zahlen sind Schätzung des Mémorial de la Shoah, andere Schätzungen weichen ab. Frauen und Kinder wurden in den Lagern zur Arbeit gezwungen, etwa beim Bau des Kais von Lüderitz, junge Mädchen regelmässig vergewaltigt (memorial_herero).",
    "quellen": [
     "memorial_herero"
    ],
@@ -1882,10 +1933,22 @@
       1
      ],
      "begruendung": "Rund 80 % der Herero und 50 % der Nama sterben, Überlebende kommen in Lager wie Shark Island: ganz fremdbestimmt (3→0), ohne Land und Vieh (2→0), massenhafter Tod (2→0), rechtlos (2→0), in Lagerlisten erfasst (1→2)."
+    },
+    {
+     "stellung": "OSA.gemeinschaft.w.herero",
+     "rolle": "zahlt",
+     "zahlen": [
+      -3,
+      -2,
+      -2,
+      -2,
+      1
+     ],
+     "begruendung": "Dieselben Stufen wie für die Gemeinschaft: Vernichtungsbefehl auch gegen Frauen und Kinder, Zwangsarbeit in den Lagern bis zum Tod, regelmässige Vergewaltigung junger Mädchen (3→0, 2→0, 2→0, 2→0, 1→2)."
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0624",
@@ -1929,7 +1992,8 @@
    "zahlende_text": "Britische Textilhändler in Kalkutta, teils auch Käufer; bengalische Muslime fühlten sich ausgeschlossen (Spaltung); Zahlen nicht geprüft.",
    "quellen": [
     "banglapedia_swadeshi",
-    "sarkar1973"
+    "sarkar1973",
+    "reddy_inflibnet"
    ],
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
@@ -2000,7 +2064,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0625",
@@ -2016,12 +2080,13 @@
    "faden": "ketten",
    "art": "material",
    "merkmale": [
-    "widerstand"
+    "widerstand",
+    "frauen"
    ],
    "notiz_kandidat": "Bauern im Süden Deutsch-Ostafrikas erheben sich unter dem Schutz des Maji-Wassers gegen Baumwollzwang.",
    "zahlende_kandidat": "Schätzungen 75'000 bis 300'000 Tote, meist durch Hunger nach der Politik der verbrannten Erde",
    "hinweise_altbestand": [],
-   "beschreibung": "Ende Juli 1905 rissen Aufständische bei Nandete im Matumbi-Hochland Baumwollpflanzen aus und erklärten dem deutschen Reich den Krieg; die Erhebung gegen den Zwangsanbau und die Einbindung in die Kolonialwirtschaft dauerte bis 1907.",
+   "beschreibung": "Ende Juli 1905 rissen Aufständische bei Nandete im Matumbi-Hochland Baumwollpflanzen aus und erklärten dem deutschen Reich den Krieg; der Prophet Kinjikitile hatte das Maji verbreitet. Die Erhebung gegen Kopfsteuer, Zwangsanbau und Zwangsarbeit dauerte bis 1907; die Truppen antworteten mit verbrannter Erde.",
    "ketten": [
     "baumwolle"
    ],
@@ -2032,9 +2097,11 @@
    "alternativen": [],
    "geschlossen": "",
    "zahlende": "benannt",
-   "zahlende_text": "Bauern in Süd-Deutsch-Ostafrika; die Zahl der Toten ist in der abgerufenen Quelle nicht genannt, Schätzungen liegen weit auseinander.",
+   "zahlende_text": "Bauernfamilien in Süd-Deutsch-Ostafrika, Frauen und Kinder besonders im folgenden Hunger; rund 180 000 Opfer gelten als wahrscheinlich, die Bevölkerung im Kriegsgebiet sank um ein Drittel (dhm_majimaji, Schätzung; andere Schätzungen weichen weit ab, nicht abgerufen).",
    "quellen": [
-    "iliffe_majimaji"
+    "iliffe_majimaji",
+    "dhm_majimaji",
+    "sunseri1997"
    ],
    "beleg_ereignis": "b",
    "beleg_zahlen": "s",
@@ -2078,10 +2145,22 @@
       0
      ],
      "begruendung": "Krieg und Hunger bis 1907 bringen massenhaften Tod, die Schätzungen liegen weit auseinander (2→0), Vorräte und Felder sind zerstört (1→0), die Niederlage nimmt die Stimme (1→0)."
+    },
+    {
+     "stellung": "OSA.acker.frei.w.tanganjika",
+     "rolle": "zahlt",
+     "zahlen": [
+      0,
+      -1,
+      -2,
+      -1,
+      0
+     ],
+     "begruendung": "Verbrannte Felder und Vorräte treffen die Bäuerinnen, die den Feldbau tragen: Hunger mit massenhaftem Tod (2→0), ohne Vorräte und Felder (1→0), nach der Niederlage ohne Gehör (1→0)."
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0626",
@@ -2186,7 +2265,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0627",
@@ -2251,7 +2330,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0628",
@@ -2343,7 +2422,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0629",
@@ -2420,7 +2499,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0630",
@@ -2498,7 +2577,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0631",
@@ -2528,7 +2607,7 @@
    "alternativen": [],
    "geschlossen": "",
    "zahlende": "benannt",
-   "zahlende_text": "Iran: die Öleinnahmen und das Land gingen vor allem an die britische Gesellschaft; Zahlungen im Einzelnen nicht geprüft. Luft und Boden durch spätere Förderung nicht belegt.",
+   "zahlende_text": "Iran: Öleinnahmen und Ölland gingen vor allem an die britische Gesellschaft (Iran erhielt 16 % der Gewinne); die Firma stellte lokale Arbeiter und Wachen ein und bezahlte Stammesführer für ihre Kooperation (aapg_masjed). Luft und Boden durch spätere Förderung nicht belegt.",
    "quellen": [
     "aapg_masjed"
    ],
@@ -2577,7 +2656,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0632",
@@ -2589,7 +2668,7 @@
    "ort": "IN ZA",
    "region": "SAS",
    "ereignis": "Gandhi schreibt «Hind Swaraj» gegen die Maschinenzivilisation",
-   "rang": 2,
+   "rang": 3,
    "faden": "information",
    "art": "idee",
    "merkmale": [
@@ -2642,7 +2721,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0633",
@@ -2734,7 +2813,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0634",
@@ -2812,7 +2891,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0635",
@@ -2901,7 +2980,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0636",
@@ -3008,7 +3087,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0637",
@@ -3097,7 +3176,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0638",
@@ -3173,7 +3252,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0639",
@@ -3255,7 +3334,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0640",
@@ -3313,7 +3392,7 @@
     }
    ],
    "stoss_von_aussen": true,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0641",
@@ -3406,7 +3485,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0642",
@@ -3485,7 +3564,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0643",
@@ -3562,7 +3641,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0644",
@@ -3632,7 +3711,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0645",
@@ -3699,7 +3778,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0646",
@@ -3778,7 +3857,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0647",
@@ -3869,7 +3948,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0648",
@@ -3934,7 +4013,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0649",
@@ -4027,7 +4106,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   },
   {
    "id": "E0650",
@@ -4116,7 +4195,7 @@
     }
    ],
    "stoss_von_aussen": false,
-   "gegengelesen": ""
+   "gegengelesen": "ja 2026-11-29"
   }
  ],
  "quellen": [
@@ -4825,9 +4904,9 @@
    "apa": "Thornton, S. E. (2015). The history of oil exploration in the Union of Myanmar [Abstract]. AAPG Search and Discovery Article #90217, International Conference & Exhibition, Melbourne. https://www.searchanddiscovery.com/abstracts/html/2015/90217ice/abstracts/2210594.html",
    "url": "https://www.searchanddiscovery.com/abstracts/html/2015/90217ice/abstracts/2210594.html",
    "pruefstatus": "b",
-   "stuetzt": "Rangoon Oil Company 1886 gegründet, Grundlage der Burmah Oil Company, Monopol 1886–1901; erste Seilbohrungen bei Yenangyaung 1889 (weicht von Januar 1888 der Pandaw-Seite ab); Handbrunnen seit 1755 bekannt.",
+   "stuetzt": "Rangoon Oil Company 1886 gegründet, Grundlage der Burmah Oil Company, Monopol 1886–1901; erste Seilbohrungen bei Yenangyaung 1889 (weicht von Januar 1888 der Pandaw-Seite ab); Handbrunnen seit etwa 900 v. u. Z.; 1755 Besuch britischer Gesandter.",
    "abgerufen": "2026-11-29",
-   "geprueft_von": "Prüfer 2026-11-29",
+   "geprueft_von": "Gegenleser 2026-11-29",
    "ergaenzt_von": "Prüfer",
    "region_forschung": false
   },
@@ -4836,9 +4915,9 @@
    "apa": "Noetling, F. (1889). Report on the oil-fields of Twingoung and Beme, Burma. Records of the Geological Survey of India, 22(2). https://opac.geologie.ac.at/ais312/dokumente/Noetling_1889_Twingoung.pdf",
    "url": "https://opac.geologie.ac.at/ais312/dokumente/Noetling_1889_Twingoung.pdf",
    "pruefstatus": "b",
-   "stuetzt": "Zeitgenössischer Bericht der Geological Survey of India: Ölfelder bei Yenangyaung (Twingoung, Beme) mit Twinza-Brunnen neben Regierungsbrunnen und ersten Bohrungen (Finlay, Fleming & Co.); nennt Burmah Oil nicht.",
+   "stuetzt": "Zeitgenössischer Bericht der Geological Survey of India: Ölfelder bei Yenangyaung (Twingoung, Beme) mit Twinza-Brunnen neben Regierungsbrunnen und ersten Bohrungen (Finlay, Fleming & Co.); nennt Burmah Oil nicht. Männer oder Frauen ziehen an den Handbrunnen Öltopf und Brunnengräber hoch (Abschnitt 11).",
    "abgerufen": "2026-11-29",
-   "geprueft_von": "Prüfer 2026-11-29",
+   "geprueft_von": "Gegenleser 2026-11-29",
    "ergaenzt_von": "Prüfer",
    "region_forschung": false
   },
@@ -4849,9 +4928,9 @@
    "pruefstatus": "b",
    "stuetzt": "Basler Chemie: lange vor allem Teerfarben, Pharma erst gegen Ende des 19. Jh.; Basler Fabriken leiteten Abwässer hundert Jahre in den Rhein.",
    "abgerufen": "2026-11-29",
-   "geprueft_von": "Prüfer 2026-11-29",
+   "geprueft_von": "Gegenleser 2026-11-29",
    "ergaenzt_von": "Prüfer",
-   "region_forschung": false
+   "region_forschung": true
   },
   {
    "schluessel": "archivesnz_suffrage",
@@ -4860,9 +4939,53 @@
    "pruefstatus": "t",
    "stuetzt": "Seite nennt Electoral Act vom 19.9.1893 und Neuseeland als erstes selbstregiertes Land; Abruf nur als Fragment, daher t.",
    "abgerufen": "2026-11-29",
-   "geprueft_von": "Prüfer 2026-11-29",
+   "geprueft_von": "Gegenleser 2026-11-29",
    "ergaenzt_von": "Prüfer",
    "region_forschung": false
+  },
+  {
+   "schluessel": "pereira2016",
+   "apa": "Pereira, M. S. (2016). Em busca da cidadania: Ex-escravos, negros, imigrantes e disputas por terra e trabalho no Jabaquara (Santos, 1880-1900). Revista África(s), 3(6), 106–130. https://revistas.uneb.br/index.php/africas/article/view/4054/2572",
+   "url": "https://revistas.uneb.br/index.php/africas/article/view/4054/2572",
+   "abgerufen": "2026-11-29",
+   "pruefstatus": "b",
+   "stuetzt": "E0605: Der ehemals Versklavte Quintino de Lacerda unterstützte die kollektiven Fluchten von den Fazendas São Paulos ins Jabaquara bei Santos (1880er); nach 1888 Streit zwischen Befreiten und europäischen Einwanderern um Arbeit und Land.",
+   "geprueft_von": "Gegenleser 2026-11-29",
+   "ergaenzt_von": "Gegenleser",
+   "region_forschung": true
+  },
+  {
+   "schluessel": "dhm_majimaji",
+   "apa": "Deutsches Historisches Museum. (o. J.). Der Maji-Maji-Krieg. LeMO – Lebendiges Museum Online [Autor und Datum nicht geprüft]. https://www.dhm.de/lemo/kapitel/kaiserreich/aussenpolitik/maji-maji-krieg",
+   "url": "https://www.dhm.de/lemo/kapitel/kaiserreich/aussenpolitik/maji-maji-krieg",
+   "abgerufen": "2026-11-29",
+   "pruefstatus": "b",
+   "stuetzt": "E0625: Kopfsteuer und Zwangsarbeit als Ursache, Prophet Kinjikitile und das Maji; Angriffe ab Juli 1905; Taktik der verbrannten Erde; 180 000 Opfer auf afrikanischer Seite gelten als wahrscheinlich, Bevölkerung im Kriegsgebiet um ein Drittel gesunken; 15 deutsche Soldaten und rund 450 afrikanische Soldaten und Träger (Askari, Ruga Ruga) tot.",
+   "geprueft_von": "Gegenleser 2026-11-29",
+   "ergaenzt_von": "Gegenleser",
+   "region_forschung": false
+  },
+  {
+   "schluessel": "sunseri1997",
+   "apa": "Sunseri, T. (1997). Famine and wild pigs: Gender struggles and the outbreak of the Majimaji war in Uzaramo (Tanzania). The Journal of African History, 38(2), 235–259. https://doi.org/10.1017/S0021853796006937",
+   "url": "https://doi.org/10.1017/S0021853796006937",
+   "abgerufen": "2026-11-29",
+   "pruefstatus": "b",
+   "stuetzt": "E0625 (nur Abstract über Crossref): Hunger als wiederkehrende Folge der Kolonialherrschaft bei den Zaramo; Frauen reagierten 1907 mit einem eigenen Ngoma und deuteten Geschlechterrollen um; Frage nach dem Zusammenhang von Geschlechterkonflikten und Majimaji.",
+   "geprueft_von": "Gegenleser 2026-11-29",
+   "ergaenzt_von": "Gegenleser",
+   "region_forschung": false
+  },
+  {
+   "schluessel": "reddy_inflibnet",
+   "apa": "Reddy, D. S. (o. J.). Indian national movement 1905-1911 (Vandemataram and Swadeshi movements) [Kapitel 37]. In Outlines of Indian History. INFLIBNET, e-PG Pathshala [Jahr nicht geprüft]. https://ebooks.inflibnet.ac.in/icp01/chapter/ndian-national-movement-1905-1911-vandemataram-and-swadeshi-movements",
+   "url": "https://ebooks.inflibnet.ac.in/icp01/chapter/ndian-national-movement-1905-1911-vandemataram-and-swadeshi-movements",
+   "abgerufen": "2026-11-29",
+   "pruefstatus": "b",
+   "stuetzt": "E0624: Hartal am 16.10.1905; «The absence of women was conspicuous during this early stage»; Beteiligung der muslimischen Massen nur vereinzelt.",
+   "geprueft_von": "Gegenleser 2026-11-29",
+   "ergaenzt_von": "Gegenleser",
+   "region_forschung": true
   }
  ],
  "verbindungen": [
@@ -5424,7 +5547,7 @@
    "ketten": [
     "oel"
    ],
-   "hinweis": ""
+   "hinweis": "Status «frei» passt nur halb: erbliches Brunnenrecht weniger Familien, Arbeit an den Brunnen auch durch Lohnarbeitende, Männer und Frauen (noetling1889)."
   },
   {
    "id": "SOA.kapital.burmahoil",
@@ -5462,7 +5585,7 @@
    ],
    "beleg_start": "s",
    "ketten": [],
-   "hinweis": "Gemeinschaftsland der Reservation; viele Nationen mit eigenen Ordnungen."
+   "hinweis": "Gemeinschaftsland der Reservation; viele Nationen mit eigenen Ordnungen. «Eigentum» an Parzellen ist die Kategorie des Gesetzes, nicht der Nationen (Frage 7)."
   },
   {
    "id": "LAK.acker.versklavt.brasilien",
@@ -6187,6 +6310,80 @@
    "beleg_start": "s",
    "ketten": [],
    "hinweis": ""
+  },
+  {
+   "id": "NAM.gemeinschaft.w.reservation",
+   "name": "Frauen der indigenen Nationen in den Reservationen der USA",
+   "art": "person",
+   "region": "NAM",
+   "groesse": 3,
+   "startjahr": 1885,
+   "start": [
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "In vielen Nationen (etwa matrilinearen) hielten Frauen Nutzungsrechte am Land; «Eigentum» und «Familienoberhaupt» sind Kategorien des Gesetzes, nicht dieser Ordnungen."
+  },
+  {
+   "id": "OSA.militaer.lohn.m.askari",
+   "name": "Afrikanische Hilfstruppen (Askari) im italienischen Heer in Eritrea und Äthiopien",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 2,
+   "startjahr": 1890,
+   "start": [
+    1,
+    1,
+    2,
+    1,
+    3
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Herkunft meist aus Eritrea nicht geprüft; Status Lohn, aber unter kolonialem Kommando."
+  },
+  {
+   "id": "OSA.gemeinschaft.w.herero",
+   "name": "Frauen und Mädchen der Herero und Nama",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 2,
+   "startjahr": 1900,
+   "start": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [],
+   "hinweis": "Startwerte wie OSA.gemeinschaft.herero; eine eigene Stellung der Frauen in Viehbesitz und Rat ist nicht geprüft."
+  },
+  {
+   "id": "OSA.acker.frei.w.tanganjika",
+   "name": "Bäuerinnen im Süden Deutsch-Ostafrikas (Feldbau, Vorräte, Sorge)",
+   "art": "person",
+   "region": "OSA",
+   "groesse": 3,
+   "startjahr": 1900,
+   "start": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "beleg_start": "s",
+   "ketten": [
+    "baumwolle"
+   ],
+   "hinweis": ""
   }
  ],
  "log": [
@@ -6243,6 +6440,40 @@
   "Setzer 2026-11-29: E0609: Akten-Vernichtung als −1 auf Erfasstheit gesetzt; das ist nach Raster weder Gewinn noch Verlust, die Last für die Nachkommen (Nachweis, Geschichte) liegt unter einer Stufe. E0608: keine Rolle zahlt, weil zahlende «nicht bekannt».",
   "Setzer 2026-11-29: Stoss von aussen: E0618 (Yaqui-Deportation, kein passender Vorgänger in der Auswahl), E0640 (Triangle-Brand). E0610 übernimmt die Ankerrollen unverändert.",
   "Setzer 2026-11-29: NAW.haus.iran ist in S06 ab 1951 als «Bevölkerung Irans» angelegt; für E0628 (1906) neue Stellung NAW.haus.iran.verfassung, damit kein abweichendes Doppel entsteht. Bei der Zusammenführung prüfen, ob S06 sie erben oder früher beginnen soll.",
-  "Setzer 2026-11-29: Pfeile (x→y) in Begründungen für Stellungen, die schon vor dem Stapel Schritte haben (z. B. EUR.kapital, NAM.kapital, ZAS.vieh.frei.kasachen), stützen sich auf die Startwerte der Basis, nicht auf den gerechneten Stand; ich kenne die Rechnung nicht."
+  "Setzer 2026-11-29: Pfeile (x→y) in Begründungen für Stellungen, die schon vor dem Stapel Schritte haben (z. B. EUR.kapital, NAM.kapital, ZAS.vieh.frei.kasachen), stützen sich auf die Startwerte der Basis, nicht auf den gerechneten Stand; ich kenne die Rechnung nicht.",
+  "Gegenleser 2026-11-29: Prüfer-Ergänzungen gegengeprüft: thornton2015 bestätigt b, stuetzt berichtigt (Handbrunnen seit etwa 900 v. u. Z., 1755 nur Besuch, nicht Beginn); noetling1889 bestätigt b (PDF gelesen, Twinza- und Regierungsbrunnen, Finlay Fleming); koenig2018 bestätigt b (Volltext: Teerfarben, Pharma gegen Ende 19. Jh., hundert Jahre Abwasser in den Rhein), region_forschung auf true (Basler Historiker); archivesnz_suffrage liefert erneut leeren Inhalt, bleibt t.",
+  "Gegenleser 2026-11-29: Stellungen neu: NAM.gemeinschaft.w.reservation (E0604), OSA.militaer.lohn.m.askari (E0612), OSA.gemeinschaft.w.herero (E0623), OSA.acker.frei.w.tanganjika (E0625). Hinweis ergänzt bei SOA.bergbau.frei.twinza (Frage 7).",
+  "Gegenleser 2026-11-29: E0601: Rang 2→3. Das Patent von 1886 verschiebt im Jahr selbst keine Stufe; der Wendepunkt der Motorisierung liegt beim Fliessband (E0645). Frage 2/4: Bertha Benz (Mitgift, Fahrt 1888) fehlt, keine Quelle abgerufen, nicht aufgenommen.",
+  "Gegenleser 2026-11-29: E0602: Frage 2: Lucy Parsons und die Arbeiterinnen der Achtstundenbewegung fehlen; keine Quelle abgerufen, nicht aufgenommen.",
+  "Gegenleser 2026-11-29: E0603: Frage 3 und 4: zahlende_text um die Arbeit von Männern und Frauen an den Twinza-Brunnen (noetling1889) und das übernommene Feldwissen ergänzt. Frage 5: Boden und Wasser am Ölfeld nicht belegt, keine Natur-Rolle.",
+  "Gegenleser 2026-11-29: E0604: Rolle NAM.gemeinschaft.w.reservation zahlt [0,-1,0,0,1] ergänzt, Merkmal frauen. Frage 2: indigener Widerstand gegen die Zuteilung (etwa Lone Wolf v. Hitchcock 1903) nicht abgerufen, nicht aufgenommen.",
+  "Gegenleser 2026-11-29: E0605: Frage 2 und 6: Selbstbefreiung durch Flucht und Quintino de Lacerda in die Beschreibung, Quelle pereira2016 (Brasilien, b) neben der Erklärung Isabels (brownlib); Rollen widersteht [0,0,0,0,0] für Männer und Frauen ergänzt. Merkmal frauen nur über die Frauenstellung gedeckt.",
+  "Gegenleser 2026-11-29: E0607: Frage 5: Natur (Bucht von Hòn Gai, Tagebau) ohne Beleg, keine Rolle. Frage 4: Frauen und Kinder in den Gruben nicht geprüft.",
+  "Gegenleser 2026-11-29: E0612: Rolle OSA.militaer.lohn.m.askari zahlt [0,0,-1,0,0] (greenspan_adwa: «purportedly» verstümmelt); Frauen als Wasserträgerinnen und Pflegerinnen in die Beschreibung; Verluste Äthiopiens als «relativ schwer» ohne Zahl. Frage 7: Das Reich Meneliks eroberte zur selben Zeit selbst den Süden (Oromo, Sidama u. a.); «Abwehr der Kolonisierung» gilt für Italien, nicht für die Eroberten im Süden. Nicht abgerufen, darum nicht im Eintrag.",
+  "Gegenleser 2026-11-29: E0613: Frage 3 erfüllt (Haque und Bose genannt). Frage 6: dawn2017 ist pakistanische Presse, sengoopta2003 nur t.",
+  "Gegenleser 2026-11-29: E0614: Frage 3: Die Werke stammten von der Giesserzunft Igun Eronmwon des Hofes; nicht abgerufen, nicht aufgenommen. Frage 6: wills2021 aus dem Zentrum, keine nigerianische Forschung abgerufen.",
+  "Gegenleser 2026-11-29: E0615: zahlende «nicht bekannt»→«benannt», weil zahlende_text Temne und Mende nennt und eine Rolle zahlt gesetzt ist (Widerspruch aus dem Setzerlog). Frage 2: Madam Yoko (Mende-Herrscherin) stand auf britischer Seite und liess die Steuer zahlen; nur Wikipedia und Blackpast gefunden, nicht aufgenommen.",
+  "Gegenleser 2026-11-29: E0616: Teilung nötig (bestätigt): Ulgulan 1899/1900 mit Repression und Chota Nagpur Tenancy Act 1908 wirken gegenläufig auf SAS.gemeinschaft.adivasi.munda. Frauen im Ulgulan (Kämpferinnen bei Dombari Buru) nicht abgerufen.",
+  "Gegenleser 2026-11-29: E0617: Frage 5: Politik der verbrannten Erde (saho) tötete Vieh und Höfe; Tierrolle ohne Zahl nicht gesetzt. Schwarze Internierte mussten für die Armee arbeiten (nicht abgerufen).",
+  "Gegenleser 2026-11-29: E0619: Frage 8 für die Kette: Die synthetischen Farbstoffe verdrängten Indigo- und Krappbauern in Südasien; vor allem BASF, für Basel nicht belegt.",
+  "Gegenleser 2026-11-29: E0621: Frage 3: Wissen der Fachleute aus Tuskegee (afroamerikanische Landwirtschaft) ist vermerkt; das Baumwollwissen der togoischen Bauern selbst nicht.",
+  "Gegenleser 2026-11-29: E0623: Merkmal frauen war ohne Inhalt (Setzerlog); Rolle OSA.gemeinschaft.w.herero zahlt [-3,-2,-2,-2,1] und zahlende_text nach memorial_herero ergänzt.",
+  "Gegenleser 2026-11-29: E0624: Frage 2: Frauenanteil am Swadeshi strittig: Lernplattformen nennen Boykott ausländischer Armreifen und Stoffe durch Frauen (nicht belegt), reddy_inflibnet (Indien) betont «the absence of women was conspicuous» in der frühen Phase. Merkmal frauen bleibt weg. Frage 4: Handspinnen und -weben setzt unbezahlte Arbeit im Haushalt voraus, nicht belegt.",
+  "Gegenleser 2026-11-29: E0625: Kinjikitile, Kopfsteuer und verbrannte Erde in die Beschreibung (dhm_majimaji, b), Opferschätzung mit Herkunft; Rolle OSA.acker.frei.w.tanganjika zahlt [0,-1,-2,-1,0] und Merkmal frauen (sunseri1997: Hunger und Geschlechterkonflikte). Frage 2: Askari und Ruga Ruga kämpften als Afrikaner auf deutscher Seite (dhm_majimaji); keine Rolle, rund 450 Tote liegen unter einer Stufe.",
+  "Gegenleser 2026-11-29: E0626: Teilung nötig (bestätigt): Haft 1906 bis 1913 und Indian Relief Act 1914. Frage 2: Die streikenden Arbeiter der Kohlegruben von Natal 1913 (Kontraktarbeit) fehlen als Handelnde.",
+  "Gegenleser 2026-11-29: E0627: Frage 2: Die Patienten haben keine Namen und keine Stimme in der Quelle; Frage 6: nur hekint (Zentrum).",
+  "Gegenleser 2026-11-29: E0629: Frage 5: Umbruch der Steppe für Ackerbau nicht belegt, keine Natur-Rolle. Frage 4: Frauen in den Hirtenfamilien nicht getrennt.",
+  "Gegenleser 2026-11-29: E0631: Frage 2: lokale Arbeiter und Stammesführer (in der Quelle ungenannt, nach Region die Bachtiaren, nicht geprüft) in zahlende_text, 16 % Gewinnanteil (aapg_masjed).",
+  "Gegenleser 2026-11-29: E0632: Rang 2→3. Die Schrift verschiebt 1909 laut Eintrag noch keine Stufe; ihre Wirkung gehört zu späteren Schritten (Khadi, Nichtzusammenarbeit).",
+  "Gegenleser 2026-11-29: E0633: Frage 2: Widerstand der Aborigines (etwa Petitionen und Reservatsproteste) fehlt; nicht abgerufen. Frage 6: Bringing Them Home (bth_ch3) stützt sich auf Zeugnisse Betroffener.",
+  "Gegenleser 2026-11-29: E0634: Frage 2: Die Freiwilligenheere (Uibyeong) 1907 bis 1910 fehlen als Widerstand; nicht abgerufen.",
+  "Gegenleser 2026-11-29: E0636: Teilung nötig (bestätigt): Revolutionskrieg 1910 bis 1920 gegen Verfassung 1917 auf LAK.acker.frei.mexiko.",
+  "Gegenleser 2026-11-29: E0640/E0641: Frage 2 erfüllt (Gewerkschafterinnen, Perkins); Clara Lemlich und der Streik der 20 000 (1909) fehlen als Vorgeschichte.",
+  "Gegenleser 2026-11-29: E0645: Frage 2/7: Die Belegschaft war überwiegend eingewandert; nicht abgerufen.",
+  "Gegenleser 2026-11-29: E0646: Frage 2: Die chilenischen Salpeterarbeiter (pampinos) stehen mit Nullen; ihr Verlust folgt nach 1918.",
+  "Gegenleser 2026-11-29: E0647/E0648: Frage 4: Frauen, die in den Dörfern Feldbau und Sorge ohne die Ausgehobenen und Gepressten trugen, fehlen; keine Quelle abgerufen.",
+  "Gegenleser 2026-11-29: E0649: Frage 8: Kolonialsoldaten und Arbeitskorps in Europa (Indien, China, Nordafrika) fehlen im Schritt; Frage 5: Boden und Wald der Westfront ohne Rolle.",
+  "Gegenleser 2026-11-29: Gegenlesen Frage 8: Es fehlen im Stapel Hawaii (Sturz von Königin Liliʻuokalani 1893) und der Philippinisch-Amerikanische Krieg (1899 bis 1902); der Boxeraufstand mit den Roten Laternen (Frauen, 1900); Kautschuk am Putumayo (Indigene Amazoniens, 1910); die Kontraktarbeit aus Indien und China (Fidschi, Natal, Karibik) und Komagata Maru 1914; Hausangestellte und unbezahlte Sorgearbeit als eigene Stellungen; Frauenstimmrecht Finnland 1906; Prostitution und Frauenhandel in den Hafen- und Bergbaustädten; bei der Natur das Ende von Bison (um 1889) und Wandertaube (1914) sowie Wälder und Böden der Kautschuk-, Kohle- und Ölgebiete, die meist mit Null oder gar nicht stehen.",
+  "Gegenleser 2026-11-29: Rang: zwei Herabstufungen 2→3 (E0601, E0632); Rang 2 im Stapel 16→14. Rang 1 (E0646, E0649) bleibt."
  ]
 }
