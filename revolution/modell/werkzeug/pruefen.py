@@ -159,6 +159,8 @@ def pruefe_schritt(s, wo, quellen, stellungen, ohne_zahlen=False):
     if s.get("zahlende") == "benannt" and not hat_zahl:
         F(f"{w}: zahlende benannt, aber keine Rolle zahlt oder traegt")
 
+KEIN_DOPPEL = [set(p) for p in (laden("werkzeug/kein_doppel.json", {"paare": []})["paare"])]
+
 def doppelte(schritte, wo):
     nach_jahr = collections.defaultdict(list)
     for s in schritte:
@@ -171,6 +173,8 @@ def doppelte(schritte, wo):
                 if b is a or (b["jahr"] == j and kand.index(b) <= i):
                     continue
                 ta, tb = a.get("ereignis") or a.get("titel", ""), b.get("ereignis") or b.get("titel", "")
+                if {ta, tb} in KEIN_DOPPEL:
+                    continue
                 if difflib.SequenceMatcher(None, ta.lower(), tb.lower()).ratio() > 0.72:
                     F(f"{wo}: möglicher Doppeleintrag {a.get('id') or a.get('kid')} / {b.get('id') or b.get('kid')}: «{ta}» / «{tb}»")
 

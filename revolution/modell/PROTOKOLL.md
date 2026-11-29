@@ -22,3 +22,16 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 7. Neue Tätigkeiten: `glaube` (Klöster, Tempel, Missionen), `n_arten` (Natur: Artenvielfalt), `tier_nutz` und `tier_wild` (Tiere als Lebewesen mit art `tier`). Grund: Tiere tragen nach Manuskript Lebenszeit, nicht Bestand; `n_tiere` bleibt für Tierbestände als Natur.
 8. V1 (Rechnung) zählt alle Stellungen ausser `natur`: Personen, Gemeinwesen, Staaten, Unternehmen, Tiere. Lesart von «menschliche und tierische Stellungen».
 9. Verbindungen: `beleg` zusätzlich `s` (gesetzt), weil die meisten Verbindungen Deutungen sind.
+
+## Phase B. Kandidaten (So 29.11.2026)
+
+- Acht Kandidaten-Agenten, je ein Zeitraum (Anweisung `anleitung/KANDIDATEN.md`), ohne Netz. Ergebnis `kandidaten/K_P1.json` bis `K_P8.json`: 1156 Einträge, davon 1136 übernommen.
+- Gegenlesen der Kandidaten (Abschnitt 4, Frage 8 zuerst) durch einen eigenen Agenten: 137 neue Kandidaten in `K_P9.json` (37 aus Frage 8, 56 Energie, 44 Information), 63 Feldzuordnungen von staat umgeteilt, 13 Rang 1 → 2, 110 Rang 2 → 3, sechs Doppel markiert. Alle Änderungen in `kandidaten/KORREKTUREN.md`.
+- Abweichung: 1293 Kandidaten statt 1100 bis 1200. Grund: Die Lücken in Energie und Information liessen sich nur durch Zugaben füllen, nicht durch Kürzen.
+- Kürzung auf 1000 mit `werkzeug/auswahl.py` (Punktwert nach Rang, Über- oder Unterquote von Zeitraum, Feld, Region und Merkmalen; alte und Probe-Einträge geschützt). Von Hand: P6-144 (Grippepandemie global) als Doppel zu P6-141 gestrichen. Drei vom Prüfskript gemeldete Ähnlichkeiten sind verschiedene Ereignisse und in `werkzeug/kein_doppel.json` eingetragen.
+- Ids E0001 bis E1000 nach Jahr vergeben und festgeschrieben. Stapel S01 bis S20 zu je 50, S01 die jüngsten.
+- Alter Datensatz: 171 von 194 als Schritt übernommen. 20 als «nicht übernommen» begründet (Bücher ohne eigene Wirkung, Doppel, Sammelbegriffe). Drei alte Einträge fehlten in den Listen ganz: 130 Ellul, 152 Illich, 159 Mies, alle drei Bücher; sie gehören nach Abschnitt 5.2 in die Quellen. Probe: alle 32 B-Einträge und alle 13 alten Einträge der Probe übernommen.
+- Quoten der Auswahl: Zeit und Feld genau auf Soll, alle Regionsregeln erfüllt (Europa 15,7 %, Nordamerika 8,8 %, Afrika 16,4 %, Südasien 13,4 %, Ostasien 13,4 %, Lateinamerika 9,4 %, Westasien und Nordafrika 9,4 %, Südostasien und Ozeanien 6,4 %, Zentralasien 4,4 %). Widerstand 29 %, Ideen 11,5 %, Frauen 33,6 %, nicht geschehen 72, Alternative 92, Schweiz 26.
+- Abweichung über ein Zehntel: Rang 2 hat 294 statt etwa 260 (Rang 3: 665). Die Gegenleser der Stapel prüfen die Ränge erneut.
+- Frage 8, was trotz allem fehlt (laut Gegenleser): Hirten und Nomaden, Sibirien und Arktis, Horn von Afrika vor 1900, Kinder vor 1850 ausserhalb Europas, Menschen mit Behinderung ausserhalb Europas, Melanesien und Mikronesien, Sklaverei in Asien.
+- Alle Kandidaten stammen aus Erinnerung der Modelle. Datum, Ort und Inhalt werden erst in Phase D geprüft.

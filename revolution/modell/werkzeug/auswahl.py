@@ -8,6 +8,8 @@ import sys, glob, collections
 from gemeinsam import *
 
 def main():
+    if "--neu" not in sys.argv and any(k.get("id") for k in laden("kandidaten.json", {"kandidaten": []})["kandidaten"]):
+        sys.exit("kandidaten.json hat schon ids. Sie werden nie geändert. Nur mit --neu (und Protokolleintrag) neu vergeben.")
     ziel = int(sys.argv[sys.argv.index("--ziel") + 1]) if "--ziel" in sys.argv else 1000
     alt = {k["kid"]: k for k in laden("kandidaten.json", {"kandidaten": []})["kandidaten"]}
     ks = []
