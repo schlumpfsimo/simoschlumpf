@@ -120,3 +120,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - S12: Tây Sơn mit Bùi Thị Xuân, Napoleon in Ägypten und Muhammad Ali, Aufstand der Khoikhoi und Xhosa 1799–1803, Irland 1798, Siedler aus Nova Scotia in Freetown, Josefa Ortiz, Nana Asma'u, Frauen Hawaiis, Zugkinder und Zieherinnen in Lyon, Kinder in den Spinnereien.
 - Zu vereinen: OSA.grundbesitz.kap.farmer (S12) mit OSA.grundbesitz.kap (S10).
 - Quellenschlüssel-Kollisionen gefunden: saho_cape (S10/S12), campbell2023 (S11/S12), thornton1998 (S13/S15). In S12 umbenannt (saho_cape1806, campbell2023cort), S15 folgt nach dem Setzer. Prüfskript erkennt Kollisionen jetzt über den Titelvergleich (Fehler bei fertigen Stapeln, sonst Warnung). Werkzeug: werkzeug/schluessel_umbenennen.py.
+- Prüfer S17: 77 Quellen (5 ergänzt), 22 b, 49 t, 6 e, Fehlerquote etwa 10 %, 5 Schritte herabgestuft.
