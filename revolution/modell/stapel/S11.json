@@ -46,7 +46,59 @@
         "wert": "ja",
         "gegenposition": "Opferzahl schwankt je nach Zählung von 71 000 bis 121 000; direkte Tote sind viel weniger als die Hunger- und Seuchentoten (lee2015)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.acker.frei.sumbawa",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Asche begräbt Felder und Vorräte (Verfügung 1→0), Hunger und Seuchen töten Zehntausende: von knapp gesichert zu massenhaft frühem Tod (2→0)."
+        },
+        {
+          "stellung": "SOA.tier_nutz.sumbawa",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Vieh und Pferde verenden an Asche und Futtermangel, der Bestand stirbt massenhaft (2→0)."
+        },
+        {
+          "stellung": "SOA.n_boden.sumbawa",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Ascheschichten machen die Böden für Jahre unfruchtbar: von intakt zu schwer geschädigt (4→2)."
+        },
+        {
+          "stellung": "EUR.acker.frei",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Ernteausfälle 1816/17 treffen die Bauern Europas, für die ganze Stellung aber unter einer Stufe; die Schweizer Hungerkrise steht in E0452."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0452",
@@ -87,7 +139,23 @@
         "wert": "ja",
         "gegenposition": "Die Ursache wird nicht allein dem Vulkan zugeschrieben; Marktkrise der Textilindustrie und Politik wirkten mit (kurmann2000; Krämer 2015, nicht eingesehen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.textil.frei.ostschweiz",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Teures Getreide bei weggebrochener Heimarbeit bringt Hunger: von knapp gesichert zu kurz und unsicher (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0453",
@@ -132,7 +200,59 @@
         "wert": "ja",
         "gegenposition": "Cobbing (1988) sieht im «Mfecane» ein koloniales Alibi und führt die Gewalt auf Sklavenjagd von Delagoa-Bucht und Kapgrenze zurück; Eldredge widerspricht teils (saho2025)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.staat.zulu",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Shaka steigt vom Häuptling zum Herrscher über Regionen und Tausende auf (3→4)."
+        },
+        {
+          "stellung": "OSA.gemeinschaft.nguni",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "begruendung": "Unterwerfung und Vertreibung nehmen den eigenen Rhythmus (3→2), Vieh und Land (2→1), Leben (2→1) und die Mitsprache (3→2)."
+        },
+        {
+          "stellung": "OSA.haus.w.nguni",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            -1,
+            0
+          ],
+          "begruendung": "Verschleppte Frauen und Kinder werden fremden Haushalten eingegliedert: Tag fremd geführt (2→1), Leben unsicher (2→1), Stimme nur noch bittend (2→1)."
+        },
+        {
+          "stellung": "OSA.militaer.zulu",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Die Altersregimenter binden die jungen Männer an Dienst und Heiratsverbot (3→2) und zählen sie nach Jahrgängen (0→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0454",
@@ -182,7 +302,47 @@
         "wert": "ja",
         "gegenposition": "Ob Muhammad Ali Industrialisierung förderte oder verfehlte, ist umstritten (Williamson 2015, nicht eingesehen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.aegypten",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Der Pascha verfügt schon über das ganze Land; Monopol und Fabriken bleiben innerhalb der obersten Stufe."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.aegypten",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Anbau nach Vorschrift und Ablieferung zu Staatspreisen nehmen den eigenen Rhythmus (2→1), Ernten werden laufend überwacht (2→3)."
+        },
+        {
+          "stellung": "NAW.fabrik.gebunden",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ],
+          "begruendung": "Zwangsrekrutierte verlieren Feld und Werkzeug (1→0), arbeiten zu festen Zeiten (2→1) unter schlechten Bedingungen (2→1) und werden registriert (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0455",
@@ -219,7 +379,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.haus.arm",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Die Cholera wird in Bengalen endemisch und tötet die Armen zuerst: von kurz und unsicher zu massenhaft frühem Tod (1→0)."
+        },
+        {
+          "stellung": "SAS.militaer",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "In den Heereszügen 1817 sterben Tausende Sepoys und Lagerleute (2→1)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0456",
@@ -256,7 +444,59 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.staat.oyo",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -2,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Das Reich zerfällt: Herrschaft über Regionen schrumpft auf wenige Städte (4→2), Oyo setzt die Regeln nicht mehr (4→3)."
+        },
+        {
+          "stellung": "WAF.gemeinschaft.yoruba",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "begruendung": "Kriege zerstören Städte und Felder: Flucht nimmt den Rhythmus (3→2), Land (2→1), Leben (2→1) und Mitsprache (3→2)."
+        },
+        {
+          "stellung": "WAF.acker.versklavt.yoruba",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -2,
+            -2,
+            1
+          ],
+          "begruendung": "Gefangene fallen vom selbständigen Leben auf den ganz fremdbestimmten Tag (3→0), verlieren Werkzeug (1→0), Leben (2→0) und Stimme (2→0) und werden als Ladung gezählt (0→1), wie im Anker E0243."
+        },
+        {
+          "stellung": "WAF.acker.versklavt.w.yoruba",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -2,
+            -2,
+            1
+          ],
+          "begruendung": "Gefangene Frauen und Mädchen tragen dieselbe Versklavung wie im Anker E0243, gemessen vom Leben vor der Gefangennahme."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0457",
@@ -293,7 +533,59 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.staat.massina",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Seku Amadus Gemeinde steigt in einem Schritt zur Herrschaft über das Binnendelta auf (2→4) und setzt die Regeln (3→4)."
+        },
+        {
+          "stellung": "WAF.gemeinschaft.bambara",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Besiegte Herrschaften und Dörfer zahlen Abgaben (3→2), verlieren Land (2→1) und Mitsprache (3→2) und werden registriert (0→1)."
+        },
+        {
+          "stellung": "WAF.vieh.frei.massina",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Die Fulbe werden Trägerschicht des neuen Staates und entscheiden mit (2→3)."
+        },
+        {
+          "stellung": "WAF.vieh.frei.massina",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Die Dina schreibt Weidewege, Lager und Zeiten vor (3→2) und erfasst Herden und Hirten (0→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0458",
@@ -339,7 +631,83 @@
         "wert": "ja",
         "gegenposition": "Das Ende der Unterdrückung wird bei Sumana auf November 1819 gesetzt, sonst meist 1818; Opferzahlen sind unsicher."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.grundbesitz.kandy",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Adel und Mönche führen den Aufstand an; er bringt ihnen auf keiner Achse einen Gewinn."
+        },
+        {
+          "stellung": "SAS.grundbesitz.kandy",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Nach der Niederlage verlieren die Disawe Land und Ämter (3→2) und entscheiden nicht mehr mit (3→2)."
+        },
+        {
+          "stellung": "SAS.acker.frei.uva",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Bauern aus Uva und Wellassa tragen den Aufstand mit, ohne Gewinn auf einer Achse."
+        },
+        {
+          "stellung": "SAS.acker.frei.uva",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            -2,
+            -1,
+            1
+          ],
+          "begruendung": "Verbrannte Erde vernichtet Häuser, Vieh und Reisfelder (1→0), Tod und Hunger (2→0, Zahl unsicher), Kriegsrecht (2→1) und britische Aufsicht (1→2)."
+        },
+        {
+          "stellung": "SAS.tier_nutz.uva",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Die Truppen töten das Vieh der Aufständischen: Leben kurz und unsicher (2→1; nur Wikipedia-Hinweis)."
+        },
+        {
+          "stellung": "SAS.staat.ceylon",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Kolonie unterwirft das Kandyer Hochland und verfügt danach über die ganze Insel (3→4)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0459",
@@ -387,7 +755,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.staat.dahomey",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Ghezo beendet 1823 den Tribut an Oyo, Dahomey setzt die Regeln wieder selbst (3→4)."
+        },
+        {
+          "stellung": "WAF.acker.versklavt.dahomey",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -1,
+            -2,
+            1
+          ],
+          "begruendung": "Gefangene der Raubzüge fallen vom selbständigen Leben auf den fremdbestimmten Tag (3→0), verlieren Werkzeug, Stimme und Leben (2→1) und werden gezählt (0→1)."
+        },
+        {
+          "stellung": "WAF.militaer.w.dahomey",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Das Frauenregiment wächst an Zahl und Ansehen, die Lage der Soldatinnen bleibt auf jeder Achse unter einer Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0460",
@@ -427,7 +835,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.acker.frei.bengalen",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Die Faraizi verweigern unrechte Abgaben und organisieren sich als Gemeinde (1→2)."
+        },
+        {
+          "stellung": "SAS.acker.frei.bengalen",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Prozesse und Polizeiaufsicht gegen die Bewegung: die Bauern werden laufend beobachtet (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0461",
@@ -472,7 +908,47 @@
         "wert": "ja",
         "gegenposition": "Ob die Wirkung von Ryotwari als Fortschritt oder Last gelten soll, ist umstritten; Steuersätze werden uneinheitlich angegeben (nicht geprüft)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.staat.kolonie",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Der Kolonialstaat zieht die Steuer direkt ein, seine Verfügung ist schon auf der obersten Stufe."
+        },
+        {
+          "stellung": "SAS.acker.frei.kolonie",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Steuer ohne Nachlass treibt die Bebauer in Schulden und Abhängigkeit (3→2), jedes Feld wird vermessen und registriert (2→3)."
+        },
+        {
+          "stellung": "SAS.handel.geldverleiher",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Geldverleiher gewinnen Pfänder und Land über viele verschuldete Bauern (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0462",
@@ -515,7 +991,47 @@
         "wert": "ja",
         "gegenposition": "Roy und andere sehen eine Anpassung der Handwebstühle statt Zerfall (Suchtreffer, nicht eingesehen); Zeitpunkt wird nach 1830 gesetzt (clingingsmith2004)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.kapital",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Lancashire gewinnt den indischen Markt; die Fabrikanten stehen schon hoch, der Zuwachs bleibt unter einer Stufe."
+        },
+        {
+          "stellung": "SAS.textil.frei.w.bengalen",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Maschinengarn nimmt den Spinnerinnen den eigenen Lohn (1→0) und die Lebensgrundlage (2→1)."
+        },
+        {
+          "stellung": "SAS.textil.frei.m.bengalen",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Weber verlieren Export- und später Binnenmarkt, Hunger und Abwanderung machen das Leben unsicher (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0463",
@@ -557,7 +1073,71 @@
         "wert": "ja",
         "gegenposition": "Baptists Gewichtung von Gewalt und Kapital wird von Wirtschaftshistorikern kritisiert (nicht geprüft)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAM.grundbesitz.baumwolle",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Pflanzer im Südwesten werden Herren über Land und viele Versklavte (2→3)."
+        },
+        {
+          "stellung": "NAM.kapital",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Banken und Händler finanzieren Land und Menschen; der Gewinn bleibt unter einer Stufe der Stellung."
+        },
+        {
+          "stellung": "NAM.acker.versklavt.suedwest",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Verkauf nach Westen, Trennung von Familien und mörderisches Tempo beim Roden: von kurz und unsicher zu massenhaft frühem Tod (1→0)."
+        },
+        {
+          "stellung": "NAM.acker.versklavt.w.suedwest",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Frauen werden von Kindern und Partnern getrennt verkauft und zu Feld- und Gebärarbeit gezwungen (1→0)."
+        },
+        {
+          "stellung": "NAM.n_boden.sueden",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Baumwolle ohne Fruchtwechsel laugt die Böden im Osten aus: von genutzt zu deutlich vermindert (3→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0464",
@@ -598,7 +1178,71 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.staat.oman",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Said bin Sultan verlegt den Hof und herrscht über Inseln und Karawanenhandel (3→4)."
+        },
+        {
+          "stellung": "OSA.grundbesitz.sansibar",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Pflanzer gewinnen Land und viele versklavte Abhängige (2→3)."
+        },
+        {
+          "stellung": "OSA.acker.versklavt.sansibar",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -2,
+            -2,
+            1
+          ],
+          "begruendung": "Vom selbständigen Leben auf dem Festland auf den ganz fremdbestimmten Tag (3→0), ohne Werkzeug und Stimme, Karawane und Plantage töten viele (2→0), gezählt als Ware (0→1)."
+        },
+        {
+          "stellung": "OSA.acker.versklavt.w.sansibar",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -1,
+            -2,
+            1
+          ],
+          "begruendung": "Versklavte Frauen verlieren Tag, Werkzeug und Stimme; Feld-, Haus- und Sexualarbeit machen das Leben kurz und unsicher (2→1)."
+        },
+        {
+          "stellung": "OSA.n_wald.sansibar",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Wald wird für Nelkenpflanzungen gerodet: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0465",
@@ -638,7 +1282,71 @@
         "wert": "ja",
         "gegenposition": "Die gängige Lehre sieht im Opium die Ursache des Silberabflusses; Irigoin dreht sie um (irigoin2013)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.kapital.eic",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Kompanie lässt Opium für den Chinahandel versteigern; ihre Stellung ändert sich unter einer Stufe."
+        },
+        {
+          "stellung": "GLO.handel.opium",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Country Traders gewinnen Silber und Märkte über viele Abnehmer (2→3)."
+        },
+        {
+          "stellung": "OAS.haus.opium",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Sucht bestimmt den Tag der Konsumierenden (2→1)."
+        },
+        {
+          "stellung": "OAS.acker.frei.qing",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Teures Silber erhöht die in Kupfer verdiente Steuer, das Leben wird knapp und unsicher (2→1)."
+        },
+        {
+          "stellung": "SAS.acker.gebunden.anbauzwang",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Mehr Mohnfläche unter Vorschuss, der Zwang kam schon mit E0402; Änderung unter einer Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0466",
@@ -675,7 +1383,35 @@
         "wert": "ja",
         "gegenposition": "Ob «Plantage» für diese Betriebe passt, ist in der Forschung Gegenstand von Debatten (salau2018)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.grundbesitz.sokoto",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Emire und Amtsträger werden Herren über Plantagendörfer mit vielen Versklavten (2→3)."
+        },
+        {
+          "stellung": "WAF.acker.versklavt.sokoto.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -1,
+            -2,
+            1
+          ],
+          "begruendung": "Kriegsgefangene fallen vom selbständigen Leben auf den fremdbestimmten Tag (3→0), verlieren Werkzeug und Stimme, das Leben wird kurz und unsicher (2→1), sie werden gezählt (0→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0467",
@@ -714,7 +1450,47 @@
         "wert": "ja",
         "gegenposition": "Moreno Fraginals sieht Widersprüche der Sklavenwirtschaft, Scott und Bergad widersprechen (Suchtreffer)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "LAK.grundbesitz.kuba",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Pflanzer mit Dampfmühlen werden Herren grosser Ingenios mit Hunderten Versklavten (3→4)."
+        },
+        {
+          "stellung": "LAK.acker.versklavt.kuba",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Das Tempo der Dampfmühle verlängert die Schichten der Ernte, die Sterblichkeit steigt (1→0; Wirkung nicht durch abgerufene Quelle gestützt)."
+        },
+        {
+          "stellung": "LAK.n_wald.kuba",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Wälder fallen für Zuckerrohr und Kesselholz: von genutzt zu deutlich vermindert (3→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0468",
@@ -755,7 +1531,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAM.gemeinschaft.cherokee",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Viele Cherokee lesen und schreiben bald in eigener Schrift; die Stimme gegenüber den USA bleibt auf derselben Stufe."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0469",
@@ -792,7 +1584,59 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAM.glaube.acs",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Gesellschaft gewinnt ein Kolonialgebiet mit vielen Abhängigen (2→3)."
+        },
+        {
+          "stellung": "WAF.acker.frei.siedler",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Siedler erhalten Land (1→2) und eine anerkannte, organisierte Stimme in der Kolonie (1→2)."
+        },
+        {
+          "stellung": "WAF.acker.frei.siedler",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Malaria tötet viele Neuankömmlinge: Leben kurz und unsicher (2→1)."
+        },
+        {
+          "stellung": "WAF.gemeinschaft.liberia",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Die Küstenvölker verlieren Land (2→1) und die Entscheidung über die Küste (3→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0470",
@@ -829,7 +1673,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "ZAS.staat.russland",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Russland verwandelt die Steppe in Bezirke; seine Verfügung ist schon auf der obersten Stufe."
+        },
+        {
+          "stellung": "ZAS.grundbesitz.toere",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Der Khanstitel fällt, Sultane werden russische Bezirksbeamte (3→2), sie setzen die Regeln nicht mehr (4→3) und werden registriert (1→2)."
+        },
+        {
+          "stellung": "ZAS.vieh.frei.kasachen",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "begruendung": "Die Hirtenfamilien verlieren Mitsprache an die Bezirksverwaltung (eine Stufe) und werden in Wolosten gezählt (0→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0471",
@@ -868,7 +1752,71 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.aegypten",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Der Pascha gewinnt ein Heer, seine Verfügung ist schon auf der obersten Stufe."
+        },
+        {
+          "stellung": "NAW.militaer.fellachen.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            0,
+            1
+          ],
+          "begruendung": "Ausgehobene Fellachen verlieren Feld und Werkzeug (1→0), leben in Kasernen nach festen Zeiten (2→1), sterben in Feldzügen (2→1) und werden laufend überwacht (2→3)."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.aegypten",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Familien verstecken Söhne, fliehen oder verstümmeln sich, ohne Gewinn auf einer Achse."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.aegypten",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Verlust der Arbeitskraft und Selbstverstümmelung machen das Leben kurz und unsicher (2→1)."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.w.aegypten",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Frauen übernehmen die Feldarbeit der Ausgehobenen oder folgen ihnen ins Lager, kaum eigene Stunden (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0472",
@@ -907,7 +1855,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.aegypten",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Druckerei dient Verwaltung und Heer, die Stellung des Staates ändert sich unter einer Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0473",
@@ -947,7 +1911,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.staat",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Asante schlägt die Briten und behält seine Stellung: nichts geht verloren, nichts kommt dazu."
+        },
+        {
+          "stellung": "WAF.gemeinschaft.fante",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Die Küstenbevölkerung trägt die folgenden Kämpfe bis 1826 mit Toten und Zerstörung (2→1)."
+        },
+        {
+          "stellung": "EUR.staat.england",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Niederlage und Tod des Gouverneurs bleiben für die Krone unter einer Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0474",
@@ -987,7 +1991,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.staat.lesotho",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Moshoeshoe wird Herr über Tausende Flüchtende (2→3) und setzt die Regeln auf Thaba Bosiu (3→4)."
+        },
+        {
+          "stellung": "OSA.gemeinschaft.sotho",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Im Lifaqane verlieren die Vertriebenen Haus und Rhythmus (3→2), Vieh (2→1) und Angehörige (2→1)."
+        },
+        {
+          "stellung": "OSA.gemeinschaft.sotho",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Schutz auf dem Berg und geliehenes Vieh (mafisa) sichern das Leben wieder knapp (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0475",
@@ -1028,7 +2072,83 @@
         "wert": "ja",
         "gegenposition": "Ob Massaker das Merkmal des Krieges waren und wie viele Aborigines starben, ist umstritten (ryan2010)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.staat.kolonie",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Gouverneur Arthur verhängt 1828 das Kriegsrecht; der Kolonialstaat steht schon oben."
+        },
+        {
+          "stellung": "SOA.grundbesitz.tasmanien",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Siedler nehmen Weideland und Sträflingsarbeit in Besitz (2→3); ihre eigenen Toten bleiben unter einer Stufe."
+        },
+        {
+          "stellung": "SOA.gemeinschaft.palawa",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Palawa kämpfen um ihr Land, ohne Gewinn auf einer Achse."
+        },
+        {
+          "stellung": "SOA.gemeinschaft.palawa",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -2,
+            -2,
+            -2,
+            1
+          ],
+          "begruendung": "Landverlust (2→0), Massaker und Krankheit (2→0), Verlust der Selbstbestimmung (4→2), Leben auf der Flucht (4→3), danach gezählt und gesammelt (0→1)."
+        },
+        {
+          "stellung": "SOA.sammeln.w.palawa",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Frauen wie Tarenorerer führen Kämpfe an, ohne Gewinn auf einer Achse."
+        },
+        {
+          "stellung": "SOA.sammeln.w.palawa",
+          "rolle": "zahlt",
+          "zahlen": [
+            -2,
+            -1,
+            -2,
+            -2,
+            1
+          ],
+          "begruendung": "Entführung durch Robbenjäger und Krieg: Tag fremd bestimmt (4→2), Werkzeug (1→0), Leben (2→0) und Stimme (3→1) verloren, gezählt (0→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0476",
@@ -2805,8 +3925,1574 @@
       "ergaenzt_von": "Prüfer"
     }
   ],
-  "verbindungen": [],
-  "stellungen_neu": [],
+  "verbindungen": [
+    {
+      "von": "E0451",
+      "nach": "E0452",
+      "typ": "veranlasst",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0431",
+      "nach": "E0452",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0426",
+      "nach": "E0453",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0445",
+      "nach": "E0453",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0396",
+      "nach": "E0454",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0440",
+      "nach": "E0456",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0243",
+      "nach": "E0456",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0440",
+      "nach": "E0457",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0456",
+      "nach": "E0459",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0382",
+      "nach": "E0459",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0424",
+      "nach": "E0460",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0407",
+      "nach": "E0460",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0424",
+      "nach": "E0461",
+      "typ": "ersetzt",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0396",
+      "nach": "E0462",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0374",
+      "nach": "E0462",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0423",
+      "nach": "E0463",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0443",
+      "nach": "E0463",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0358",
+      "nach": "E0464",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0402",
+      "nach": "E0465",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0280",
+      "nach": "E0465",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0440",
+      "nach": "E0466",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0397",
+      "nach": "E0467",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0421",
+      "nach": "E0467",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0441",
+      "nach": "E0469",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0384",
+      "nach": "E0470",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0454",
+      "nach": "E0471",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0417",
+      "nach": "E0471",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0381",
+      "nach": "E0472",
+      "typ": "uebertragung",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0441",
+      "nach": "E0473",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0366",
+      "nach": "E0473",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0453",
+      "nach": "E0474",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0416",
+      "nach": "E0475",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    }
+  ],
+  "stellungen_neu": [
+    {
+      "id": "SOA.acker.frei.sumbawa",
+      "name": "Bäuerinnen und Bauern auf Sumbawa und Lombok",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.tier_nutz.sumbawa",
+      "name": "Vieh und Pferde auf Sumbawa und Lombok",
+      "art": "tier",
+      "region": "SOA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.n_boden.sumbawa",
+      "name": "Böden und Felder auf Sumbawa",
+      "art": "natur",
+      "region": "SOA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "EUR.textil.frei.ostschweiz",
+      "name": "Textilheimarbeitende in der Ostschweiz (Appenzell, St. Gallen, Toggenburg, Glarus)",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.staat.zulu",
+      "name": "Zulu-Königreich Shakas und seiner Nachfolger",
+      "art": "staat",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        4,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Vor 1816 kleine Häuptlingschaft unter Mthethwa-Vorherrschaft."
+    },
+    {
+      "id": "OSA.gemeinschaft.nguni",
+      "name": "Unterworfene und vertriebene Nguni-Gemeinschaften (Ndwandwe, Qwabe, Hlubi u. a.)",
+      "art": "gemeinwesen",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.haus.w.nguni",
+      "name": "Frauen und Kinder der unterworfenen Nguni-Gemeinschaften, in Raubzügen verschleppt",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.militaer.zulu",
+      "name": "Junge Männer in Shakas Altersregimentern (amabutho)",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.haus.arm",
+      "name": "Arme in Stadt und Land Bengalens, Pilgernde",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        2,
+        0,
+        1,
+        0,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.militaer",
+      "name": "Sepoys und Lagerfolge der Kompaniearmee",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.acker.versklavt.yoruba",
+      "name": "Gefangene der Yoruba-Kriege, in den Atlantikhandel verkauft",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "sklavenhandel"
+      ],
+      "hinweis": "Startwert: Leben vor der Gefangennahme."
+    },
+    {
+      "id": "WAF.acker.versklavt.w.yoruba",
+      "name": "Gefangene Frauen und Mädchen der Yoruba-Kriege, in den Atlantikhandel verkauft",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "sklavenhandel"
+      ],
+      "hinweis": "Startwert: Leben vor der Gefangennahme."
+    },
+    {
+      "id": "WAF.gemeinschaft.yoruba",
+      "name": "Städte und Dörfer der Yoruba im Zerfall Oyos",
+      "art": "gemeinwesen",
+      "region": "WAF",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.staat.oyo",
+      "name": "Reich Oyo (Alaafin und Oyo Mesi)",
+      "art": "staat",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1600,
+      "start": [
+        4,
+        4,
+        3,
+        4,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.staat.massina",
+      "name": "Kalifat von Massina (Dina) mit Hauptstadt Hamdullahi",
+      "art": "staat",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        4,
+        2,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Startwert: Gemeinde des Gelehrten Seku Amadu vor der Staatsgründung."
+    },
+    {
+      "id": "WAF.gemeinschaft.bambara",
+      "name": "Bambara-Herrschaften und nicht muslimische Dörfer im Nigerbinnendelta",
+      "art": "gemeinwesen",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.vieh.frei.massina",
+      "name": "Fulbe-Hirten im Nigerbinnendelta unter der Dina",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.acker.frei.uva",
+      "name": "Bäuerinnen und Bauern in Uva und Wellassa (Kandy)",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.grundbesitz.kandy",
+      "name": "Kandyer Adel (Disawe) und buddhistische Klöster",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 1,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.tier_nutz.uva",
+      "name": "Rinder und Büffel in Uva und Wellassa",
+      "art": "tier",
+      "region": "SAS",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.staat.ceylon",
+      "name": "Britische Kronkolonie Ceylon",
+      "art": "staat",
+      "region": "SAS",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        4,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Ab 1815 auch über das frühere Königreich Kandy; nicht Teil von Britisch-Indien."
+    },
+    {
+      "id": "WAF.staat.dahomey",
+      "name": "Königreich Dahomey",
+      "art": "staat",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1720,
+      "start": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "sklavenhandel",
+        "palmoel"
+      ],
+      "hinweis": "Bis 1823 Oyo tributpflichtig."
+    },
+    {
+      "id": "WAF.acker.versklavt.dahomey",
+      "name": "Gefangene der Raubzüge Dahomeys unter Ghezo (Export und Palmölplantagen)",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1818,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "sklavenhandel",
+        "palmoel"
+      ],
+      "hinweis": "Basis WAF.acker.versklavt.sokoto nennt Dahomey mit, zeigt aber den Zustand nach der Versklavung; hier vom Leben vor der Gefangennahme gemessen."
+    },
+    {
+      "id": "SAS.handel.geldverleiher",
+      "name": "Geldverleiher und Getreidehändler im kolonialen Indien",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAM.acker.versklavt.suedwest",
+      "name": "Versklavte in den neuen Baumwollgebieten (Alabama, Mississippi, Louisiana)",
+      "art": "person",
+      "region": "NAM",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": "Viele aus Virginia und Maryland verkauft; Startwert vor dem Verkauf nach Westen."
+    },
+    {
+      "id": "NAM.acker.versklavt.w.suedwest",
+      "name": "Versklavte Frauen in den neuen Baumwollgebieten, von Familien getrennt",
+      "art": "person",
+      "region": "NAM",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "NAM.grundbesitz.baumwolle",
+      "name": "Baumwollpflanzer im Südwesten der USA (Alabama, Mississippi)",
+      "art": "person",
+      "region": "NAM",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": "Startwert: Siedler und kleinere Halter vor dem Baumwollboom."
+    },
+    {
+      "id": "OSA.staat.oman",
+      "name": "Sultanat Oman und Sansibar unter Said bin Sultan",
+      "art": "staat",
+      "region": "OSA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        4,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "gewuerze",
+        "sklavenhandel"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.grundbesitz.sansibar",
+      "name": "Arabische und swahilische Pflanzer auf Sansibar und Pemba",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        2,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "gewuerze"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.acker.versklavt.sansibar",
+      "name": "Versklavte vom Festland auf den Nelkenplantagen Sansibars und Pembas",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "gewuerze",
+        "sklavenhandel"
+      ],
+      "hinweis": "Startwert: Leben vor der Gefangennahme auf dem Festland."
+    },
+    {
+      "id": "OSA.acker.versklavt.w.sansibar",
+      "name": "Versklavte Frauen auf Sansibar und Pemba (Feld- und Hausarbeit, Konkubinat)",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "gewuerze",
+        "sklavenhandel"
+      ],
+      "hinweis": "Startwert: Leben vor der Gefangennahme auf dem Festland."
+    },
+    {
+      "id": "OSA.n_wald.sansibar",
+      "name": "Wälder von Sansibar und Pemba",
+      "art": "natur",
+      "region": "OSA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "GLO.handel.opium",
+      "name": "Opiumhändler im Chinahandel (britische und parsische Country Traders)",
+      "art": "person",
+      "region": "GLO",
+      "groesse": 1,
+      "startjahr": 1815,
+      "start": [
+        4,
+        2,
+        3,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "opium",
+        "silber"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.acker.versklavt.sokoto.anfang",
+      "name": "Kriegsgefangene vor der Verschleppung in die Plantagendörfer Sokotos",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu WAF.acker.versklavt.sokoto, deren Startwert schon den Zustand nach der Versklavung zeigt."
+    },
+    {
+      "id": "WAF.grundbesitz.sokoto",
+      "name": "Emire, Amtsträger und Gelehrte mit Plantagen im Kalifat Sokoto",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        2,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.grundbesitz.kuba",
+      "name": "Zuckerpflanzer auf Kuba",
+      "art": "person",
+      "region": "LAK",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "zucker"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.acker.versklavt.kuba",
+      "name": "Versklavte auf den Zuckerplantagen Kubas",
+      "art": "person",
+      "region": "LAK",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "zucker",
+        "sklavenhandel"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.n_wald.kuba",
+      "name": "Wälder Kubas",
+      "art": "natur",
+      "region": "LAK",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "zucker"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "NAM.gemeinschaft.cherokee",
+      "name": "Cherokee Nation",
+      "art": "gemeinwesen",
+      "region": "NAM",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        2,
+        2,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": "Teil von NAM.gemeinschaft.suedost, eigene Stellung wegen Schrift, Verfassung und Prozessen."
+    },
+    {
+      "id": "NAM.glaube.acs",
+      "name": "American Colonization Society (Kirchenleute, Sklavenhalter, Bundesgelder)",
+      "art": "unternehmen",
+      "region": "NAM",
+      "groesse": 1,
+      "startjahr": 1815,
+      "start": [
+        4,
+        2,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Philanthropische Gesellschaft, als unternehmen geführt."
+    },
+    {
+      "id": "WAF.gemeinschaft.liberia",
+      "name": "Dei, Bassa, Kru und andere Küstenvölker am Kap Mesurado",
+      "art": "gemeinwesen",
+      "region": "WAF",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.acker.frei.siedler",
+      "name": "Freigelassene und frei geborene Schwarze aus den USA als Siedler in Liberia",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 2,
+      "startjahr": 1820,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Startwert: Lage als freie Schwarze in den USA vor der Überfahrt."
+    },
+    {
+      "id": "ZAS.grundbesitz.toere",
+      "name": "Khane und Sultane (Töre) des Mittleren Zhuz",
+      "art": "person",
+      "region": "ZAS",
+      "groesse": 1,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        4,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAW.militaer.fellachen.anfang",
+      "name": "Fellachen vor der Aushebung zum Heer Muhammad Alis",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu NAW.militaer.fellachen, deren Startwert schon den Zustand nach der Aushebung zeigt."
+    },
+    {
+      "id": "NAW.acker.gebunden.w.aegypten",
+      "name": "Fellachinnen in Ägypten",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.gemeinschaft.fante",
+      "name": "Fante und andere Küstenstaaten der Goldküste",
+      "art": "gemeinwesen",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.staat.lesotho",
+      "name": "Basotho-Königreich Moshoeshoes",
+      "art": "staat",
+      "region": "OSA",
+      "groesse": 2,
+      "startjahr": 1820,
+      "start": [
+        4,
+        2,
+        2,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Startwert: Gefolgschaft eines kleinen Häuptlings vor Thaba Bosiu."
+    },
+    {
+      "id": "OSA.gemeinschaft.sotho",
+      "name": "Sotho-sprachige Gemeinschaften des Hochvelds im Lifaqane",
+      "art": "gemeinwesen",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.sammeln.w.palawa",
+      "name": "Palawa-Frauen (Entführung durch Robbenjäger, Kämpferinnen wie Tarenorerer)",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 1,
+      "startjahr": 1800,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.grundbesitz.tasmanien",
+      "name": "Siedler und Landnehmer in Van Diemens Land",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "LAK.staat.haiti",
+      "name": "Staat Haiti",
+      "art": "staat",
+      "region": "LAK",
+      "groesse": 3,
+      "startjahr": 1804,
+      "start": [
+        4,
+        3,
+        2,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Seit 1804 unabhängig, bis 1825 von Frankreich nicht anerkannt."
+    },
+    {
+      "id": "SOA.grundbesitz.priyayi",
+      "name": "Javanischer Adel (Priyayi), Regenten und Höfe von Yogyakarta und Surakarta",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.acker.frei.java.zentral",
+      "name": "Bäuerinnen und Bauern in Zentraljava (Yogyakarta, Surakarta, Kedu)",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.tier_nutz.java",
+      "name": "Wasserbüffel und Rinder auf Java",
+      "art": "tier",
+      "region": "SOA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAW.militaer.janitscharen",
+      "name": "Janitscharen und ihre Familien",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Um 1826 erblich, oft zugleich Handwerker; nicht mehr Devşirme."
+    },
+    {
+      "id": "ZAS.acker.frei.kaschgar",
+      "name": "Oasenbevölkerung von Kaschgar und Umland (Altishahr)",
+      "art": "person",
+      "region": "ZAS",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.staat.merina",
+      "name": "Königreich Madagaskar (Imerina)",
+      "art": "staat",
+      "region": "OSA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        4,
+        4,
+        3,
+        3,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.acker.gebunden.fanompoana",
+      "name": "Untertanen Madagaskars unter Fronpflicht (fanompoana)",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 4,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "OSA.glaube.christen",
+      "name": "Malagassische Christinnen und Christen",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 1,
+      "startjahr": 1820,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.wissen.bhadralok",
+      "name": "Bengalische Reformer und Gebildete (Bhadralok)",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 2,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SAS.haus.w.witwen",
+      "name": "Hindu-Witwen in Bengalen",
+      "art": "person",
+      "region": "SAS",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Verfügung 1: Erbrecht der Witwen nach Dayabhaga."
+    },
+    {
+      "id": "NAW.grundbesitz.colons",
+      "name": "Europäische Siedler (Colons) in Algerien",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 2,
+      "startjahr": 1830,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Startwert: arme Europäer vor der Ansiedlung."
+    },
+    {
+      "id": "SOA.acker.frei.w.java",
+      "name": "Javanische Bäuerinnen (Reisanbau, Hausarbeit, Batik, Markt)",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 5,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "SOA.n_wald.java",
+      "name": "Wälder Javas",
+      "art": "natur",
+      "region": "SOA",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "kaffee",
+        "zucker"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "EUR.textil.frei.w.lancashire",
+      "name": "Frauen in Handweberfamilien Lancashires (Spulen, Weben)",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "EUR.textil.frei.kind.lancashire",
+      "name": "Kinder in Handweberfamilien Lancashires",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        2,
+        0,
+        2,
+        0,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [
+        "baumwolle"
+      ],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.haus.w.sokoto",
+      "name": "Frauen im Kalifat Sokoto, Schülerinnen der Yan Taru",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "WAF.wissen.w.sokoto",
+      "name": "Gelehrte Frauen und Lehrerinnen (Jaji) im Kalifat Sokoto",
+      "art": "person",
+      "region": "WAF",
+      "groesse": 1,
+      "startjahr": 1815,
+      "start": [
+        3,
+        2,
+        3,
+        2,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAM.acker.versklavt.virginia",
+      "name": "Versklavte in Virginia (Southampton County und Umgebung)",
+      "art": "person",
+      "region": "NAM",
+      "groesse": 3,
+      "startjahr": 1815,
+      "start": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": ""
+    },
+    {
+      "id": "NAW.staat.abdalqadir",
+      "name": "Emirat Abd al-Qadirs",
+      "art": "staat",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": 1830,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Startwert: Qadiriyya-Familie und Stammesbund vor der Wahl zum Emir."
+    }
+  ],
   "log": [
     "E0454: Beginn 1816 nicht belegt (Batou nennt 1830–1840 für die Spinnerei); beleg g.",
     "E0458: jahr 1817 statt 1818 (Beginn 16.10.1817 nach Sumana/Wikipedia-Hinweis); Gerüst nannte 1818.",
@@ -2847,6 +5533,12 @@
     "Prüfer 2026-11-29: baptist2014 und bender2002: die angegebenen DOIs führen auf Rezensionen, nicht auf die Bücher; Existenz der Bücher über Open Library bestätigt, t.",
     "Prüfer 2026-11-29: lee2015: Titel im APA-Eintrag berichtigt (Volcanic eruption that changed world marks 200th anniversary). harrison2020: richtige DOI 10.1017/S0026749X17001032. allmendinger2015: Rezensions-DOI, Buchjahr 2014 nicht geprüft.",
     "Prüfer 2026-11-29: Tagesdaten über Websuche (Sekundärseiten, keine b-Quelle) bestätigt: 4.12.1829 Sati-Regulation, 20.8.1828 Brahmo Sabha (eine Seite nennt 28.8.), 29.8.1831 Faraday, 21.1.1824 Nsamankow (eine Quelle 22.1.), 17.4.1825 Haiti-Ordonnanz. Nicht bestätigt: 17.7.1828 (Ordinanz 50), 20.7.1825 (Java-Krieg), 28.5.1830, 5.7.1830. Diese Beleg-Stufen beruhen nur auf Jahr/Kernaussage.",
-    "Prüfer 2026-11-29: Zeitreihe Unseth/Baig/Ogborn/Campbell 2023 etc.: pruefstatus b nur aufgrund des gelesenen Abstracts oder der Seite, nicht des Volltexts."
+    "Prüfer 2026-11-29: Zeitreihe Unseth/Baig/Ogborn/Campbell 2023 etc.: pruefstatus b nur aufgrund des gelesenen Abstracts oder der Seite, nicht des Volltexts.",
+    "Setzer 2026-11-29: Anfangsstellung NAW.militaer.fellachen.anfang angelegt; Basis NAW.militaer.fellachen (1820, [1,0,1,0,3]) zeigt schon den Zustand nach der Aushebung (E0471).",
+    "Setzer 2026-11-29: Anfangsstellung WAF.acker.versklavt.sokoto.anfang angelegt; Basis WAF.acker.versklavt.sokoto (1800, [0,0,1,0,1]) zeigt schon den Zustand nach der Versklavung (E0466). Dasselbe betrifft vermutlich E0440 (S12).",
+    "Setzer 2026-11-29: Basis OSA.vieh.gebunden.khoikhoi (1805) zeigt mit [1,1,1,0,2] wohl schon den Zustand nach dem Caledon-Code (E0444, 1809, S12); für E0483 ist das der richtige Vorzustand, Basis nicht geändert.",
+    "Setzer 2026-11-29: Neue Kohorten statt Wiederverwendung bereits belasteter Versklavten-Stellungen (yoruba, dahomey, sansibar, kuba, suedwest, virginia), damit die Versklavung nicht doppelt auf dieselbe Stellung fällt.",
+    "Setzer 2026-11-29: Stoss von aussen ohne passenden Vorgänger in kandidaten.json: E0451 (Vulkan), E0455 (Cholera), E0458 (britische Eroberung Kandys 1815 kein Kandidat), E0468, E0484, E0485, E0488.",
+    "Setzer 2026-11-29: Unsicher: Viehverluste E0458 nur nach Wikipedia-Hinweis; Wirkung der Dampfmühlen auf Versklavte E0467 nicht durch Quelle gestützt; E0490 ohne Zahlende (Beginn 1830 von Wronska-Friend bestritten), nur entscheidet gesetzt; E0496 Zahlen aus allgemeiner Kenntnis."
   ]
 }
