@@ -144,7 +144,7 @@ if (require.main === module) (async () => {
   assert.match(await p.textContent('.dialog-blatt'), /Gutschein für einen Kaffee/);
   await p.waitForTimeout(800);
   await p.screenshot({ path: path.join(AUS, 'simoil-7-gekauft.png') });
-  await p.click('.dialog-blatt .pille.creme');
+  await p.click('.dialog-blatt .pille:text-is("Schliessen")');
   await p.waitForSelector('.band-gehoert');
   // Eingeschweisstes kaufen: Titel erst danach
   await p.locator('.ware', { hasText: '???' }).click();
@@ -154,7 +154,7 @@ if (require.main === module) (async () => {
   await p.click('.dialog-blatt .pille.rot');
   await p.waitForSelector('.dialog-blatt .inhalt-box');
   assert.match(await p.textContent('.dialog-blatt h2'), /Konzertkarten/);
-  await p.click('.dialog-blatt .pille.creme');
+  await p.click('.dialog-blatt .pille:text-is("Schliessen")');
   await p.waitForSelector('.ware >> text=Konzertkarten');
   // Zu teuer: Knopf gesperrt
   const stand = u.als('spieler', 'start').saldo;
