@@ -162,3 +162,12 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 
 - `BERICHT.md` nach Abschnitt 11.
 - Verzicht auf einen eigenen Startwert-Durchgang: Kappung nur 61 Stufen, meist Obergrenze bei Kapital oder Boden nach mehreren Verlusten. Im Bericht als Schwäche des Schemas genannt.
+
+## Entscheide Simo (So 29.11.2026)
+
+1. Ketten: Ein Folgeschritt zählt nur das Zusätzliche, nicht die Kosten derselben Kette nochmals.
+2. Halbe Stufen werden eingeführt (noch nicht umgesetzt).
+3. Gewichtung: Alle Tragenden zählen gleich (V1 ohne Gewichtung nach `groesse`; noch nicht umgesetzt).
+4. Teilschritte E1001 ff. bleiben.
+5. Kalinga-Krieg und Pestpogrome Basel und Zürich 1348/49 werden aufgenommen (noch nicht umgesetzt).
+6. Abschnitte mit vorwiegend t und g werden im Werkzeug markiert.
