@@ -5,8 +5,8 @@
   "arbeitsschritte": {
     "recherche": "2026-11-29 Sucher",
     "quellenpruefung": "2026-11-29 Prüfer",
-    "zahlen": "",
-    "verbindungen": "",
+    "zahlen": "2026-11-29 Setzer",
+    "verbindungen": "2026-11-29 Setzer",
     "gegenlesen": ""
   },
   "schritte": [
@@ -47,7 +47,23 @@
         "wert": "ja",
         "gegenposition": "Ob die Funde absichtlich geformte Werkzeuge der Herstellung oder Zufallsprodukte sind und wer sie machte, wird von Teilen der Forschung bezweifelt (Gegenliteratur nicht abgerufen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.sammeln.anfang",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Geschlagene Steine sind das erste eigene Werkzeug: Verfügung von «über nichts, auch kein Werkzeug» zu «eigenes Werkzeug» (0→1); Zeit, Leben und Stimme verschieben sich nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0002",
@@ -87,7 +103,23 @@
         "wert": "ja",
         "gegenposition": "Ob dies kontrollierte, regelmässige Feuernutzung ist, bestreiten Roebroeks & Villa (2011): Gewohnheitsmässiges Feuer sei erst ab ca. 300 000–400 000 Jahren belegt (roebroeks2011)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.sammeln",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Feuer in der Höhle ist noch gelegentlich und nicht gewohnheitsmässig; es hebt das Leben noch nicht über «kurz, unsicher» (bleibt 1)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0003",
@@ -126,7 +158,47 @@
         "wert": "ja",
         "gegenposition": "Frühere Ansprüche auf regelmässige Feuernutzung durch Hominine in Afrika vor ca. 1,6 Mio. Jahren sind nicht unbestritten (roebroeks2011); der Beleg hier gilt für Europa."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "GLO.sammeln",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Wärme, Licht und gekochte Nahrung machen das Leben in kalten Breiten tragbar: von «kurz, unsicher» zu «knapp gesichert» (1→2)."
+        },
+        {
+          "stellung": "GLO.sammeln",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Holzsammeln und Feuerhüten binden täglich Zeit, ohne die freie Verfügung über den Tag aufzuheben (bleibt 4); wer es trug, ist nicht belegt."
+        },
+        {
+          "stellung": "GLO.n_wald",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Brennholz für kleine, verstreute Gruppen nimmt den Wäldern keine Stufe: Bestand bleibt intakt (4)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0004",
@@ -174,7 +246,23 @@
         "wert": "ja",
         "gegenposition": "Das Modell der «human revolution» setzt moderne Verhaltensweisen erst ca. 40 000–50 000 Jahre in Eurasien an (mcbrearty2000)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.gemeinschaft",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Sprache, Zeichen und Schmuck erweitern das Können und das Absprechen in der Gruppe; Stimme bleibt «entscheidet mit» (3), die übrigen Stufen verschieben sich nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0005",
@@ -213,7 +301,23 @@
         "wert": "ja",
         "gegenposition": "Die Alterseinordnung des Fundhorizonts wurde in einer Diskussionsschrift angezweifelt und von den Autoren beantwortet (bowdler2017, clarkson2018; Inhalte nicht abgerufen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.gemeinschaft",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Ankunft öffnet einen neuen Kontinent, verschiebt aber die Stufen der ersten Bewohner nicht: freie Zeit, Werkzeug, knapp gesichertes Leben und gemeinsame Entscheidung bleiben."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0006",
@@ -252,7 +356,35 @@
         "wert": "ja",
         "gegenposition": "Roberts u. a. (2001) schliessen Trockenheit am Letzten Hochstand aus, aber keine anderen Klimawirkungen; Barnosky u. a. (2004) nennen die Klimakorrelation in Australien «schwach oder umstritten»; Saltré u. a. (2016) weisen Klima als Haupttreiber zurück."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.tier_wild",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -3,
+            0,
+            0
+          ],
+          "begruendung": "Alle Landtiere über 100 kg und fast alle von 45 bis 100 kg sterben aus: von «lang, im Überfluss» zu «kurz, unsicher» für die Grosstiere Sahuls (4→1); Mensch und Klima sind als Ursache nicht trennbar."
+        },
+        {
+          "stellung": "SOA.n_wald",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Ohne grosse Pflanzenfresser ändern sich Bewuchs und Brandregime: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0007",
@@ -297,7 +429,35 @@
         "wert": "ja",
         "gegenposition": "Wie weit zurück menschliche Brandpflege die Landschaft Australiens prägte und ob Klima die Brandgeschichte allein erklärt, ist offen (Gegenliteratur nicht abgerufen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.gemeinschaft",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Aboriginale Gruppen brennen gezielt kleine Flächen; Pflege des Landes verschiebt keine ihrer Stufen, sie hält sie (Zeit 4, Stimme 4)."
+        },
+        {
+          "stellung": "SOA.n_wald",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Das kleinteilige Brandmosaik nimmt lokal Pflanzen und Kleintiere, hält den Bestand aber bei «genutzt, erholt sich» (bleibt 3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0008",
@@ -344,7 +504,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "ZAS.sammeln",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Genähte, eng anliegende Kleidung macht das Leben in der Kaltsteppe weniger unsicher: von «kurz, unsicher» zu «knapp gesichert» (1→2); die Näharbeit verschiebt die Zeit nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0009",
@@ -381,7 +557,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OAS.sammeln",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Kochgefässe erweitern, was sich essen lässt, heben das Leben mobiler Gruppen am Letzten Hochstand aber nicht über «knapp gesichert» (bleibt 2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0010",
@@ -418,7 +610,35 @@
         "wert": "ja",
         "gegenposition": "Die Pflege ist ein Rückschluss: Janssens u. a. folgern aus Staupe (Verlauf ca. 3 Wochen, hohe Sterblichkeit) und Überleben über Wochen auf menschliche Fürsorge; die Todesursache des Hundes ist unbekannt, und Hundebestattungen sind auch als rein symbolisch oder Abfallbeseitigung deutbar (nur Sekundärzusammenfassungen, janssens2018 nicht eingesehen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.sammeln",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Gruppe gibt über Wochen Zeit und Nahrung für ein krankes Tier; das ist Sorgearbeit, verschiebt ihre Stufen aber nicht (Deutung der Bearbeiter)."
+        },
+        {
+          "stellung": "EUR.tier_nutz",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Pflege verlängert das Leben des einzelnen Hundes, der dennoch jung an Staupe stirbt; die Stufe der Hunde bleibt «knapp gesichert» (2)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0011",
@@ -466,7 +686,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OAS.sammeln",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Grosse Siedlungen, Keramik und Vorräte halten Zeit (3), Werkzeug (1), knapp gesichertes Leben (2) und gemeinsame Entscheidung (3) über Jahrtausende, ohne Abgaben; keine Stufe verschiebt sich."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0012",
@@ -505,7 +741,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.sammeln",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Dorfleben mit Vorräten und Mahlsteinen bindet an Ort und Erntezeit der Wildgetreide: von freiem Tag zu «selbständig mit Zwängen» (4→3)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0013",
@@ -543,7 +795,35 @@
         "wert": "ja",
         "gegenposition": "Barnosky u. a. (2004): Der Mensch trug zum Aussterben bei, aber nicht allein; auf der Nordhalbkugel bestimmte das Zusammentreffen von menschlichem Einfluss und starkem Klimawandel Zeit und Raum (barnosky2004)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAM.tier_wild.megafauna",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -3,
+            0,
+            0
+          ],
+          "begruendung": "35 Gattungen sterben aus: von «lang, im Überfluss» zu «kurz, unsicher» für die verbleibenden Grosstiere (4→1); Mensch und Klima wirkten gemeinsam."
+        },
+        {
+          "stellung": "NAM.n_arten",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Mit Mammut, Pferd und Riesenfaultier fällt ein Teil der Arten weg: von intakt zu deutlich vermindert (4→2)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0014",
@@ -590,7 +870,23 @@
         "wert": "ja",
         "gegenposition": "Banning (2011) hält die Gebäude für Häuser mit symbolischem Gehalt statt für Tempel (banning2011)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.sammeln",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Jäger und Sammler versammeln viele Hände zu Steinbau und Fest; das verschiebt weder Verfügung noch Stimme der Gruppen, eine dauerhafte Herrschaft entsteht nicht."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0015",
@@ -632,7 +928,47 @@
         "wert": "ja",
         "gegenposition": "Gignoux u. a. (2011) belegen ein fünffaches Bevölkerungswachstum nach dem Ackerbau; Larsen (2006) sieht darin eine Umweltkatastrophe für Gesundheit (nur Titel geprüft)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.acker",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Einseitige Getreidekost und dichteres Wohnen bringen Mangel, Karies und Seuchen: von «knapp gesichert» zu «kurz, unsicher» (2→1); das Wachstum der Zahl ist keine Stufe."
+        },
+        {
+          "stellung": "NAW.acker.frei.w",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Mahlen und Verarbeiten des Getreides füllen den Tag (2→1), dazu die Lasten der Kost (2→1); die Arbeitsteilung ist nach Raster gesetzt und in den Quellen des Schritts nicht belegt."
+        },
+        {
+          "stellung": "NAW.n_arten",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Wildflora und Wildgräser weichen dem Feld um die Siedlungen: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0016",
@@ -672,7 +1008,35 @@
         "wert": "ja",
         "gegenposition": "Gignoux u. a. (2011) zeigen Wachstum, entscheiden aber nicht zwischen mehr Geburten oder weniger Sterbefällen; andere Deutungen des Juvenilanteils sind nicht abgerufen."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "GLO.acker.frei.w",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Rund zwei Geburten mehr je Frau verkürzen die Abstände: Schwangerschaft, Stillen und Kleinkinder füllen den Tag (2→1), Geburten verkürzen das Leben (2→1)."
+        },
+        {
+          "stellung": "GLO.acker",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Mehr Kinder bedeuten mehr Hände für Feld und Herde; die Zahl wächst, eine Stufe der Haushalte verschiebt sich nicht."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0017",
@@ -709,7 +1073,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.sammeln",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Gefässe zum Kochen von Wildgräsern erweitern die Kost in der grünen Sahara, heben das Leben aber nicht über «knapp gesichert» (bleibt 2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0019",
@@ -748,7 +1128,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Siedlungsgemeinschaften halten Herden als Besitz: Verfügung von «eigenes Werkzeug, kleines Land» zu «eigener Betrieb, wenige Abhängige» (1→2)."
+        },
+        {
+          "stellung": "NAW.tier_nutz.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -2,
+            0,
+            -1,
+            0,
+            1
+          ],
+          "begruendung": "Ziege, Schaf, Rind und Schwein verlieren Bewegung und Fortpflanzung an den Menschen (4→2), werden jung geschlachtet (3→2) und als Herde gezählt (0→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0020",
@@ -786,7 +1194,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "LAK.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Gruppen in Oaxaca und im Balsas-Tal ziehen Kürbis und Mais über Jahrhunderte heran; neben Jagd und Sammeln verschiebt das noch keine Stufe."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0021",
@@ -826,7 +1250,35 @@
         "wert": "ja",
         "gegenposition": "Stojanowski u. a. (2016) bestreiten in einer Gegenschrift in Nature, dass Nataruk ein Massaker belegt (stojanowski2016; Text nicht eingesehen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OSA.sammeln.turkana",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "begruendung": "Mindestens zehn von zwölf Menschen werden getötet und unbestattet liegen gelassen: von «knapp gesichert» zu «massenhaft früher Tod» (2→0)."
+        },
+        {
+          "stellung": "OSA.sammeln",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Angreifer, vermutlich eine andere Sammlergruppe, sind unbekannt; ihr Gewinn ist nicht belegt."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0018",
@@ -864,7 +1316,23 @@
         "wert": "ja",
         "gegenposition": "Fuller u. a. (2009) zeigen, dass die Domestikation des Reises in Tianluoshan noch 6900–6600 Jahre vor heute lief, also viel langsamer und später als der Anbau am Beginn des Holozäns (fuller2009)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "OAS.acker",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Domestikation des Reises dauert Jahrtausende; in dieser Spanne verschieben sich Zeit, Verfügung und Leben der Gruppen nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0022",
@@ -913,7 +1381,47 @@
         "wert": "ja",
         "gegenposition": "Twiss u. a. (2024) finden zeitweise erhöhte Einkommensungleichheit und unterschiedlichen Zugang zu nicht überlebenswichtigen Gütern, aber keine dauerhafte institutionalisierte Ungleichheit (twiss2024)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.gemeinschaft.catalhoyuk",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Häuser halten Rang und Verfügung flach: keine Stufe steigt, kein Palast entsteht."
+        },
+        {
+          "stellung": "NAW.gemeinschaft.catalhoyuk",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "In den mittleren Schichten steigen Arbeitslast und Krankheit: von «selbständig mit Zwängen» zu «abhängig, eigener Rhythmus» (3→2) und von «knapp gesichert» zu «kurz, unsicher» (2→1)."
+        },
+        {
+          "stellung": "NAW.acker.frei.w.catalhoyuk",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Mütterliche Verwandtschaft in den Häusern und reichere Beigaben für Mädchen zeigen Ansehen, ohne dass sich eine Stufe messen lässt."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0023",
@@ -960,7 +1468,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "GLO.acker",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Übersicht bündelt mehrere unabhängige Anfänge; als Ganzes verschiebt sie keine Stufe über die einzelnen Schritte hinaus."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0024",
@@ -997,7 +1521,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.acker",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Gebohrte Backenzähne zeigen Behandlung von Schmerz; der Eingriff trifft Einzelne und verschiebt die Stufe Leben der Bauern nicht (bleibt 2)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0025",
@@ -1036,7 +1576,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Samarra-Gemeinschaften graben Kanäle; Verfügung bleibt beim eigenen Betrieb (2)."
+        },
+        {
+          "stellung": "NAW.acker",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Bewässerung sichert die Ernte im Trockengebiet: von «kurz, unsicher» zu «knapp gesichert» (1→2)."
+        },
+        {
+          "stellung": "NAW.n_boden",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die frühe, kleine Bewässerung lässt die Böden intakt; die Versalzung beginnt erst mit dem Gerstenbau für die Abgabe (E0040)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0026",
@@ -1074,7 +1654,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Frühe Bauern sieden Salz an der Quelle und tauschen es; der Gewinn verschiebt keine Stufe."
+        },
+        {
+          "stellung": "EUR.n_wald.karpaten",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Holz für die Feuerstellen kommt über Jahrhunderte aus dem Umland: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0027",
@@ -1121,7 +1729,23 @@
         "wert": "ja",
         "gegenposition": "Genetische Daten sprechen für Ersatz der Küstenbevölkerung durch zugewanderte Bauern, Funde von Fanggeräten und Muschelhaufen im Frühneolithikum für Kontinuität der Küstennutzung (mclaughlin2025)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.sammeln.ertebolle",
+          "rolle": "widersteht",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Fischer-Sammler übernehmen den Ackerbau der Nachbarn rund 1500 Jahre nicht und behalten freien Tag (4) und gemeinsame Entscheidung (3); keine Stufe verschiebt sich."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0028",
@@ -1162,7 +1786,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.acker.frei.w",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Anhaltend schwere Handarbeit, stärker als bei heutigen Ruderinnen, füllt den Tag: von «abhängig, eigener Rhythmus» zu «feste Zeiten, kaum eigene Stunden» (2→1)."
+        },
+        {
+          "stellung": "EUR.acker",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Haushalte leben von dieser Arbeit, ohne dass ihre Stufen steigen."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0029",
@@ -1202,7 +1854,47 @@
         "wert": "ja",
         "gegenposition": "Roberts u. a. (2009) sehen Metallurgie einmal erfunden, Verhüttung im frühen 6. Jt. v. Chr. in Südwestasien, und nur danach verbreitet (roberts2009)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Vinča-Gemeinschaften verhütten Kupfer; einzelne Gewinner sind in Belovode nicht belegt."
+        },
+        {
+          "stellung": "EUR.bergbau.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Erzgrube und Ofen binden an Arbeitszeiten (3→2), Rauch, Staub und Unfälle schädigen (2→1); die Abbauenden sind nicht benannt."
+        },
+        {
+          "stellung": "EUR.n_wald",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Holzkohle für die Öfen nimmt die Wälder um die Siedlung: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0031",
@@ -1240,7 +1932,35 @@
         "wert": "ja",
         "gegenposition": "Rossel u. a. (2008) belegen frühen Transport erst an ca. 5000 Jahre alten Skeletten in Abydos; Todd u. a. (2022) datieren die Domestikation auf ca. 5000 v. Chr., Ort und Zeit sind damit nur grob festgelegt."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.gemeinschaft",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Viehhaltende Gruppen Nordostafrikas zähmen Esel als Lasttiere; ihre Stufen verschieben sich nicht messbar."
+        },
+        {
+          "stellung": "NAW.tier_nutz.esel",
+          "rolle": "zahlt",
+          "zahlen": [
+            -2,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Esel tragen Lasten auf fremden Wegen (4→2) und zeigen Skelettschäden vom Tragen (3→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0032",
@@ -1285,7 +2005,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.gemeinschaft.gunditjmara",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Gunditjmara bauen Mauern und Kanäle; Pflege und Pflichten am Land bleiben bei ihnen (Zeit 4, Stimme 4)."
+        },
+        {
+          "stellung": "SOA.gemeinschaft.gunditjmara",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Gefangene und gehaltene Aale sichern Nahrung über das Jahr: von «knapp gesichert» zu «gesichert» (2→3)."
+        },
+        {
+          "stellung": "SOA.n_tiere.aal",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Aale werden gefangen, gehalten und gegessen, die Feuchtgebiete umgebaut: von intakt zu «genutzt, erholt sich» (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0033",
@@ -1323,7 +2083,35 @@
         "wert": "ja",
         "gegenposition": "Robb (2025) argumentiert allgemein, Bilder wachsender Ungleichheit im prähistorischen Europa beruhten auf herausgegriffenen Ausnahmefällen; Varna wird im Abstract nicht genannt (robb2025)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.grundbesitz.varna",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Eine Handvoll Häuptlinge verfügt über Gold, Kupfer und Gefolge (2→3) und setzt die Regeln für zwei bis drei Generationen (3→4), nach Higham u. a."
+        },
+        {
+          "stellung": "EUR.gemeinschaft.varna",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Die Mehrheit mit armen oder leeren Gräbern entscheidet nicht mehr mit, sie hat nur noch «anerkannte Rechte» (3→2); Deutung, strittig (robb2025)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0035",
@@ -1371,7 +2159,47 @@
         "wert": "ja",
         "gegenposition": "Dauerbesiedlung mit allen Häusern gleichzeitig versus kleinere oder saisonale Besiedlung (chapman2019)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.gemeinschaft",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Trypillia-Gemeinschaften bauen Grosssiedlungen und verhandeln Weideland ohne Palast; keine Stufe steigt."
+        },
+        {
+          "stellung": "EUR.n_wald.waldsteppe",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Bauholz und Brennholz für Hunderte Häuser lichten die Wälder um die Siedlung: von intakt zu genutzt (4→3)."
+        },
+        {
+          "stellung": "EUR.n_boden",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Feld und Weide um Siedlungen über 35 ha geraten unter Druck: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0034",
@@ -1412,7 +2240,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "LAK.textil.frei",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Weberinnen und Färber färben Baumwolle mit Indigo; das Können wächst, Zeit und Verfügung verschieben sich nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0036",
@@ -1455,7 +2299,47 @@
         "wert": "ja",
         "gegenposition": "Der Zusammenhang Pflug–Geschlechterrollen stützt sich auf Daten rezenter Ethnien (alesina2013); ein archäologischer Beleg für die Zeit um 3500 v. Chr. steht in der Quelle nicht."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Bauern- und Hirtengemeinschaften spannen Rinder vor Pflug und Wagen; ihre Verfügung bleibt beim eigenen Betrieb (2)."
+        },
+        {
+          "stellung": "NAW.tier_nutz.zug",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Joch und Pflug geben den Rindern feste Arbeitszeiten (2→1), Kastration und Zugarbeit schädigen (2→1)."
+        },
+        {
+          "stellung": "NAW.acker.frei.w",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "begruendung": "Pflugbau verlagert Feldarbeit zu Männern und Frauen ins Haus; sie werden weniger gehört (2→1); Deutung nach Alesina u. a. aus rezenten Daten, für 3500 v. Chr. nicht belegt."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0037",
@@ -1493,7 +2377,35 @@
         "wert": "ja",
         "gegenposition": "Gaunitz u. a. (2018): Botai-Pferde sind Vorfahren der Przewalski-Pferde, nicht der Hauspferde; damit ist Botai nicht der Ursprung des heutigen Hauspferdes (gaunitz2018)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "ZAS.vieh.anfang",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Botai-Jäger halten nun Pferde, melken Stuten und zäumen: Verfügung von «eigenes Werkzeug» zu «eigener Betrieb, wenige Abhängige» (1→2)."
+        },
+        {
+          "stellung": "ZAS.tier_nutz.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Gezäumte, gemolkene Pferde verlieren einen Teil ihres Tages (4→3) und werden in grosser Zahl geschlachtet (3→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0030",
@@ -1532,7 +2444,23 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "WAF.sammeln",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Hinterbliebenen bestatten Frau und Kinder mit verschränkten Gliedern und Blüten; Sorge um die Toten verschiebt keine Stufe, Todesursache und Beziehungen sind offen."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0038",
@@ -1580,7 +2508,23 @@
         "wert": "ja",
         "gegenposition": "Bishop (2015) fragt in einer Gegenstudie, ob der Anbau im Spätneolithikum scheiterte oder blühte (bishop2015; Inhalt nicht eingesehen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "EUR.acker.britannien",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Ernteverluste und Rückgang der Bevölkerung machen das Leben unsicherer: von «knapp gesichert» zu «kurz, unsicher» (2→1); die Rückkehr zu Vieh und Sammeln ist Anpassung, keine Stufe."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0043",
@@ -1617,7 +2561,23 @@
         "wert": "ja",
         "gegenposition": "Ob das Qa-a-Bild oder ein anderes (z. B. Qustul-Räuchergefäss) die früheste Segeldarstellung ist, ist umstritten; die Zuordnung zu Naqada III wird für andere Bilder erwogen (Quelle: Darnell; weitere Literatur nicht abgerufen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.gemeinschaft",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Segel erweitern das Können auf dem Nil; Zeit, Verfügung und Leben der Bootsleute verschieben sich nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": true,
+      "gegengelesen": ""
     },
     {
       "id": "E0039",
@@ -1659,7 +2619,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.sumer",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Tempel- und Palastverwaltung von Uruk führt die Schrift für ihre Buchhaltung ein; ihr Zuwachs an Macht steht im folgenden Schritt (E0040)."
+        },
+        {
+          "stellung": "NAW.wissen",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Schreiber werden für die Verwaltung unentbehrlich: von «kann bitten» zu «anerkannt, organisiert» (2→3)."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.mesopotamien.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Lieferungen, Arbeit und Rationen der Bauern werden nach Person und Amt aufgeschrieben: von «gelegentlich gezählt» zu «regelmässig registriert» (1→2)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0040",
@@ -1699,7 +2699,83 @@
         "wert": "ja",
         "gegenposition": "Yoffee (2005) kritisiert die Vorstellung einheitlich despotischer und bürokratischer Frühstaaten und betont das Alltagsleben vieler Gruppen (yoffee2005)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.sumer",
+          "rolle": "entscheidet",
+          "zahlen": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Die Tempel- und Palastherren steigen auf jeder Machtachse eine Stufe: Andere arbeiten für sie (3→4), sie verfügen über Regionen und Tausende (3→4) und setzen die Regeln (3→4)."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.mesopotamien",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Fron an Mauern und Kanälen und Rationsarbeit nehmen den eigenen Rhythmus (2→1), dichte Siedlung, Seuchen und Gerste als Hauptkost machen das Leben kurz und unsicher (2→1); bitten können sie weiter, das Zählen kam schon mit der Schrift (E0039)."
+        },
+        {
+          "stellung": "NAW.haus.w.sumer",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            -1,
+            0
+          ],
+          "begruendung": "Mahlen und Weben für die Abgabe füllen den Tag (2→1), mehr Geburten für mehr Arbeitskräfte verkürzen das Leben (2→1), und der Staat erfasst den Haushalt über das männliche Haupt, so dass Frauen nicht mehr gehört werden (1→0, Deutung nach Lerner, strittig)."
+        },
+        {
+          "stellung": "NAW.haus.versklavt",
+          "rolle": "zahlt",
+          "zahlen": [
+            -3,
+            -1,
+            -1,
+            -2,
+            1
+          ],
+          "begruendung": "Kriegsgefangene aus dem Bergland fallen von selbständigem Leben (3) auf den ganz fremdbestimmten Tag (0), verlieren ihr Werkzeug (1→0) und jede Stimme (2→0) und erscheinen als Zählposten in Listen (0→1); gemessen am Leben vor der Gefangennahme."
+        },
+        {
+          "stellung": "NAW.tier_nutz",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Schafe, Ziegen und Pflugochsen gehen in Tempelherden mit Ablieferungsquoten über, ihr Tag wird fremd geführt (2→1), und sie werden Stück für Stück gezählt (1→2)."
+        },
+        {
+          "stellung": "NAW.n_boden",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Bewässerter Gerstenbau für die Abgabe beginnt die Versalzung des Südens: von intakt zu genutzt (4→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0041",
@@ -1739,7 +2815,35 @@
         "wert": "ja",
         "gegenposition": "Radivojević u. a. (2013) setzen Zinnbronze in Serbien rund 1500 Jahre früher an als die konventionelle Datierung ins frühe 3. Jt. v. Chr. im Vorderen Orient (radivojevic2013)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.sumer",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Bronzewaffen und -werkzeug stärken Tempel und Palast, die nach E0040 schon oben stehen; keine Stufe verschiebt sich."
+        },
+        {
+          "stellung": "NAW.handel",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Händler mit Metall gewinnen, doch der Fernhandel mit Zinn ist hier nicht belegt; keine Stufe gesetzt."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0042",
@@ -1785,7 +2889,35 @@
         "wert": "ja",
         "gegenposition": "Das «Slow boat»-Modell einer älteren Ausbreitung aus Wallacea (gray2009); die Herkunft der heutigen Bevölkerungen wird in Lipson u. a. 2014 als «umstritten» bezeichnet."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SOA.acker",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Austronesisch sprechende Bauern und Seefahrer siedeln auf neuen Inseln; ihre Stufen bleiben."
+        },
+        {
+          "stellung": "SOA.sammeln.vorbevoelkerung",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Ob die Vorbevölkerung verdrängt wurde oder sich vermischte, ist nicht geklärt; deshalb keine Stufe gesetzt."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0044",
@@ -1823,7 +2955,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.aegypten",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die königliche Verwaltung misst die Flut und bemisst danach die Abgaben; sie steht schon oben auf Verfügung und Stimme."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.aegypten.alt.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Die Bauern werden nach Flutstand und Feld veranlagt: von «gelegentlich gezählt» zu «regelmässig registriert» (1→2); Zeit, Verfügung und Leben verschieben sich dadurch nicht messbar."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0045",
@@ -1861,7 +3021,47 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.bergbau.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Abbau und Verhüttung in grossem Umfang binden an Grube und Ofen (2→1), Rauch und Metallstaub schädigen (2→1); die Arbeitenden sind nicht benannt."
+        },
+        {
+          "stellung": "NAW.n_wald",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Holzkohle für die Öfen lichtet die Gehölze im Wadi Araba: von intakt zu genutzt (4→3)."
+        },
+        {
+          "stellung": "NAW.n_boden.faynan",
+          "rolle": "traegt",
+          "zahlen": [
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Schlacke und Metallverschmutzung vergiften Böden und Pflanzen: von intakt zu genutzt (4→3), mit Folgen bis heute."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0046",
@@ -1901,7 +3101,35 @@
         "wert": "nein",
         "gegenposition": ""
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.gemeinschaft.indus",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die Stadtgemeinschaften bauen Brunnen und Kanäle als gemeinsames Werk; keine Stufe einer Gruppe steigt."
+        },
+        {
+          "stellung": "SAS.haus",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "begruendung": "Über 700 Brunnen und abgeleitetes Abwasser senken Seuchen und Durst: von «knapp gesichert» zu «gesichert» (2→3)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0047",
@@ -1948,7 +3176,23 @@
         "wert": "ja",
         "gegenposition": "Die ältere Deutung eines herrschenden «Priesterkönigs» und einer Elite in Mohenjo-Daro (genannt in green2021, Inhalte nicht weiter eingesehen)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.gemeinschaft.indus",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Ohne Paläste und Prunkgräber bleibt die Verfügung bei vielen und die Stimme bei «entscheidet mit» (3); keine Stufe verschiebt sich."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0048",
@@ -1985,7 +3229,35 @@
         "wert": "ja",
         "gegenposition": "Da die Schrift unentziffert ist, bleibt die Funktion (Eigentumsmarke, Steuer, Lizenz) Deutung aus Fundkontexten (mukhopadhyay2023)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "SAS.gemeinschaft.indus",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Verwaltende der Städte siegeln Waren und Zugänge; wer sie waren, ist offen."
+        },
+        {
+          "stellung": "SAS.handel",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Siegel machen Waren der Händler kenntlich und kontrollierbar: von «gelegentlich gezählt» zu «regelmässig registriert» (1→2); die übrigen Stufen bleiben."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0049",
@@ -2025,7 +3297,59 @@
         "wert": "ja",
         "gegenposition": "Lehner deutet die Bauleute als Dienstpflichtige in rotierenden Mannschaften, nicht als Sklaven und gut versorgt (harvard2003, populär); ob Fron, Entlohnung oder Versorgung ohne Zwang, ist offen; die ältere Sklavenvorstellung wird durch die Siedlungsfunde infrage gestellt (murray2004)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.aegypten",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Chufu und seine Verwaltung ziehen Bauleute und Versorgung zusammen; der Staat steht schon oben."
+        },
+        {
+          "stellung": "NAW.transport.gebunden.anfang",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "begruendung": "In Rotationsmannschaften gibt der Tag dem Bau (2→1), Werkzeug und Unterkunft stellt die Krone (1→0), schwere Last schädigt (2→1), und sie werden auf der Baustelle nicht gehört (1→0); Rechtsstatus nicht belegt, strittig (harvard2003)."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.aegypten.alt",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Die bäuerliche Bevölkerung liefert Getreide und Vieh für die Bauleute; ohne Angaben zur Höhe ist keine Stufe gesetzt."
+        },
+        {
+          "stellung": "NAW.tier_nutz.aegypten",
+          "rolle": "zahlt",
+          "zahlen": [
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "begruendung": "Rinder, Schafe und Ziegen der Domänen werden für die Versorgung der Bauleute gezüchtet, getrieben und jung geschlachtet (2→1, 2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     },
     {
       "id": "E0050",
@@ -2063,7 +3387,59 @@
         "wert": "ja",
         "gegenposition": "Frühere Forschung nahm die Reformtexte wörtlich, spätere hielt sie für Propaganda ohne Umsetzung; Schrakamp (2025) belegt zumindest für den Maškim-Beamten die Umsetzung (schrakamp2025)."
       },
-      "beleg_zahlen": "s"
+      "beleg_zahlen": "s",
+      "rollen": [
+        {
+          "stellung": "NAW.staat.sumer",
+          "rolle": "entscheidet",
+          "zahlen": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Urukagina erlässt die Reform; Palast und Tempel bleiben oben auf Verfügung und Stimme."
+        },
+        {
+          "stellung": "NAW.acker.gebunden.mesopotamien",
+          "rolle": "gewinnt",
+          "zahlen": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "begruendung": "Abgaben und Übergriffe der Beamten werden begrenzt: von «kann bitten» zu «anerkannte Rechte» (1→2); die Texte sind auch Selbstdarstellung."
+        },
+        {
+          "stellung": "NAW.haus.versklavt",
+          "rolle": "gewinnt",
+          "zahlen": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Der Schuldenerlass gibt Schuldknechten den eigenen Tag teilweise zurück: von «ganz fremdbestimmt» zu «feste Zeiten» (0→1); Kriegsgefangene bleiben ausgenommen."
+        },
+        {
+          "stellung": "NAW.staat.beamte.lagasch",
+          "rolle": "zahlt",
+          "zahlen": [
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "begruendung": "Mit der Abschaffung des Maškim-Amts verlieren Beamte Stelle und Einkünfte: von «eigener Betrieb, wenige Abhängige» zu «eigener Lohn» (2→1)."
+        }
+      ],
+      "stoss_von_aussen": false,
+      "gegengelesen": ""
     }
   ],
   "quellen": [
@@ -2919,8 +4295,948 @@
       "region_forschung": false
     }
   ],
-  "verbindungen": [],
-  "stellungen_neu": [],
+  "verbindungen": [
+    {
+      "von": "E0002",
+      "nach": "E0003",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0003",
+      "nach": "E0004",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0004",
+      "nach": "E0005",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0005",
+      "nach": "E0006",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0005",
+      "nach": "E0007",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0006",
+      "nach": "E0007",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0003",
+      "nach": "E0008",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0004",
+      "nach": "E0008",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0003",
+      "nach": "E0009",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0009",
+      "nach": "E0011",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0012",
+      "nach": "E0014",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0012",
+      "nach": "E0015",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0014",
+      "nach": "E0015",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0016",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0012",
+      "nach": "E0016",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0003",
+      "nach": "E0017",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0019",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0022",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0019",
+      "nach": "E0022",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0023",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0018",
+      "nach": "E0023",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0020",
+      "nach": "E0023",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0025",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0026",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0023",
+      "nach": "E0027",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0023",
+      "nach": "E0028",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0019",
+      "nach": "E0031",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0005",
+      "nach": "E0032",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0029",
+      "nach": "E0033",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0026",
+      "nach": "E0033",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0023",
+      "nach": "E0035",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0023",
+      "nach": "E0034",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0019",
+      "nach": "E0036",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0019",
+      "nach": "E0037",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0023",
+      "nach": "E0038",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0039",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0019",
+      "nach": "E0039",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0015",
+      "nach": "E0040",
+      "typ": "ermoeglicht",
+      "haerte": "hart",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0025",
+      "nach": "E0040",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0039",
+      "nach": "E0040",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0029",
+      "nach": "E0041",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0040",
+      "nach": "E0041",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0018",
+      "nach": "E0042",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0039",
+      "nach": "E0044",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0041",
+      "nach": "E0045",
+      "typ": "veranlasst",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0024",
+      "nach": "E0046",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0024",
+      "nach": "E0047",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0047",
+      "nach": "E0048",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0044",
+      "nach": "E0049",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0043",
+      "nach": "E0049",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0040",
+      "nach": "E0050",
+      "typ": "widerstand",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    },
+    {
+      "von": "E0039",
+      "nach": "E0050",
+      "typ": "ermoeglicht",
+      "haerte": "weich",
+      "beleg": "s",
+      "quelle": ""
+    }
+  ],
+  "stellungen_neu": [
+    {
+      "id": "OSA.sammeln.anfang",
+      "name": "Frühe Homininen Ostafrikas vor den ersten Steinwerkzeugen",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 2,
+      "startjahr": -3400000,
+      "start": [
+        4,
+        0,
+        1,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu OSA.sammeln (Basis zeigt mit Verfügung 1 schon eigenes Werkzeug). Vor der Gattung Homo passen Verfügung, Stimme und Erfasstheit kaum; Stimme 3 nur als Lesart «Gruppe entscheidet gemeinsam»."
+    },
+    {
+      "id": "NAW.tier_nutz.anfang",
+      "name": "Wildziegen, Wildschafe, Auerochsen und Wildschweine des Fruchtbaren Halbmonds vor der Domestikation",
+      "art": "tier",
+      "region": "NAW",
+      "groesse": 4,
+      "startjahr": -8500,
+      "start": [
+        4,
+        0,
+        3,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu NAW.tier_nutz (Basis zeigt schon den Zustand gehaltener Herden). Tiere verfügen nicht und haben keine Stimme; Achsen 2 und 4 bleiben 0."
+    },
+    {
+      "id": "NAW.n_arten",
+      "name": "Wildpflanzen und Wildtiere des Fruchtbaren Halbmonds",
+      "art": "natur",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -9600,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Natur: nur Achse 3 (Bestand)."
+    },
+    {
+      "id": "NAW.gemeinschaft.catalhoyuk",
+      "name": "Hausgemeinschaften von Çatalhöyük",
+      "art": "gemeinwesen",
+      "region": "NAW",
+      "groesse": 2,
+      "startjahr": -7100,
+      "start": [
+        3,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Gemeinwesen ohne Palast; «Eigentum» und «Staat» passen schlecht, Häuser waren Einheiten von Verwandtschaft, Ritual und Vorrat."
+    },
+    {
+      "id": "NAW.acker.frei.w.catalhoyuk",
+      "name": "Frauen und Mädchen in den Häusern von Çatalhöyük",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 2,
+      "startjahr": -7100,
+      "start": [
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Ob «Frau» eine eigene soziale Lage bezeichnete, ist offen; Grundlage sind Genetik und Grabbeigaben, nicht Texte."
+    },
+    {
+      "id": "EUR.n_wald.karpaten",
+      "name": "Wälder am Ostrand der Karpaten um Lunca",
+      "art": "natur",
+      "region": "EUR",
+      "groesse": 1,
+      "startjahr": -6100,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Natur: nur Achse 3 (Bestand)."
+    },
+    {
+      "id": "EUR.sammeln.ertebolle",
+      "name": "Fischer, Jägerinnen und Sammler der Ertebølle-Kultur",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 2,
+      "startjahr": -5500,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "«Arbeit» und «Eigentum» passen schlecht; Fanggründe und Muschelbänke waren eher Gruppenrechte als Besitz."
+    },
+    {
+      "id": "EUR.bergbau.anfang",
+      "name": "Erzgräber und Schmelzer am Balkan vor der Verhüttung",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 1,
+      "startjahr": -5100,
+      "start": [
+        3,
+        1,
+        2,
+        1,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu EUR.bergbau (Basis zeigt mit Leben 1 schon die Schäden von Grube und Ofen). «Bergbau» als eigene Tätigkeit passt schlecht: Erzabbau war wohl Saisonarbeit von Bauern."
+    },
+    {
+      "id": "NAW.tier_nutz.esel",
+      "name": "Esel Nordostafrikas, vom Wildesel zum Lasttier",
+      "art": "tier",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -5100,
+      "start": [
+        4,
+        0,
+        3,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Startwert: Wildesel vor der Domestikation. Tiere verfügen nicht und haben keine Stimme."
+    },
+    {
+      "id": "SOA.gemeinschaft.gunditjmara",
+      "name": "Gunditjmara im Budj-Bim-Gebiet",
+      "art": "gemeinwesen",
+      "region": "SOA",
+      "groesse": 1,
+      "startjahr": -4700,
+      "start": [
+        4,
+        2,
+        2,
+        4,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "«Arbeit» und «Verfügung» passen schlecht zur Pflege des Landes; Fischanlagen gehören in ein Geflecht von Pflichten gegenüber Land und Verwandten."
+    },
+    {
+      "id": "SOA.n_tiere.aal",
+      "name": "Kurzflossenaale und Feuchtgebiete von Budj Bim",
+      "art": "natur",
+      "region": "SOA",
+      "groesse": 1,
+      "startjahr": -4700,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Natur: nur Achse 3 (Bestand)."
+    },
+    {
+      "id": "EUR.grundbesitz.varna",
+      "name": "Häuptlinge des Gräberfelds von Varna",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 1,
+      "startjahr": -4600,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Keine Grundherren: «grundbesitz» steht hier behelfsweise für Verfügung über Gold, Kupfer und Gefolge; ob die Stellung erblich war, ist offen."
+    },
+    {
+      "id": "EUR.gemeinschaft.varna",
+      "name": "Gemeinschaft am Varnasee ausserhalb der Goldgräber",
+      "art": "gemeinwesen",
+      "region": "EUR",
+      "groesse": 2,
+      "startjahr": -4600,
+      "start": [
+        3,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Die Mehrheit der Gräber ist arm oder leer; ob das Abhängigkeit oder nur Brauch zeigt, ist strittig (robb2025)."
+    },
+    {
+      "id": "EUR.n_wald.waldsteppe",
+      "name": "Wälder der Waldsteppe zwischen Dnister und Dnipro",
+      "art": "natur",
+      "region": "EUR",
+      "groesse": 2,
+      "startjahr": -4200,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Natur: nur Achse 3 (Bestand)."
+    },
+    {
+      "id": "NAW.tier_nutz.zug",
+      "name": "Zugrinder vor Hakenpflug und Wagen",
+      "art": "tier",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -3600,
+      "start": [
+        2,
+        0,
+        2,
+        0,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Tiere verfügen nicht und haben keine Stimme; Startwert wie NAW.tier_nutz nach der Domestikation."
+    },
+    {
+      "id": "ZAS.vieh.anfang",
+      "name": "Jäger der Botai-Kultur vor der Pferdehaltung",
+      "art": "person",
+      "region": "ZAS",
+      "groesse": 1,
+      "startjahr": -3600,
+      "start": [
+        3,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu ZAS.vieh (Basis zeigt mit Verfügung 2 schon gehaltene Herden). Eigentum an Herden ist für Botai nicht belegt."
+    },
+    {
+      "id": "ZAS.tier_nutz.anfang",
+      "name": "Wildpferde der Kasachensteppe vor Botai",
+      "art": "tier",
+      "region": "ZAS",
+      "groesse": 3,
+      "startjahr": -3600,
+      "start": [
+        4,
+        0,
+        3,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu ZAS.tier_nutz (Basis zeigt schon gezähmte, gemolkene Pferde). Tiere verfügen nicht und haben keine Stimme."
+    },
+    {
+      "id": "EUR.acker.britannien",
+      "name": "Bäuerinnen und Bauern der Britischen Inseln im Neolithikum",
+      "art": "person",
+      "region": "EUR",
+      "groesse": 2,
+      "startjahr": -4000,
+      "start": [
+        3,
+        1,
+        2,
+        2,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Gemeinschaften ohne Staat; Abgaben und Herrschaft fehlen, Eigentum an Feldern ist nicht belegt."
+    },
+    {
+      "id": "NAW.acker.gebunden.mesopotamien.anfang",
+      "name": "Bauern im Umland von Uruk vor der Schrift",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -3300,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu NAW.acker.gebunden.mesopotamien (Basis zeigt mit Erfasstheit 2 schon die Buchhaltung der Schrift, vgl. Anker E0040). Vorher Zählmarken, daher Erfasstheit 1."
+    },
+    {
+      "id": "NAW.acker.gebunden.aegypten.alt.anfang",
+      "name": "Bauern des Niltals vor der Bemessung der Abgaben nach dem Flutstand",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -3100,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu NAW.acker.gebunden.aegypten.alt (Basis zeigt mit Erfasstheit 2 schon die Registrierung). «Gebunden» meint Abgabepflicht, nicht Hörigkeit."
+    },
+    {
+      "id": "NAW.bergbau.anfang",
+      "name": "Bergleute und Schmelzer im Wadi Faynan vor der Grossverhüttung",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 1,
+      "startjahr": -3000,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu NAW.bergbau (Basis zeigt mit Leben 1 und Verfügung 1 schon die Lage in Grube und Schlacke). Rechtsstatus der Arbeitenden in der Frühbronzezeit nicht belegt."
+    },
+    {
+      "id": "NAW.n_boden.faynan",
+      "name": "Böden und Pflanzen im Wadi Faynan",
+      "art": "natur",
+      "region": "NAW",
+      "groesse": 1,
+      "startjahr": -3000,
+      "start": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Natur: nur Achse 3 (Bestand)."
+    },
+    {
+      "id": "SOA.sammeln.vorbevoelkerung",
+      "name": "Vorbevölkerung der Inseln Südostasiens vor der austronesischen Ankunft",
+      "art": "person",
+      "region": "SOA",
+      "groesse": 3,
+      "startjahr": -3100,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Sammelbezeichnung für sehr verschiedene Gruppen; ob sie verdrängt wurden oder sich vermischten, ist offen (lipson2014)."
+    },
+    {
+      "id": "SAS.gemeinschaft.indus",
+      "name": "Stadtgemeinschaften der Indus-Zivilisation",
+      "art": "gemeinwesen",
+      "region": "SAS",
+      "groesse": 3,
+      "startjahr": -2700,
+      "start": [
+        3,
+        2,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Ob es Herrschende gab, ist strittig; «Staat» passt schlecht, solange keine Paläste und Königsgräber belegt sind."
+    },
+    {
+      "id": "NAW.transport.gebunden.anfang",
+      "name": "Bauern Altägyptens vor dem Einzug in die Baumannschaften von Gizeh",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -2600,
+      "start": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Anfangsstellung zu NAW.transport.gebunden (Basis zeigt schon die Lage der Fronarbeiter). Ob Fron, Dienstpflicht oder Entlohnung, ist nicht belegt (harvard2003)."
+    },
+    {
+      "id": "NAW.tier_nutz.aegypten",
+      "name": "Rinder, Schafe und Ziegen der königlichen Domänen Altägyptens",
+      "art": "tier",
+      "region": "NAW",
+      "groesse": 3,
+      "startjahr": -2700,
+      "start": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Tiere verfügen nicht und haben keine Stimme; Erfasstheit 2 wegen der Viehzählungen der Annalen."
+    },
+    {
+      "id": "NAW.staat.beamte.lagasch",
+      "name": "Beamte der Palast- und Tempelverwaltung Lagaschs (Maškim und andere)",
+      "art": "person",
+      "region": "NAW",
+      "groesse": 1,
+      "startjahr": -2400,
+      "start": [
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Person, nicht Staat: Amtsträger mit eigenem Einkommen aus dem Amt."
+    },
+    {
+      "id": "NAM.tier_wild.megafauna",
+      "name": "Grosstiere Nordamerikas (Mammut, Mastodon, Pferd, Riesenfaultier)",
+      "art": "tier",
+      "region": "NAM",
+      "groesse": 3,
+      "startjahr": -12000,
+      "start": [
+        4,
+        0,
+        4,
+        0,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Tiere als Lebewesen; der Artenbestand steht in NAM.n_arten."
+    },
+    {
+      "id": "OSA.sammeln.turkana",
+      "name": "Sammler- und Fischergruppe von Nataruk am Turkanasee",
+      "art": "person",
+      "region": "OSA",
+      "groesse": 1,
+      "startjahr": -8100,
+      "start": [
+        4,
+        1,
+        2,
+        3,
+        0
+      ],
+      "beleg_start": "s",
+      "ketten": [],
+      "hinweis": "Männer, Frauen und Kinder in einer Stellung, weil die Quelle die Toten nicht nach Lage trennt; «Arbeit» und «Eigentum» passen schlecht."
+    }
+  ],
   "log": [
     "Sucher 2026-11-29: Hilfsabfragen über Crossref, Europe PMC und OpenAlex (Metadaten, Abstracts, Rückzugsfeld); Volltexte nur, wo frei zugänglich.",
     "Nicht abgerufen (gesperrt, 403 oder Anmeldeweiterleitung, nicht umgangen): Springer-Kapitelseite (matsumoto2017), Wiley-Seite Bar-Yosef 1998, Monash-Seite zu Budj Bim, JAEI-Seite (Anubis-Sperre). Bei einem ScienceDirect-Versuch (403) wurde die Adresse vermutet statt aus einer Suche entnommen; dieser Versuch ergab nichts und ist nicht verwertet.",
@@ -2942,6 +5258,19 @@
     "Prüfer: Datierungen bestätigt: E0018 (Zuo 2017: ca. 9400 und 9000 cal BP, Phytolithe Shangshan/Hehuashan, Domestikation 'begann' dort; Gegenposition Fuller 2009), E0030 (Sereno 2008 Volltext: 3500–3130 v. Chr., Phase 3), E0034 (Splitstoser Abstract: 6000-jährige Baumwollgewebe, Baumwolle seit 7800 J.), E0036 (Willigen 2024: Pflugspuren Sion Anfang 5. Jt.; Bakker 1999: Rad TRB und Spät-Uruk gleichzeitig), E0043 (Darnell-Seite: 'late Naqada II', 'apparently earliest known depiction of a sail', keine Jahre; 3300 bleibt Schätzung g), E0023 (Larson 2014 Abstract ohne Zahl, Änderung korrekt).",
     "Prüfer E0010: jahr von -14500 auf -12200 berichtigt: 14 500 war als 'vor heute' gemeint, jahr zählt aber v. Chr.; Datum ca. 12 290–12 050 cal BC (Preprint-Abstract laut Websuche, UCL-Seite gesperrt). beleg g. Gegenposition ergänzt; eine veröffentlichte Kritik wurde nicht gefunden, die Gegenposition ist daher eine Zurückhaltung gegenüber dem Rückschluss, kein Zitat.",
     "Prüfer E0049: Gegenposition mit Lehner (Harvard Magazine 2003, Dienstpflicht in Rotation, keine Sklaven) ergänzt; Quelle harvard2003 neu (ergaenzt_von Prüfer). UCL-Press-Seite zu Murray 2004 war gesperrt (Anubis), nicht umgangen.",
-    "Prüfer APA: wilkinson2000, hauptmann2007: Autor fehlt in Crossref, mit Vermerk ergänzt; yoffee2005: Verlag ergänzt, Untertitel nicht geprüft. Stojanowski 2016, Larsen 2006, Fischer 2007, Radivojević 2010, McNiven 2012, Grattan 2007: Existenz über Crossref bestätigt, kein Abstract, bleiben t."
+    "Prüfer APA: wilkinson2000, hauptmann2007: Autor fehlt in Crossref, mit Vermerk ergänzt; yoffee2005: Verlag ergänzt, Untertitel nicht geprüft. Stojanowski 2016, Larsen 2006, Fischer 2007, Radivojević 2010, McNiven 2012, Grattan 2007: Existenz über Crossref bestätigt, kein Abstract, bleiben t.",
+    "Setzer 2026-11-29: Anker E0040 aus ANKER.json unverändert übernommen (Rollen, Zahlen, Begründungen).",
+    "Setzer: Anfangsstellungen (Zusatz anfang), weil der Basis-Startwert schon den Zustand nach dem Schritt zeigt: OSA.sammeln (Verfügung 1 = eigenes Werkzeug vor E0001), NAW.tier_nutz (gehaltene Herden vor E0019), ZAS.vieh und ZAS.tier_nutz (gehaltene, gemolkene Pferde vor E0037), EUR.bergbau (Leben 1 vor E0029), NAW.acker.gebunden.mesopotamien (Erfasstheit 2 vor der Schrift E0039, so auch Anker E0040), NAW.acker.gebunden.aegypten.alt (Erfasstheit 2 vor E0044), NAW.bergbau (Leben 1 vor E0045), NAW.transport.gebunden (Fronlage vor E0049). Basis nicht geändert.",
+    "Setzer: E0027 Teilung nötig: Beharren der Ertebølle-Gruppen (ab −5400, widersteht) und Bevölkerungswechsel durch zuwandernde Bauern um −4000 (zahlt) wirken gegenläufig auf dieselbe Stellung; gesetzt ist nur das Beharren.",
+    "Setzer: E0015 Teilung erwogen, nicht nötig: Bevölkerungswachstum ist keine Stufe; gesetzt sind nur die Gesundheitslasten. Ebenso E0003 (Gewinn Leben, Holzsammeln ohne Stufe).",
+    "Setzer: E0043 Unstimmigkeit: jahr −3300 (spätes Naqada II), aber die Beschreibung nennt ein Felsbild des Horus Qa-a, des letzten Königs der 1. Dynastie (um 2900 v. Chr., nicht geprüft); Inhalt nicht geändert.",
+    "Setzer: E0041 Unstimmigkeit: jahr −3000, die Beschreibung nennt Zinnbronze aus Pločnik schon Mitte 5. Jt. v. Chr. und Metallurgie ab dem 11./9. Jt.; Inhalt nicht geändert. Verbindung E0029>E0041 deshalb nur weich.",
+    "Setzer: E0036 Unstimmigkeit: Pflug ist laut Beschreibung schon Anfang 5. Jt. belegt, jahr −3500 gilt nur für das Rad; Rollen gelten für beides.",
+    "Setzer: E0008 Näharbeit ist Erhaltungsarbeit, aber die Geschlechterzuordnung ist unbelegt; deshalb keine eigene Stellung .w gesetzt. Ebenso E0012 (Mahlen im Natufien) und E0046 (Wasserholen).",
+    "Setzer: E0013 und E0006: menschliche Jäger nicht als gewinnt oder entscheidet gesetzt, weil Mensch und Klima nach den Quellen nicht trennbar sind.",
+    "Setzer: Hinweise zur Kategorie in den neuen Stellungen: Arbeit, Eigentum, Staat, Stimme passen in der Frühzeit oft schlecht (Homininen, Sammlergruppen, Gunditjmara, Indus, Varna).",
+    "Setzer: Viele Schritte nur mit Nullzeilen: Können wächst (Feuer, Keramik, Segel, Reis), aber keine Stufe der Verfügung verschiebt sich messbar.",
+    "Setzer: Stoss von aussen bei E0001, E0002, E0010, E0012, E0013, E0018, E0020, E0021, E0024, E0029, E0030, E0043 (kein passender früherer Schritt in der Auswahl).",
+    "Setzer: Basis ZAS.tier_nutz (Start 3,0,2,0,0) und NAW.transport.gebunden (Stimme 0) wirken für Botai bzw. Rotationsmannschaften hart; als Zielstufen der Anfangsstellungen übernommen."
   ]
 }
