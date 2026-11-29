@@ -82,3 +82,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Setzer S06: 147 Rollen, 33 neue Stellungen, 68 Verbindungen, kein Stoss von aussen. Teilung nötig zusätzlich: E0716, E0742 (Missbrauch ab 1953 gegen Urteil 2022), E0748. Startwert-Widersprüche: SAS.staat.indien, SAS.staat.pakistan, Kijichon-Frauen.
 - S05: Algerienkrieg mit den kämpfenden Frauen, Vietnamkrieg und Agent Orange, Contergan, Zwangssterilisationen (Puerto Rico, indigene Frauen), Bandung 1955, «Silent Spring», Amazonien ab 1970, Stolen Generations, unbezahlte Hausarbeit und Hausangestellte, Versuchstiere.
 - Teilung nötig zusätzlich: E0770 (Unabhängigkeit Kongo +1, Sturz Lumumbas −1).
+- Sucher S12 vergab b auch bei teilweiser Stützung (49 b von 50), entgegen Abschnitt 7. Prüfer S12 mit ausdrücklichem Auftrag zur Herabstufung.
