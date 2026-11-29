@@ -59,3 +59,9 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Prüfer S09: 75 Quellen, 62 b, 13 t oder e, Fehlerquote etwa 32 % (zwei DOI von Rezensionen entfernt).
 - Setzer S04: 142 Rollen, 54 neue Stellungen, 55 Verbindungen, 5 Schritte Stoss von aussen. Wieder Widersprüche zur Startwertregel in der Basis (SOA.fabrik, SOA.haus.lohn.w.migrantin, SAS.fabrik.lohn.w.bangladesch, OAS.fabrik.lohn.w.china). Vorgesehen: ein Durchgang über alle Startwerte nach dem Setzen. Doppel zu vereinen: SOA.haus.kind.migrantin (S04) und SOA.haus.kind.philippinen (S03).
 - Setzer S02: 156 Rollen, 45 neue Stellungen, 49 Verbindungen (8 hart), 15 Schritte Stoss von aussen. Weitere Startwert-Widersprüche (GLO.klick, NAW.haus.lohn.w.kafala, SOA.sammeln.gebunden.benjina, EUR.haus.gefluechtet). Teilung nötig zusätzlich: E0944.
+
+### Stapelzeilen
+
+| Stapel | Jahre | Schritte | b/t/e/g | Rollen | neue Stellungen | Verbindungen | Stand |
+|---|---|---|---|---|---|---|---|
+| S01 | 2016–2025 | 50 | 45/4/0/1 | 149 | 37 | 63 | fertig, gegengelesen 29.11. |
