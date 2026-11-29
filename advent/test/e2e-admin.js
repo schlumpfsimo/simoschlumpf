@@ -135,12 +135,12 @@ const AUS = process.argv[2] || '.';
   assert.equal(u.tabelle('Einsendungen').filter(e => e['Modus'] === 'echt' && e['Status'] !== 'zurückgesetzt').length, 0);
   const ware = u.tabelle('Ware');
   assert.ok(!ware.some(w => w['Titel'] === 'Testware' && w['Zustand'] !== 'versteckt'), 'Testware weg');
-  assert.equal(ware.filter(w => w['Zustand'] !== 'versteckt' || /^Matcha im|^Schokolade|^Architektur|^Kinoabend|^Zusatzspiel/.test(w['Titel'])).length, 14);
+  assert.equal(ware.filter(w => w['Zustand'] !== 'versteckt').length, 10);
+  assert.ok(ware.some(w => w['Titel'] === 'Abendessen bei Simo'));
   const lose24 = u.tabelle('Lose');
   assert.equal(lose24.length, 24);
-  const w24 = lose24[23]['Sofortgewinn'];
-  assert.equal(ware.find(w => w['ID'] === w24)['Titel'], 'Zusatzspiel');
-  assert.equal(u.als('spieler', 'regal').gewinne.length, 5);
+  assert.ok(lose24.every(l => !l['Sofortgewinn']), 'keine Sofortgewinne');
+  assert.equal(u.als('spieler', 'regal').gewinne.length, 0);
   await page.screenshot({ path: path.join(AUS, 'admin-6-start.png'), fullPage: true });
 
   // Quizfragen bearbeiten
