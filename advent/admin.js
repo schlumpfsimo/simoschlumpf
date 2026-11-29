@@ -189,7 +189,7 @@
         } }, 'Erzeugen'),
         el('label', { class: 'leise', style: 'display:flex;gap:6px;align-items:center' }, ueber, 'trotzdem überschreiben, wenn schon gespielt'),
         el('button', { class: 'knopf klein zweit', onclick: async () => {
-          const r = await fetch('beispiel-konfiguration.json'); feld.value = await r.text();
+          const r = await fetch('beispiel-konfiguration.json', { cache: 'no-store' }); feld.value = await r.text();
         } }, 'Beispiel laden')),
       ergebnis);
     try {
