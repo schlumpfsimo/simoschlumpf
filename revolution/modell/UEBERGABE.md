@@ -8,7 +8,7 @@ Für die nächste Sitzung. Zuerst lesen: diese Datei, dann `BERICHT.md`, bei Bed
 - Arbeitsdateien sind die Stapel. `schritte.json`, `verbindungen.json`, `quellen.json`, `stellungen.json` werden mit `werkzeug/zusammenfuehren.py` erzeugt, nie von Hand geändert.
 - Rechnung: `werkzeug/rechnung.py` schreibt `rechnung.json` (V1, V2, Natur, Signatur, Reime, Speicher, Wegfall).
 - Signaturraum: `werkzeug/raum.py` schreibt `demo/raum.json` (PCA, acht Haufen, Reime).
-- Demos: `demo/index.html` (Liste), `demo/raum.html` (3D-Signaturraum). PR #117 gemergt, PR #118 (3D, gleiche Gewichtung, diese Übergabe) offen.
+- Demos: `demo/index.html` (Liste), `demo/raum.html` (3D-Signaturraum), `demo/pfad.html` (Pfad in 3D). PR #117 und #118 gemergt. Pfad-Darstellung: `demo/pfad.html`.
 
 ## Entscheide Simo vom 29.11.
 
@@ -19,16 +19,15 @@ Für die nächste Sitzung. Zuerst lesen: diese Datei, dann `BERICHT.md`, bei Bed
 5. Kalinga-Krieg und Pestpogrome Basel und Zürich 1348/49 aufnehmen. Offen (je ganzer Durchlauf Sucher, Prüfer, Setzer, Gegenleser; ids ab E1101).
 6. Abschnitte mit vorwiegend t und g im Werkzeug markieren. In der Demo als blasse Punkte vorläufig umgesetzt.
 
-## Nächste Aufgabe: Pfad-Darstellung in 3D
+## Pfad-Darstellung (gebaut am 29.11.)
 
-Simo will den echten Verlauf der Geschichte als kontinuierlichen Pfad sehen, mit Alternativen als Abzweigungen, und den Winkel zwischen Schritt-Vektoren (Reim) erfahrbar machen. Vorschlag, mit Simo besprochen:
-
-- Längsachse Zeit (gestaucht, sonst verschwindet die Frühzeit). Zwei Raumachsen aus dem Weltzustand nach jedem Schritt, aus `zustaende()` in `rechnung.py` abzuleiten: Ungleichheit der Verfügung (etwa Abstand zwischen oberem und unterem Viertel der Stellungen) und mittleres Leben/Bestand. Alternative: erste zwei Hauptkomponenten des Zustandsraums. Wahl begründen, rückführbar halten.
-- Weltpfad als durchgehende Linie; dünne Pfade je Region oder für ausgewählte Stellungen (Spinnerinnen Bengalen, EUR.kapital, kasachische Hirten).
-- Abzweigung an Schritten mit belegter Alternative: Pfad mit Wegfall dieses Schritts (Rechnung 8 in 3.4) neu gerechnet, gestrichelt. Ehrlich beschriften: zeigt «ohne den Schritt», nicht «mit der Alternative»; Zahlen für Alternativen gibt es noch nicht.
-- Winkel: Beim Überfahren eines Wegstücks leuchten Stücke mit kleinem Winkel (Kosinus ab 0,9) auf.
-- Technik: three.js r128 von cdnjs, OrbitControls von jsdelivr wie in `demo/raum.html`; Daten als JSON aus einem neuen Skript `werkzeug/pfad.py`.
-- Reihenfolge laut Simo: zuerst die offenen Entscheide umsetzen? Er hat den Pfad als nächstes gewünscht; der Pfad lässt sich auf den jetzigen Zahlen bauen und später neu rechnen. Kurz nachfragen.
+- `werkzeug/pfad.py` schreibt `demo/pfad.json`; Ansicht `demo/pfad.html`. Beschreibung und Befunde in `BERICHT.md`, Abschnitt 4a.
+- Achsen: Zeit (gemischt, wählbar), mittleres Leben, Gefälle der Verfügung (oberes minus unteres Viertel). Feste Menge aller 1343 menschlichen Stellungen, gleich gewichtet.
+- Abzweigungen: Wegfall-Rechnung neu gerechnet, gestrichelt, Abweichung wählbar vergrössert. Beschriftet als «ohne den Schritt».
+- Reime: Überfahren oder Antippen hebt Schritte mit Kosinus ab 0,9 hervor, Tafel mit Winkel.
+- Ansicht «Stellungen»: Verfügung und Leben einzelner Stellungen über die Zeit.
+- Nach Entscheid 1 und 2 neu laufen lassen: `zusammenfuehren.py`, `rechnung.py`, `raum.py`, `pfad.py`.
+- Offen: Zahlen für die Alternativen selbst (Fächer, Abschnitt 3.4). Erst dann zeigt eine Abzweigung, was mit der Alternative geschehen wäre.
 
 ## Arbeitsweise, die sich bewährt hat
 

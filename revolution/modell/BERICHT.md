@@ -83,6 +83,24 @@ Vorbehalt: Alle Zahlen sind Setzungen. Die Rechnung zeigt, was die Setzer angeno
 
 Für sich genommen sind die Zahlen grob: 178 Schritte (17 %) verschieben keine Stellung um eine ganze Stufe und haben eine leere Signatur. 6486 Paare reimen mit Kosinus ab 0,9, die meisten davon, weil sie nur eine Rolle auf einer Achse tragen.
 
+## 4a. Pfad der Geschichte (Stand 29.11.2026)
+
+`werkzeug/pfad.py` schreibt `demo/pfad.json`, `demo/pfad.html` zeigt den Pfad in 3D.
+
+Achsen: Längsachse Zeit, wählbar nach Reihenfolge, logarithmisch (Abstand zu 2030) oder gemischt (Vorgabe). Höhe: mittleres Leben/Bestand der menschlichen Stellungen. Tiefe: Gefälle der Verfügung, das heisst mittlere Verfügung des oberen Viertels minus die des unteren. Gewählt habe ich diese zwei statt der Hauptkomponenten des Zustandsraums, weil sie sich in Stufen lesen lassen und jeder Ausschlag auf einzelne Stellungen zurückführbar ist; Hauptkomponenten über rund 1300 Stellungen mal 5 Achsen hätten keinen Namen.
+
+Menge: alle 1343 menschlichen Stellungen, die in einem Schritt vorkommen, fest von Anfang an mit ihrem Startwert, alle gleich gewichtet (Entscheid 3). Mit einer wachsenden Menge hätten frühe Schritte den Mittelwert um ein Vielfaches stärker bewegt als späte, nur weil wenige Stellungen da waren. Preis der festen Menge: Stellungen, die es noch nicht gibt, zählen mit ihrem Startwert mit. Jedes Wegstück ist die Wirkung genau eines Schritts; der Pfad ist Startwert plus Summe der Wirkungen.
+
+Was er zeigt (Setzungen, keine Messung):
+
+1. Das Gefälle steigt von 2,60 auf 3,18 Stufen, das mittlere Leben sinkt von 2,23 auf 1,76. Der Pfad läuft also stetig in Richtung «ungleicher und ärmer an Leben», ohne Umkehr in einer Epoche.
+2. Am steilsten zwischen 1500 und 1945 (Gefälle je rund +0,13 bis +0,15 je Epoche); nach 1945 flacher (+0,06), nach 1990 noch flacher (+0,03). Vor 1500 insgesamt +0,08.
+3. Die grössten Einzelstücke im Gefälle sind Versklavung und Zwangsarbeit: Latifundien (−200), Atlantischer Sklavenhandel (1501), Transsahara-Handel (800), Sansibar (1820), Kongo-Kautschuk (1885).
+4. Abzweigungen an den 149 Schritten mit belegter Alternative: Ohne den Schritt läge das Gefälle am Ende in 31 Fällen tiefer, in 18 höher, sonst gleich. Am weitesten weicht der Weg ohne den Atlantischen Sklavenhandel ab (7 Schritte fallen mit; Gefälle −0,009, Leben +0,007). Die Abweichungen sind klein, weil ein Schritt nur wenige von 1343 Stellungen bewegt und viele Folgen weich verbunden sind. Die Ansicht kann sie darum vergrössern (×10, ×50); die Tafel nennt die wahren Werte. Die Abzweigung zeigt den Weg ohne den Schritt, nicht den Weg mit der Alternative.
+5. Reime: Beim Überfahren eines Schritts leuchten Schritte mit Kosinus der Signaturen ab 0,9 auf (mindestens 30 Jahre entfernt, nur Signaturen mit mindestens 4 Einträgen in mindestens 2 Rollen). Die Tafel nennt Kosinus und Winkel in Grad.
+
+Grenzen: Das Viertelmass springt in Schritten von rund 0,003 Stufen, weil die Stufen ganzzahlig sind. Mit halben Stufen (Entscheid 2) wird der Pfad feiner; das Skript läuft dann unverändert neu. Regionen haben eigene Pfade über ihre eigenen Stellungen; die Ansicht «Stellungen» zeigt Verfügung und Leben einzelner Stellungen (Spinnerinnen Bengalens, EUR.kapital, kasachische Hirten und die 40 häufigsten).
+
 ## 5. Wo das Schema nicht passte
 
 - Ganze Stufen sind zu grob. Viele Wirkungen liegen «unter einer Stufe» und erscheinen als 0. Das betrifft vor allem Wissens-, Technik- und Frühzeitschritte.
