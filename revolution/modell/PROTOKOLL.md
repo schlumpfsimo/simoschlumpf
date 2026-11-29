@@ -74,6 +74,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S10 | 1832–1856 | 50 | 31/15/3/1 | 173 | 52 | 76 | fertig, gegengelesen 29.11. |
 | S08 | 1886–1914 | 50 | 35/15/0/0 | 162 | 47 | 65 | fertig, gegengelesen 29.11. |
 | S09 | 1857–1886 | 50 | 42/5/3/0 | 153 | 30 | 65 | fertig, gegengelesen 29.11. |
+| S11 | 1815–1842 | 50 | 23/22/1/4 | 152 | 70 | 64 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -102,3 +103,5 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - S08: Hawaii 1893, Philippinisch-Amerikanischer Krieg, Boxeraufstand mit den Roten Laternen, Putumayo, Kontraktarbeit aus Indien und China (Komagata Maru 1914), Hausangestellte und unbezahlte Sorgearbeit, Frauenstimmrecht Finnland 1906, Bison und Wandertaube, Kolonialsoldaten und Arbeitskorps in Europa.
 - Teilung nötig zusätzlich: E0616, E0626, E0636.
 - S09: Kolonialkriege (Neuseeland ab 1863, Zulu 1879, Mahdi ab 1881), Pazifischer Arbeitshandel (Queensland, Fidschi), Ryukyu 1879, Paraguaykrieg, Chinese Exclusion Act 1882, Contagious Diseases Acts (auch Indien), Hausangestellte, unbezahlte Sorgearbeit in Arbeiterhaushalten, Sammelnde von Guttapercha und Kautschuk ausserhalb Kongo und Putumayo.
+- S11: Lateinamerikas Unabhängigkeitskriege mit indigenen und versklavten Soldaten, Demerara 1823, Kaʻahumanu und Ende des Kapu 1819, Musketenkriege der Māori, Birma 1824, Griechenland 1821, Peterloo, Kämpferinnen in Uva, Java und Jamaika, Sorgearbeit in den Hungerjahren, Frauen und Kinder in den Kohlegruben.
+- E0490 (Glarner Batik) nach Nabholz-Kartaschoff 2019 auf 1842 verlegt (Blumer & Jenny), jetzt b. Der Schritt bleibt im Stapel S11, obwohl das Jahr in den Bereich von S10 fällt; die Stapel sind Arbeitspakete, die Reihenfolge der Rechnung folgt dem Jahr.
