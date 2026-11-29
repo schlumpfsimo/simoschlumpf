@@ -70,6 +70,7 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 | S04 | 1971–1984 | 50 | 15/32/3/0 | 145 | 60 | 55 | fertig, gegengelesen 29.11. |
 | S05 | 1955–1971 | 50 | 39/4/4/3 | 155 | 51 | 52 | fertig, gegengelesen 29.11. |
 | S06 | 1937–1955 | 50 | 40/10/0/0 | 151 | 35 | 68 | fertig, gegengelesen 29.11. |
+| S07 | 1915–1936 | 50 | 47/2/1/0 | 142 | 48 | 65 | fertig, gegengelesen 29.11. |
 
 ### Frage 8 je Stapel (wer fehlt)
 
@@ -90,3 +91,4 @@ Laufend geführt. Jede Abweichung vom Manuskript (`beilagen/MANUSKRIPT.md`) steh
 - Unterbruch: Um etwa 03.20 Uhr UTC brachen alle neun laufenden Agenten am Nutzungslimit ab (Neustart des Limits 03.40 Uhr). Wiederaufnahme 08.25 Uhr UTC. Gerettet: S06 Gegenlesen war vollständig geschrieben (abgeschlossen), S08 Setzen vollständig, S13 Recherche vollständig. Fortgesetzt: Gegenleser S07, Setzer S09 bis S11, Prüfer S14, Sucher S15. Neu: Gegenleser S08, Prüfer S13.
 - Setzer S10: 172 Rollen, 51 neue Stellungen (davon 10 Anfangsstellungen), 76 Verbindungen, 3 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0537 (1848), E0541 (Taiping).
 - Setzer S09: 151 Rollen, 29 neue Stellungen (5 Anfangsstellungen), 65 Verbindungen, 6 Schritte Stoss von aussen. Teilung nötig zusätzlich: E0558, E0566, E0575, E0579.
+- S07: Assyrer und Griechen 1915, ostafrikanische Träger im Ersten Weltkrieg, Hungersnot im Libanon, Herero-Überlebende, Indigene Nordamerikas, Schwarze Amerikanerinnen (Tulsa 1921, Great Migration), Frauen im Kupfergürtel und an der Congo-Océan, Äthiopierinnen im Widerstand, Seidenhasplerinnen Japans, Roma und Schwarze Deutsche unter der Sterilisation, queere Menschen (1933), Hausangestellte, fast alle Tiere.
