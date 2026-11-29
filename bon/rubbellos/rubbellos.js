@@ -473,6 +473,7 @@ function fotoZeichnen(g, x, y, w, h) {
 }
 
 /** Startbon: erklärt das Ganze, mit «Foto» der Tankstelle und grossem QR-Code. So lang wie ein Tagesbon (zielH). */
+const FOTO_LUFT = 14;   // Abstand unter dem Foto
 function startBonZeichnen(zielH) {
   const zeichnen = fotoH => {
     const c = document.createElement('canvas');
@@ -495,10 +496,12 @@ function startBonZeichnen(zielH) {
       y += 4;
       rundesRechteck(g, 6, y, BREITE - 12, fotoH + 24, 6); g.lineWidth = 4; g.strokeStyle = '#000'; g.stroke();
       fotoZeichnen(g, 18, y + 12, BREITE - 36, fotoH);
-      y += fotoH + 24 + 30;
-      g.fillStyle = '#000'; g.textAlign = 'center'; g.font = F(20, 600);
-      g.fillText(TEXTE['bon.start_foto'] || '', BREITE / 2, y - 6);
-      y += 10;
+      y += fotoH + 24 + FOTO_LUFT;
+      if (TEXTE['bon.start_foto']) {
+        g.fillStyle = '#000'; g.textAlign = 'center'; g.font = F(20, 600);
+        g.fillText(TEXTE['bon.start_foto'], BREITE / 2, y + 24);
+        y += 34;
+      }
     }
     g.textAlign = 'left';
     y += 6;
@@ -517,7 +520,7 @@ function startBonZeichnen(zielH) {
   };
   // erst ohne Foto messen, dann das Foto so hoch machen, dass der Bon so lang wird wie ein Tagesbon
   const ohne = zeichnen(0).y;
-  const fotoH = Math.max(260, Math.min(900, (zielH || 0) - ohne - 68 - 6));
+  const fotoH = Math.max(260, Math.min(900, (zielH || 0) - ohne - 4 - 24 - FOTO_LUFT - (TEXTE['bon.start_foto'] ? 34 : 0) - 6));
   const { g, y } = zeichnen(fotoH);
   return { raster: rastern(g, Math.max(y, zielH || 0)), warnung: '' };
 }
