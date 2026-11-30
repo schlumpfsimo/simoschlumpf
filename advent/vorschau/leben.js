@@ -1,5 +1,5 @@
 // leben.js – macht die Tankstelle lebendig: Simo blinzelt, schaut herum und reagiert aufs Antippen,
-// die Tankstelle wackelt, Spatz, Katze vor der Tür (an manchen Tagen, schnurrt), sichtbares Wetter, Schmuck passend zum Tag
+// Schilder schwingen beim Antippen, Spatz, Katze vor der Tür (an manchen Tagen, schnurrt), sichtbares Wetter, Schmuck passend zum Tag
 // (Adventskranz, Esel des Samichlaus am 6.12., Tannenbaum ab dem 24.12., Ballone am 1.12.).
 //
 //   Leben.tankstelle({ wurzel, laden, fenster, brett, schild, tafel, punkte, zapf, asphalt, s, grundAusdruck })
@@ -75,8 +75,6 @@
     // ---------- Simo: Zusätze im Fenster (Adventskranz, Lappen) bleiben, auch wenn Simo neu gezeichnet wird
     const zusatz = el('div', { class: 'fenster-zusatz', 'aria-hidden': 'true' });
     if (schmuck.kerzen) zusatz.append(el('div', { class: 'kranz', html: Grafik.adventskranz(schmuck.kerzen) }));
-    const lappen = el('div', { class: 'lappen' });
-    zusatz.append(lappen);
     const zusatzSichern = () => { if (!zusatz.isConnected && fenster.isConnected) fenster.append(zusatz); };
     zusatzSichern();
     new MutationObserver(zusatzSichern).observe(fenster, { childList: true });
@@ -120,12 +118,10 @@
       }
       spaeter(herumschauen, zufall(3500, 7500));
     }
-    // Kleine Tätigkeiten: Theke wischen, zwinkern, nicken
+    // Kleine Tätigkeiten: zwinkern, nicken
     function taetigkeit() {
       if (!inPause()) {
-        const was = eins(['wischen', 'wischen', 'zwinkern', 'nicken']);
-        if (was === 'wischen') { einmal(fenster, 'wischt', 2600); blick(0, 2.2, 0); spaeter(() => blick(0, 0, 0), 2600); }
-        else einmal(fenster, was, 900);
+        einmal(fenster, eins(['zwinkern', 'nicken']), 900);
       }
       spaeter(taetigkeit, zufall(12000, 22000));
     }
@@ -159,15 +155,13 @@
     // Blick folgt dem Finger
     wurzel.addEventListener('pointerdown', ev => { if (!still && !fenster.contains(ev.target)) blickZu(ev.clientX, ev.clientY); });
 
-    // ---------- Laden antippen: wackelt, Türschild pendelt, Staub
+    // ---------- Laden antippen: das Haus bleibt stehen, nur Türschild und Aufkleber schwingen, Simo staunt
     laden.addEventListener('click', ev => {
       if (fenster.contains(ev.target)) return;
-      klang('rumpeln');
+      klang('quietsch');
       if (still) return;
-      einmal(laden, 'wackeln', 700);
       einmal(laden.querySelector('.tuerschild'), 'schwung', 2000);
       einmal(laden.querySelector('.aufkleber'), 'wipp', 900);
-      staub(laden);
       zeichnen('staunen');
       clearTimeout(zurueckUhr);
       zurueckUhr = spaeter(() => { if (!inPause()) zeichnen(t.grundAusdruck); }, 1200);
@@ -267,30 +261,70 @@
       laden.append(katze);
     }
 
+    // Spatz: kommt selten, jedes Mal von einer anderen Seite an einen anderen Platz, pickt und hüpft herum
+    // (mal nach links, mal nach rechts) und fliegt irgendwann weg oder sobald irgendwo getippt wird.
     const sitzplaetze = () => [laden, tafel, brett].filter(x => x.isConnected);
+    let letzterPlatz = null;
     function spatz() {
-      if (document.hidden) { spaeter(spatz, 8000); return; }
-      const platz = eins(sitzplaetze());
-      const vogel = el('div', { class: 'spatz', html: Grafik.spatz(), role: 'img', 'aria-label': 'Spatz' });
-      vogel.style.left = zufall(12, 70) + '%';
+      if (document.hidden) { spaeter(spatz, 20000); return; }
+      const plaetze = sitzplaetze().filter(p => p !== letzterPlatz);
+      const platz = eins(plaetze.length ? plaetze : sitzplaetze());
+      letzterPlatz = platz;
+      const dreh = el('div', { class: 'spatz-dreh', html: Grafik.spatz() });
+      const vogel = el('div', { class: 'spatz', role: 'img', 'aria-label': 'Spatz' }, dreh);
+      let x = zufall(10, 75);                                   // Platz auf der Kante in %
+      const vonLinks = Math.random() < 0.5;
+      vogel.style.left = x + '%';
+      vogel.style.setProperty('--vx', (vonLinks ? -1 : 1) * zufall(80, 160) + 'px');
+      vogel.style.setProperty('--vy', -zufall(60, 140) + 'px');
+      dreh.classList.toggle('rechts', !vonLinks);                // schaut in Flugrichtung
       platz.append(vogel);
       klang('flattern');
-      const r = vogel.getBoundingClientRect();
-      spaeter(() => blickZu(r.left + r.width / 2, r.top + r.height / 2, 2200), 700);
+      spaeter(() => { const r = vogel.getBoundingClientRect(); blickZu(r.left + r.width / 2, r.top + r.height / 2, 2200); }, 800);
+
       let weg = false;
       const wegfliegen = () => {
         if (weg) return;
         weg = true;
+        wurzel.removeEventListener('pointerdown', erschreckt, true);
+        const rechts = Math.random() < 0.5;
+        vogel.style.setProperty('--wx', (rechts ? 1 : -1) * zufall(110, 200) + 'px');
+        vogel.style.setProperty('--wy', -zufall(120, 220) + 'px');
+        dreh.classList.toggle('rechts', rechts);
         vogel.classList.add('fliegt');
         klang('flattern');
-        setTimeout(() => vogel.remove(), 900);
-        spaeter(spatz, zufall(15000, 35000));
+        setTimeout(() => vogel.remove(), 1000);
+        spaeter(spatz, zufall(90000, 240000));                 // kommt erst nach 1.5 bis 4 Minuten wieder
       };
-      vogel.addEventListener('click', ev => { ev.stopPropagation(); klang('piep'); wegfliegen(); });
-      (function picken() { if (weg || !vogel.isConnected) return; einmal(vogel, eins(['pickt', 'pickt', 'huepft']), 700); spaeter(picken, zufall(900, 2200)); })();
-      spaeter(wegfliegen, zufall(7000, 14000));
+      // Tippt sie irgendwo hin, erschrickt er und fliegt weg
+      const erschreckt = ev => { if (vogel.contains(ev.target)) klang('piep'); wegfliegen(); };
+      wurzel.addEventListener('pointerdown', erschreckt, true);
+      vogel.addEventListener('click', ev => ev.stopPropagation());   // Antippen des Vogels soll den Laden nicht auslösen
+
+      // Kleine Tätigkeiten in zufälliger Folge: picken, umdrehen, ein paar Hüpfer in eine Richtung, still sitzen
+      function tun() {
+        if (weg || !vogel.isConnected) return;
+        const was = eins(['picken', 'picken', 'huepfen', 'huepfen', 'umdrehen', 'sitzen']);
+        if (was === 'picken') einmal(vogel, 'pickt', 700);
+        else if (was === 'umdrehen') dreh.classList.toggle('rechts');
+        else if (was === 'huepfen') {
+          const n = 1 + Math.floor(Math.random() * 3);
+          const nachRechts = dreh.classList.contains('rechts');
+          for (let i = 0; i < n; i++) {
+            spaeter(() => {
+              if (weg) return;
+              x = Math.max(4, Math.min(84, x + (nachRechts ? 1 : -1) * zufall(4, 8)));
+              vogel.style.left = x + '%';
+              einmal(vogel, 'huepft', 380);
+            }, i * 400);
+          }
+        }
+        spaeter(tun, zufall(1200, 3200));
+      }
+      spaeter(tun, 1200);
+      spaeter(wegfliegen, zufall(20000, 45000));               // bleibt 20 bis 45 Sekunden
     }
-    if (!still) spaeter(spatz, zufall(4000, 9000));
+    if (!still) spaeter(spatz, zufall(30000, 90000));          // der erste Besuch nach 30 bis 90 Sekunden
 
     // ---------- Wetter
     if (!still && lage) {
@@ -329,15 +363,6 @@
     t.style.top = (r.top - l.top + 6) + 'px';
     laden.append(t);
     setTimeout(() => t.remove(), 1100);
-  }
-
-  /** Staubwölkchen unten am Laden. */
-  function staub(laden) {
-    for (let i = 0; i < 5; i++) {
-      const w = el('span', { class: 'staub', style: `left:${(i < 3 ? 2 + i * 6 : 80 + (i - 3) * 8)}%;--dx:${i < 3 ? -1 : 1}` });
-      laden.append(w);
-      setTimeout(() => w.remove(), 900);
-    }
   }
 
   window.Leben = { tankstelle, tagesschmuck };

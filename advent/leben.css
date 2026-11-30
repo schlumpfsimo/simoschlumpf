@@ -27,21 +27,12 @@
 .lebt .fenster.verlegen-1 .wange { opacity: 1; transform: scale(1.35); }
 .lebt .fenster.verlegen-2 .wange { opacity: 1; transform: scale(1.8); fill: #F2546B; }
 
-/* Zusätze im Fenster: Adventskranz auf der Theke, Lappen */
+/* Zusätze im Fenster: Adventskranz auf der Theke */
 .fenster-zusatz { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .kranz { position: absolute; left: 2px; bottom: 9px; width: 42px; }
 .kranz svg { width: 100%; height: auto; }
 .kranz .flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: l-flamme .9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.3s); }
 @keyframes l-flamme { from { transform: scale(.85, 1) rotate(-4deg); } to { transform: scale(1.05, 1.15) rotate(4deg); } }
-.lappen { position: absolute; left: 50%; bottom: 12px; width: 28px; height: 12px; margin-left: -14px; opacity: 0;
-  background: repeating-linear-gradient(90deg, var(--cyan) 0 5px, var(--weiss) 5px 10px); border: 2.5px solid var(--braun); border-radius: 5px; }
-.lebt .fenster.wischt .lappen { animation: l-wischen 2.6s ease-in-out; }
-@keyframes l-wischen {
-  0% { opacity: 0; transform: translateX(-30px); } 8% { opacity: 1; }
-  25% { transform: translateX(24px) rotate(4deg); } 45% { transform: translateX(-26px) rotate(-4deg); }
-  65% { transform: translateX(22px) rotate(4deg); } 88% { opacity: 1; transform: translateX(-10px); } 100% { opacity: 0; transform: translateX(0); }
-}
-
 /* Zeichen, die über Simo aufsteigen */
 .teilchen { position: absolute; z-index: 4; pointer-events: none; font-weight: 700; font-size: 24px; color: var(--gelb);
   text-shadow: 2px 0 0 var(--braun), -2px 0 0 var(--braun), 0 2px 0 var(--braun), 0 -2px 0 var(--braun), 0 3px 0 var(--braun);
@@ -49,13 +40,7 @@
 .teilchen.herz { color: var(--rot); }
 @keyframes l-steigen { 0% { opacity: 0; transform: translateY(6px) scale(.4); } 25% { opacity: 1; transform: translateY(-14px) scale(1.25); } 100% { opacity: 0; transform: translateY(-46px) scale(1); } }
 
-/* ---------- Laden: wackeln, Staub, Türschild, Aufkleber */
-.lebt .laden { transform-origin: 50% 100%; }
-.lebt .laden.wackeln { animation: l-wackeln .7s; }
-@keyframes l-wackeln {
-  0%, 100% { transform: none; } 15% { transform: scale(1.04, .95); } 35% { transform: scale(.97, 1.04) rotate(-1deg); }
-  55% { transform: scale(1.02, .98) rotate(.6deg); } 75% { transform: rotate(-.3deg); }
-}
+/* ---------- Laden: Türschild, Aufkleber (das Haus selbst bewegt sich nicht) */
 .lebt .tuerschild.schwung { animation: schildSchwung 2s ease-out; }
 .lebt .tuerschild.pendelt { animation: l-pendeln 2.4s ease-out; }
 @keyframes l-pendeln {
@@ -68,10 +53,6 @@
 @keyframes l-brettRuck { 0%, 100% { transform: none; } 15% { transform: translateY(5px) rotate(-2deg) scale(1.01, .97); } 35% { transform: translateY(-3px) rotate(1.6deg); } 55% { transform: rotate(-1deg); } 75% { transform: rotate(.5deg); } }
 .lebt .aufkleber.wipp { animation: l-wipp .9s; }
 @keyframes l-wipp { 0%, 100% { transform: rotate(-13deg); } 25% { transform: rotate(-26deg) scale(1.08); } 55% { transform: rotate(-4deg) scale(.97); } 80% { transform: rotate(-16deg); } }
-.staub { position: absolute; bottom: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--weiss); border: 2.5px solid var(--braun);
-  pointer-events: none; z-index: 3; animation: l-staub .9s ease-out forwards; }
-@keyframes l-staub { 0% { transform: scale(.3); opacity: 1; } 100% { transform: translate(calc(var(--dx) * 26px), -16px) scale(1.5); opacity: 0; } }
-
 /* ---------- Leuchtschrift: kaputte Röhre */
 .lebt .neon { cursor: pointer; }
 .neon .nb.kaputt { animation: l-kaputt 1.5s steps(1); }
@@ -158,15 +139,19 @@
 .baum.funkeln .kugel { animation-duration: .4s; }
 @keyframes l-stern { 0%, 100% { transform: none; } 30% { transform: scale(1.5) rotate(25deg); } 60% { transform: scale(.9) rotate(-10deg); } }
 
-/* Spatz auf einer Kante (Laden, Preistafel, Leuchtbrett) */
-.spatz { position: absolute; bottom: calc(100% - 2px); width: 40px; z-index: 3; cursor: pointer; animation: l-landen .7s ease-out both; }
-.spatz.pickt svg { transform-origin: 40% 100%; animation: l-picken .7s; }
-.spatz.huepft { animation: l-huepfen .7s; }
-.spatz.fliegt { animation: l-wegfliegen .9s ease-in forwards; }
-@keyframes l-landen { 0% { opacity: 0; transform: translate(-70px, -90px) rotate(-20deg); } 60% { opacity: 1; transform: translate(0, -6px) rotate(6deg); } 80% { transform: scale(1.12, .86); } 100% { transform: none; } }
+/* Spatz auf einer Kante (Laden, Preistafel, Leuchtbrett). Landen und Wegfliegen mit zufälliger Richtung (--vx/--vy, --wx/--wy). */
+.spatz { position: absolute; bottom: calc(100% - 2px); width: 40px; z-index: 3; cursor: pointer; transition: left .38s ease-out;
+  animation: l-landen .9s cubic-bezier(.2, .7, .3, 1) both; }
+.spatz .spatz-dreh { transition: transform .15s; }
+.spatz .spatz-dreh.rechts { transform: scaleX(-1); }
+.spatz svg { transform-origin: 40% 100%; }
+.spatz.pickt svg { animation: l-picken .7s; }
+.spatz.huepft svg { animation: l-huepfen .38s ease-out; }
+.spatz.fliegt { animation: l-wegfliegen 1s ease-in forwards; }
+@keyframes l-landen { 0% { opacity: 0; transform: translate(var(--vx), var(--vy)) rotate(-12deg); } 25% { opacity: 1; } 75% { transform: translate(0, -5px) rotate(4deg); } 88% { transform: scale(1.12, .86); } 100% { transform: none; } }
 @keyframes l-picken { 0%, 100% { transform: rotate(0); } 25%, 60% { transform: rotate(-24deg) scale(1.04, .96); } 42% { transform: rotate(-6deg); } }
-@keyframes l-huepfen { 0%, 100% { transform: translate(var(--hx, 0), 0); } 40% { transform: translate(5px, -9px); } 80% { transform: translate(8px, 0) scale(1.1, .9); } }
-@keyframes l-wegfliegen { 0% { transform: none; } 20% { transform: translateY(4px) scale(1.1, .85); } 100% { opacity: 0; transform: translate(130px, -160px) rotate(18deg); } }
+@keyframes l-huepfen { 0%, 100% { transform: none; } 45% { transform: translateY(-9px) scale(.94, 1.06); } 85% { transform: scale(1.1, .9); } }
+@keyframes l-wegfliegen { 0% { transform: none; } 15% { transform: translateY(4px) scale(1.1, .85); } 100% { opacity: 0; transform: translate(var(--wx), var(--wy)) rotate(12deg); } }
 
 /* ---------- Wetter */
 .wetter { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
