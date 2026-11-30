@@ -14,7 +14,8 @@
   async function tankstelle() {
     App.laden();
     let s;
-    try { s = await App.startDaten(true); } catch (e) { App.fehlerAnzeigen(e, tankstelle); return; }
+    // Zurück aus Terminal oder Regal: Daten bis 60 Sekunden alt weiterverwenden (Kauf und Einreichen löschen sie)
+    try { s = await App.startDaten(60); } catch (e) { App.fehlerAnzeigen(e, tankstelle); return; }
 
     // Dach mit Schild
     const dach = el('header', { class: 'dach' }, App.leiste({}));
@@ -71,9 +72,12 @@
     // Sprechblase hinter der Theke: Simo spricht aus dem Fenster
     const thekenBlase = el('div', { class: 'theken-platz' });
 
-    App.zeigen(el('div', { class: 'tankstelle' }, dach, wimpel, brett,
-      el('div', { class: 'platz' }, laden, tafel), thekenBlase, notiz, knoepfe, asphalt));
+    const wurzel = el('div', { class: 'tankstelle' }, dach, wimpel, brett,
+      el('div', { class: 'platz' }, laden, tafel), thekenBlase, notiz, knoepfe, asphalt);
+    App.zeigen(wurzel);
     Simo.ziel(thekenBlase);
+    // Leben: Simo schaut herum und reagiert, Tiere, Wetter, Schmuck zum Tag (leben.js)
+    if (window.Leben) Leben.tankstelle({ wurzel, laden, fenster, brett, schild, tafel, punkte, zapf, asphalt, s, grundAusdruck });
     if (window.Atmosphaere) Atmosphaere.tuer();          // Türgong beim Betreten (nur wenn der Ton an ist)
 
     // Ziffern: vom zuletzt gesehenen Stand aus hochklappen

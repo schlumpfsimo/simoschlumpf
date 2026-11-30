@@ -37,15 +37,15 @@
     if (opt.extra === 'espresso') ausdruck = 'freude';      // beim Trinken: Augen zu, geniessen
     let augen, mund;
     if (ausdruck === 'freude') {
-      augen = `<path d="M43 69 q5 -6 10 0 M67 69 q5 -6 10 0" fill="none" ${k}/>`;
+      augen = `<g class="simo-augen"><path d="M43 69 q5 -6 10 0 M67 69 q5 -6 10 0" fill="none" ${k}/></g>`;
       mund = `<path d="M53 90 q7 7 14 0 z" fill="${c.rot}" ${k} stroke-width="2.6"/>`;
     } else if (ausdruck === 'staunen') {
-      augen = `<ellipse cx="48" cy="68" rx="5" ry="6.5" fill="${c.weiss}" ${k} stroke-width="2.6"/><circle cx="48" cy="69" r="3" fill="#3D6FB6"/>
-               <ellipse cx="72" cy="68" rx="5" ry="6.5" fill="${c.weiss}" ${k} stroke-width="2.6"/><circle cx="72" cy="69" r="3" fill="#3D6FB6"/>`;
+      augen = `<g class="simo-augen"><g class="auge auge-l"><ellipse cx="48" cy="68" rx="5" ry="6.5" fill="${c.weiss}" ${k} stroke-width="2.6"/><circle class="pupille" cx="48" cy="69" r="3" fill="#3D6FB6"/></g>
+               <g class="auge auge-r"><ellipse cx="72" cy="68" rx="5" ry="6.5" fill="${c.weiss}" ${k} stroke-width="2.6"/><circle class="pupille" cx="72" cy="69" r="3" fill="#3D6FB6"/></g></g>`;
       mund = `<ellipse cx="60" cy="92" rx="4" ry="5" fill="${c.braun}"/>`;
     } else {
-      augen = `<ellipse cx="48" cy="69" rx="4.2" ry="5.2" fill="#3D6FB6" ${k} stroke-width="2.4"/><circle cx="49.6" cy="67.2" r="1.5" fill="#fff"/>
-               <ellipse cx="72" cy="69" rx="4.2" ry="5.2" fill="#3D6FB6" ${k} stroke-width="2.4"/><circle cx="73.6" cy="67.2" r="1.5" fill="#fff"/>`;
+      augen = `<g class="simo-augen"><g class="auge auge-l"><g class="pupille"><ellipse cx="48" cy="69" rx="4.2" ry="5.2" fill="#3D6FB6" ${k} stroke-width="2.4"/><circle cx="49.6" cy="67.2" r="1.5" fill="#fff"/></g></g>
+               <g class="auge auge-r"><g class="pupille"><ellipse cx="72" cy="69" rx="4.2" ry="5.2" fill="#3D6FB6" ${k} stroke-width="2.4"/><circle cx="73.6" cy="67.2" r="1.5" fill="#fff"/></g></g></g>`;
       mund = `<path d="M54 90 q6 4.5 12 0" fill="none" ${k} stroke-width="2.6"/>`;
     }
     if (opt.extra === 'zigarette') mund = `<path d="M54 90 q5 2 9 0" fill="none" ${k} stroke-width="2.6"/>`;
@@ -112,17 +112,19 @@
       <rect x="31" y="113" width="12" height="9" rx="2" fill="${c.weiss}" ${k} stroke-width="2"/>
       <path d="M50 82 h20 v14 q-10 6 -20 0 z" fill="${c['haut-tief']}" ${k} stroke-width="2.6"/>
       ${schal}
+      <g class="simo-kopf">
       <circle cx="29" cy="67" r="7.5" fill="${c.haut}" ${k}/>
       <circle cx="91" cy="67" r="7.5" fill="${c.haut}" ${k}/>
       <ellipse cx="60" cy="63" rx="31" ry="33" fill="${c.haut}" ${k}/>
-      <ellipse cx="40" cy="80" rx="5.5" ry="3.2" fill="${c.wange}" opacity=".75"/>
-      <ellipse cx="80" cy="80" rx="5.5" ry="3.2" fill="${c.wange}" opacity=".75"/>
+      <ellipse class="wange" cx="40" cy="80" rx="5.5" ry="3.2" fill="${c.wange}" opacity=".75"/>
+      <ellipse class="wange" cx="80" cy="80" rx="5.5" ry="3.2" fill="${c.wange}" opacity=".75"/>
       <path d="M42 59 q6 -4 12 -1 M66 58 q6 -3 12 1" fill="none" stroke="${c.haar}" stroke-width="3.4" stroke-linecap="round"/>
       ${augen}
       <ellipse cx="60" cy="77" rx="4.6" ry="3.4" fill="${c['haut-tief']}"/><ellipse cx="58.8" cy="76" rx="1.4" ry="1" fill="#fff" opacity=".6"/>
       <path d="M43 86 C47 79 55 79 60 82.5 C65 79 73 79 77 86 C72 84 66 86.5 60 85.5 C54 86.5 48 84 43 86 Z" fill="#9A6A45" ${k} stroke-width="2.6"/>
-      ${mund}
+      <g class="simo-mund">${mund}</g>
       ${kopf}
+      </g>
       ${extra}
     </svg>`;
   }
@@ -230,18 +232,159 @@
     const c = farben();
     const k = `stroke="${c.braun}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
     return `<svg viewBox="0 0 110 150" class="zapf-svg" aria-hidden="true">
-      <path d="M78 52 C102 52 102 70 98 96 C96 108 92 114 86 114" fill="none" ${k} stroke-width="5"/>
-      <path d="M80 110 l10 0 l6 14 l-10 4 z" fill="${c.braun}"/>
+      <g class="zapf-pistole"><path d="M78 52 C102 52 102 70 98 96 C96 108 92 114 86 114" fill="none" ${k} stroke-width="5"/>
+      <path d="M80 110 l10 0 l6 14 l-10 4 z" fill="${c.braun}"/></g>
       <rect x="14" y="10" width="64" height="128" rx="16" fill="${c.rot}" ${k}/>
       <rect x="10" y="130" width="72" height="14" rx="6" fill="${c['creme-tief']}" ${k}/>
       <rect x="24" y="24" width="44" height="30" rx="7" fill="${c.weiss}" ${k}/>
-      <text x="46" y="45" text-anchor="middle" font-family="VT323, monospace" font-size="17" fill="${c.braun}">0.00</text>
+      <text class="zapf-anzeige" x="46" y="45" text-anchor="middle" font-family="VT323, monospace" font-size="17" fill="${c.braun}">0.00</text>
       <circle cx="46" cy="76" r="10" fill="${c.gelb}" ${k}/>
       <ellipse cx="26" cy="22" rx="5" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 26 22)"/>
-      <g transform="rotate(-9 46 104)"><rect x="18" y="92" width="56" height="22" rx="4" fill="${c.gelb}" ${k} stroke-width="2.6"/>
-      <text x="46" y="108" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="${c.braun}">${zettel || 'LEER'}</text></g>
+      <g transform="rotate(-9 46 104)"><g class="zapf-zettel"><rect x="18" y="92" width="56" height="22" rx="4" fill="${c.gelb}" ${k} stroke-width="2.6"/>
+      <text x="46" y="108" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="${c.braun}">${zettel || 'LEER'}</text></g></g>
     </svg>`;
   }
 
-  window.Grafik = { simo, tagesLook, lookSetzen, stern, wimpel, logo, symbol, farben, zapfsaeule };
+
+  // ---------------------------------------------------------------- Figuren für die lebendige Tankstelle (leben.js)
+  // Alle im gleichen Stil: runde Formen, dicke braune Kontur, wenige Farben.
+  const K = (c, w) => `stroke="${c.braun}" stroke-width="${w || 3}" stroke-linejoin="round" stroke-linecap="round"`;
+
+  /** Auge wie bei Simo: dunkles Oval mit Glanzpunkt. */
+  const auge = (x, y, rx, ry, c, w) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c.braun}"/>` +
+    `<circle cx="${(x + rx * 0.35).toFixed(1)}" cy="${(y - ry * 0.35).toFixed(1)}" r="${(rx * 0.38).toFixed(1)}" fill="#fff"/>`;
+  const glanz = (x, y, rx, ry, w, o) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${o || .35}" transform="rotate(${w} ${x} ${y})"/>`;
+
+  /** Spatz: runde Kugel mit brauner Kappe (wie Simo), schaut nach links. */
+  function spatz() {
+    const c = farben(), k = K(c, 3);
+    const braun = '#C08F5F', dunkel = '#8A5E3B';
+    return `<svg viewBox="0 0 50 44" class="figur spatz-svg" aria-hidden="true">
+      <path d="M35 25 q9 -8 13 -6 q1 8 -9 12 z" fill="${dunkel}" ${k}/>
+      <path d="M20 38 v4 M28 38 v4" ${k} stroke-width="2.6"/>
+      <ellipse cx="25" cy="25" rx="16.5" ry="15.5" fill="${braun}" ${k}/>
+      <ellipse cx="21" cy="31" rx="10" ry="7.5" fill="${c.creme}"/>
+      <path d="M9.5 20 q1 -12 15 -12 q10 0 14 8 q-12 -3 -29 4 z" fill="${dunkel}" ${k} stroke-width="2.6"/>
+      <path d="M29 25 q8 -3 11 4 q-6 4 -11 0 z" fill="${dunkel}" ${k} stroke-width="2.4"/>
+      ${glanz(20, 12.5, 4.5, 1.6, -18, .3)}
+      ${auge(17, 22, 2.6, 3.2, c)}
+      <ellipse cx="13" cy="27.5" rx="3" ry="1.8" fill="${c.wange}" opacity=".85"/>
+      <path d="M9 23 l-6.5 2.2 l6.5 2.4 z" fill="${c.gelb}" ${k} stroke-width="2.2"/>
+    </svg>`;
+  }
+
+  /** Katze als schlafendes Brötchen: braun gescheckt (Schildpatt) wie auf dem Foto, helles Maul, Augen zu. */
+  function katze() {
+    const c = farben(), k = K(c, 3);
+    const fell = '#9A7656', dunkel = '#5E4636', rost = '#C0804E', hell = '#F2E8DA';
+    return `<svg viewBox="0 0 96 58" class="figur katze-svg" aria-hidden="true">
+      <defs><clipPath id="katze-koerper-form"><path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z"/></clipPath>
+        <clipPath id="katze-kopf-form"><circle cx="27" cy="34" r="17.5"/></clipPath></defs>
+      <g class="katze-schwanz"><path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${c.braun}" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${fell}" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M88 31 q-1 -3 -4 -4" fill="none" stroke="${dunkel}" stroke-width="3.6" stroke-linecap="round"/></g>
+      <g class="katze-koerper">
+        <path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z" fill="${fell}"/>
+        <g clip-path="url(#katze-koerper-form)">
+          <path d="M40 16 q14 -4 22 4 q-2 10 -14 10 q-10 -2 -8 -14 z" fill="${dunkel}"/>
+          <path d="M66 26 q12 0 16 12 q-6 6 -14 2 q-6 -6 -2 -14 z" fill="${rost}"/>
+          <path d="M56 40 q8 -2 12 4 q-2 8 -12 8 q-6 -4 0 -12 z" fill="${dunkel}"/>
+          <ellipse cx="44" cy="46" rx="9" ry="5" fill="${rost}"/>
+          <path d="M70 22 q2 4 0 7 M76 30 q3 3 2 6 M50 33 q2 3 1 6" fill="none" stroke="${dunkel}" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z" fill="none" ${k}/>
+        ${glanz(60, 23, 9, 2.4, -6, .14)}</g>
+      <g class="katze-kopf">
+        <path d="M11 26 q-3 -15 4 -17 q7 3 10 11 z M33 19 q6 -10 12 -7 q2 8 -3 14 z" fill="${fell}" ${k}/>
+        <path d="M14 22 q-1 -8 2 -9 q3 3 4 7 z M37 18 q3 -5 6 -4 q0 4 -2 7 z" fill="${c.wange}" opacity=".8"/>
+        <circle cx="27" cy="34" r="17.5" fill="${fell}"/>
+        <g clip-path="url(#katze-kopf-form)">
+          <path d="M28 14 q12 2 16 14 q-6 6 -12 2 q-6 -8 -4 -16 z" fill="${rost}"/>
+          <path d="M10 22 q8 -6 16 -4 q-2 8 -10 10 q-6 0 -6 -6 z" fill="${dunkel}"/>
+          <path d="M24 19 v6 M28 18 v6 M32 19 v5" fill="none" stroke="${dunkel}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M14 46 q2 -10 13 -10 q11 0 13 10 q-4 8 -13 8 q-9 0 -13 -8 z" fill="${hell}"/>
+        </g>
+        <circle cx="27" cy="34" r="17.5" fill="none" ${k}/>
+        ${glanz(19, 25, 5, 2, -25, .14)}
+        <path d="M16 34 q3.5 3.2 7 0 M31 34 q3.5 3.2 7 0" fill="none" ${k} stroke-width="2.6"/>
+        <ellipse cx="14.5" cy="40" rx="3.4" ry="2" fill="${c.wange}" opacity=".75"/><ellipse cx="39.5" cy="40" rx="3.4" ry="2" fill="${c.wange}" opacity=".75"/>
+        <path d="M25.2 39 h3.6 l-1.8 1.9 z" fill="#E7908A" ${k} stroke-width="1.6"/>
+        <path d="M27 40.9 q-1.5 2.2 -3.5 1.2 M27 40.9 q1.5 2.2 3.5 1.2" fill="none" ${k} stroke-width="1.8"/>
+        <path d="M20 41 l-8 -1 M20 43 l-7 2 M34 41 l8 -1 M34 43 l7 2" fill="none" stroke="${c.braun}" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+      </g>
+      <ellipse cx="20" cy="52" rx="6" ry="4" fill="${hell}" ${k} stroke-width="2.6"/><ellipse cx="33" cy="52" rx="6" ry="4" fill="${fell}" ${k} stroke-width="2.6"/>
+    </svg>`;
+  }
+
+  /** Esel des Samichlaus: grosser Kopf, kurze Beine, rote Decke, Sack mit Nüssen und Mandarinen, Glöckchen. */
+  function esel() {
+    const c = farben(), k = K(c, 3);
+    const grau = '#B4ADA6', dunkel = '#8C837C', hell = '#EFE8DE', jute = '#D2AE72';
+    return `<svg viewBox="0 0 124 124" class="figur esel-svg" aria-hidden="true">
+      <g class="esel-schwanz"><path d="M108 72 q12 6 9 22" fill="none" ${k} stroke-width="3.6"/>
+        <path d="M113 90 q8 2 5 12 q-9 -1 -5 -12 z" fill="${dunkel}" ${k} stroke-width="2.6"/></g>
+      <rect x="88" y="86" width="13" height="26" rx="6.5" fill="${dunkel}" ${k}/><rect x="56" y="86" width="13" height="26" rx="6.5" fill="${dunkel}" ${k}/>
+      <rect x="98" y="88" width="13" height="26" rx="6.5" fill="${grau}" ${k}/><rect x="66" y="88" width="13" height="26" rx="6.5" fill="${grau}" ${k}/>
+      <path d="M98 108 h13 v4 a2 2 0 0 1 -2 2 h-9 a2 2 0 0 1 -2 -2 z M66 108 h13 v4 a2 2 0 0 1 -2 2 h-9 a2 2 0 0 1 -2 -2 z" fill="${c.braun}"/>
+      <ellipse cx="80" cy="76" rx="34" ry="22" fill="${grau}" ${k}/>
+      <ellipse cx="80" cy="88" rx="22" ry="6" fill="${hell}" opacity=".8"/>
+      <path d="M60 58 q24 -10 46 2 q3 14 -1 24 q-22 6 -44 0 q-4 -12 -1 -26 z" fill="${c.rot}" ${k}/>
+      <path d="M61 66 q22 -8 45 1" fill="none" stroke="${c.gelb}" stroke-width="3.2" stroke-linecap="round"/>
+      ${glanz(74, 61, 9, 2.2, -10, .3)}
+      <g class="esel-sack"><path d="M74 72 q0 -9 10 -9 q10 0 10 9 q7 18 -10 22 q-17 -4 -10 -22 z" fill="${jute}" ${k}/>
+        <path d="M76 72 q8 3 16 0" fill="none" ${k} stroke-width="2.4"/>
+        <circle cx="79" cy="63" r="5" fill="#F39A2B" ${k} stroke-width="2.4"/><circle cx="89" cy="62" r="4.2" fill="#9A6A45" ${k} stroke-width="2.4"/>
+        ${glanz(77.6, 61.4, 1.8, 1.1, 0, .6)}${glanz(80, 80, 3, 1.4, -20, .3)}</g>
+      <path d="M44 58 q12 -3 20 5 l-2 18 q-12 -5 -20 -10 z" fill="${grau}" ${k}/>
+      <g class="esel-kopf">
+        <g class="esel-ohr"><path d="M27 32 q-12 -24 -4 -28 q11 4 11 27 z" fill="${grau}" ${k}/><path d="M26 27 q-7 -15 -2 -18 q5 3 5 17 z" fill="${c.wange}" opacity=".75"/></g>
+        <g class="esel-ohr esel-ohr-2"><path d="M39 31 q6 -26 16 -24 q3 10 -8 26 z" fill="${grau}" ${k}/><path d="M42 27 q4 -15 9 -15 q1 6 -5 16 z" fill="${c.wange}" opacity=".75"/></g>
+        <ellipse cx="35" cy="49" rx="22" ry="20" fill="${grau}" ${k}/>
+        <path d="M26 32 q3 -6 7 -1 q3 -6 7 0 q3 -5 6 1" fill="${dunkel}" ${k} stroke-width="2.4"/>
+        ${glanz(27, 39, 6, 2.4, -25, .35)}
+        <ellipse cx="23" cy="59" rx="15" ry="11" fill="${hell}" ${k}/>
+        <ellipse cx="16" cy="57" rx="1.8" ry="2.4" fill="${c.braun}"/><ellipse cx="24" cy="56" rx="1.8" ry="2.4" fill="${c.braun}"/>
+        <path d="M15 64 q5 4 11 0" fill="none" ${k} stroke-width="2.4"/>
+        <g class="esel-auge">${auge(40, 47, 3.4, 4.2, c)}</g>
+        <ellipse cx="47" cy="55" rx="4" ry="2.4" fill="${c.wange}" opacity=".85"/>
+        <path d="M44 66 q8 5 15 3" fill="none" stroke="${c.rot}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="52" cy="72" r="4.2" fill="${c.gelb}" ${k} stroke-width="2.4"/>${glanz(51, 70.6, 1.4, 1, 0, .8)}
+      </g>
+    </svg>`;
+  }
+
+  /** Adventskranz zum Aufhängen; brennend = Anzahl Kerzen, die schon brennen (0–4). */
+  function adventskranz(brennend) {
+    const c = farben(), k = K(c, 2.6);
+    const kerzen = [[18, 30], [30, 26], [42, 26], [54, 30]].map(([x, y], i) => `
+      <rect x="${x - 3.5}" y="${y - 14}" width="7" height="16" rx="2" fill="${c.rot}" ${k} stroke-width="2.2"/>
+      ${i < brennend ? `<path class="flamme" style="--i:${i}" d="M${x} ${y - 23} q4 5 0 8 q-4 -3 0 -8 z" fill="${c.gelb}" stroke="#E07A1F" stroke-width="1.6"/>` : ''}`).join('');
+    const blaetter = Array.from({ length: 14 }, (_, i) => {
+      const w = i / 14 * Math.PI * 2, x = 36 + Math.cos(w) * 24, y = 38 + Math.sin(w) * 8;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${i % 2 ? '#3E8E5A' : '#4FA56E'}" ${k} stroke-width="2"/>`;
+    }).join('');
+    return `<svg viewBox="0 0 72 58" class="figur kranz-svg" aria-hidden="true">
+      ${blaetter}${kerzen}
+      <circle cx="22" cy="43" r="3" fill="${c.rot}" ${k} stroke-width="1.8"/><circle cx="50" cy="43" r="3" fill="${c.rot}" ${k} stroke-width="1.8"/>
+    </svg>`;
+  }
+
+  /** Kleiner Tannenbaum: drei runde Stufen, Girlande, Kugeln mit Glanz, Stern. */
+  function tannenbaum() {
+    const c = farben(), k = K(c, 3);
+    const kugeln = [[28, 42, c.rot], [44, 50, c.cyan], [22, 68, c.gelb], [48, 74, c.rot], [34, 90, c.cyan], [16, 92, c.rot], [54, 94, c.gelb]]
+      .map(([x, y, f], i) => `<g class="kugel" style="--i:${i}"><circle cx="${x}" cy="${y}" r="4.6" fill="${f}" ${k} stroke-width="2.2"/>${glanz(x - 1.4, y - 1.6, 1.4, 1, 0, .8)}</g>`).join('');
+    return `<svg viewBox="0 0 70 118" class="figur baum-svg" aria-hidden="true">
+      <rect x="29" y="100" width="12" height="14" rx="4" fill="#9A6A45" ${k}/>
+      <path d="M35 50 q14 20 28 44 q3 8 -6 9 q-22 3 -44 0 q-9 -1 -6 -9 q14 -24 28 -44 z" fill="#3E8E5A" ${k}/>
+      <path d="M35 30 q11 16 21 32 q2 7 -5 8 q-16 2 -32 0 q-7 -1 -5 -8 q10 -16 21 -32 z" fill="#4FA56E" ${k}/>
+      <path d="M35 13 q8 11 14 22 q2 6 -4 7 q-10 2 -20 0 q-6 -1 -4 -7 q6 -11 14 -22 z" fill="#5DB97C" ${k}/>
+      <path d="M16 84 q19 9 38 -4 M22 60 q14 7 27 -3" fill="none" stroke="${c.gelb}" stroke-width="2.6" stroke-linecap="round"/>
+      ${glanz(28, 28, 4, 1.6, -40, .35)}${glanz(24, 50, 5, 1.8, -40, .3)}${glanz(20, 74, 6, 2, -40, .25)}
+      ${kugeln}
+      <path class="baum-stern" d="M35 1 l3.2 6.6 l7.2 .9 l-5.3 5 l1.4 7.2 l-6.5 -3.6 l-6.5 3.6 l1.4 -7.2 l-5.3 -5 l7.2 -.9 z" fill="${c.gelb}" ${k} stroke-width="2.4"/>
+    </svg>`;
+  }
+
+  window.Grafik = { simo, tagesLook, lookSetzen, stern, wimpel, logo, symbol, farben, zapfsaeule, spatz, katze, esel, adventskranz, tannenbaum };
 })();

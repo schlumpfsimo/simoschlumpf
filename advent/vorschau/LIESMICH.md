@@ -1,5 +1,8 @@
 # Vorschau
 
+Stand 30.11.2026: Alles aus diesem Ordner ist live geschaltet; die Dateien hier sind gleich wie in `advent/`.
+Für neue Versuche hier ändern, im Simulator mit «Vorschau» prüfen, dann über die Live-Dateien kopieren.
+
 `advent/vorschau.html` ist eine Kopie der Seite, die die geänderten Dateien aus diesem Ordner lädt:
 `app.js`, `tankstelle.js`, `regal.js`, `grafik.js`, `simo.js`, `klang.js`, `simoil.css`, `texte.json` und neu
 `leben.js` mit `leben.css`. Alles andere (Server, Terminal, Erkennung) ist dasselbe wie live.

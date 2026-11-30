@@ -17,7 +17,7 @@
   window.SIM_VORSCHAU = /[?&]v=vorschau\b/.test(location.search);
   window.ADVENT_TEXTE_PFAD = window.SIM_VORSCHAU ? 'vorschau/' : '';
   document.write('<link rel="stylesheet" href="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'simoil.css">');
-  if (window.SIM_VORSCHAU) document.write('<link rel="stylesheet" href="vorschau/leben.css">');
+  document.write('<link rel="stylesheet" href="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'leben.css">');
 </script>
 </head>
 <body>
@@ -25,7 +25,7 @@
 <!-- Die Bühne ist der Handybildschirm. Inhalt: Tankstelle, Terminal oder Regal (siehe app.js). -->
 <main class="buehne" id="buehne"></main>
 
-<script>if (window.SIM_VORSCHAU) document.write('<script src="vorschau/bewegung.js"><\/script>');</script>
+<script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'bewegung.js"><\/script>');</script>
 <script src="config.js"></script>
 <script src="kern.js"></script>
 <script src="simulator/anschluss.js"></script>
@@ -42,7 +42,7 @@
 <script src="terminal.js"></script>
 <script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'regal.js"><\/script>');</script>
 <script src="tuerchen.js"></script>
-<script>if (window.SIM_VORSCHAU) document.write('<script src="vorschau/leben.js"><\/script>');</script>
+<script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'leben.js"><\/script>');</script>
 <script>App.starten();</script>
 </body>
 </html>
