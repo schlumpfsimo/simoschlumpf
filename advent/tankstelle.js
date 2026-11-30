@@ -14,8 +14,7 @@
   async function tankstelle() {
     App.laden();
     let s;
-    // Zurück aus Terminal oder Regal: Daten bis 60 Sekunden alt weiterverwenden (Kauf und Einreichen löschen sie)
-    try { s = await App.startDaten(60); } catch (e) { App.fehlerAnzeigen(e, tankstelle); return; }
+    try { s = await App.startDaten(true); } catch (e) { App.fehlerAnzeigen(e, tankstelle); return; }
 
     // Dach mit Schild
     const dach = el('header', { class: 'dach' }, App.leiste({}));

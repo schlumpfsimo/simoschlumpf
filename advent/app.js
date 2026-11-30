@@ -11,28 +11,10 @@
   const App = {
     ansichten: {},          // werden von tankstelle.js, terminal.js, regal.js eingetragen
     start: null,            // letzte Antwort von «start» (Kontostand, heutiges Los …)
-    startZeit: 0,           // wann «start» zuletzt geholt wurde (ms)
-    startAnfrage: null,     // laufende Anfrage «start», damit sie nicht doppelt geschickt wird
 
-    /**
-     * Daten für Tankstelle und Terminal.
-     *   neu = true:  sicher frisch vom Server holen.
-     *   neu = Zahl:  vorhandene Daten nehmen, wenn sie höchstens so viele Sekunden alt sind.
-     *   sonst:       vorhandene Daten nehmen.
-     */
+    /** Daten für Tankstelle und Terminal. neu = true: sicher frisch vom Server holen. */
     async startDaten(neu) {
-      const alt = (Date.now() - App.startZeit) / 1000;
-      const holen = !App.start || neu === true || (typeof neu === 'number' && alt > neu);
-      if (holen) {
-        // Läuft schon eine Anfrage (z. B. die beim Seitenstart), auf diese warten statt eine zweite zu schicken
-        if (!App.startAnfrage || neu === true) {
-          const a = Advent.api('start');
-          App.startAnfrage = a;
-          a.then(d => { App.start = d; App.startZeit = Date.now(); }, () => {})
-           .finally(() => { if (App.startAnfrage === a) App.startAnfrage = null; });
-        }
-        App.start = await App.startAnfrage;
-      }
+      if (!App.start || neu) App.start = await Advent.api('start');
       Grafik.lookSetzen(App.start.heute);        // so sieht Simo heute aus (Kappe, Wollmütze, Samichlaus …)
       return App.start;
     },
@@ -48,43 +30,8 @@
       return a;
     },
 
-    /**
-     * Wartebild, solange der Server rechnet: Zapfsäulen-Anzeige, deren Liter und Franken hochzählen,
-     * dazu wechselnde Sätze aus texte.json («laden.saetze»). Erscheint erst nach kurzer Zeit (CSS),
-     * damit es bei schnellen Antworten nicht aufblitzt. Hört von selbst auf, sobald die Ansicht wechselt.
-     */
     laden() {
-      const liter = el('span', {}, '0.00'), franken = el('span', {}, '0.00');
-      const satz = el('div', { class: 'tanken-satz' });
-      const saetze = (Advent.roh('laden.saetze') || []).slice();
-      const box = el('div', { class: 'tanken', role: 'status', 'aria-label': t('laden.status') },
-        el('div', { class: 'tanken-tropfen', html: Grafik.symbol('tropfen') }),
-        el('div', { class: 'display-rahmen tanken-rahmen' },
-          el('div', { class: 'display tanken-display' },
-            el('div', { class: 'tanken-zeile' }, el('span', { class: 'lcd-klein' }, 'Liter'), liter),
-            el('div', { class: 'tanken-zeile' }, el('span', { class: 'lcd-klein' }, 'CHF'), franken))),
-        satz);
-      const a = App.zeigen(box);
-      let n = Math.floor(Math.random() * Math.max(saetze.length, 1));
-      const naechsterSatz = () => {
-        if (!saetze.length) return;
-        satz.classList.remove('neu'); void satz.offsetWidth; satz.classList.add('neu');
-        satz.textContent = saetze[n++ % saetze.length];
-      };
-      naechsterSatz();
-      const beginn = performance.now();
-      let zuletzt = 0;
-      const bild = jetzt => {
-        if (!box.isConnected) return;                       // Ansicht gewechselt: fertig
-        const s = (jetzt - beginn) / 1000;
-        const l = 48 * (1 - Math.exp(-s / 5));             // läuft schnell an und wird langsamer, nie «voll»
-        liter.textContent = l.toFixed(2);
-        franken.textContent = (l * 1.89).toFixed(2);
-        if (s - zuletzt > 2.6) { zuletzt = s; naechsterSatz(); }
-        requestAnimationFrame(bild);
-      };
-      requestAnimationFrame(bild);
-      return a;
+      return App.zeigen(el('div', { class: 'laden-punkte', role: 'status' }, el('span', {}, '•'), el('span', {}, '•'), el('span', {}, '•')));
     },
 
     fehlerAnzeigen(e, nochmals) {
@@ -143,8 +90,6 @@
     },
 
     async starten() {
-      // «start» gleich mitschicken, statt erst nach texte.json: spart eine Wartezeit beim Öffnen
-      if (Advent.token('spieler')) App.startDaten().catch(() => { /* die Ansicht fragt nochmals und zeigt den Fehler */ });
       await Advent.theme();
       document.title = Advent.THEME.name || 'SimOil';
       if (!Advent.token('spieler')) {

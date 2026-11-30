@@ -165,7 +165,6 @@
       // Regal laden; die Startdaten nur fürs Datum (Simos Tageslook), ein Fehler dort stört nicht
       [r] = await Promise.all([Advent.api('regal'), App.startDaten().catch(() => null)]);
     } catch (e) { App.fehlerAnzeigen(e, regal); return; }
-    if (App.start) App.start.neueWare = 0;     // das Regal hat sie eben gesehen
     let saldo = r.saldo;
     const konto = el('span', { class: 'kontostand', 'aria-live': 'polite' }, zahl(saldo), el('small', {}, 'Pkt'));
 
@@ -252,7 +251,6 @@
         try {
           const k = await Advent.api('kaufen', { id: w.id, preis: w.preis });
           geaendert = true;
-          App.start = null;                       // Kontostand hat sich geändert: Tankstelle holt neu
           saldo = k.saldo;
           konto.firstChild.textContent = zahl(saldo);
           try { sessionStorage.setItem('simoil.saldo', String(saldo)); } catch (e) { /* egal */ }
