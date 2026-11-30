@@ -50,7 +50,8 @@
 
     /**
      * Wartebild, solange der Server rechnet: der obere Teil der Tankstelle wie auf der Startseite.
-     * Die Leuchtschrift zündet Röhre für Röhre, dann geht die Ladentür langsam auf.
+     * Die Leuchtschrift zündet Röhre für Röhre, dann rüttelt die Ladentür,
+     * schwingt auf, federt nach und bleibt offen (mit Kante, damit sie Dicke hat).
      * Erscheint erst nach kurzer Zeit (CSS), damit es bei schnellen Antworten nicht aufblitzt.
      */
     laden() {
@@ -65,7 +66,8 @@
       const eingang = el('div', { class: 'eingang' },
         el('div', { class: 'eingang-innen' }),
         el('div', { class: 'tuer eingang-tuer' },
-          el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' '))));
+          el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' ')),
+          el('div', { class: 'tuer-kante' })));
       const satz = el('div', { class: 'tanken-satz' });
       const saetze = (Advent.roh('laden.saetze') || []).slice();
       const box = el('div', { class: 'tanken', role: 'status', 'aria-label': t('laden.status') }, dach, brett, eingang, satz);
