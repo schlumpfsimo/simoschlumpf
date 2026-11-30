@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Simulator · SimOil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235CC8A8'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' fill='%23000' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="farben.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+  .sim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; max-width: 1180px; margin: 0 auto; padding: 0 var(--abstand) 40px; align-items: start; }
+  .sim-steuerung { min-width: 0; }
+  .sim-handy { position: sticky; top: 12px; }
+  .handy-rahmen { background: var(--braun); border-radius: 34px; padding: 12px; box-shadow: 0 6px 0 rgba(74,50,38,.35); }
+  .handy-rahmen iframe { display: block; border: 0; border-radius: 22px; background: var(--creme); }
+  .handy-unter { text-align: center; margin-top: 8px; }
+  .karte h2 { margin-bottom: 10px; }
+  .reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+  .reihe label { display: inline-flex; gap: 6px; align-items: center; }
+  input, select { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--braun); background: var(--weiss); color: var(--braun); }
+  input[type=number] { width: 90px; }
+  .wahl button { font: inherit; font-weight: 600; font-size: 15px; padding: 7px 12px; border-radius: 99px; border: 3px solid var(--braun); background: var(--weiss); color: var(--braun); cursor: pointer; }
+  .wahl button.aktiv { background: var(--braun); color: var(--creme); }
+  table.felder { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+  table.felder td, table.felder th { border-bottom: 1px solid var(--farbe-linie); padding: 6px 6px 6px 0; text-align: left; }
+  table.felder code { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+  .stand { font-size: 15px; }
+  .stand b { font-family: var(--schrift-zahl); }
+  .protokoll { max-height: 240px; overflow: auto; font-family: var(--schrift-zahl); font-size: 12.5px; white-space: pre-wrap; margin: 0; }
+  .hinweisband { background: var(--mint-hell); text-align: center; font-weight: 600; padding: 6px 12px; border-bottom: 3px solid var(--braun); }
+  @media (max-width: 860px) {
+    .sim { grid-template-columns: 1fr; }
+    .sim-handy { position: static; order: -1; justify-self: center; }
+  }
+</style>
+</head>
+<body>
+<div class="hinweisband">Simulator: Alles läuft nur in diesem Browser. Kein Sheet, keine Mail, keine Punkte für sie.</div>
+<header class="kopf" style="max-width:1180px">
+  <span class="kopf-name">Simulator · SimOil</span>
+  <span class="leise" id="uhr"></span>
+</header>
+<div class="sim">
+  <div class="sim-steuerung">
+    <div id="meldung"></div>
+
+    <section class="karte">
+      <h2>Spiel</h2>
+      <div class="reihe">
+        <select id="daten">
+          <option value="beispiel">Beispieldaten (Lose und Ware aus dem Repo)</option>
+          <option value="echt">Echte Ware und Lose (nur lesen, Admin-Token nötig)</option>
+        </select>
+        <button class="knopf klein" id="neu">Neu beginnen</button>
+      </div>
+      <p class="leise">«Echte» Lose bekommen im Simulator neue Kürzel. Die Effekte sind dieselben wie in der gespeicherten Konfiguration.</p>
+      <div class="stand" id="stand"></div>
+    </section>
+
+    <section class="karte">
+      <h2>Datum und Uhrzeit</h2>
+      <div class="reihe">
+        <button class="knopf klein zweit" id="tag-zurueck" aria-label="Einen Tag zurück">◀</button>
+        <input type="date" id="datum" min="2026-11-20" max="2027-01-10">
+        <button class="knopf klein zweit" id="tag-vor" aria-label="Einen Tag vor">▶</button>
+        <input type="time" id="zeit" step="60">
+      </div>
+      <div class="reihe wahl" id="sprung">
+        <button data-d="2026-11-30">Vor dem Start</button>
+        <button data-d="2026-12-01">1.12.</button>
+        <button data-d="2026-12-06">So 6.12.</button>
+        <button data-d="2026-12-24">24.12.</button>
+        <button data-d="2026-12-27">Nach dem Ende</button>
+      </div>
+    </section>
+
+    <section class="karte">
+      <h2>Spielstand</h2>
+      <div class="reihe">
+        <select id="art">
+          <option value="zufall">zufällig rubbeln</option>
+          <option value="beste">immer die besten Felder</option>
+          <option value="niete">immer die schlechtesten Felder</option>
+          <option value="luecken">zufällig, jedes dritte Los auslassen</option>
+        </select>
+        <button class="knopf klein" id="bis-gestern">Alle Lose bis gestern spielen</button>
+      </div>
+      <div class="reihe">
+        <input type="number" id="betrag" value="100" step="5" aria-label="Punkte">
+        <button class="knopf klein zweit" id="buchen">Punkte buchen</button>
+      </div>
+      <h2 style="margin-top:14px">Heutiges Los</h2>
+      <div id="heute"></div>
+    </section>
+
+    <section class="karte">
+      <h2>Wetter und Rhein</h2>
+      <div class="reihe wahl" id="wetter">
+        <button data-w="grau" class="aktiv">Grau</button>
+        <button data-w="sonne">Sonne</button>
+        <button data-w="regen">Regen</button>
+        <button data-w="schnee">Schnee</button>
+        <button data-w="wind">Wind</button>
+        <button data-w="aus">Dienst gestört</button>
+      </div>
+      <div class="reihe">
+        <label>Luft °C <input type="number" id="luft" value="3" step="1"></label>
+        <label>Rhein °C <input type="number" id="rhein" value="8" step="1"></label>
+      </div>
+      <p class="leise">Nach 17 Uhr und vor 7 Uhr meldet der Server bei trockenem Wetter «dunkel».</p>
+    </section>
+
+    <section class="karte">
+      <h2>Protokoll</h2>
+      <pre class="protokoll" id="protokoll"></pre>
+    </section>
+  </div>
+
+  <div class="sim-handy">
+    <div class="reihe wahl" id="ansicht" style="justify-content:center">
+      <button data-a="" class="aktiv">Tankstelle</button>
+      <button data-a="terminal">Terminal</button>
+      <button data-a="regal">Regal</button>
+      <button data-a="spiel">Türchen 24</button>
+    </div>
+    <div class="reihe" style="justify-content:center">
+      <select id="fassung"><option value="live">Live-Fassung</option><option value="vorschau">Vorschau</option></select>
+      <select id="geraet">
+        <option value="390x844">iPhone 13</option>
+        <option value="375x667">iPhone SE</option>
+        <option value="360x740">Android klein</option>
+        <option value="412x915">Android gross</option>
+      </select>
+      <select id="warten" aria-label="Antwortzeit des Servers">
+        <option value="0">sofort</option>
+        <option value="1500">1.5 s Wartezeit</option>
+        <option value="4000">4 s Wartezeit</option>
+      </select>
+    </div>
+    <div class="handy-rahmen"><iframe id="handy" title="Spielseite im Simulator"></iframe></div>
+    <div class="handy-unter"><button class="knopf klein zweit" id="neu-laden">Neu laden</button></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="kern.js"></script>
+<script src="simulator/motor.js"></script>
+<script src="simulator/steuerung.js"></script>
+</body>
+</html>

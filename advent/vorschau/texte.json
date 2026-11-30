@@ -1,0 +1,522 @@
+{
+  "_hinweis": "Alle Texte von SimOil. «simo» enthält Simos Sprechblasen pro Situation: eine Liste von Sätzen, die nacheinander erscheinen (Antippen = nächster Satz). Mehrere Varianten: eine Liste von Listen, dann wird eine zufällig gewählt. Platzhalter: {punkte}, {saldo}, {tag}, {ware}, {fehlend}, {datum}. Daten erscheinen als «Di 1.12.2026», Punkte mit Apostroph (1’250).",
+  "name": "SimOil",
+  "simo": {
+    "begruessung": [
+      [
+        "Salut!",
+        "Los {tag} liegt bereit."
+      ]
+    ],
+    "begruessung_erledigt": [
+      [
+        "Los {tag} ist erledigt.",
+        "Du hast {saldo} Punkte."
+      ]
+    ],
+    "vor_start": [
+      [
+        "Noch zu.",
+        "Ab {datum} gibt es jeden Tag ein Los. Ich freue mich!"
+      ]
+    ],
+    "ende": [
+      [
+        "Die 24 Tage sind vorbei. Danke fürs Mitspielen.",
+        "Das Regal bleibt offen. Du hast {saldo} Punkte."
+      ]
+    ],
+    "sonntag": [
+      [
+        "Sonntagsverkauf."
+      ]
+    ],
+    "los_pruefen": [
+      [
+        "Los flach hinlegen, Foto von oben.",
+        "Alle offenen Felder müssen drauf sein."
+      ]
+    ],
+    "nichts_erkannt": [
+      [
+        "Ich sehe nichts.",
+        "Mehr Licht, oder die Kürzel abtippen."
+      ]
+    ],
+    "gewinn": [
+      [
+        "{punkte} Punkte!",
+        "Schön."
+      ],
+      [
+        "{punkte} Punkte. Gut gemacht!"
+      ],
+      [
+        "Bravo, {punkte} Punkte!"
+      ]
+    ],
+    "niete": [
+      [
+        "Diesmal nicht.",
+        "Morgen wieder."
+      ]
+    ],
+    "ungueltig": [
+      [
+        "Zu viele Felder frei.",
+        "Das Los zählt leider nicht. Morgen klappt’s."
+      ]
+    ],
+    "jackpot": [
+      [
+        "Jackpot!",
+        "{punkte} Punkte!",
+        "Ich brauche einen Espresso."
+      ]
+    ],
+    "sofortgewinn": [
+      [
+        "Im Regal liegt etwas für dich."
+      ]
+    ],
+    "regal": [
+      [
+        "Das Regal.",
+        "Schau dich um!"
+      ]
+    ],
+    "neue_ware": [
+      [
+        "Neue Ware ist da!"
+      ]
+    ],
+    "kauf": [
+      [
+        "{ware}! Gute Wahl.",
+        "Ich bringe es vorbei."
+      ]
+    ],
+    "zu_wenig": [
+      [
+        "Fehlen noch {fehlend} Punkte.",
+        "Das kommt."
+      ]
+    ],
+    "oeffnen": [
+      [
+        "Viel Freude."
+      ]
+    ],
+    "fehler": [
+      [
+        "Da klemmt etwas.",
+        "{fehler}"
+      ]
+    ],
+    "_baukasten_hinweis": "Auf der Tankstelle sagt Simo: Anrede und Frage nach Tageszeit (morgen 5–11 Uhr, tag 11–17, abend 17–23, nacht 23–5; Uhr des Handys), dann den Satz des Tages («tag», nur an einzelnen Tagen) oder einen Satz aus «geschichte_…», dann den Satz zum Los und allenfalls Hinweise. «anrede», «kommentar», «schluss» und «uebergang» werden nicht mehr verwendet.",
+    "anrede": [
+      "Salut!",
+      "Hallo!"
+    ],
+    "kommentar": [],
+    "schluss": [],
+    "los_offen": [
+      "Los {tag} liegt bereit. Viel Glück!",
+      "Heute ist Los {tag} dran. Ich bin gespannt.",
+      "Los {tag} wartet auf dich."
+    ],
+    "los_erledigt": [
+      "Los {tag} ist erledigt. Du hast {saldo} Punkte, stark.",
+      "Heute schon gerubbelt. {saldo} Punkte!"
+    ],
+    "hinweis_nachholen": [
+      "Offen sind noch: {liste}. Die laufen nicht weg."
+    ],
+    "hinweis_neue_ware": [
+      "Im Regal ist neue Ware. Schau mal rein!"
+    ],
+    "hinweis_sonntag": [
+      "Sonntagsverkauf."
+    ],
+    "tag": {
+      "1": "Erster Dezember! Es geht los.",
+      "6": "Samichlaus! Die Mütze ist an.",
+      "13": "Halbzeit!",
+      "20": "Noch vier Tage!",
+      "23": "Morgen geht das Türchen auf!",
+      "24": "Letztes Los. Und das Türchen!"
+    },
+    "warten_zigarette": [
+      "…"
+    ],
+    "warten_espresso": [
+      "*schlürf*",
+      "Doppelter Doppio.",
+      "Kurz Pause."
+    ],
+    "wieder_da": [
+      "Bin wieder da.",
+      "So, da bin ich."
+    ],
+    "_geschichten_hinweis": "Pro Besuch ein Satz aus einem Thema: Simos Alltag am häufigsten, dann Stegosaurus, Wetter, Rhein, Schlagzeile, selten ORK. Wetter und Rhein kommen live vom Server ({luft}, {wetter}, {rhein}), die Schlagzeile aus feed/data/news.json ({schlagzeile}); fehlen sie, fallen diese Themen weg.",
+    "geschichte_wetter": [
+      "Ich bin heute mit dem Töffli gekommen. {luft} Grad, und {wetter}. Das macht wach!",
+      "Ich habe vorhin kurz vor die Tür geschaut. {luft} Grad, und {wetter}. Schön, aber drinnen ist es gemütlicher.",
+      "Auf dem Weg hierher dachte ich: {luft} Grad, und {wetter}. Genau das richtige Wetter für Rubbellose!",
+      "Ich habe heute Morgen das Fenster geöffnet. {luft} Grad, und {wetter}. Dann einen Espresso gemacht. Guter Start."
+    ],
+    "geschichte_rhein": [
+      "Der Rhein hat {rhein} Grad.",
+      "War kurz am Rhein. {rhein} Grad.",
+      "Rhein {rhein} Grad. Die Fähre fährt trotzdem."
+    ],
+    "geschichte_ork": [
+      "Sitzung auf Französisch. Ging.",
+      "War in Kehl. Der Zug hatte Verspätung.",
+      "Protokoll geschrieben. Zwölf Seiten."
+    ],
+    "geschichte_dino": [
+      "Heute Nacht habe ich geträumt, ein Stegosaurus will tanken. Ich musste ihm sagen, dass wir kein Benzin haben. Er hat dann ein Los gekauft und gewonnen.",
+      "Habe wieder an den Stegosaurus gedacht.",
+      "Stegosaurus-Socken gekauft.",
+      "Zeichne in Sitzungen Stegosaurier. Niemand fragt.",
+      "Der Knet-Stegosaurus steht jetzt neben der Kasse.",
+      "Im Museum wieder vor dem Dinosaurier gestanden. Länger als nötig."
+    ],
+    "wetter_lage": {
+      "sonne": "die Sonne scheint",
+      "regen": "es regnet",
+      "schnee": "es schneit vielleicht",
+      "wind": "es bläst ordentlich",
+      "dunkel": "es ist dunkel",
+      "grau": "es ist grau"
+    },
+    "geschichte_news": [
+      "In der Zeitung: «{schlagzeile}».",
+      "Gelesen: «{schlagzeile}».",
+      "Im Radio: «{schlagzeile}»."
+    ],
+    "geschichte_simo": [
+      "Habe meine Todolisten sortiert. Eine ist schon fast fertig.",
+      "Doppelter Doppio, und dann geht’s los!",
+      "Habe gestern zwei Stunden Kurzvideos geschaut. Eins war wirklich gut.",
+      "Heute mit dem Töffli gekommen. War schön.",
+      "Der Schnauz bleibt.",
+      "Habe den Bondrucker neu eingestellt. Läuft.",
+      "Drei Mails auf Französisch vor neun Uhr. Ein bisschen stolz.",
+      "Bin früh aufgestanden. Der Sonnenaufgang hat sich gelohnt.",
+      "Habe den Velohelm gesucht. War auf dem Kopf.",
+      "Lese drei Bücher gleichzeitig. Alle gut.",
+      "Zmittag: Flammkuchen. Wieder. Zu Recht.",
+      "Gestern eine Doku über Brücken geschaut. Bis zum Schluss.",
+      "Film entwickeln lassen. Drei Bilder sind richtig schön.",
+      "Im Tram den Halt verpasst. Dafür ein schönes Stück Basel gesehen.",
+      "Habe aufgeräumt. Fühlt sich gut an.",
+      "Neuer Kalender. Riecht gut.",
+      "Zweiter Espresso. Der dritte kommt.",
+      "Beim Bäcker ‹das Übliche› bestellt. Sie wusste es.",
+      "Trage heute zwei Pullover. Sehr gemütlich.",
+      "Gestern zu lange aufgeblieben. Hat sich gelohnt.",
+      "Weniger Kaffee ab morgen.",
+      "Neue Playlist gemacht. Höre trotzdem immer das gleiche Lied.",
+      "Paket für den Nachbarn angenommen. Er hat mir Guetzli gebracht.",
+      "Freue mich auf Weihnachten."
+    ],
+    "uebergang": [
+      "Und:"
+    ],
+    "gewinn_ausgepackt": [
+      [
+        "{ware}. Gehört dir."
+      ]
+    ],
+    "verwarnung": [
+      [
+        "Ein Feld zu viel.",
+        "Diesmal zählen die tiefsten Felder. Nächstes Mal nicht mehr."
+      ]
+    ],
+    "tuer_zu": [
+      [
+        "Geht am 24. auf.",
+        "Ich freue mich schon."
+      ],
+      [
+        "Noch {tage} Tage!"
+      ],
+      [
+        "Nicht schütteln!"
+      ]
+    ],
+    "tuer_offen": [
+      [
+        "Offen!",
+        "Frohe Weihnachten!"
+      ]
+    ],
+    "anrede_morgen": [
+      "Guten Morgen!",
+      "Salut!"
+    ],
+    "anrede_tag": [
+      "Salut!",
+      "Ah, hallo!"
+    ],
+    "anrede_abend": [
+      "Guten Abend!",
+      "Salut!"
+    ],
+    "anrede_nacht": [
+      "Salut!",
+      "Oh, noch wach?"
+    ],
+    "frage_morgen": [
+      "Gut geschlafen?",
+      "Wie hast du geschlafen?",
+      "Wie geht’s dir heute?"
+    ],
+    "frage_tag": [
+      "Wie geht’s dir?",
+      "Wie läuft dein Tag?",
+      "Alles gut bei dir?"
+    ],
+    "frage_abend": [
+      "Wie war dein Tag?",
+      "Wie geht’s dir?",
+      "Schöner Tag gehabt?"
+    ],
+    "frage_nacht": [
+      "Kannst du nicht schlafen?",
+      "Wie war dein Tag?"
+    ]
+  },
+  "texte": {
+    "laden.status": "Simo bereitet alles vor",
+    "laden.saetze": [
+      "Simo sucht den Schlüssel zur Kasse …",
+      "Die Zapfsäule wärmt auf …",
+      "Simo zählt das Wechselgeld …",
+      "Der Bondrucker rattert …",
+      "Simo poliert das Schild …",
+      "Die Espressomaschine heizt …",
+      "Simo holt die Lose aus dem Tresor …",
+      "Die Leuchtschrift flackert an …",
+      "Simo wischt die Theke …",
+      "Das Töffli wird parkiert …"
+    ],
+    "seite.titel": "SimOil",
+    "schild.leuchtschrift": "Benzin und Rubbellose",
+    "schild.sonntag": "SONNTAGSVERKAUF",
+    "schild.tuer": "24/7 every day",
+    "schild.stern": [
+      "NEU:",
+      "ADVENTSRUBBEL"
+    ],
+    "tafel.punkte": "PUNKTE",
+    "tafel.los": "LOS NR.",
+    "tafel.serie": "SERIE",
+    "knopf.los_pruefen": "Los prüfen",
+    "knopf.regal": "Zum Geschenkregal",
+    "knopf.tankstelle": "Tankstelle",
+    "knopf.ton": "Ton ein- oder ausschalten",
+    "knopf.weiter": "Weiter",
+    "nachholen": "Noch nicht eingelöst: Los {liste}",
+    "terminal.marke": "SimOil Adventsrubbel",
+    "terminal.bereit": "BEREIT",
+    "terminal.los_einlegen": "LOS FOTOGRAFIEREN",
+    "terminal.heute": "LOS NR. {tag} · {regel}",
+    "terminal.lese": "LESE CODES",
+    "terminal.erkannt": "ERKANNT {anzahl}/{noetig}",
+    "terminal.erkannt_ohne": "ERKANNT {anzahl}",
+    "terminal.nichts": "KEIN CODE GEFUNDEN",
+    "terminal.zu_viele": "ACHTUNG: ZU VIELE FELDER",
+    "terminal.pruefe": "PRÜFE LOS",
+    "terminal.gewinn": "GEWINN",
+    "terminal.kein_gewinn": "KEIN GEWINN",
+    "terminal.ungueltig": "LOS UNGÜLTIG",
+    "terminal.jackpot": "JACKPOT",
+    "terminal.punkte": "+{punkte} PKT",
+    "terminal.null": "0 PKT",
+    "terminal.fehler": "FEHLER",
+    "terminal.foto": "Foto",
+    "terminal.galerie": "Galerie",
+    "terminal.kuerzel": "Kürzel",
+    "terminal.kuerzel_platzhalter": "K7QX",
+    "terminal.hinzufuegen": "Dazu",
+    "terminal.entfernen": "Entfernen",
+    "terminal.einreichen": "Einreichen",
+    "terminal.neues_los": "Nächstes Los",
+    "terminal.kuerzel_falsch": "Ein Kürzel hat 4 Zeichen aus A–Z und 2–9 (ohne O, I, L).",
+    "quittung.titel": "SimOil · Quittung",
+    "quittung.los": "Los Nr. {tag}",
+    "quittung.feld": "Feld {feld}",
+    "quittung.gerubbelt": "gerubbelt",
+    "quittung.verpasst": "nicht gerubbelt",
+    "quittung.multiplikator": "{punkte} Pkt × {faktor}",
+    "quittung.serienbonus": "Serienbonus ({serie} Tage)",
+    "quittung.sofortgewinn": "Sofortgewinn: Paket im Geschenkregal",
+    "quittung.quiz_richtig": "Richtige Antwort!",
+    "quittung.quiz_falsch": "Richtig wäre «{antwort}» gewesen.",
+    "quittung.total": "Total",
+    "quittung.saldo": "Neuer Stand",
+    "quittung.admin": "Nachträglich angepasst",
+    "quittung.danke": "Danke für Ihren Einkauf",
+    "effekt.punkte": "{wert} Pkt",
+    "effekt.multiplikator": "× {wert}",
+    "effekt.sofortgewinn": "{geschenk}",
+    "effekt.niete": "Niete",
+    "regal.titel": "Geschenkregal",
+    "regal.leer": "Das Regal ist noch leer. Bald kommt Ware.",
+    "regal.punkte": "{saldo} Pkt",
+    "regal.noch": "Noch {fehlend} Pkt",
+    "regal.aktion": "AKTION!",
+    "regal.aktion_bis": "bis {datum}",
+    "regal.ausverkauft": "AUSVERKAUFT",
+    "regal.gehoert": "gehört dir",
+    "regal.gewonnen": "gewonnen",
+    "regal.neu": "NEU",
+    "regal.eingeschweisst": "Eingeschweisst",
+    "regal.eingeschweisst_text": "Was drin ist, siehst du nach dem Kauf.",
+    "regal.rest": "Noch {rest} Stück",
+    "regal.kaufen": "Kaufen für {preis} Pkt",
+    "regal.oeffnen": "Öffnen",
+    "regal.schliessen": "Schliessen",
+    "regal.bestaetigen": "«{titel}» für {preis} Punkte kaufen? Danach bleiben dir {rest} Punkte.",
+    "regal.bestaetigen_eingeschweisst": "Die eingeschweisste Ware für {preis} Punkte kaufen? Danach bleiben dir {rest} Punkte.",
+    "regal.ja": "Ja, kaufen",
+    "regal.nein": "Lieber nicht",
+    "regal.kopieren": "Kopieren",
+    "regal.kopiert": "Kopiert",
+    "regal.link": "Öffnen",
+    "regal.ohne_inhalt": "Das gibt es bei Simo persönlich.",
+    "regal.nochmals": "Nochmals kaufen",
+    "fehler.keine_api": "Die Seite ist noch nicht fertig eingerichtet.",
+    "fehler.netz": "Keine Verbindung. Ist das Handy online? Bitte nochmals versuchen.",
+    "fehler.zeit": "Der Server antwortet nicht. Bitte nochmals versuchen.",
+    "fehler.server": "Auf dem Server ist etwas schiefgegangen. Bitte später nochmals versuchen.",
+    "fehler.token": "Dieser Link ist ungültig. Bitte den Link nochmals öffnen, den du bekommen hast.",
+    "fehler.kein_zugang": "Bitte öffne die Seite über den Link, den du bekommen hast.",
+    "fehler.besetzt": "Der Server ist gerade beschäftigt. Bitte nochmals versuchen.",
+    "fehler.keine_codes": "Kein Code erkannt. Neues Foto machen oder Kürzel abtippen.",
+    "fehler.code_unbekannt": "Diese Kürzel kenne ich nicht: {codes}. Bitte prüfen.",
+    "fehler.codes_gemischt": "Die Codes stammen von verschiedenen Losen. Bitte nur ein Los aufs Foto.",
+    "fehler.falsches_los": "Das ist Los Nr. {gefunden}, nicht Nr. {erwartet}.",
+    "fehler.los_gesperrt": "Geduld! Los Nr. {tag} gilt erst ab {datum}.",
+    "fehler.nachholen_aus": "Los Nr. {tag} vom {datum} ist abgelaufen.",
+    "fehler.schon_eingereicht": "Los Nr. {tag} ist schon eingelöst.",
+    "fehler.zu_wenige": "Ich sehe erst {erkannt} Feld(er). Für dieses Los braucht es {noetig}. Fehlt ein Code, tipp das Kürzel ab.",
+    "fehler.nicht_verfuegbar": "Diese Ware gibt es nicht mehr.",
+    "fehler.ausverkauft": "Leider ausverkauft.",
+    "fehler.zu_wenig_punkte": "Dafür fehlen dir noch {fehlend} Punkte.",
+    "fehler.preis_geaendert": "Der Preis hat sich geändert: jetzt {preis} Punkte.",
+    "fehler.nicht_deins": "Das gehört dir noch nicht.",
+    "fehler.kein_bild": "Bild nicht verfügbar.",
+    "fehler.kamera": "Das Foto konnte nicht gelesen werden. Bitte nochmals versuchen.",
+    "druck.typ_normal": "RUBBELLOS",
+    "druck.typ_quiz": "QUIZ-LOS",
+    "druck.typ_sonntag": "SONNTAGSVERKAUF",
+    "druck.kleingedrucktes": "Gültig ab {datum}. Nur mit Foto an der SimOil-Kasse einlösbar. Keine Barauszahlung. Wer mehr rubbelt als erlaubt, verliert.",
+    "schild.zapfsaeule": "LEER",
+    "terminal.vor_start": "ERSTES LOS AB {datum}",
+    "terminal.nachholen": "NOCH OFFEN: LOS {liste}",
+    "terminal.ende": "ALLE LOSE SIND VORBEI",
+    "bon.titel": [
+      "ADVENTS-",
+      "RUBBEL"
+    ],
+    "bon.praesentiert": "SimOil präsentiert",
+    "bon.stern_oben": [
+      "NEU!"
+    ],
+    "bon.stern_unten": [
+      "24",
+      "LOSE!"
+    ],
+    "bon.stern_mitte": [
+      "JEDEN",
+      "TAG!"
+    ],
+    "bon.laufband": [
+      "TOLLE GEWINNE!",
+      "JACKPOT!",
+      "JEDEN TAG!"
+    ],
+    "bon.so_gehts": "SO GEHT’S:",
+    "bon.schritte": [
+      "Los an der SimOil-Kasse fotografieren.",
+      "Punkte im Geschenkregal gegen Geschenke tauschen."
+    ],
+    "bon.quizfrage": "QUIZFRAGE:",
+    "bon.rubbel_hier": "RUBBEL HIER!",
+    "bon.nur": "NICHT MEHR ALS {anzahl}!",
+    "bon.gewinnplan": "GEWINNPLAN",
+    "bon.gewinnplan_zeilen": [
+      "PUNKTE|0 bis 50 pro Feld",
+      "JACKPOT|50 + 25 = 100!"
+    ],
+    "bon.serie": "SIMOIL-ADVENT-2026",
+    "bon.kleingedrucktes": "Gültig ab {datum}. Nur mit Foto an der SimOil-Kasse einlösbar. Keine Barauszahlung, kein Umtausch.",
+    "regal.kopieren_hand": "Das Handy lässt mich nicht kopieren. Der Text ist markiert: lange drücken und «Kopieren» wählen.",
+    "regal.bild_speichern": "Zum Speichern lange aufs Bild drücken.",
+    "bon.anzahl_mehrere": [
+      "GENAU {anzahl} FELDER",
+      "RUBBELN. NICHT MEHR!"
+    ],
+    "bon.anzahl_eins": [
+      "NUR 1 FELD",
+      "RUBBELN. NICHT MEHR!"
+    ],
+    "bon.tankstelle_titel": "ZUR TANKSTELLE!",
+    "bon.tankstelle_text": "Code scannen, Los fotografieren, Punkte gegen Geschenke tauschen.",
+    "regal.lieferung_am": "Lieferung am {wann}",
+    "regal.gewinne": "Gewinne",
+    "regal.gewinn_verpackt": "Verpacktes Geschenk",
+    "lieferung.neu": "bestellt",
+    "lieferung.unterwegs": "wird geliefert",
+    "lieferung.erledigt": "geliefert",
+    "terminal.verwarnung": "VERWARNUNG!",
+    "terminal.sofortgewinn": "+ SOFORTGEWINN: PAKET IM GESCHENKREGAL",
+    "quittung.verwarnung": "Zu viel gerubbelt: Es zählen die tiefsten Felder. Beim nächsten Mal ist das Los ungültig.",
+    "quittung.zaehlt_nicht": "zählt nicht",
+    "bon.zusatzspiel_titel": "ZUSATZSPIEL",
+    "bon.zusatzspiel_stern": [
+      "BONUS!"
+    ],
+    "bon.zusatzspiel_text": "BONUS LOS\n(ÜBERRASCHUNG)",
+    "bon.start_band": "START",
+    "bon.start_datum": "ab Di 1.12.2026",
+    "bon.start_intro": "SimOil präsentiert dieses Jahr exklusiv: ADVENTSRUBBEL\nVom 1. bis 24. Dezember gibt es jeden Tag einen Rubbelbon. Einlösen an jeder SimOil-Tankstelle.",
+    "bon.start_schritte": [
+      "Jeden Tag ein neuer Adventsrubbel!",
+      "Verpasste Tage dürfen nachgeholt werden, vorrubbeln geht nicht.",
+      "Pro Bon genau 2 Felder rubbeln.",
+      "Den QR-Code unten scannen und das Los an der Kasse fotografieren. Simo rechnet die Punkte aus.",
+      "Punkte im Geschenkregal gegen Geschenke tauschen. Es kommt laufend neue Ware!"
+    ],
+    "bon.start_hinweis": "",
+    "bon.start_kleingedrucktes": "Gültig vom Di 1.12. bis Do 24.12.2026. Keine Barauszahlung, kein Umtausch.",
+    "quittung.jackpot": "Jackpot-Bonus",
+    "bon.tuer_titel": "BONUSLOS AM 24. EINLÖSEN!",
+    "bon.tuer_text": "",
+    "bon.zusatzspiel_kleingedrucktes": "Gültig ab {datum}. Nur an der SimOil-Tankstelle. Keine Barauszahlung, kein Umtausch.",
+    "tuer.titel": "Türchen 24",
+    "tuer.zettel": "Komm am 24. vorbei für eine Überraschung!",
+    "tuer.offen": "Das Türchen ist offen. Die Überraschung wird gerade aufgebaut.",
+    "tuer.noch_tage": "Tage bis zum Türchen",
+    "tuer.noch_tag": "Tag bis zum Türchen",
+    "terminal.alles_da": "✓ ALLES DA · JETZT EINREICHEN",
+    "terminal.noch": "FEHLEN NOCH: {anzahl}",
+    "terminal.lauf_bereit": "★ SIMOIL ADVENTSRUBBEL ★ LOS NR. {tag} ★ JACKPOT 50 + 25 = 100 ★ TOLLE GEWINNE ★ JEDEN TAG ★",
+    "terminal.lauf_lesen": "★ LOS WIRD GELESEN ★ BITTE NICHT WACKELN ★",
+    "terminal.lauf_erkannt": "★ CODES ERKANNT ★",
+    "terminal.lauf_nichts": "★ KEIN CODE ★ MEHR LICHT ★ ODER KÜRZEL ABTIPPEN ★",
+    "terminal.lauf_einreichen": "★ ALLES BEREIT ★ JETZT EINREICHEN ★ VIEL GLÜCK ★",
+    "terminal.lauf_ziehung": "★ ★ ★ ZIEHUNG LÄUFT ★ ★ ★",
+    "terminal.lauf_gewinn": "★ GEWINN ★ +{punkte} PKT ★ GEWINN ★",
+    "terminal.lauf_jackpot": "★ JACKPOT ★ JACKPOT ★ +{punkte} PKT ★ JACKPOT ★",
+    "terminal.lauf_niete": "★ DIESMAL NICHT ★ MORGEN WIEDER ★",
+    "terminal.lauf_ungueltig": "★ LOS UNGÜLTIG ★ MORGEN KLAPPT’S ★",
+    "terminal.lauf_fehler": "★ ACHTUNG ★ BITTE PRÜFEN ★",
+    "bon.start_foto": ""
+  }
+}
