@@ -11,10 +11,28 @@
   const App = {
     ansichten: {},          // werden von tankstelle.js, terminal.js, regal.js eingetragen
     start: null,            // letzte Antwort von «start» (Kontostand, heutiges Los …)
+    startZeit: 0,           // wann «start» zuletzt geholt wurde (ms)
+    startAnfrage: null,     // laufende Anfrage «start», damit sie nicht doppelt geschickt wird
 
-    /** Daten für Tankstelle und Terminal. neu = true: sicher frisch vom Server holen. */
+    /**
+     * Daten für Tankstelle und Terminal.
+     *   neu = true:  sicher frisch vom Server holen.
+     *   neu = Zahl:  vorhandene Daten nehmen, wenn sie höchstens so viele Sekunden alt sind.
+     *   sonst:       vorhandene Daten nehmen.
+     */
     async startDaten(neu) {
-      if (!App.start || neu) App.start = await Advent.api('start');
+      const alt = (Date.now() - App.startZeit) / 1000;
+      const holen = !App.start || neu === true || (typeof neu === 'number' && alt > neu);
+      if (holen) {
+        // Läuft schon eine Anfrage (z. B. die beim Seitenstart), auf diese warten statt eine zweite zu schicken
+        if (!App.startAnfrage || neu === true) {
+          const a = Advent.api('start');
+          App.startAnfrage = a;
+          a.then(d => { App.start = d; App.startZeit = Date.now(); }, () => {})
+           .finally(() => { if (App.startAnfrage === a) App.startAnfrage = null; });
+        }
+        App.start = await App.startAnfrage;
+      }
       Grafik.lookSetzen(App.start.heute);        // so sieht Simo heute aus (Kappe, Wollmütze, Samichlaus …)
       return App.start;
     },
@@ -90,6 +108,8 @@
     },
 
     async starten() {
+      // «start» gleich mitschicken, statt erst nach texte.json: spart eine Wartezeit beim Öffnen
+      if (Advent.token('spieler')) App.startDaten().catch(() => { /* die Ansicht fragt nochmals und zeigt den Fehler */ });
       await Advent.theme();
       document.title = Advent.THEME.name || 'SimOil';
       if (!Advent.token('spieler')) {

@@ -410,6 +410,23 @@ function umwelt_() {
   var cache = CacheService.getScriptCache();
   var alt = cache.get('umwelt');
   if (alt) { try { return JSON.parse(alt); } catch (x) { /* neu holen */ } }
+  var u = umweltHolen_();
+  try { cache.put('umwelt', JSON.stringify(u), 1800); } catch (x) { /* egal */ }
+  return u;
+}
+
+/**
+ * Für den Zeitplan (siehe umweltZeitplanEinrichten in Einrichten.gs): holt Wetter und Rhein alle 15 Minuten
+ * im Voraus, damit «start» nie auf api.existenz.ch warten muss. Ohne Zeitplan holt umwelt_() wie bisher selbst.
+ */
+function umweltAuffrischen() {
+  var u = umweltHolen_();
+  if (u.luft == null && u.rhein == null) return;   // Dienst gestört: alten Wert behalten
+  CacheService.getScriptCache().put('umwelt', JSON.stringify(u), 1800);
+}
+
+/** Fragt api.existenz.ch ab. Liefert immer ein Objekt, bei Fehlern mit null-Werten. */
+function umweltHolen_() {
   var u = { luft: null, lage: null, rhein: null };
   try {
     var antworten = UrlFetchApp.fetchAll([
@@ -435,7 +452,6 @@ function umwelt_() {
   } catch (x) {
     console.warn('Umweltdaten nicht geladen: ' + x.message);
   }
-  try { cache.put('umwelt', JSON.stringify(u), 1800); } catch (x) { /* egal */ }
   return u;
 }
 
