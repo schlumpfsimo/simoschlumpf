@@ -249,84 +249,105 @@
   // Alle im gleichen Stil: runde Formen, dicke braune Kontur, wenige Farben.
   const K = (c, w) => `stroke="${c.braun}" stroke-width="${w || 3}" stroke-linejoin="round" stroke-linecap="round"`;
 
-  /** Spatz, schaut nach links. Kopf als eigene Gruppe (zum Picken). */
+  /** Auge wie bei Simo: dunkles Oval mit Glanzpunkt. */
+  const auge = (x, y, rx, ry, c, w) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c.braun}"/>` +
+    `<circle cx="${(x + rx * 0.35).toFixed(1)}" cy="${(y - ry * 0.35).toFixed(1)}" r="${(rx * 0.38).toFixed(1)}" fill="#fff"/>`;
+  const glanz = (x, y, rx, ry, w, o) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${o || .35}" transform="rotate(${w} ${x} ${y})"/>`;
+
+  /** Spatz: runde Kugel mit brauner Kappe (wie Simo), schaut nach links. */
   function spatz() {
-    const c = farben(), k = K(c, 2.4);
-    return `<svg viewBox="0 0 44 36" class="figur spatz-svg" aria-hidden="true">
-      <path d="M30 20 l12 -4 l-2 7 z" fill="#8A5E3B" ${k}/>
-      <path d="M17 33 v-5 M25 33 v-5" ${k} stroke-width="2"/>
-      <ellipse cx="22" cy="21" rx="12" ry="9" fill="#B98A5E" ${k}/>
-      <ellipse cx="19" cy="24" rx="7" ry="5" fill="${c.creme}"/>
-      <path d="M22 16 q8 -2 11 6 q-7 2 -11 -6 z" fill="#8A5E3B" ${k} stroke-width="2"/>
-      <g class="spatz-kopf"><circle cx="13" cy="12" r="7.5" fill="#B98A5E" ${k}/>
-        <path d="M9 8 q4 -4 9 0" fill="none" stroke="#8A5E3B" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M6 12 l-5 1.5 l5 1.5 z" fill="${c.gelb}" ${k} stroke-width="1.8"/>
-        <circle cx="11" cy="11.5" r="1.6" fill="${c.braun}"/><ellipse cx="13" cy="15.5" rx="2" ry="1.2" fill="${c.wange}" opacity=".7"/></g>
+    const c = farben(), k = K(c, 3);
+    const braun = '#C08F5F', dunkel = '#8A5E3B';
+    return `<svg viewBox="0 0 50 44" class="figur spatz-svg" aria-hidden="true">
+      <path d="M35 25 q9 -8 13 -6 q1 8 -9 12 z" fill="${dunkel}" ${k}/>
+      <path d="M20 38 v4 M28 38 v4" ${k} stroke-width="2.6"/>
+      <ellipse cx="25" cy="25" rx="16.5" ry="15.5" fill="${braun}" ${k}/>
+      <ellipse cx="21" cy="31" rx="10" ry="7.5" fill="${c.creme}"/>
+      <path d="M9.5 20 q1 -12 15 -12 q10 0 14 8 q-12 -3 -29 4 z" fill="${dunkel}" ${k} stroke-width="2.6"/>
+      <path d="M29 25 q8 -3 11 4 q-6 4 -11 0 z" fill="${dunkel}" ${k} stroke-width="2.4"/>
+      ${glanz(20, 12.5, 4.5, 1.6, -18, .3)}
+      ${auge(17, 22, 2.6, 3.2, c)}
+      <ellipse cx="13" cy="27.5" rx="3" ry="1.8" fill="${c.wange}" opacity=".85"/>
+      <path d="M9 23 l-6.5 2.2 l6.5 2.4 z" fill="${c.gelb}" ${k} stroke-width="2.2"/>
     </svg>`;
   }
 
-  /** Schlafende Katze, eingerollt. Schwanz und Kopf als Gruppen. */
+  /** Katze als schlafendes Brötchen: grosser runder Kopf, Augen zu wie Simo bei Freude. */
   function katze() {
-    const c = farben(), k = K(c, 2.6);
-    return `<svg viewBox="0 0 92 52" class="figur katze-svg" aria-hidden="true">
-      <g class="katze-koerper"><ellipse cx="44" cy="32" rx="30" ry="14" fill="#F2A65A" ${k}/>
-        <path d="M34 20 q2 6 0 10 M44 18 q2 7 0 12 M54 20 q2 6 0 10" fill="none" stroke="#D9803A" stroke-width="3" stroke-linecap="round"/></g>
-      <path class="katze-schwanz" d="M72 34 q14 2 10 9 q-8 4 -28 3" fill="none" stroke="${c.braun}" stroke-width="9" stroke-linecap="round"/>
-      <path class="katze-schwanz" d="M72 34 q14 2 10 9 q-8 4 -28 3" fill="none" stroke="#F2A65A" stroke-width="4" stroke-linecap="round"/>
-      <g class="katze-kopf"><path d="M8 22 l3 -12 l8 7 z M26 17 l5 -9 l3 12 z" fill="#F2A65A" ${k}/>
-        <ellipse cx="20" cy="28" rx="14" ry="11.5" fill="#F2A65A" ${k}/>
-        <path d="M12 28 q3 2.5 6 0 M23 28 q3 2.5 6 0" fill="none" ${k} stroke-width="2"/>
-        <ellipse cx="11" cy="32" rx="3" ry="1.8" fill="${c.wange}" opacity=".8"/><ellipse cx="30" cy="32" rx="3" ry="1.8" fill="${c.wange}" opacity=".8"/>
-        <path d="M19 31.5 l1.5 1.5 l1.5 -1.5" fill="none" ${k} stroke-width="1.6"/></g>
+    const c = farben(), k = K(c, 3);
+    const fell = '#F4A95B', streifen = '#DE8740';
+    return `<svg viewBox="0 0 96 58" class="figur katze-svg" aria-hidden="true">
+      <g class="katze-schwanz"><path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${c.braun}" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${fell}" stroke-width="3.6" stroke-linecap="round"/></g>
+      <g class="katze-koerper"><path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z" fill="${fell}" ${k}/>
+        <path d="M52 22 q3 5 1 10 M63 23 q3 5 1 10 M73 28 q2 4 0 8" fill="none" stroke="${streifen}" stroke-width="3.4" stroke-linecap="round"/>
+        ${glanz(60, 24, 9, 2.6, -6, .3)}</g>
+      <g class="katze-kopf">
+        <path d="M11 26 q-3 -15 4 -17 q7 3 10 11 z M33 19 q6 -10 12 -7 q2 8 -3 14 z" fill="${fell}" ${k}/>
+        <path d="M14 22 q-1 -8 2 -9 q3 3 4 7 z M37 18 q3 -5 6 -4 q0 4 -2 7 z" fill="${c.wange}" opacity=".8"/>
+        <circle cx="27" cy="34" r="17.5" fill="${fell}" ${k}/>
+        <path d="M22 19 q5 -2 10 0" fill="none" stroke="${streifen}" stroke-width="3" stroke-linecap="round"/>
+        ${glanz(19, 25, 5, 2, -25, .3)}
+        <path d="M16 35 q3.5 3.2 7 0 M31 35 q3.5 3.2 7 0" fill="none" ${k} stroke-width="2.6"/>
+        <ellipse cx="14" cy="41" rx="3.6" ry="2.2" fill="${c.wange}" opacity=".85"/><ellipse cx="40" cy="41" rx="3.6" ry="2.2" fill="${c.wange}" opacity=".85"/>
+        <path d="M25.5 39 h3 l-1.5 1.6 z" fill="${c.braun}" ${k} stroke-width="1.6"/>
+        <path d="M27 40.6 q-1.5 2.2 -3.5 1.2 M27 40.6 q1.5 2.2 3.5 1.2" fill="none" ${k} stroke-width="1.8"/>
+      </g>
+      <ellipse cx="20" cy="52" rx="6" ry="4" fill="${fell}" ${k} stroke-width="2.6"/><ellipse cx="33" cy="52" rx="6" ry="4" fill="${fell}" ${k} stroke-width="2.6"/>
     </svg>`;
   }
 
-  /** Esel des Samichlaus mit zwei Säcken (Nüsse, Mandarinen), schaut nach links. */
+  /** Esel des Samichlaus: grosser Kopf, kurze Beine, rote Decke, Sack mit Nüssen und Mandarinen, Glöckchen. */
   function esel() {
     const c = farben(), k = K(c, 3);
-    const grau = '#A9A29C', dunkel = '#7D746E', hell = '#E9E2D8', jute = '#C9A46A';
-    return `<svg viewBox="0 -14 132 134" class="figur esel-svg" aria-hidden="true">
-      <path class="esel-schwanz" d="M108 52 q14 10 10 30" fill="none" ${k} stroke-width="4"/>
-      <path class="esel-schwanz" d="M114 78 q8 4 4 12 q-8 -2 -4 -12 z" fill="${dunkel}" ${k} stroke-width="2.4"/>
-      <rect x="44" y="72" width="11" height="38" rx="5" fill="${dunkel}" ${k}/><rect x="92" y="72" width="11" height="38" rx="5" fill="${dunkel}" ${k}/>
-      <rect x="34" y="72" width="12" height="40" rx="5" fill="${grau}" ${k}/><rect x="82" y="72" width="12" height="40" rx="5" fill="${grau}" ${k}/>
-      <path d="M33 108 h14 v6 h-14 z M81 108 h14 v6 h-14 z" fill="${c.braun}"/>
-      <ellipse cx="72" cy="60" rx="42" ry="24" fill="${grau}" ${k}/>
-      <ellipse cx="68" cy="70" rx="26" ry="10" fill="${hell}" opacity=".7"/>
-      <path d="M52 38 q20 -8 40 0 l4 26 q-24 8 -48 0 z" fill="${c.rot}" ${k}/>
-      <path d="M52 46 q22 -6 44 0" fill="none" stroke="${c.gelb}" stroke-width="3"/>
-      <g class="esel-sack"><path d="M40 52 q-2 -14 12 -14 q12 0 10 14 q4 20 -11 22 q-15 -2 -11 -22 z" fill="${jute}" ${k}/>
-        <circle cx="47" cy="40" r="5" fill="#F39A2B" ${k} stroke-width="2.2"/><circle cx="56" cy="38" r="4.2" fill="#9A6A45" ${k} stroke-width="2.2"/>
-        <path d="M44 48 q8 3 16 0" fill="none" stroke="${c.braun}" stroke-width="2"/></g>
-      <g class="esel-sack"><path d="M86 52 q-2 -14 12 -14 q12 0 10 14 q4 20 -11 22 q-15 -2 -11 -22 z" fill="${jute}" ${k}/>
-        <circle cx="93" cy="39" r="4.2" fill="#9A6A45" ${k} stroke-width="2.2"/><circle cx="102" cy="40" r="5" fill="#F39A2B" ${k} stroke-width="2.2"/>
-        <path d="M90 48 q8 3 16 0" fill="none" stroke="${c.braun}" stroke-width="2"/></g>
+    const grau = '#B4ADA6', dunkel = '#8C837C', hell = '#EFE8DE', jute = '#D2AE72';
+    return `<svg viewBox="0 0 124 124" class="figur esel-svg" aria-hidden="true">
+      <g class="esel-schwanz"><path d="M108 72 q12 6 9 22" fill="none" ${k} stroke-width="3.6"/>
+        <path d="M113 90 q8 2 5 12 q-9 -1 -5 -12 z" fill="${dunkel}" ${k} stroke-width="2.6"/></g>
+      <rect x="88" y="86" width="13" height="26" rx="6.5" fill="${dunkel}" ${k}/><rect x="56" y="86" width="13" height="26" rx="6.5" fill="${dunkel}" ${k}/>
+      <rect x="98" y="88" width="13" height="26" rx="6.5" fill="${grau}" ${k}/><rect x="66" y="88" width="13" height="26" rx="6.5" fill="${grau}" ${k}/>
+      <path d="M98 108 h13 v4 a2 2 0 0 1 -2 2 h-9 a2 2 0 0 1 -2 -2 z M66 108 h13 v4 a2 2 0 0 1 -2 2 h-9 a2 2 0 0 1 -2 -2 z" fill="${c.braun}"/>
+      <ellipse cx="80" cy="76" rx="34" ry="22" fill="${grau}" ${k}/>
+      <ellipse cx="80" cy="88" rx="22" ry="6" fill="${hell}" opacity=".8"/>
+      <path d="M60 58 q24 -10 46 2 q3 14 -1 24 q-22 6 -44 0 q-4 -12 -1 -26 z" fill="${c.rot}" ${k}/>
+      <path d="M61 66 q22 -8 45 1" fill="none" stroke="${c.gelb}" stroke-width="3.2" stroke-linecap="round"/>
+      ${glanz(74, 61, 9, 2.2, -10, .3)}
+      <g class="esel-sack"><path d="M74 72 q0 -9 10 -9 q10 0 10 9 q7 18 -10 22 q-17 -4 -10 -22 z" fill="${jute}" ${k}/>
+        <path d="M76 72 q8 3 16 0" fill="none" ${k} stroke-width="2.4"/>
+        <circle cx="79" cy="63" r="5" fill="#F39A2B" ${k} stroke-width="2.4"/><circle cx="89" cy="62" r="4.2" fill="#9A6A45" ${k} stroke-width="2.4"/>
+        ${glanz(77.6, 61.4, 1.8, 1.1, 0, .6)}${glanz(80, 80, 3, 1.4, -20, .3)}</g>
+      <path d="M44 58 q12 -3 20 5 l-2 18 q-12 -5 -20 -10 z" fill="${grau}" ${k}/>
       <g class="esel-kopf">
-        <path d="M44 46 q-6 -20 -14 -26 l-8 8 q8 10 8 26 z" fill="${grau}" ${k}/>
-        <path d="M38 22 q4 -6 10 -4 M42 30 q4 -5 9 -3" fill="none" stroke="${dunkel}" stroke-width="4" stroke-linecap="round"/>
-        <g class="esel-ohr"><path d="M27 18 q-4 -22 4 -26 q6 6 2 26 z" fill="${grau}" ${k}/><path d="M29 14 q-2 -14 2 -18 q3 6 1 18 z" fill="${c.wange}" opacity=".7"/></g>
-        <g class="esel-ohr esel-ohr-2"><path d="M35 20 q4 -22 14 -22 q2 10 -8 24 z" fill="${grau}" ${k}/></g>
-        <ellipse cx="22" cy="30" rx="16" ry="13" fill="${grau}" ${k}/>
-        <ellipse cx="12" cy="36" rx="11" ry="9" fill="${hell}" ${k}/>
-        <circle cx="8" cy="35" r="1.6" fill="${c.braun}"/><circle cx="14" cy="37" r="1.4" fill="${c.braun}"/>
-        <path class="esel-auge" d="M22 25 q3 -3 6 0" fill="none" ${k} stroke-width="2.6"/>
-        <ellipse cx="27" cy="32" rx="3.5" ry="2" fill="${c.wange}" opacity=".7"/>
+        <g class="esel-ohr"><path d="M27 32 q-12 -24 -4 -28 q11 4 11 27 z" fill="${grau}" ${k}/><path d="M26 27 q-7 -15 -2 -18 q5 3 5 17 z" fill="${c.wange}" opacity=".75"/></g>
+        <g class="esel-ohr esel-ohr-2"><path d="M39 31 q6 -26 16 -24 q3 10 -8 26 z" fill="${grau}" ${k}/><path d="M42 27 q4 -15 9 -15 q1 6 -5 16 z" fill="${c.wange}" opacity=".75"/></g>
+        <ellipse cx="35" cy="49" rx="22" ry="20" fill="${grau}" ${k}/>
+        <path d="M26 32 q3 -6 7 -1 q3 -6 7 0 q3 -5 6 1" fill="${dunkel}" ${k} stroke-width="2.4"/>
+        ${glanz(27, 39, 6, 2.4, -25, .35)}
+        <ellipse cx="23" cy="59" rx="15" ry="11" fill="${hell}" ${k}/>
+        <ellipse cx="16" cy="57" rx="1.8" ry="2.4" fill="${c.braun}"/><ellipse cx="24" cy="56" rx="1.8" ry="2.4" fill="${c.braun}"/>
+        <path d="M15 64 q5 4 11 0" fill="none" ${k} stroke-width="2.4"/>
+        <g class="esel-auge">${auge(40, 47, 3.4, 4.2, c)}</g>
+        <ellipse cx="47" cy="55" rx="4" ry="2.4" fill="${c.wange}" opacity=".85"/>
+        <path d="M44 66 q8 5 15 3" fill="none" stroke="${c.rot}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="52" cy="72" r="4.2" fill="${c.gelb}" ${k} stroke-width="2.4"/>${glanz(51, 70.6, 1.4, 1, 0, .8)}
       </g>
     </svg>`;
   }
 
-  /** Kleines rundes Auto, fährt nach rechts. Farbe frei wählbar. */
+  /** Kleines rundes Auto (wie ein Spielzeug), fährt nach rechts. Farbe frei wählbar. */
   function auto(farbe) {
     const c = farben(), k = K(c, 3);
     const f = farbe || c.rot;
-    return `<svg viewBox="0 0 96 54" class="figur auto-svg" aria-hidden="true">
-      <path d="M8 38 q0 -12 12 -13 l10 -13 q4 -5 12 -5 h18 q8 0 12 6 l8 12 q10 1 10 13 v4 h-82 z" fill="${f}" ${k}/>
-      <path d="M33 14 q3 -4 9 -4 h6 v14 h-21 z M52 10 h7 q6 0 9 4 l6 10 h-22 z" fill="${c['mint-hell']}" ${k} stroke-width="2.4"/>
-      <ellipse cx="38" cy="15" rx="4" ry="1.6" fill="#fff" opacity=".7" transform="rotate(-20 38 15)"/>
-      <circle cx="86" cy="33" r="3.4" fill="${c.gelb}" ${k} stroke-width="2"/>
-      <path d="M8 38 h6" ${k} stroke-width="2.4"/>
-      <g class="rad"><circle cx="26" cy="44" r="8.5" fill="${c.braun}"/><circle cx="26" cy="44" r="3.6" fill="${c.creme}"/></g>
-      <g class="rad"><circle cx="72" cy="44" r="8.5" fill="${c.braun}"/><circle cx="72" cy="44" r="3.6" fill="${c.creme}"/></g>
+    return `<svg viewBox="0 0 96 58" class="figur auto-svg" aria-hidden="true">
+      <path d="M9 44 q-3 -15 13 -18 q6 -17 27 -17 q18 0 27 15 q14 2 13 16 q0 6 -6 6 h-68 q-6 0 -6 -2 z" fill="${f}" ${k}/>
+      <path d="M28 26 q5 -12 20 -12 q13 0 20 11 z" fill="${c['mint-hell']}" ${k} stroke-width="2.6"/>
+      <path d="M48 14 v12" ${k} stroke-width="2.6"/>
+      ${glanz(37, 19, 5, 1.6, -25, .7)}${glanz(30, 31, 8, 2, -6, .3)}
+      <circle cx="84" cy="34" r="4" fill="${c.gelb}" ${k} stroke-width="2.4"/>${glanz(83, 32.6, 1.4, 1, 0, .8)}
+      <ellipse cx="72" cy="38" rx="4" ry="2.4" fill="${c.wange}" opacity=".7"/>
+      <path d="M50 30 v12" fill="none" stroke="${c.braun}" stroke-width="2" opacity=".5"/>
+      <g class="rad"><circle cx="27" cy="47" r="9" fill="${c.braun}"/><circle cx="27" cy="47" r="4" fill="${c.creme}"/></g>
+      <g class="rad"><circle cx="70" cy="47" r="9" fill="${c.braun}"/><circle cx="70" cy="47" r="4" fill="${c.creme}"/></g>
     </svg>`;
   }
 
@@ -346,18 +367,20 @@
     </svg>`;
   }
 
-  /** Kleiner Tannenbaum mit Kugeln und Stern. */
+  /** Kleiner Tannenbaum: drei runde Stufen, Girlande, Kugeln mit Glanz, Stern. */
   function tannenbaum() {
     const c = farben(), k = K(c, 3);
-    const kugeln = [[30, 40, c.rot], [44, 52, c.cyan], [24, 66, c.gelb], [46, 74, c.rot], [34, 86, c.cyan], [18, 86, c.rot], [52, 90, c.gelb]]
-      .map(([x, y, f], i) => `<circle class="kugel" style="--i:${i}" cx="${x}" cy="${y}" r="4.2" fill="${f}" ${k} stroke-width="2"/>`).join('');
-    return `<svg viewBox="0 0 70 116" class="figur baum-svg" aria-hidden="true">
-      <rect x="29" y="96" width="12" height="16" rx="3" fill="#9A6A45" ${k}/>
-      <path d="M35 46 L62 100 Q35 106 8 100 Z" fill="#3E8E5A" ${k}/>
-      <path d="M35 30 L56 72 Q35 78 14 72 Z" fill="#4FA56E" ${k}/>
-      <path d="M35 14 L50 46 Q35 51 20 46 Z" fill="#5DB97C" ${k}/>
+    const kugeln = [[28, 42, c.rot], [44, 50, c.cyan], [22, 68, c.gelb], [48, 74, c.rot], [34, 90, c.cyan], [16, 92, c.rot], [54, 94, c.gelb]]
+      .map(([x, y, f], i) => `<g class="kugel" style="--i:${i}"><circle cx="${x}" cy="${y}" r="4.6" fill="${f}" ${k} stroke-width="2.2"/>${glanz(x - 1.4, y - 1.6, 1.4, 1, 0, .8)}</g>`).join('');
+    return `<svg viewBox="0 0 70 118" class="figur baum-svg" aria-hidden="true">
+      <rect x="29" y="100" width="12" height="14" rx="4" fill="#9A6A45" ${k}/>
+      <path d="M35 50 q14 20 28 44 q3 8 -6 9 q-22 3 -44 0 q-9 -1 -6 -9 q14 -24 28 -44 z" fill="#3E8E5A" ${k}/>
+      <path d="M35 30 q11 16 21 32 q2 7 -5 8 q-16 2 -32 0 q-7 -1 -5 -8 q10 -16 21 -32 z" fill="#4FA56E" ${k}/>
+      <path d="M35 13 q8 11 14 22 q2 6 -4 7 q-10 2 -20 0 q-6 -1 -4 -7 q6 -11 14 -22 z" fill="#5DB97C" ${k}/>
+      <path d="M16 84 q19 9 38 -4 M22 60 q14 7 27 -3" fill="none" stroke="${c.gelb}" stroke-width="2.6" stroke-linecap="round"/>
+      ${glanz(28, 28, 4, 1.6, -40, .35)}${glanz(24, 50, 5, 1.8, -40, .3)}${glanz(20, 74, 6, 2, -40, .25)}
       ${kugeln}
-      <path class="baum-stern" d="M35 2 l3 6.5 l7 .8 l-5.2 4.8 l1.5 7 l-6.3 -3.6 l-6.3 3.6 l1.5 -7 l-5.2 -4.8 l7 -.8 z" fill="${c.gelb}" ${k} stroke-width="2.4"/>
+      <path class="baum-stern" d="M35 1 l3.2 6.6 l7.2 .9 l-5.3 5 l1.4 7.2 l-6.5 -3.6 l-6.5 3.6 l1.4 -7.2 l-5.3 -5 l7.2 -.9 z" fill="${c.gelb}" ${k} stroke-width="2.4"/>
     </svg>`;
   }
 

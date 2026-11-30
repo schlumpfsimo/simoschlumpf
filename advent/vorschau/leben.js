@@ -220,6 +220,7 @@
     const randstein = el('div', { class: 'randstein-tiere' });
     asphalt.append(randstein);
     if (schmuck.baum) {
+      wurzel.classList.add('baum-tag');
       const baum = el('div', { class: 'baum', html: Grafik.tannenbaum() });
       baum.addEventListener('click', ev => { ev.stopPropagation(); klang('glocke'); if (!still) einmal(baum, 'funkeln', 1600); });
       randstein.append(baum);

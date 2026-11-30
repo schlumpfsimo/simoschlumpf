@@ -107,22 +107,23 @@
 .katze svg, .esel svg, .baum svg, .spatz svg, .fahrzeug svg { width: 100%; height: auto; }
 .katze .katze-koerper { transform-box: fill-box; transform-origin: 50% 100%; animation: l-katzeAtmen 3.2s ease-in-out infinite; }
 @keyframes l-katzeAtmen { 50% { transform: scaleY(1.05); } }
-.katze .katze-schwanz { transform-box: view-box; transform-origin: 72px 36px; animation: l-schwanz 5s ease-in-out infinite; }
+.katze .katze-schwanz { transform-box: view-box; transform-origin: 76px 46px; animation: l-schwanz 5s ease-in-out infinite; }
 @keyframes l-schwanz { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-8deg); } 90% { transform: rotate(4deg); } }
-.katze .zz { position: absolute; left: 18px; top: -4px; font-weight: 700; font-size: 15px; color: var(--leise); opacity: 0; animation: l-zz 3.6s ease-out infinite; }
+.katze .zz { position: absolute; left: 30px; top: -6px; font-weight: 700; font-size: 15px; color: var(--leise); opacity: 0; animation: l-zz 3.6s ease-out infinite; }
 .katze .zz + .zz { animation-delay: 1.8s; font-size: 12px; }
 @keyframes l-zz { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px); } }
 .katze.streckt .zz { display: none; }
 .katze.streckt svg { transform-origin: 30% 100%; animation: l-strecken 2.2s ease-in-out; }
-.katze.streckt .katze-kopf { transform-box: view-box; transform-origin: 20px 40px; animation: l-kopfHoch 2.2s ease-in-out; }
+.katze.streckt .katze-kopf { transform-box: view-box; transform-origin: 27px 50px; animation: l-kopfHoch 2.2s ease-in-out; }
 @keyframes l-strecken { 0%, 100% { transform: none; } 25%, 65% { transform: scale(1.2, .88); } 80% { transform: scale(.96, 1.05); } }
 @keyframes l-kopfHoch { 0%, 100% { transform: none; } 25%, 65% { transform: translateY(-5px) rotate(-10deg); } }
 
-.esel { width: 128px; cursor: pointer; margin-bottom: -2px; }
+.esel { width: 124px; cursor: pointer; margin-bottom: -2px; }
 .esel-tag .asphalt { margin-top: 130px; }
+.baum-tag .asphalt { margin-top: 112px; }
 .esel .esel-ohr { transform-box: fill-box; transform-origin: 50% 100%; }
-.esel .esel-schwanz { transform-box: view-box; transform-origin: 108px 52px; }
-.esel .esel-kopf { transform-box: view-box; transform-origin: 46px 52px; }
+.esel .esel-schwanz { transform-box: view-box; transform-origin: 108px 72px; }
+.esel .esel-kopf { transform-box: view-box; transform-origin: 52px 66px; }
 .esel.ohr .esel-ohr { animation: l-ohr .9s; }
 .esel.ohr .esel-ohr-2 { animation-delay: .1s; }
 .esel.schwanz .esel-schwanz { animation: l-eselSchwanz .9s; }
@@ -143,13 +144,12 @@
 @keyframes l-stern { 0%, 100% { transform: none; } 30% { transform: scale(1.5) rotate(25deg); } 60% { transform: scale(.9) rotate(-10deg); } }
 
 /* Spatz auf einer Kante (Laden, Preistafel, Leuchtbrett) */
-.spatz { position: absolute; bottom: calc(100% - 2px); width: 38px; z-index: 3; cursor: pointer; animation: l-landen .7s ease-out both; }
-.spatz .spatz-kopf { transform-box: view-box; transform-origin: 16px 18px; }
-.spatz.pickt .spatz-kopf { animation: l-picken .7s; }
+.spatz { position: absolute; bottom: calc(100% - 2px); width: 40px; z-index: 3; cursor: pointer; animation: l-landen .7s ease-out both; }
+.spatz.pickt svg { transform-origin: 40% 100%; animation: l-picken .7s; }
 .spatz.huepft { animation: l-huepfen .7s; }
 .spatz.fliegt { animation: l-wegfliegen .9s ease-in forwards; }
 @keyframes l-landen { 0% { opacity: 0; transform: translate(-70px, -90px) rotate(-20deg); } 60% { opacity: 1; transform: translate(0, -6px) rotate(6deg); } 80% { transform: scale(1.12, .86); } 100% { transform: none; } }
-@keyframes l-picken { 0%, 100% { transform: rotate(0); } 25%, 60% { transform: rotate(-30deg) translateY(3px); } 42% { transform: rotate(-8deg); } }
+@keyframes l-picken { 0%, 100% { transform: rotate(0); } 25%, 60% { transform: rotate(-24deg) scale(1.04, .96); } 42% { transform: rotate(-6deg); } }
 @keyframes l-huepfen { 0%, 100% { transform: translate(var(--hx, 0), 0); } 40% { transform: translate(5px, -9px); } 80% { transform: translate(8px, 0) scale(1.1, .9); } }
 @keyframes l-wegfliegen { 0% { transform: none; } 20% { transform: translateY(4px) scale(1.1, .85); } 100% { opacity: 0; transform: translate(130px, -160px) rotate(18deg); } }
 
