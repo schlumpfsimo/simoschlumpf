@@ -44,19 +44,6 @@ function einrichten() {
 }
 
 /**
- * Einmalig ausführen: holt Wetter und Rheintemperatur alle 15 Minuten im Voraus (Funktion umweltAuffrischen).
- * Dann wartet die Tankstelle beim Öffnen nicht mehr auf api.existenz.ch. Mehrmals ausführen schadet nicht.
- */
-function umweltZeitplanEinrichten() {
-  ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'umweltAuffrischen') ScriptApp.deleteTrigger(t);
-  });
-  ScriptApp.newTrigger('umweltAuffrischen').timeBased().everyMinutes(15).create();
-  umweltAuffrischen();
-  console.log('Zeitplan für Wetter und Rhein eingerichtet (alle 15 Minuten).');
-}
-
-/**
  * Zeigt die Links im Ausführungsprotokoll. SEITE unten anpassen, falls die Seite anderswo liegt.
  */
 function zugaengeAnzeigen() {
