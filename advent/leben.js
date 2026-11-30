@@ -18,7 +18,7 @@
   /** Satz aus texte.json («simo»). */
   function satz(name, vars) {
     const l = Advent.THEME.simo[name];
-    return Array.isArray(l) && l.length ? Advent.fuellen(eins(l), vars || {}) : '';
+    return Array.isArray(l) && l.length ? Advent.fuellen(Simo.waehle ? Simo.waehle(name, l) : eins(l), vars || {}) : '';
   }
 
   /** CSS-Animation einmal abspielen (Klasse setzen, nach dem Ende wieder entfernen). */

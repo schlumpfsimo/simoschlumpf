@@ -134,10 +134,31 @@
   }
 
   /** Sätze einer Situation aus texte.json. Varianten (Liste von Listen) werden zufällig gewählt. */
+  /**
+   * Wählt ein Element einer Liste, möglichst eines, das Simo zuletzt nicht gesagt hat.
+   * Gemerkt wird pro Liste im Browser (auch über mehrere Tage); erst wenn alles einmal dran war, wiederholt er sich.
+   */
+  const GEDAECHTNIS = 'simoil.zuletzt';
+  function waehle(name, liste) {
+    if (!Array.isArray(liste) || !liste.length) return '';
+    if (liste.length === 1) return liste[0];
+    let alle = {};
+    try { alle = JSON.parse(localStorage.getItem(GEDAECHTNIS) || '{}') || {}; } catch (e) { alle = {}; }
+    const schluessel = x => JSON.stringify(x);
+    const zuletzt = Array.isArray(alle[name]) ? alle[name] : [];
+    const merken = Math.max(1, Math.floor(liste.length * 0.7));      // so viele zuletzt gesagte werden ausgelassen
+    const frisch = liste.filter(x => zuletzt.indexOf(schluessel(x)) < 0);
+    const auswahl = frisch.length ? frisch : liste;
+    const x = auswahl[Math.floor(Math.random() * auswahl.length)];
+    alle[name] = zuletzt.filter(k => k !== schluessel(x)).concat(schluessel(x)).slice(-merken);
+    try { localStorage.setItem(GEDAECHTNIS, JSON.stringify(alle)); } catch (e) { /* ohne Speicher eben zufällig */ }
+    return x;
+  }
+
   function saetzeVon(situation, vars) {
     let s = Advent.THEME.simo[situation];
     if (!s || !s.length) return [];
-    if (Array.isArray(s[0])) s = s[Math.floor(Math.random() * s.length)];
+    if (Array.isArray(s[0])) s = waehle(situation, s);
     return s.map(x => Advent.fuellen(x, vars));
   }
 
@@ -164,5 +185,5 @@
     return laeuft || index < saetze.length - 1 || Date.now() - fertigSeit < lesezeit(saetze[index]) + 3000;
   }
 
-  window.Simo = { sagen, sagenText, saetzeVon, ziel, beschaeftigt };
+  window.Simo = { sagen, sagenText, saetzeVon, ziel, beschaeftigt, waehle };
 })();

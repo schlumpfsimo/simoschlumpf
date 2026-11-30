@@ -101,7 +101,7 @@
   /** Zufälliges Element einer Liste aus texte.json («simo»). */
   function eins(name) {
     const l = Advent.THEME.simo[name];
-    return Array.isArray(l) && l.length ? l[Math.floor(Math.random() * l.length)] : '';
+    return Array.isArray(l) && l.length ? Simo.waehle(name, l) : '';     // möglichst nichts, was er zuletzt gesagt hat
   }
 
   // ---------------------------------------------------------------- Tagesnews
