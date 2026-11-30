@@ -182,13 +182,15 @@
    * Wartet sie eine Weile, ohne etwas anzutippen, macht Simo Pause: Zigarette oder Espresso (abwechselnd).
    * Bei der nächsten Berührung ist er wieder ganz da.
    */
-  const PAUSE_NACH = 10000;     // ms ohne Berührung
+  const PAUSE_NACH = 25000;     // ms ohne Berührung (und erst, wenn Simo fertig gesprochen hat)
   const ZIGARETTE = 0.15;       // Anteil der Pausen mit Zigarette (selten)
   function pauseEinrichten(fenster, grundAusdruck) {
     let uhr = null, inPause = false, mitSatz = false;
     const zeichnen = extra => { fenster.innerHTML = Grafik.simo(grundAusdruck, extra ? { extra } : {}); };
     function pause() {
       if (!fenster.isConnected) return aufraeumen();
+      // Spricht er noch, später nochmals versuchen: die Pause soll keinen Satz abschneiden
+      if (Simo.beschaeftigt && Simo.beschaeftigt()) { uhr = setTimeout(pause, 5000); return; }
       // Meistens Espresso, nur ganz selten eine Zigarette, und dazu sagt er nichts
       const extra = Math.random() < ZIGARETTE ? 'zigarette' : 'espresso';
       inPause = true;
