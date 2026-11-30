@@ -29,6 +29,7 @@
   .stand { font-size: 15px; }
   .stand b { font-family: var(--schrift-zahl); }
   .protokoll { max-height: 240px; overflow: auto; font-family: var(--schrift-zahl); font-size: 12.5px; white-space: pre-wrap; margin: 0; }
+  .hinweisband.warnung { background: var(--gelb); }
   .hinweisband { background: var(--mint-hell); text-align: center; font-weight: 600; padding: 6px 12px; border-bottom: 3px solid var(--braun); }
   @media (max-width: 860px) {
     .sim { grid-template-columns: 1fr; }
@@ -38,6 +39,7 @@
 </head>
 <body>
 <div class="hinweisband">Simulator: Alles läuft nur in diesem Browser. Kein Sheet, keine Mail, keine Punkte für sie.</div>
+<div class="hinweisband warnung" id="ruhig-hinweis" hidden>Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet. Darum laufen Tür, Klappziffern, Tiere und alle anderen Animationen nicht.</div>
 <header class="kopf" style="max-width:1180px">
   <span class="kopf-name">Simulator · SimOil</span>
   <span class="leise" id="uhr"></span>

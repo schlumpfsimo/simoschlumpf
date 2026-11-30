@@ -205,6 +205,11 @@
   }
 
   function einrichten() {
+    // Hinweis, wenn das Gerät «Bewegung reduzieren» eingeschaltet hat (dann laufen die Animationen absichtlich nicht)
+    const mq = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+    const hinweis = () => { $('ruhig-hinweis').hidden = !(mq && mq.matches); };
+    hinweis();
+    if (mq && mq.addEventListener) mq.addEventListener('change', hinweis);
     Advent.token('admin');   // ?t=<Admin-Token> übernehmen, falls in der Adresse
     const jetzt = new Date();
     const iso = jetzt.toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
