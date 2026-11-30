@@ -18,7 +18,9 @@ Inhalt der Vorschau:
   Antippen. Sichtbares Wetter,
   Licht am Abend. Tagesschmuck: Adventskranz nur an den Adventssonntagen (Kerzen = wievielter Advent), Esel des Samichlaus am 6.12.
   (Sätze unter `esel`), Tannenbaum 24.–26.12., Ballone am 1.12. Knöpfe federn, Simo plappert bei Ton an.
-  Neue Zeichnungen in `grafik.js`, neue Geräusche in `klang.js`. Bei «Bewegung reduzieren» nur Töne.
+  Neue Zeichnungen in `grafik.js`, neue Geräusche in `klang.js`.
+- Animationen laufen immer, auch mit «Bewegung reduzieren» (`bewegung.js`, und die entsprechenden Sperren in
+  `simoil.css` sind entfernt). Beim Live-Schalten `bewegung.js` mitnehmen und vor allen anderen Skripten laden.
 
 Live schalten: die geänderten Dateien über die gleichnamigen in `advent/` kopieren, in `app.js` die Zeile mit
 `ADVENT_TEXTE_PFAD` belassen (ohne Vorschau ist der Wert leer), dann `vorschau.html` und diesen Ordner löschen.

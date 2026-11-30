@@ -571,9 +571,8 @@ img, svg { display: block; }
 @keyframes neonFlackern { 0%, 80%, 83%, 86%, 100% { opacity: 1; } 81%, 84.5% { opacity: .2; } }
 @keyframes neonPuls { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-}
+
+/* Vorschau: Animationen laufen immer, auch mit «Bewegung reduzieren» (Wunsch von Simo, 30.11.2026). */
 
 /* ---------- Türchen 24 (#/spiel) */
 .tz{max-width:400px;margin:0 auto;position:relative}
@@ -595,7 +594,6 @@ img, svg { display: block; }
   padding:4px 18px;border-radius:10px;border:var(--kontur) solid var(--braun)}
 .tz-countdown span{margin-top:8px;font-weight:600}
 .tz-luft{height:190px}
-@media (prefers-reduced-motion:reduce){.tz.offen .tz-fluegel{animation:none;transform:scaleX(-.18)}.tz.wackelt .tz-fluegel{animation:none}}
 
 /* ------------------------------------------------------------------ 5b Terminal: Lauflichter, Laufschrift, Scan, Walzen */
 .lichter { display: flex; justify-content: space-between; padding: 0 10px; margin: 0 0 10px; }
@@ -655,7 +653,3 @@ img, svg { display: block; }
 @keyframes walzeStopp { 0% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 100% { transform: none; } }
 .lcd-summe { margin-top: 10px; min-height: 62px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .lichter span, .lauftext span, .scan::after, .walze.dreht b, .display.blitz { animation: none !important; }
-  .lauftext span { padding-left: 8px; }
-}
