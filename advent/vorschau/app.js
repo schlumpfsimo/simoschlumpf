@@ -50,7 +50,7 @@
 
     /**
      * Wartebild, solange der Server rechnet: der obere Teil der Tankstelle wie auf der Startseite.
-     * Die Leuchtschrift zündet Röhre für Röhre, dann rüttelt die Ladentür,
+     * Die Leuchtschrift zündet Röhre für Röhre, gleichzeitig rüttelt die Ladentür,
      * schwingt auf, federt nach und bleibt offen (mit Kante, damit sie Dicke hat).
      * Erscheint erst nach kurzer Zeit (CSS), damit es bei schnellen Antworten nicht aufblitzt.
      */

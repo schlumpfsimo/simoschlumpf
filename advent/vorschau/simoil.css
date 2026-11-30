@@ -474,7 +474,7 @@ img, svg { display: block; }
 }
 .eingang-tuer {
   align-self: auto; transform-origin: left center; transform-style: preserve-3d;
-  animation: tuerAuf 2.8s 1.2s both;
+  animation: tuerAuf 2.8s .5s both;
 }
 .eingang-tuer::after { transform: translateZ(7px); }                 /* Knauf steht vor */
 .tuer-kante { /* die Dicke der Tür: schmale Seite an der freien Kante */
@@ -482,7 +482,7 @@ img, svg { display: block; }
   background: var(--mint-tief); border: 3px solid var(--braun); border-radius: 0 6px 0 0;
   transform-origin: left center; transform: rotateY(90deg);
 }
-.eingang-tuer .tuerschild { animation: schildSchwung 2.4s ease-out 1.5s both, baumeln 5s ease-in-out 3.9s infinite; }
+.eingang-tuer .tuerschild { animation: schildSchwung 2.4s ease-out .8s both, baumeln 5s ease-in-out 3.2s infinite; }
 @keyframes tuerAuf {
   0%   { transform: rotateY(0); animation-timing-function: ease-in-out; }
   6%   { transform: rotateY(-5deg); }                               /* Schloss klemmt */
