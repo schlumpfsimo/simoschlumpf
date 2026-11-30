@@ -1,8 +1,8 @@
 # Vorschau
 
-`advent/vorschau.html` ist eine Kopie der Seite, die fünf geänderte Dateien aus diesem Ordner lädt:
-`app.js`, `tankstelle.js`, `regal.js`, `simoil.css`, `texte.json`. Alles andere (Server, Grafik, Terminal,
-Erkennung) ist dasselbe wie live.
+`advent/vorschau.html` ist eine Kopie der Seite, die die geänderten Dateien aus diesem Ordner lädt:
+`app.js`, `tankstelle.js`, `regal.js`, `grafik.js`, `simo.js`, `klang.js`, `simoil.css`, `texte.json` und neu
+`leben.js` mit `leben.css`. Alles andere (Server, Terminal, Erkennung) ist dasselbe wie live.
 
 Öffnen nur mit dem Test-Token: `https://www.simoschlumpf.ch/advent/vorschau.html?t=<Test-Token>`.
 Achtung: Der Token wird im Browser gespeichert und gilt danach auch für `/advent/` auf diesem Handy.
@@ -12,6 +12,12 @@ Inhalt der Vorschau:
 - Zurück zur Tankstelle: Startdaten bis 60 s alt werden weiterverwendet (Kauf und Einreichen löschen sie).
 - Wartebild wie die Startseite: Dach mit Schild, die Leuchtschrift zündet Röhre für Röhre, die Ladentür
   rüttelt, schwingt auf und federt nach. Darunter wechselnde Sätze (`laden.saetze` in `texte.json`).
+- Leben auf der Tankstelle (`leben.js`, `leben.css`): Simo atmet, blinzelt, schaut herum, wischt die Theke,
+  hüpft beim Antippen (nach 5 Tipps ein Satz aus `angetippt`). Laden, Leuchtschrift, Schild, Zapfsäule und
+  Preistafel reagieren aufs Antippen. Spatz, Katze, Verkehr (Strasse antippen = hupen), sichtbares Wetter,
+  Licht am Abend. Tagesschmuck: Adventskranz (Kerzen nach Adventssonntag), Esel des Samichlaus am 6.12.
+  (Sätze unter `esel`), Tannenbaum 24.–26.12., Ballone am 1.12. Knöpfe federn, Simo plappert bei Ton an.
+  Neue Zeichnungen in `grafik.js`, neue Geräusche in `klang.js`. Bei «Bewegung reduzieren» nur Töne.
 
-Live schalten: die fünf Dateien über die gleichnamigen in `advent/` kopieren, in `app.js` die Zeile mit
+Live schalten: die geänderten Dateien über die gleichnamigen in `advent/` kopieren, in `app.js` die Zeile mit
 `ADVENT_TEXTE_PFAD` belassen (ohne Vorschau ist der Wert leer), dann `vorschau.html` und diesen Ordner löschen.

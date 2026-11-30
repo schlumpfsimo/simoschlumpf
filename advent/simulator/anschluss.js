@@ -28,6 +28,12 @@
     SimDate.UTC = Echt.UTC; SimDate.parse = Echt.parse;
     window.Date = SimDate;
   }
+  // Fehler der Spielseite im Protokoll des Simulators zeigen (hilft bei Problemen, die nur auf einem Gerät auftreten)
+  if (motor) {
+    const melden = text => { try { motor.protokoll.push({ zeit: motor.jetztText(), aktion: 'SEITE', antwort: { ok: false, fehler: 'js', text } }); if (motor.nachAnfrage) motor.nachAnfrage(); } catch (e) { /* egal */ } };
+    window.addEventListener('error', e => melden((e.message || 'Fehler') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')));
+    window.addEventListener('unhandledrejection', e => melden('Promise: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)));
+  }
   // Simo soll im Simulator jedes Mal sprechen (sonst nur einmal pro Tag)
   try { Object.keys(sessionStorage).filter(k => k.indexOf('simoil.gesagt.') === 0).forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* egal */ }
 })();
