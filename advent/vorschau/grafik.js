@@ -273,28 +273,46 @@
     </svg>`;
   }
 
-  /** Katze als schlafendes Brötchen: grosser runder Kopf, Augen zu wie Simo bei Freude. */
+  /** Katze als schlafendes Brötchen: braun gescheckt (Schildpatt) wie auf dem Foto, helles Maul, Augen zu. */
   function katze() {
     const c = farben(), k = K(c, 3);
-    const fell = '#F4A95B', streifen = '#DE8740';
+    const fell = '#9A7656', dunkel = '#5E4636', rost = '#C0804E', hell = '#F2E8DA';
     return `<svg viewBox="0 0 96 58" class="figur katze-svg" aria-hidden="true">
+      <defs><clipPath id="katze-koerper-form"><path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z"/></clipPath>
+        <clipPath id="katze-kopf-form"><circle cx="27" cy="34" r="17.5"/></clipPath></defs>
       <g class="katze-schwanz"><path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${c.braun}" stroke-width="9.5" stroke-linecap="round"/>
-        <path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${fell}" stroke-width="3.6" stroke-linecap="round"/></g>
-      <g class="katze-koerper"><path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z" fill="${fell}" ${k}/>
-        <path d="M52 22 q3 5 1 10 M63 23 q3 5 1 10 M73 28 q2 4 0 8" fill="none" stroke="${streifen}" stroke-width="3.4" stroke-linecap="round"/>
-        ${glanz(60, 24, 9, 2.6, -6, .3)}</g>
+        <path d="M76 48 q17 0 14 -15 q-1 -6 -7 -6" fill="none" stroke="${fell}" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M88 31 q-1 -3 -4 -4" fill="none" stroke="${dunkel}" stroke-width="3.6" stroke-linecap="round"/></g>
+      <g class="katze-koerper">
+        <path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z" fill="${fell}"/>
+        <g clip-path="url(#katze-koerper-form)">
+          <path d="M40 16 q14 -4 22 4 q-2 10 -14 10 q-10 -2 -8 -14 z" fill="${dunkel}"/>
+          <path d="M66 26 q12 0 16 12 q-6 6 -14 2 q-6 -6 -2 -14 z" fill="${rost}"/>
+          <path d="M56 40 q8 -2 12 4 q-2 8 -12 8 q-6 -4 0 -12 z" fill="${dunkel}"/>
+          <ellipse cx="44" cy="46" rx="9" ry="5" fill="${rost}"/>
+          <path d="M70 22 q2 4 0 7 M76 30 q3 3 2 6 M50 33 q2 3 1 6" fill="none" stroke="${dunkel}" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <path d="M24 53 q-8 0 -8 -9 q1 -24 32 -25 q34 -1 35 23 q0 11 -9 11 z" fill="none" ${k}/>
+        ${glanz(60, 23, 9, 2.4, -6, .14)}</g>
       <g class="katze-kopf">
         <path d="M11 26 q-3 -15 4 -17 q7 3 10 11 z M33 19 q6 -10 12 -7 q2 8 -3 14 z" fill="${fell}" ${k}/>
         <path d="M14 22 q-1 -8 2 -9 q3 3 4 7 z M37 18 q3 -5 6 -4 q0 4 -2 7 z" fill="${c.wange}" opacity=".8"/>
-        <circle cx="27" cy="34" r="17.5" fill="${fell}" ${k}/>
-        <path d="M22 19 q5 -2 10 0" fill="none" stroke="${streifen}" stroke-width="3" stroke-linecap="round"/>
-        ${glanz(19, 25, 5, 2, -25, .3)}
-        <path d="M16 35 q3.5 3.2 7 0 M31 35 q3.5 3.2 7 0" fill="none" ${k} stroke-width="2.6"/>
-        <ellipse cx="14" cy="41" rx="3.6" ry="2.2" fill="${c.wange}" opacity=".85"/><ellipse cx="40" cy="41" rx="3.6" ry="2.2" fill="${c.wange}" opacity=".85"/>
-        <path d="M25.5 39 h3 l-1.5 1.6 z" fill="${c.braun}" ${k} stroke-width="1.6"/>
-        <path d="M27 40.6 q-1.5 2.2 -3.5 1.2 M27 40.6 q1.5 2.2 3.5 1.2" fill="none" ${k} stroke-width="1.8"/>
+        <circle cx="27" cy="34" r="17.5" fill="${fell}"/>
+        <g clip-path="url(#katze-kopf-form)">
+          <path d="M28 14 q12 2 16 14 q-6 6 -12 2 q-6 -8 -4 -16 z" fill="${rost}"/>
+          <path d="M10 22 q8 -6 16 -4 q-2 8 -10 10 q-6 0 -6 -6 z" fill="${dunkel}"/>
+          <path d="M24 19 v6 M28 18 v6 M32 19 v5" fill="none" stroke="${dunkel}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M14 46 q2 -10 13 -10 q11 0 13 10 q-4 8 -13 8 q-9 0 -13 -8 z" fill="${hell}"/>
+        </g>
+        <circle cx="27" cy="34" r="17.5" fill="none" ${k}/>
+        ${glanz(19, 25, 5, 2, -25, .14)}
+        <path d="M16 34 q3.5 3.2 7 0 M31 34 q3.5 3.2 7 0" fill="none" ${k} stroke-width="2.6"/>
+        <ellipse cx="14.5" cy="40" rx="3.4" ry="2" fill="${c.wange}" opacity=".75"/><ellipse cx="39.5" cy="40" rx="3.4" ry="2" fill="${c.wange}" opacity=".75"/>
+        <path d="M25.2 39 h3.6 l-1.8 1.9 z" fill="#E7908A" ${k} stroke-width="1.6"/>
+        <path d="M27 40.9 q-1.5 2.2 -3.5 1.2 M27 40.9 q1.5 2.2 3.5 1.2" fill="none" ${k} stroke-width="1.8"/>
+        <path d="M20 41 l-8 -1 M20 43 l-7 2 M34 41 l8 -1 M34 43 l7 2" fill="none" stroke="${c.braun}" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
       </g>
-      <ellipse cx="20" cy="52" rx="6" ry="4" fill="${fell}" ${k} stroke-width="2.6"/><ellipse cx="33" cy="52" rx="6" ry="4" fill="${fell}" ${k} stroke-width="2.6"/>
+      <ellipse cx="20" cy="52" rx="6" ry="4" fill="${hell}" ${k} stroke-width="2.6"/><ellipse cx="33" cy="52" rx="6" ry="4" fill="${fell}" ${k} stroke-width="2.6"/>
     </svg>`;
   }
 
