@@ -48,8 +48,43 @@
       return a;
     },
 
+    /**
+     * Wartebild, solange der Server rechnet: Zapfsäulen-Anzeige, deren Liter und Franken hochzählen,
+     * dazu wechselnde Sätze aus texte.json («laden.saetze»). Erscheint erst nach kurzer Zeit (CSS),
+     * damit es bei schnellen Antworten nicht aufblitzt. Hört von selbst auf, sobald die Ansicht wechselt.
+     */
     laden() {
-      return App.zeigen(el('div', { class: 'laden-punkte', role: 'status' }, el('span', {}, '•'), el('span', {}, '•'), el('span', {}, '•')));
+      const liter = el('span', {}, '0.00'), franken = el('span', {}, '0.00');
+      const satz = el('div', { class: 'tanken-satz' });
+      const saetze = (Advent.roh('laden.saetze') || []).slice();
+      const box = el('div', { class: 'tanken', role: 'status', 'aria-label': t('laden.status') },
+        el('div', { class: 'tanken-tropfen', html: Grafik.symbol('tropfen') }),
+        el('div', { class: 'display-rahmen tanken-rahmen' },
+          el('div', { class: 'display tanken-display' },
+            el('div', { class: 'tanken-zeile' }, el('span', { class: 'lcd-klein' }, 'Liter'), liter),
+            el('div', { class: 'tanken-zeile' }, el('span', { class: 'lcd-klein' }, 'CHF'), franken))),
+        satz);
+      const a = App.zeigen(box);
+      let n = Math.floor(Math.random() * Math.max(saetze.length, 1));
+      const naechsterSatz = () => {
+        if (!saetze.length) return;
+        satz.classList.remove('neu'); void satz.offsetWidth; satz.classList.add('neu');
+        satz.textContent = saetze[n++ % saetze.length];
+      };
+      naechsterSatz();
+      const beginn = performance.now();
+      let zuletzt = 0;
+      const bild = jetzt => {
+        if (!box.isConnected) return;                       // Ansicht gewechselt: fertig
+        const s = (jetzt - beginn) / 1000;
+        const l = 48 * (1 - Math.exp(-s / 5));             // läuft schnell an und wird langsamer, nie «voll»
+        liter.textContent = l.toFixed(2);
+        franken.textContent = (l * 1.89).toFixed(2);
+        if (s - zuletzt > 2.6) { zuletzt = s; naechsterSatz(); }
+        requestAnimationFrame(bild);
+      };
+      requestAnimationFrame(bild);
+      return a;
     },
 
     fehlerAnzeigen(e, nochmals) {
