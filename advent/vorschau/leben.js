@@ -1,5 +1,5 @@
 // leben.js – macht die Tankstelle lebendig: Simo blinzelt, schaut herum und reagiert aufs Antippen,
-// die Tankstelle wackelt, Spatz und Katze, sichtbares Wetter, Schmuck passend zum Tag
+// die Tankstelle wackelt, Spatz, Katze vor der Tür (an manchen Tagen, schnurrt), sichtbares Wetter, Schmuck passend zum Tag
 // (Adventskranz, Esel des Samichlaus am 6.12., Tannenbaum ab dem 24.12., Ballone am 1.12.).
 //
 //   Leben.tankstelle({ wurzel, laden, fenster, brett, schild, tafel, punkte, zapf, asphalt, s, grundAusdruck })
@@ -45,7 +45,9 @@
       kerzen: heute >= '2026-11-29' && heute <= '2026-12-26' ? ADVENTSSONNTAGE.filter(d => d <= heute).length : 0,
       esel: md === '12-06',
       baum: md >= '12-24' && md <= '12-26',
-      ballone: md === '12-01'
+      ballone: md === '12-01',
+      // Die Katze kommt nur an manchen Tagen (fest pro Datum, damit sie nach dem Neuladen gleich bleibt), nie neben dem Esel
+      katze: md !== '12-06' && (Number(heute.slice(8, 10)) * 7 + Number(heute.slice(5, 7)) * 3) % 5 < 3
     };
   }
 
@@ -237,15 +239,19 @@
       });
       randstein.append(esel);
       if (!still) (function zucken() { einmal(esel, eins(['ohr', 'ohr', 'schwanz', 'nicken']), 900); spaeter(zucken, zufall(2500, 6000)); })();
-    } else {
-      const katze = el('div', { class: 'katze', html: Grafik.katze(), role: 'img', 'aria-label': 'Katze' },
+    }
+    if (schmuck.katze) {
+      // Die Katze liegt vor der Ladentür und schnurrt, wenn man sie antippt
+      const katze = el('div', { class: 'katze am-eingang', html: Grafik.katze(), role: 'img', 'aria-label': 'Katze' },
         el('span', { class: 'zz' }, 'z'), el('span', { class: 'zz' }, 'z'));
       katze.addEventListener('click', ev => {
         ev.stopPropagation();
-        klang('miau');
-        if (!still) einmal(katze, 'streckt', 2200);
+        klang('schnurren');
+        if (still) return;
+        einmal(katze, 'schnurrt', 1800);
+        [0, 450, 900].forEach(d => setTimeout(() => teilchen(laden, katze, '♥', true), d));
       });
-      randstein.append(katze);
+      laden.append(katze);
     }
 
     const sitzplaetze = () => [laden, tafel, brett].filter(x => x.isConnected);
@@ -301,11 +307,11 @@
     }
   }
 
-  /** Kleines Zeichen (Herz, !, Note), das über Simo aufsteigt. */
-  function teilchen(laden, fenster, zeichen) {
+  /** Kleines Zeichen (Herz, !, Note), das über Simo (oder der Katze) aufsteigt. */
+  function teilchen(laden, fenster, zeichen, klein) {
     if (ruhig()) return;
     const r = fenster.getBoundingClientRect(), l = laden.getBoundingClientRect();
-    const t = el('span', { class: 'teilchen' + (zeichen === '♥' ? ' herz' : '') }, zeichen);
+    const t = el('span', { class: 'teilchen' + (zeichen === '♥' ? ' herz' : '') + (klein ? ' klein' : '') }, zeichen);
     t.style.left = (r.left - l.left + r.width * zufall(0.55, 0.8)) + 'px';
     t.style.top = (r.top - l.top + 6) + 'px';
     laden.append(t);

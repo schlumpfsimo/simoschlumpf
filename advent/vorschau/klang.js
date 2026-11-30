@@ -2,7 +2,7 @@
 // Geräusche (Klicks, Terminal, Gewinn) sind von Anfang an an; Musik und Tankstellenatmosphäre erst mit dem Ton-Knopf.
 // Wer den Ton-Knopf einmal ausschaltet, hat danach ganz Ruhe.
 //   Klang.spielen('klick' | 'tipp' | 'gewinn' | 'jackpot' | 'niete' | 'kasse' | 'fehler'
-//                 | 'boing' | 'rumpeln' | 'summen' | 'klonk' | 'quietsch' | 'piep' | 'flattern' | 'miau' | 'iah' | 'glocke' | 'klappern')
+//                 | 'boing' | 'rumpeln' | 'summen' | 'klonk' | 'quietsch' | 'piep' | 'flattern' | 'miau' | 'schnurren' | 'iah' | 'glocke' | 'klappern')
 //   Klang.stimme('a')   Simos Stimme, eine Silbe (nur mit Ton an)
 //   Klang.an  (true/false), Klang.umschalten()
 // Musik und Tankstellengeräusche: atmosphaere.js (startet und stoppt mit dem Ton-Knopf).
@@ -81,6 +81,20 @@
     quietsch: () => { gleit(1100, 1500, 0, 0.12, 'triangle', 0.03); gleit(1450, 1050, 0.15, 0.14, 'triangle', 0.03); },
     piep: () => { gleit(2600, 3100, 0, 0.06, 'sine', 0.04); gleit(2700, 3300, 0.09, 0.06, 'sine', 0.035); },
     flattern: () => { for (let i = 0; i < 7; i++) ton(700 + Math.random() * 300, i * 0.035, 0.025, 'triangle', 0.025); },
+    schnurren: () => {
+      // tiefes Brummen, 25-mal pro Sekunde an- und abschwellend
+      const a = audio(); if (!a) return;
+      const t0 = a.currentTime, d = 1.7;
+      const o = a.createOscillator(), filter = a.createBiquadFilter(), g = a.createGain(), lfo = a.createOscillator(), tiefe = a.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 48;
+      filter.type = 'lowpass'; filter.frequency.value = 320;
+      lfo.frequency.value = 25; tiefe.gain.value = 0.03;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.035, t0 + 0.25);
+      g.gain.setValueAtTime(0.035, t0 + d - 0.4); g.gain.linearRampToValueAtTime(0.0001, t0 + d);
+      lfo.connect(tiefe).connect(g.gain);
+      o.connect(filter).connect(g).connect(a.destination);
+      o.start(t0); lfo.start(t0); o.stop(t0 + d + 0.05); lfo.stop(t0 + d + 0.05);
+    },
     miau: () => { gleit(480, 820, 0, 0.18, 'triangle', 0.06); gleit(820, 420, 0.18, 0.3, 'triangle', 0.05); },
     iah: () => { gleit(640, 720, 0, 0.26, 'sawtooth', 0.03); gleit(420, 280, 0.32, 0.4, 'sawtooth', 0.035); },
     glocke: () => { ton(1568, 0, 0.9, 'sine', 0.05); ton(2093, 0.12, 0.8, 'sine', 0.035); ton(2637, 0.24, 0.7, 'sine', 0.025); },

@@ -104,6 +104,11 @@
 /* ---------- Tiere am Randstein */
 .randstein-tiere { position: absolute; left: 10px; top: 4px; transform: translateY(-100%); display: flex; align-items: flex-end; gap: 4px; z-index: 1; }
 .katze { position: relative; width: 78px; cursor: pointer; }
+.katze.am-eingang { position: absolute; right: 2px; bottom: -16px; width: 62px; z-index: 3; }
+.katze.schnurrt svg { animation: l-schnurren .07s linear 24; }
+.katze.schnurrt .zz { display: none; }
+@keyframes l-schnurren { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(.6px, -.4px); } 75% { transform: translate(-.6px, .4px); } }
+.teilchen.klein { font-size: 17px; }
 .katze svg, .esel svg, .baum svg, .spatz svg { width: 100%; height: auto; }
 .katze .katze-koerper { transform-box: fill-box; transform-origin: 50% 100%; animation: l-katzeAtmen 3.2s ease-in-out infinite; }
 @keyframes l-katzeAtmen { 50% { transform: scaleY(1.05); } }
@@ -112,11 +117,6 @@
 .katze .zz { position: absolute; left: 30px; top: -6px; font-weight: 700; font-size: 15px; color: var(--leise); opacity: 0; animation: l-zz 3.6s ease-out infinite; }
 .katze .zz + .zz { animation-delay: 1.8s; font-size: 12px; }
 @keyframes l-zz { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px); } }
-.katze.streckt .zz { display: none; }
-.katze.streckt svg { transform-origin: 30% 100%; animation: l-strecken 2.2s ease-in-out; }
-.katze.streckt .katze-kopf { transform-box: view-box; transform-origin: 27px 50px; animation: l-kopfHoch 2.2s ease-in-out; }
-@keyframes l-strecken { 0%, 100% { transform: none; } 25%, 65% { transform: scale(1.2, .88); } 80% { transform: scale(.96, 1.05); } }
-@keyframes l-kopfHoch { 0%, 100% { transform: none; } 25%, 65% { transform: translateY(-5px) rotate(-10deg); } }
 
 .esel { width: 124px; cursor: pointer; margin-bottom: -2px; }
 .esel-tag .asphalt { margin-top: 130px; }
