@@ -15,7 +15,7 @@ Inhalt der Vorschau:
 - Zurück zur Tankstelle: Startdaten bis 60 s alt werden weiterverwendet (Kauf und Einreichen löschen sie).
 - Wartebild wie die Startseite: Dach mit Schild, die Leuchtschrift zündet Röhre für Röhre, die Ladentür
   rüttelt, schwingt auf und federt nach. Darunter wechselnde Sätze (`laden.saetze` in `texte.json`).
-- Leben auf der Tankstelle (`leben.js`, `leben.css`): Simo atmet, blinzelt, schaut herum, wischt die Theke,
+- Leben auf der Tankstelle (`leben.js`, `leben.css`): Simo atmet, blinzelt, schaut herum,
   hüpft beim Antippen (nach 5 Tipps ein Satz aus `angetippt`). Laden, Leuchtschrift, Schild, Zapfsäule und
   Preistafel reagieren aufs Antippen. Spatz; an manchen Tagen liegt eine Katze vor der Tür und schnurrt beim
   Antippen. Sichtbares Wetter,
