@@ -14,9 +14,10 @@
   };
 
   let platz = null, blase = null, textEl = null, gesicht = null, zielEl = null, weiterUhr = null;
-  const WEITER_NACH = 2600;             // ms: in der Theken-Blase kommt der nächste Satz von selbst
-  const ZU_NACH = 8000;                 // ms: so lange bleibt der letzte Satz stehen, dann schliesst die Blase
-  let saetze = [], index = 0, uhr = null, laeuft = false, ausdruck = 'normal', letzte = null, zuUhr = null;
+  // Lesezeit in der Theken-Blase: mindestens 4.5 s, lange Sätze länger (60 ms pro Zeichen), dann kommt der nächste Satz
+  const lesezeit = satz => Math.max(4500, 1500 + String(satz || '').length * 60);
+  const ZU_NACH = 15000;                // ms: so lange bleibt der letzte Satz unten stehen, dann schliesst die Blase
+  let saetze = [], index = 0, uhr = null, laeuft = false, ausdruck = 'normal', letzte = null, zuUhr = null, fertigSeit = 0;
   const ruhig = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function bauen() {
@@ -89,6 +90,7 @@
   function fertig() {
     clearInterval(uhr);
     laeuft = false;
+    fertigSeit = Date.now();
     textEl.textContent = saetze[index] || '';
     blase.classList.remove('spricht');
     blase.classList.toggle('mehr', index < saetze.length - 1);
@@ -96,7 +98,7 @@
     clearTimeout(weiterUhr);
     if (zielEl) {
       // Theke: nächster Satz von selbst, der letzte bleibt stehen
-      if (index < saetze.length - 1) { const b = blase; weiterUhr = setTimeout(() => { if (b === blase && b.isConnected) { index++; tippen(); } }, WEITER_NACH); }
+      if (index < saetze.length - 1) { const b = blase; weiterUhr = setTimeout(() => { if (b === blase && b.isConnected) { index++; tippen(); } }, lesezeit(saetze[index])); }
       return;
     }
     if (index >= saetze.length - 1) zuUhr = setTimeout(schliessen, ZU_NACH);
@@ -155,5 +157,12 @@
     blase = null;
   }
 
-  window.Simo = { sagen, sagenText, saetzeVon, ziel };
+  /** Spricht Simo gerade (Satz läuft noch ein oder es kommen noch Sätze)? */
+  function beschaeftigt() {
+    if (!blase || !blase.isConnected) return false;
+    // auch der letzte Satz soll in Ruhe gelesen werden können
+    return laeuft || index < saetze.length - 1 || Date.now() - fertigSeit < lesezeit(saetze[index]) + 3000;
+  }
+
+  window.Simo = { sagen, sagenText, saetzeVon, ziel, beschaeftigt };
 })();
