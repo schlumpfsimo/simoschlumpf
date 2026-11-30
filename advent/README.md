@@ -119,6 +119,13 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 - Jede Ware ist einmal kaufbar. Lieferstatus im Admin: bestellt → wird geliefert → geliefert.
 - Ware mit späterem «Sichtbar ab» steht vorher als Kiste «Lieferung am …» im Regal, ohne Name und Preis.
 
+## Leben auf der Tankstelle
+`leben.js` und `leben.css`: Simo atmet, blinzelt, schaut herum und reagiert aufs Antippen; Laden, Leuchtschrift,
+Schild, Türschild, Zapfsäule und Preistafel bewegen sich beim Antippen; Spatz, Katze vor der Tür (an manchen Tagen,
+schnurrt), Wetter vom Server, Licht am Abend; Adventskranz an den Adventssonntagen, Esel des Samichlaus am 6.12.,
+Tannenbaum 24.–26.12., Ballone am 1.12. Neue Sätze in `texte.json` unter `angetippt` und `esel`.
+`bewegung.js` (zuerst geladen) sorgt dafür, dass alle Animationen auch mit «Bewegung reduzieren» laufen.
+
 ## Simulator
 `https://www.simoschlumpf.ch/advent/simulator.html`: die Spielseite im Handy-Rahmen, daneben die Steuerung.
 Das Backend (die echten `.gs`-Dateien) läuft dabei im Browser auf Daten im Speicher. Nichts erreicht Google:

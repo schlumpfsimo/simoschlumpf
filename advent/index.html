@@ -13,11 +13,14 @@
 <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="farben.css">
 <link rel="stylesheet" href="simoil.css">
+<link rel="stylesheet" href="leben.css">
 </head>
 <body>
 <!-- Die Bühne ist der Handybildschirm. Inhalt: Tankstelle, Terminal oder Regal (siehe app.js). -->
 <main class="buehne" id="buehne"></main>
 
+<!-- bewegung.js zuerst: Animationen laufen immer, auch mit «Bewegung reduzieren» -->
+<script src="bewegung.js"></script>
 <script src="config.js"></script>
 <script src="kern.js"></script>
 <script src="grafik.js"></script>
@@ -33,6 +36,7 @@
 <script src="terminal.js"></script>
 <script src="regal.js"></script>
 <script src="tuerchen.js"></script>
+<script src="leben.js"></script>
 <script>App.starten();</script>
 </body>
 </html>

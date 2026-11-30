@@ -79,7 +79,9 @@
     uhr = setInterval(() => {
       n++;
       textEl.textContent = satz.slice(0, n);
-      if (n % 3 === 0 && window.Klang) Klang.spielen('tipp');
+      // Mit Ton: Simo plappert (eine Silbe alle zwei Buchstaben), sonst das leise Tippen wie bisher
+      if (window.Klang && Klang.an && Klang.stimme) { if (n % 2 === 0) Klang.stimme(satz[n - 1]); }
+      else if (n % 3 === 0 && window.Klang) Klang.spielen('tipp');
       if (n >= satz.length) fertig();
     }, TEMPO);
   }
