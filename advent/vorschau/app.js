@@ -49,20 +49,26 @@
     },
 
     /**
-     * Wartebild, solange der Server rechnet: Die Leuchtschrift «SimOil» geht Buchstabe für Buchstabe an,
-     * darunter fährt Simo auf dem Töffli vorbei. Dazu wechselnde Sätze aus texte.json («laden.saetze»).
+     * Wartebild, solange der Server rechnet: der obere Teil der Tankstelle wie auf der Startseite.
+     * Die Leuchtschrift zündet Röhre für Röhre, dann geht die Ladentür auf und Simo steht dahinter.
      * Erscheint erst nach kurzer Zeit (CSS), damit es bei schnellen Antworten nicht aufblitzt.
      */
     laden() {
       const name = Advent.THEME.name || 'SimOil';
-      const schrift = el('div', { class: 'neon tanken-neon' },
-        [...name].map((b, i) => el('span', { class: 'tanken-b', style: '--i:' + i }, b)));
-      const strasse = el('div', { class: 'tanken-strasse' },
-        el('div', { class: 'tanken-toeffli', html: Grafik.symbol('toeffli') }));
+      const schild = el('div', { class: 'schild', html: Grafik.logo(name) });
+      const dach = el('div', { class: 'dach' }, schild);
+      // Jeder Buchstabe zündet zu einem eigenen, zufälligen Zeitpunkt
+      const neon = el('div', { class: 'neon' }, [...t('schild.leuchtschrift')].map(b =>
+        b === ' ' ? ' ' : el('span', { class: 'zuenden', style: 'animation-delay:' + (0.3 + Math.random() * 1.1).toFixed(2) + 's' }, b)));
+      const brett = el('div', { class: 'leuchtbrett' }, neon);
+      const tuerText = t('schild.tuer').split(' ');
+      const eingang = el('div', { class: 'eingang' },
+        el('div', { class: 'eingang-innen', html: Grafik.simo('freude') }),
+        el('div', { class: 'tuer eingang-tuer' },
+          el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' '))));
       const satz = el('div', { class: 'tanken-satz' });
       const saetze = (Advent.roh('laden.saetze') || []).slice();
-      const box = el('div', { class: 'tanken', role: 'status', 'aria-label': t('laden.status') },
-        el('div', { class: 'leuchtbrett tanken-brett' }, schrift), strasse, satz);
+      const box = el('div', { class: 'tanken', role: 'status', 'aria-label': t('laden.status') }, dach, brett, eingang, satz);
       const a = App.zeigen(box);
       let n = Math.floor(Math.random() * Math.max(saetze.length, 1));
       const naechsterSatz = () => {
