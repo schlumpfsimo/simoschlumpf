@@ -452,17 +452,35 @@ img, svg { display: block; }
 /* Meldungen */
 .meldung { margin: 14px 18px 0; padding: 12px 16px; background: var(--weiss); border: 3px solid var(--braun); border-radius: 18px; font-weight: 600; box-shadow: var(--schatten-klein); }
 .meldung.fehler { background: #FFE3D9; }
-/* ---------- Wartebild (App.laden): Zapfsäulen-Anzeige */
-.tanken { max-width: 260px; margin: 56px auto 0; text-align: center; opacity: 0; animation: tankenEin .3s ease-out .25s forwards; }
-.tanken-tropfen { display: flex; justify-content: center; }
-.tanken-tropfen .sym { width: 46px; height: 56px; animation: hopsen .5s ease-in-out infinite alternate; }
-.tanken-rahmen { margin-top: 10px; }
-.tanken-display { min-height: 0; padding: 10px 16px; }
-.tanken-zeile { display: flex; justify-content: space-between; align-items: baseline; font-size: 40px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+/* ---------- Wartebild (App.laden): Leuchtschrift geht an, Simo fährt auf dem Töffli vorbei */
+.tanken { max-width: 320px; margin: 40px auto 0; text-align: center; opacity: 0; animation: tankenEin .3s ease-out .25s forwards; }
+.tanken-brett { margin: 0 12px; padding: 18px 10px 20px; }
+.tanken-neon { font-size: 46px; font-weight: 700; letter-spacing: 1px; line-height: 1; }
+.tanken-b {
+  display: inline-block; color: rgba(255,230,243,.16); text-shadow: none;
+  animation: neonAn .9s steps(1) forwards; animation-delay: calc(var(--i) * .22s + .35s);
+}
+.tanken-b:nth-child(4) { animation: neonAn .9s steps(1) calc(3 * .22s + .35s) forwards, roehre 5s 3s infinite; }
+@keyframes neonAn {
+  0%, 25%, 45% { color: rgba(255,230,243,.16); text-shadow: none; }
+  15%, 35%, 60%, 100% { color: #FFE6F3; text-shadow: 0 0 2px #fff, 0 0 6px var(--magenta), 0 0 14px var(--magenta), 0 0 26px var(--magenta); }
+}
+.tanken-strasse {
+  position: relative; height: 64px; margin: 26px 0 0; overflow: hidden; border-radius: 12px;
+  background: linear-gradient(transparent 0 46px, var(--asphalt) 46px 64px);
+}
+.tanken-strasse::after { /* Mittellinie */
+  content: ''; position: absolute; left: 0; right: 0; top: 54px; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--creme) 0 16px, transparent 16px 32px); opacity: .7;
+}
+.tanken-toeffli { position: absolute; bottom: 12px; left: -70px; width: 64px; z-index: 1; animation: toeffliFahrt 3.4s linear .4s infinite; }
+.tanken-toeffli .sym-toeffli { display: block; width: 64px; height: 46px; animation: toeffli .3s ease-in-out infinite alternate; }
+@keyframes toeffliFahrt { from { left: -70px; } to { left: 100%; } }
 .tanken-satz { margin-top: 16px; min-height: 2.6em; color: var(--leise); font-weight: 600; font-size: 17px; line-height: 1.3; }
 .tanken-satz.neu { animation: tankenSatz .35s ease-out; }
 @keyframes tankenEin { to { opacity: 1; } }
 @keyframes tankenSatz { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tanken-toeffli { left: calc(50% - 32px); } }
 .laden-punkte { text-align: center; padding: 60px 0; font-weight: 700; font-size: 20px; }
 .laden-punkte span { display: inline-block; animation: hopsen .5s ease-in-out infinite alternate; }
 .laden-punkte span:nth-child(2) { animation-delay: .15s; } .laden-punkte span:nth-child(3) { animation-delay: .3s; }
