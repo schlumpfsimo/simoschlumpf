@@ -131,7 +131,8 @@
 
   /**
    * So sieht Simo an einem Tag aus (immer gleich für dasselbe Datum, damit es nicht bei jedem Neuladen wechselt).
-   * 6. und 24. Dezember: Samichlauskappe. Sonntag: blaue Strickmütze mit Schal. Sonst gemischt.
+   * 6. und 24. Dezember: Samichlauskappe. Sonntag: blaue Strickmütze mit Schal. Sonst Kappe oder Strickmütze,
+   * nie ohne Kopfbedeckung (Simo trägt immer etwas auf dem Kopf).
    */
   function tagesLook(iso) {
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -140,7 +141,7 @@
     const wochentag = new Date(Date.UTC(+m[1], monat - 1, tag)).getUTCDay();
     if (monat === 12 && (tag === 6 || tag === 24 || tag === 25)) return { kopf: 'samichlaus', schal: false };
     if (wochentag === 0) return { kopf: 'wollmuetze', schal: true };
-    const kopf = ['kappe', 'ohne', 'kappe', 'wollmuetze', 'kappe', 'ohne', 'kappe'][(tag * 5 + monat) % 7];
+    const kopf = ['kappe', 'wollmuetze', 'kappe', 'wollmuetze', 'kappe', 'wollmuetze', 'kappe'][(tag * 5 + monat) % 7];
     return { kopf, schal: tag % 3 === 0 };
   }
 
