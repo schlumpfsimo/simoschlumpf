@@ -119,6 +119,18 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 - Jede Ware ist einmal kaufbar. Lieferstatus im Admin: bestellt → wird geliefert → geliefert.
 - Ware mit späterem «Sichtbar ab» steht vorher als Kiste «Lieferung am …» im Regal, ohne Name und Preis.
 
+## Simulator
+`https://www.simoschlumpf.ch/advent/simulator.html`: die Spielseite im Handy-Rahmen, daneben die Steuerung.
+Das Backend (die echten `.gs`-Dateien) läuft dabei im Browser auf Daten im Speicher. Nichts erreicht Google:
+kein Sheet, keine Mail, keine Punkte für sie. Nach dem Neuladen ist alles weg.
+- Datum und Uhrzeit frei wählen (vor dem Start, Sonntage, 24.12., nach dem Ende), Wetter und Rhein einstellen.
+- Spielstand: alle Lose bis gestern spielen lassen (zufällig, beste, schlechteste, mit Lücken), Punkte buchen,
+  heutiges Los ohne Terminal einreichen oder im Terminal die Kürzel von Hand eingeben (mit Ziehung).
+- Live-Fassung oder Vorschau (`vorschau/`), verschiedene Handygrössen, künstliche Wartezeit.
+- «Echte Ware und Lose» liest Ware und Los-Konfiguration vom Server (nur lesen, Admin-Token nötig).
+Dateien: `simulator.html`, `simulator-handy.html`, `simulator/`. Die Spielseite dort sendet ausserhalb des
+Simulators keine Anfrage.
+
 ## Testzugang
 Eigene Einsendungen, Punkte und Käufe. Das Testdatum (Admin → Einstellungen) gilt nur für ihn. So kannst du
 im Dezember parallel testen. Bestell-Mails aus dem Testzugang tragen «[Test]» im Betreff.
