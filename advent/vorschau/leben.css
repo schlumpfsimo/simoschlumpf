@@ -1,5 +1,5 @@
 /* leben.css – Bewegungen der lebendigen Tankstelle (leben.js). Alles weich und federnd.
-   Bei «Bewegung reduzieren» schaltet simoil.css alle Animationen ab. */
+   Läuft immer, auch mit «Bewegung reduzieren» (siehe bewegung.js). */
 
 .tankstelle.lebt { position: relative; overflow: hidden; }
 
@@ -57,6 +57,15 @@
   55% { transform: scale(1.02, .98) rotate(.6deg); } 75% { transform: rotate(-.3deg); }
 }
 .lebt .tuerschild.schwung { animation: schildSchwung 2s ease-out; }
+.lebt .tuerschild.pendelt { animation: l-pendeln 2.4s ease-out; }
+@keyframes l-pendeln {
+  0%, 100% { transform: translateX(-50%) rotate(4deg); } 12% { transform: translateX(-50%) rotate(-34deg); }
+  28% { transform: translateX(-50%) rotate(28deg); } 44% { transform: translateX(-50%) rotate(-20deg); }
+  60% { transform: translateX(-50%) rotate(14deg); } 76% { transform: translateX(-50%) rotate(-7deg); } 90% { transform: translateX(-50%) rotate(6deg); }
+}
+.lebt .leuchtbrett { transform-origin: 50% 0; }
+.lebt .leuchtbrett.ruck { animation: l-brettRuck .8s; }
+@keyframes l-brettRuck { 0%, 100% { transform: none; } 15% { transform: translateY(5px) rotate(-2deg) scale(1.01, .97); } 35% { transform: translateY(-3px) rotate(1.6deg); } 55% { transform: rotate(-1deg); } 75% { transform: rotate(.5deg); } }
 .lebt .aufkleber.wipp { animation: l-wipp .9s; }
 @keyframes l-wipp { 0%, 100% { transform: rotate(-13deg); } 25% { transform: rotate(-26deg) scale(1.08); } 55% { transform: rotate(-4deg) scale(.97); } 80% { transform: rotate(-16deg); } }
 .staub { position: absolute; bottom: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--weiss); border: 2.5px solid var(--braun);
@@ -105,13 +114,19 @@
 .randstein-tiere { position: absolute; left: 10px; top: 4px; transform: translateY(-100%); display: flex; align-items: flex-end; gap: 4px; z-index: 1; }
 .katze { position: relative; width: 78px; cursor: pointer; }
 .katze.am-eingang { position: absolute; right: 2px; bottom: -16px; width: 62px; z-index: 3; }
-.katze.schnurrt svg { animation: l-schnurren .07s linear 24; }
+.katze.schnurrt svg { transform-origin: 40% 100%; animation: l-katzeHopp .6s, l-schnurren .07s linear .6s 22; }
+.katze.schnurrt .katze-kopf { animation: l-katzeKopf 2.2s ease-in-out; }
+.katze.schnurrt .katze-schwanz { animation: l-schwanzWedeln 2.2s ease-in-out; }
+@keyframes l-katzeHopp { 0%, 100% { transform: none; } 20% { transform: scale(1.12, .84); } 45% { transform: translateY(-7px) scale(.94, 1.08); } 70% { transform: scale(1.05, .95); } }
+@keyframes l-katzeKopf { 0%, 100% { transform: none; } 15%, 75% { transform: translate(-1px, -5px) rotate(-12deg); } 45% { transform: translate(-1px, -6px) rotate(-4deg); } }
+@keyframes l-schwanzWedeln { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-16deg); } 30% { transform: rotate(10deg); } 45% { transform: rotate(-14deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-5deg); } }
 .katze.schnurrt .zz { display: none; }
 @keyframes l-schnurren { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(.6px, -.4px); } 75% { transform: translate(-.6px, .4px); } }
 .teilchen.klein { font-size: 17px; }
 .katze svg, .esel svg, .baum svg, .spatz svg { width: 100%; height: auto; }
 .katze .katze-koerper { transform-box: fill-box; transform-origin: 50% 100%; animation: l-katzeAtmen 3.2s ease-in-out infinite; }
 @keyframes l-katzeAtmen { 50% { transform: scaleY(1.05); } }
+.katze .katze-kopf { transform-box: view-box; transform-origin: 27px 50px; }
 .katze .katze-schwanz { transform-box: view-box; transform-origin: 76px 46px; animation: l-schwanz 5s ease-in-out infinite; }
 @keyframes l-schwanz { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-8deg); } 90% { transform: rotate(4deg); } }
 .katze .zz { position: absolute; left: 30px; top: -6px; font-weight: 700; font-size: 15px; color: var(--leise); opacity: 0; animation: l-zz 3.6s ease-out infinite; }

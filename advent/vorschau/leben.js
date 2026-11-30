@@ -42,7 +42,8 @@
   function tagesschmuck(heute) {
     const md = heute.slice(5);
     return {
-      kerzen: heute >= '2026-11-29' && heute <= '2026-12-26' ? ADVENTSSONNTAGE.filter(d => d <= heute).length : 0,
+      // Adventskranz nur an den Adventssonntagen, mit so vielen Kerzen, wie es der wievielte Advent ist
+      kerzen: ADVENTSSONNTAGE.indexOf(heute) + 1,
       esel: md === '12-06',
       baum: md >= '12-24' && md <= '12-26',
       ballone: md === '12-01',
@@ -172,11 +173,23 @@
       zurueckUhr = spaeter(() => { if (!inPause()) zeichnen(t.grundAusdruck); }, 1200);
     });
 
+    // ---------- Türschild direkt antippen: pendelt kräftig
+    const tuerschild = laden.querySelector('.tuerschild');
+    if (tuerschild) {
+      tuerschild.style.cursor = 'pointer';
+      tuerschild.addEventListener('click', ev => {
+        ev.stopPropagation();
+        klang('quietsch');
+        if (!still) einmal(tuerschild, 'pendelt', 2400);
+      });
+    }
+
     // ---------- Leuchtschrift antippen: eine Röhre fällt aus und zündet wieder
     const neon = brett.querySelector('.neon');
     brett.addEventListener('click', () => {
       klang('summen');
       if (still || !neon) return;
+      einmal(brett, 'ruck', 800);
       if (!neon._getrennt) {
         // Buchstaben einzeln fassen (die kaputte Röhre der Startseite bleibt, wie sie ist)
         [...neon.querySelectorAll('span')].forEach(sp => {
@@ -248,7 +261,7 @@
         ev.stopPropagation();
         klang('schnurren');
         if (still) return;
-        einmal(katze, 'schnurrt', 1800);
+        einmal(katze, 'schnurrt', 2200);
         [0, 450, 900].forEach(d => setTimeout(() => teilchen(laden, katze, '♥', true), d));
       });
       laden.append(katze);
