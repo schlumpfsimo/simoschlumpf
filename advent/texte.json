@@ -18,6 +18,10 @@
       [
         "Noch zu.",
         "Ab {datum} gibt es jeden Tag ein Los. Ich freue mich!"
+      ],
+      [
+        "Wir haben noch geschlossen.",
+        "Ab {datum} gibt es jeden Tag ein Los."
       ]
     ],
     "ende": [
@@ -53,12 +57,26 @@
       ],
       [
         "Bravo, {punkte} Punkte!"
+      ],
+      [
+        "{punkte} Punkte. Nicht schlecht."
+      ],
+      [
+        "Da sind {punkte} Punkte drin."
       ]
     ],
     "niete": [
       [
         "Diesmal nicht.",
         "Morgen wieder."
+      ],
+      [
+        "Leider leer.",
+        "Morgen gibt’s ein neues Los."
+      ],
+      [
+        "Nichts drin.",
+        "Kommt vor."
       ]
     ],
     "ungueltig": [
@@ -83,6 +101,12 @@
       [
         "Das Regal.",
         "Schau dich um!"
+      ],
+      [
+        "Willkommen im Regal."
+      ],
+      [
+        "Schau, was es hat."
       ]
     ],
     "neue_ware": [
@@ -94,17 +118,35 @@
       [
         "{ware}! Gute Wahl.",
         "Ich bringe es vorbei."
+      ],
+      [
+        "{ware}, gerne.",
+        "Ich bringe es vorbei."
+      ],
+      [
+        "Gekauft: {ware}.",
+        "Kommt bald."
       ]
     ],
     "zu_wenig": [
       [
         "Fehlen noch {fehlend} Punkte.",
         "Das kommt."
+      ],
+      [
+        "Noch {fehlend} Punkte.",
+        "Bald."
       ]
     ],
     "oeffnen": [
       [
         "Viel Freude."
+      ],
+      [
+        "Viel Spass damit."
+      ],
+      [
+        "Bitte sehr."
       ]
     ],
     "fehler": [
@@ -123,20 +165,31 @@
     "los_offen": [
       "Los {tag} liegt bereit. Viel Glück!",
       "Heute ist Los {tag} dran. Ich bin gespannt.",
-      "Los {tag} wartet auf dich."
+      "Los {tag} wartet auf dich.",
+      "Los {tag} ist da.",
+      "Für heute: Los {tag}.",
+      "Los {tag} liegt an der Kasse."
     ],
     "los_erledigt": [
       "Los {tag} ist erledigt. Du hast {saldo} Punkte, stark.",
-      "Heute schon gerubbelt. {saldo} Punkte!"
+      "Heute schon gerubbelt. {saldo} Punkte!",
+      "Los {tag} hast du schon. {saldo} Punkte auf dem Konto.",
+      "Für heute ist gerubbelt. Stand: {saldo} Punkte."
     ],
     "hinweis_nachholen": [
-      "Offen sind noch: {liste}. Die laufen nicht weg."
+      "Offen sind noch: {liste}. Die laufen nicht weg.",
+      "Noch nicht gerubbelt: {liste}.",
+      "Von früher liegt noch etwas da: {liste}."
     ],
     "hinweis_neue_ware": [
-      "Im Regal ist neue Ware. Schau mal rein!"
+      "Im Regal ist neue Ware. Schau mal rein!",
+      "Es gibt Neues im Regal.",
+      "Im Regal steht etwas Neues."
     ],
     "hinweis_sonntag": [
-      "Sonntagsverkauf."
+      "Sonntagsverkauf.",
+      "Heute ist Sonntagsverkauf.",
+      "Sonntag. Ich habe trotzdem offen."
     ],
     "tag": {
       "1": "Erster Dezember! Es geht los.",
@@ -152,7 +205,9 @@
     "warten_espresso": [
       "*schlürf*",
       "Doppelter Doppio.",
-      "Kurz Pause."
+      "Kurz Pause.",
+      "Ein Espresso geht immer.",
+      "Kurz Kaffee."
     ],
     "angetippt": [
       "He, das kitzelt!",
@@ -168,7 +223,9 @@
     ],
     "wieder_da": [
       "Bin wieder da.",
-      "So, da bin ich."
+      "So, da bin ich.",
+      "Weiter geht’s.",
+      "So."
     ],
     "_geschichten_hinweis": "Pro Besuch ein Satz aus einem Thema: Simos Alltag am häufigsten, dann Stegosaurus, Wetter, Rhein, Schlagzeile, selten ORK. Wetter und Rhein kommen live vom Server ({luft}, {wetter}, {rhein}), die Schlagzeile aus feed/data/news.json ({schlagzeile}); fehlen sie, fallen diese Themen weg.",
     "geschichte_wetter": [
@@ -268,38 +325,54 @@
     ],
     "anrede_morgen": [
       "Guten Morgen!",
-      "Salut!"
+      "Salut!",
+      "Hoi!",
+      "Morgen!"
     ],
     "anrede_tag": [
       "Salut!",
-      "Ah, hallo!"
+      "Ah, hallo!",
+      "Hoi!",
+      "Da bist du ja!"
     ],
     "anrede_abend": [
       "Guten Abend!",
-      "Salut!"
+      "Salut!",
+      "Hoi!",
+      "Da bist du ja!"
     ],
     "anrede_nacht": [
       "Salut!",
-      "Oh, noch wach?"
+      "Oh, noch wach?",
+      "Hoi!",
+      "So spät noch?"
     ],
     "frage_morgen": [
       "Gut geschlafen?",
       "Wie hast du geschlafen?",
-      "Wie geht’s dir heute?"
+      "Wie geht’s dir heute?",
+      "Schon einen Kaffee gehabt?",
+      "Gut in den Tag gekommen?"
     ],
     "frage_tag": [
       "Wie geht’s dir?",
       "Wie läuft dein Tag?",
-      "Alles gut bei dir?"
+      "Alles gut bei dir?",
+      "Viel los heute?",
+      "Wie ist es heute bei dir?"
     ],
     "frage_abend": [
       "Wie war dein Tag?",
       "Wie geht’s dir?",
-      "Schöner Tag gehabt?"
+      "Schöner Tag gehabt?",
+      "Feierabend?",
+      "Alles gut gegangen heute?"
     ],
     "frage_nacht": [
       "Kannst du nicht schlafen?",
-      "Wie war dein Tag?"
+      "Wie war dein Tag?",
+      "Lange Nacht?",
+      "Alles gut bei dir?"
     ]
   },
   "texte": {
