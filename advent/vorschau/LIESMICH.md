@@ -16,7 +16,7 @@ Inhalt der Vorschau:
   hüpft beim Antippen (nach 5 Tipps ein Satz aus `angetippt`). Laden, Leuchtschrift, Schild, Zapfsäule und
   Preistafel reagieren aufs Antippen. Spatz; an manchen Tagen liegt eine Katze vor der Tür und schnurrt beim
   Antippen. Sichtbares Wetter,
-  Licht am Abend. Tagesschmuck: Adventskranz (Kerzen nach Adventssonntag), Esel des Samichlaus am 6.12.
+  Licht am Abend. Tagesschmuck: Adventskranz nur an den Adventssonntagen (Kerzen = wievielter Advent), Esel des Samichlaus am 6.12.
   (Sätze unter `esel`), Tannenbaum 24.–26.12., Ballone am 1.12. Knöpfe federn, Simo plappert bei Ton an.
   Neue Zeichnungen in `grafik.js`, neue Geräusche in `klang.js`. Bei «Bewegung reduzieren» nur Töne.
 
