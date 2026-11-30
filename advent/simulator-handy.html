@@ -17,6 +17,7 @@
   window.SIM_VORSCHAU = /[?&]v=vorschau\b/.test(location.search);
   window.ADVENT_TEXTE_PFAD = window.SIM_VORSCHAU ? 'vorschau/' : '';
   document.write('<link rel="stylesheet" href="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'simoil.css">');
+  if (window.SIM_VORSCHAU) document.write('<link rel="stylesheet" href="vorschau/leben.css">');
 </script>
 </head>
 <body>
@@ -27,11 +28,11 @@
 <script src="config.js"></script>
 <script src="kern.js"></script>
 <script src="simulator/anschluss.js"></script>
-<script src="grafik.js"></script>
+<script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'grafik.js"><\/script>');</script>
 <script src="ware.js"></script>
-<script src="klang.js"></script>
+<script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'klang.js"><\/script>');</script>
 <script src="atmosphaere.js"></script>
-<script src="simo.js"></script>
+<script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'simo.js"><\/script>');</script>
 <script src="konfetti.js"></script>
 <script src="klappziffern.js"></script>
 <script src="erkennung.js"></script>
@@ -40,6 +41,7 @@
 <script src="terminal.js"></script>
 <script>document.write('<script src="' + (window.SIM_VORSCHAU ? 'vorschau/' : '') + 'regal.js"><\/script>');</script>
 <script src="tuerchen.js"></script>
+<script>if (window.SIM_VORSCHAU) document.write('<script src="vorschau/leben.js"><\/script>');</script>
 <script>App.starten();</script>
 </body>
 </html>
