@@ -76,7 +76,7 @@
       el('div', { class: 'platz' }, laden, tafel), thekenBlase, notiz, knoepfe, asphalt);
     App.zeigen(wurzel);
     Simo.ziel(thekenBlase);
-    // Leben: Simo schaut herum und reagiert, Tiere, Verkehr, Wetter, Schmuck zum Tag (leben.js)
+    // Leben: Simo schaut herum und reagiert, Tiere, Wetter, Schmuck zum Tag (leben.js)
     if (window.Leben) Leben.tankstelle({ wurzel, laden, fenster, brett, schild, tafel, punkte, zapf, asphalt, s, grundAusdruck });
     if (window.Atmosphaere) Atmosphaere.tuer();          // Türgong beim Betreten (nur wenn der Ton an ist)
 

@@ -2,7 +2,7 @@
 // Geräusche (Klicks, Terminal, Gewinn) sind von Anfang an an; Musik und Tankstellenatmosphäre erst mit dem Ton-Knopf.
 // Wer den Ton-Knopf einmal ausschaltet, hat danach ganz Ruhe.
 //   Klang.spielen('klick' | 'tipp' | 'gewinn' | 'jackpot' | 'niete' | 'kasse' | 'fehler'
-//                 | 'boing' | 'rumpeln' | 'summen' | 'klonk' | 'quietsch' | 'piep' | 'flattern' | 'miau' | 'iah' | 'hupe' | 'glocke' | 'klappern')
+//                 | 'boing' | 'rumpeln' | 'summen' | 'klonk' | 'quietsch' | 'piep' | 'flattern' | 'miau' | 'iah' | 'glocke' | 'klappern')
 //   Klang.stimme('a')   Simos Stimme, eine Silbe (nur mit Ton an)
 //   Klang.an  (true/false), Klang.umschalten()
 // Musik und Tankstellengeräusche: atmosphaere.js (startet und stoppt mit dem Ton-Knopf).
@@ -83,7 +83,6 @@
     flattern: () => { for (let i = 0; i < 7; i++) ton(700 + Math.random() * 300, i * 0.035, 0.025, 'triangle', 0.025); },
     miau: () => { gleit(480, 820, 0, 0.18, 'triangle', 0.06); gleit(820, 420, 0.18, 0.3, 'triangle', 0.05); },
     iah: () => { gleit(640, 720, 0, 0.26, 'sawtooth', 0.03); gleit(420, 280, 0.32, 0.4, 'sawtooth', 0.035); },
-    hupe: () => { [0, 0.24].forEach(d => { ton(392, d, 0.16, 'square', 0.035); ton(494, d, 0.16, 'square', 0.03); }); },
     glocke: () => { ton(1568, 0, 0.9, 'sine', 0.05); ton(2093, 0.12, 0.8, 'sine', 0.035); ton(2637, 0.24, 0.7, 'sine', 0.025); },
     klappern: () => { for (let i = 0; i < 8; i++) ton(1400 + (i % 2) * 200, i * 0.05, 0.02, 'square', 0.02); },
     tipp: () => ton(1320, 0, 0.025, 'triangle', 0.05),

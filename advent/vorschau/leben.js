@@ -1,5 +1,5 @@
 // leben.js – macht die Tankstelle lebendig: Simo blinzelt, schaut herum und reagiert aufs Antippen,
-// die Tankstelle wackelt, Spatz, Katze und Verkehr, sichtbares Wetter, Schmuck passend zum Tag
+// die Tankstelle wackelt, Spatz und Katze, sichtbares Wetter, Schmuck passend zum Tag
 // (Adventskranz, Esel des Samichlaus am 6.12., Tannenbaum ab dem 24.12., Ballone am 1.12.).
 //
 //   Leben.tankstelle({ wurzel, laden, fenster, brett, schild, tafel, punkte, zapf, asphalt, s, grundAusdruck })
@@ -272,31 +272,6 @@
       spaeter(wegfliegen, zufall(7000, 14000));
     }
     if (!still) spaeter(spatz, zufall(4000, 9000));
-
-    // ---------- Verkehr: ab und zu fährt ein Auto oder ein Töffli vorbei; Strasse antippen = hupen
-    const spur = el('div', { class: 'spur' });
-    asphalt.append(spur);
-    let fahrzeug = null;
-    function fahren(schnell) {
-      if (fahrzeug) return;
-      const toeffli = Math.random() < 0.3;
-      const farbe = eins(['#F2542D', '#5CC8A8', '#3EC1F0', '#FFD23F', '#FF4FA3']);
-      fahrzeug = el('div', { class: 'fahrzeug' + (toeffli ? ' toeffli' : ''), html: toeffli ? Grafik.symbol('toeffli') : Grafik.auto(farbe) });
-      fahrzeug.style.animationDuration = (schnell ? 2.6 : zufall(4.5, 6.5)) + 's';
-      const f = fahrzeug;
-      f.addEventListener('animationend', ev => { if (ev.target === f) { f.remove(); if (fahrzeug === f) fahrzeug = null; } });
-      spur.append(f);
-    }
-    function verkehr() {
-      if (!document.hidden) fahren(false);
-      spaeter(verkehr, zufall(16000, 34000));
-    }
-    if (!still) spaeter(verkehr, zufall(5000, 12000));
-    asphalt.addEventListener('click', () => {
-      klang('hupe');
-      if (still) return;
-      if (fahrzeug) einmal(fahrzeug, 'hupt', 500); else fahren(true);
-    });
 
     // ---------- Wetter
     if (!still && lage) {

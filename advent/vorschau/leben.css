@@ -104,7 +104,7 @@
 /* ---------- Tiere am Randstein */
 .randstein-tiere { position: absolute; left: 10px; top: 4px; transform: translateY(-100%); display: flex; align-items: flex-end; gap: 4px; z-index: 1; }
 .katze { position: relative; width: 78px; cursor: pointer; }
-.katze svg, .esel svg, .baum svg, .spatz svg, .fahrzeug svg { width: 100%; height: auto; }
+.katze svg, .esel svg, .baum svg, .spatz svg { width: 100%; height: auto; }
 .katze .katze-koerper { transform-box: fill-box; transform-origin: 50% 100%; animation: l-katzeAtmen 3.2s ease-in-out infinite; }
 @keyframes l-katzeAtmen { 50% { transform: scaleY(1.05); } }
 .katze .katze-schwanz { transform-box: view-box; transform-origin: 76px 46px; animation: l-schwanz 5s ease-in-out infinite; }
@@ -152,17 +152,6 @@
 @keyframes l-picken { 0%, 100% { transform: rotate(0); } 25%, 60% { transform: rotate(-24deg) scale(1.04, .96); } 42% { transform: rotate(-6deg); } }
 @keyframes l-huepfen { 0%, 100% { transform: translate(var(--hx, 0), 0); } 40% { transform: translate(5px, -9px); } 80% { transform: translate(8px, 0) scale(1.1, .9); } }
 @keyframes l-wegfliegen { 0% { transform: none; } 20% { transform: translateY(4px) scale(1.1, .85); } 100% { opacity: 0; transform: translate(130px, -160px) rotate(18deg); } }
-
-/* ---------- Verkehr */
-.spur { position: absolute; left: 0; right: 0; top: 16px; height: 50px; pointer-events: none; z-index: 0; }
-.fahrzeug { position: absolute; bottom: 0; left: -110px; width: 86px; animation: l-fahren 5s linear forwards; pointer-events: auto; }
-.fahrzeug.toeffli { width: 58px; }
-.fahrzeug svg { animation: l-wippen .3s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-.fahrzeug.hupt svg { animation: l-hopser .5s; }
-@keyframes l-fahren { to { left: calc(100% + 20px); } }
-@keyframes l-wippen { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
-.abend .fahrzeug::after { content: ''; position: absolute; left: 92%; bottom: 6px; width: 70px; height: 26px; pointer-events: none;
-  background: radial-gradient(ellipse at left, rgba(255,230,140,.7), transparent 70%); }
 
 /* ---------- Wetter */
 .wetter { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }

@@ -335,23 +335,6 @@
     </svg>`;
   }
 
-  /** Kleines rundes Auto (wie ein Spielzeug), fährt nach rechts. Farbe frei wählbar. */
-  function auto(farbe) {
-    const c = farben(), k = K(c, 3);
-    const f = farbe || c.rot;
-    return `<svg viewBox="0 0 96 58" class="figur auto-svg" aria-hidden="true">
-      <path d="M9 44 q-3 -15 13 -18 q6 -17 27 -17 q18 0 27 15 q14 2 13 16 q0 6 -6 6 h-68 q-6 0 -6 -2 z" fill="${f}" ${k}/>
-      <path d="M28 26 q5 -12 20 -12 q13 0 20 11 z" fill="${c['mint-hell']}" ${k} stroke-width="2.6"/>
-      <path d="M48 14 v12" ${k} stroke-width="2.6"/>
-      ${glanz(37, 19, 5, 1.6, -25, .7)}${glanz(30, 31, 8, 2, -6, .3)}
-      <circle cx="84" cy="34" r="4" fill="${c.gelb}" ${k} stroke-width="2.4"/>${glanz(83, 32.6, 1.4, 1, 0, .8)}
-      <ellipse cx="72" cy="38" rx="4" ry="2.4" fill="${c.wange}" opacity=".7"/>
-      <path d="M50 30 v12" fill="none" stroke="${c.braun}" stroke-width="2" opacity=".5"/>
-      <g class="rad"><circle cx="27" cy="47" r="9" fill="${c.braun}"/><circle cx="27" cy="47" r="4" fill="${c.creme}"/></g>
-      <g class="rad"><circle cx="70" cy="47" r="9" fill="${c.braun}"/><circle cx="70" cy="47" r="4" fill="${c.creme}"/></g>
-    </svg>`;
-  }
-
   /** Adventskranz zum Aufhängen; brennend = Anzahl Kerzen, die schon brennen (0–4). */
   function adventskranz(brennend) {
     const c = farben(), k = K(c, 2.6);
@@ -385,5 +368,5 @@
     </svg>`;
   }
 
-  window.Grafik = { simo, tagesLook, lookSetzen, stern, wimpel, logo, symbol, farben, zapfsaeule, spatz, katze, esel, auto, adventskranz, tannenbaum };
+  window.Grafik = { simo, tagesLook, lookSetzen, stern, wimpel, logo, symbol, farben, zapfsaeule, spatz, katze, esel, adventskranz, tannenbaum };
 })();

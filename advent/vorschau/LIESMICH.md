@@ -14,7 +14,7 @@ Inhalt der Vorschau:
   rüttelt, schwingt auf und federt nach. Darunter wechselnde Sätze (`laden.saetze` in `texte.json`).
 - Leben auf der Tankstelle (`leben.js`, `leben.css`): Simo atmet, blinzelt, schaut herum, wischt die Theke,
   hüpft beim Antippen (nach 5 Tipps ein Satz aus `angetippt`). Laden, Leuchtschrift, Schild, Zapfsäule und
-  Preistafel reagieren aufs Antippen. Spatz, Katze, Verkehr (Strasse antippen = hupen), sichtbares Wetter,
+  Preistafel reagieren aufs Antippen. Spatz, Katze, sichtbares Wetter,
   Licht am Abend. Tagesschmuck: Adventskranz (Kerzen nach Adventssonntag), Esel des Samichlaus am 6.12.
   (Sätze unter `esel`), Tannenbaum 24.–26.12., Ballone am 1.12. Knöpfe federn, Simo plappert bei Ton an.
   Neue Zeichnungen in `grafik.js`, neue Geräusche in `klang.js`. Bei «Bewegung reduzieren» nur Töne.
