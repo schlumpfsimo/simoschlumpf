@@ -50,7 +50,7 @@
 
     /**
      * Wartebild, solange der Server rechnet: der obere Teil der Tankstelle wie auf der Startseite.
-     * Die Leuchtschrift zündet Röhre für Röhre, dann geht die Ladentür auf und Simo steht dahinter.
+     * Die Leuchtschrift zündet Röhre für Röhre, dann geht die Ladentür langsam auf.
      * Erscheint erst nach kurzer Zeit (CSS), damit es bei schnellen Antworten nicht aufblitzt.
      */
     laden() {
@@ -63,7 +63,7 @@
       const brett = el('div', { class: 'leuchtbrett' }, neon);
       const tuerText = t('schild.tuer').split(' ');
       const eingang = el('div', { class: 'eingang' },
-        el('div', { class: 'eingang-innen', html: Grafik.simo('freude') }),
+        el('div', { class: 'eingang-innen' }),
         el('div', { class: 'tuer eingang-tuer' },
           el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' '))));
       const satz = el('div', { class: 'tanken-satz' });
