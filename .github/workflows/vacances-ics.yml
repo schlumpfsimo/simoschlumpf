@@ -1,0 +1,43 @@
+name: Oberrhein-Kalender – Kalenderdateien
+
+# Prüft vacances-rhin-sup/daten nach jedem Upload und erzeugt die .ics-Dateien neu,
+# siehe vacances-rhin-sup/daten/LIESMICH.md
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'vacances-rhin-sup/daten/**'
+      - 'vacances-rhin-sup/oberrhein-kalender.js'
+      - 'vacances-rhin-sup/werkzeug/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vacances-ics
+  cancel-in-progress: false
+
+jobs:
+  erzeugen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Daten prüfen und Kalenderdateien erzeugen
+        working-directory: vacances-rhin-sup
+        run: |
+          node werkzeug/datenpruefung.js
+          node werkzeug/ics-erzeugen.js
+      - name: Commit
+        run: |
+          git add vacances-rhin-sup/ics
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Oberrhein-Kalender: Kalenderdateien'
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eingabe trinationale Institutionen · Oberrhein-Kalender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&display=swap">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:#fff;color:#000}
+  body{margin:0;padding:clamp(20px,4.5vw,72px);font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:500;font-size:16px;line-height:1.5;max-width:1200px}
+  h1{font-size:clamp(22px,4vw,34px);font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.15;margin:0 0 10px}
+  h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 14px}
+  p{margin:0 0 10px;max-width:70ch}
+  a{color:inherit;text-decoration:none}
+  a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+  .klein{font-size:14px}
+  .form{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+  .form label{display:flex;flex-direction:column;gap:4px}
+  .form label.ck{flex-direction:row;align-items:center;gap:8px}
+  input[type=text],input[type=url],input[type=date],select{font:inherit;color:inherit;background:#fff;border:1.5px solid #000;border-radius:0;padding:7px 9px;min-width:0}
+  input[type=checkbox]{accent-color:#000;width:17px;height:17px;margin:0}
+  .w6{width:7em}.w20{width:min(100%,20em)}.w30{width:min(100%,30em)}
+  .btn{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:#000;color:#fff;border:0;padding:.95em 1.4em;cursor:pointer}
+  .btn.leer{background:none;color:#000;box-shadow:inset 0 0 0 1.5px #000}
+  .lnk{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+  .lnk:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #000}
+  th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+  .fehler{list-style:none;padding:0;margin:0}
+  .fehler li{padding:4px 0;border-bottom:1px solid #000}
+  .ok{color:#003399;font-weight:700}
+  .sterne{display:flex;gap:6px;margin-bottom:18px}.sterne svg{width:14px;height:14px}
+  .reihe{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  ol{padding-left:1.3em;max-width:70ch}
+  :focus-visible{outline:2px solid #003399;outline-offset:2px}
+</style>
+<script src="oberrhein-kalender.js" defer></script>
+</head>
+<body>
+<h1>Eingabe trinationale Institutionen</h1>
+<div class="sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z"/></svg></div>
+<p>Hier werden Sitzungen von Eurodistrikten, Arbeitsgemeinschaften und anderen trinationalen Institutionen erfasst. Jede Angabe braucht einen deutschen und einen französischen Text und eine Quelle mit Link. Der Entwurf bleibt in diesem Browser gespeichert, bis die Datei heruntergeladen und hochgeladen ist.</p>
+<p class="klein" id="status">Daten werden geladen …</p>
+
+<h2>1. Institution</h2>
+<form class="form" id="fInst" autocomplete="off">
+  <label><span class="lbl">Institution</span><select id="iWahl" class="w30"></select></label>
+</form>
+<form class="form" id="fInstDaten" autocomplete="off" style="margin-top:16px">
+  <label><span class="lbl">Kürzel</span><input type="text" id="iKurz" class="w6" maxlength="6" required placeholder="ETB"></label>
+  <label><span class="lbl">Name deutsch</span><input type="text" id="iDe" class="w20" required placeholder="Trinationaler Eurodistrict Basel"></label>
+  <label><span class="lbl">Name französisch</span><input type="text" id="iFr" class="w20" required placeholder="Eurodistrict Trinational de Bâle"></label>
+  <label><span class="lbl">Art deutsch</span><input type="text" id="iTypDe" class="w20" list="typenDe" placeholder="Eurodistrikt"></label>
+  <label><span class="lbl">Art französisch</span><input type="text" id="iTypFr" class="w20" list="typenFr" placeholder="Eurodistrict"></label>
+  <datalist id="typenDe"><option value="Eurodistrikt"><option value="Arbeitsgemeinschaft"><option value="Parlamentarisches Gremium"><option value="Regierungsgremium"></datalist>
+  <datalist id="typenFr"><option value="Eurodistrict"><option value="Communauté de travail"><option value="Instance parlementaire"><option value="Instance gouvernementale"></datalist>
+  <button class="btn" type="submit" id="iSpeichern">Institution übernehmen</button>
+</form>
+
+<h3 class="lbl" style="margin:28px 0 10px">Quellen der Institution</h3>
+<table><thead><tr><th>Nr.</th><th>Titel</th><th>Link</th><th>Stand</th><th></th></tr></thead><tbody id="qListe"></tbody></table>
+<form class="form" id="fQuelle" autocomplete="off" style="margin-top:14px">
+  <label><span class="lbl">Titel</span><input type="text" id="qTitel" class="w30" required placeholder="Eurodistrict Basel, Termine 2027"></label>
+  <label><span class="lbl">Link</span><input type="url" id="qUrl" class="w30" required placeholder="https://…"></label>
+  <label><span class="lbl">Stand</span><input type="date" id="qStand"></label>
+  <button class="btn leer" type="submit">Quelle hinzufügen</button>
+</form>
+
+<h2>2. Termine</h2>
+<table><thead><tr><th>Datum</th><th>Deutsch</th><th>Französisch</th><th>Ort</th><th>Merkmale</th><th>Quelle</th><th></th></tr></thead><tbody id="tListe"></tbody></table>
+<form class="form" id="fTermin" autocomplete="off" style="margin-top:14px">
+  <label><span class="lbl">Datum</span><input type="date" id="tVon" required></label>
+  <label><span class="lbl">bis (freiwillig)</span><input type="date" id="tBis"></label>
+  <label><span class="lbl">Bezeichnung deutsch</span><input type="text" id="tDe" class="w20" required placeholder="Vorstand"></label>
+  <label><span class="lbl">Bezeichnung französisch</span><input type="text" id="tFr" class="w20" required placeholder="Comité directeur"></label>
+  <label><span class="lbl">Ort (freiwillig)</span><input type="text" id="tOrt" class="w20" placeholder="Saint-Louis"></label>
+  <label><span class="lbl">Quelle</span><select id="tQuelle"></select></label>
+  <label class="ck"><input type="checkbox" id="tPlenum"><span class="klein">Plenarsitzung oder Versammlung</span></label>
+  <label class="ck"><input type="checkbox" id="tUng"><span class="klein">noch nicht bestätigt</span></label>
+  <button class="btn" type="submit" id="tKnopf">Termin hinzufügen</button>
+  <button class="lnk" type="button" id="tAbbruch" hidden>Bearbeiten abbrechen</button>
+</form>
+
+<h2>3. Prüfung nach Standard</h2>
+<div id="pruefung"></div>
+
+<h2>4. Vorschau</h2>
+<oberrhein-kalender id="vorschau" lang="de" teile="ansicht" ansicht="liste" speichern="nein"></oberrhein-kalender>
+
+<h2>5. Veröffentlichen</h2>
+<ol class="klein">
+  <li>Datei herunterladen. Sie heisst <strong id="dateiname">oberrhein-2027.json</strong> und enthält alle Daten mit den neuen Einträgen.</li>
+  <li>Auf GitHub im Ordner <a id="ghLink" href="https://github.com/schlumpfsimo/simoschlumpf/upload/main/vacances-rhin-sup/daten" target="_blank" rel="noopener">vacances-rhin-sup/daten ↗</a> hochladen und die bestehende Datei ersetzen.</li>
+  <li>Nach etwa zwei Minuten sind Seite, Liste und Kalenderdateien nachgeführt.</li>
+</ol>
+<div class="reihe"><button class="btn" type="button" id="laden">Datei herunterladen</button><button class="btn leer" type="button" id="verwerfen">Entwurf verwerfen</button></div>
+
+<script>
+(function () {
+  const ENTWURF = "oberrhein-kalender:entwurf";
+  const $ = id => document.getElementById(id);
+  let d, wahl = "", bearbeite = -1;
+  const heute = () => new Date().toISOString().slice(0, 10);
+  const datum = s => s.split("-").reverse().map((x, i) => i < 2 ? String(+x) : x).join(".");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const W = () => window.OberrheinKalenderWerkzeug;
+  const gremien = () => d.kalender.filter(k => k.art === "gremium");
+  const inst = () => d.kalender.find(k => k.id === wahl);
+  const sauber = v => v.trim().replace(/\s+/g, " ");
+
+  function speichern() { try { localStorage.setItem(ENTWURF, JSON.stringify(d)); } catch (e) { } }
+
+  function start() {
+    let e = null;
+    try { e = JSON.parse(localStorage.getItem(ENTWURF) || "null"); } catch (x) { }
+    const url = "daten/oberrhein-2027.json";
+    fetch(url, { cache: "no-store" }).then(r => r.json()).then(live => {
+      if (e && e.format === 2 && e.jahr === live.jahr) { d = e; $("status").textContent = "Gespeicherter Entwurf geladen. «Entwurf verwerfen» lädt wieder die veröffentlichten Daten."; }
+      else { d = live; $("status").textContent = `Veröffentlichte Daten geladen, Stand ${datum(live.stand)}.`; }
+      $("dateiname").textContent = `oberrhein-${d.jahr}.json`;
+      wahl = (gremien()[0] || {}).id || "";
+      alles();
+    }).catch(() => { $("status").textContent = "Die Daten konnten nicht geladen werden."; });
+  }
+
+  function alles() {
+    const g = gremien();
+    $("iWahl").innerHTML = g.map(k => `<option value="${k.id}" ${k.id === wahl ? "selected" : ""}>${esc(k.kurz)} · ${esc(k.de)}</option>`).join("") + `<option value="" ${wahl ? "" : "selected"}>Neue Institution …</option>`;
+    const k = inst();
+    $("iKurz").value = k ? k.kurz : ""; $("iDe").value = k ? k.de : ""; $("iFr").value = k ? k.fr : "";
+    $("iTypDe").value = k && k.typ ? k.typ.de : ""; $("iTypFr").value = k && k.typ ? k.typ.fr : "";
+    $("iSpeichern").textContent = k ? "Änderungen übernehmen" : "Institution anlegen";
+    const qs = k ? k.quellen : [];
+    $("qListe").innerHTML = qs.length ? qs.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.titel)}</td><td><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a></td><td>${q.stand ? datum(q.stand) : ""}</td><td>${qs.length > 1 && !d.termine.some(t => t.kal === k.id && t.quelle === i) ? `<button class="lnk" type="button" data-qweg="${i}">Entfernen</button>` : ""}</td></tr>`).join("") : `<tr><td colspan="5" class="klein">${k ? "Noch keine Quelle." : "Zuerst die Institution anlegen."}</td></tr>`;
+    $("fQuelle").querySelectorAll("input,button").forEach(x => x.disabled = !k);
+    $("tQuelle").innerHTML = qs.map((q, i) => `<option value="${i}">${i + 1}: ${esc(q.titel)}</option>`).join("");
+    $("fTermin").querySelectorAll("input,button,select").forEach(x => x.disabled = !k || !qs.length);
+    const ts = k ? d.termine.map((t, i) => [t, i]).filter(([t]) => t.kal === k.id) : [];
+    $("tListe").innerHTML = ts.length ? ts.map(([t, i]) => `<tr><td>${datum(t.von)}${t.bis !== t.von ? "–" + datum(t.bis) : ""}</td><td>${esc(t.de)}</td><td>${esc(t.fr)}</td><td>${esc(t.ort || "")}</td><td class="klein">${[t.plenum && "Plenum", t.ungeprueft && "unbestätigt"].filter(Boolean).join(", ")}</td><td>${(t.quelle || 0) + 1}</td><td><button class="lnk" type="button" data-bearb="${i}">Bearbeiten</button> · <button class="lnk" type="button" data-weg="${i}">Löschen</button></td></tr>`).join("") : `<tr><td colspan="7" class="klein">Noch keine Termine.</td></tr>`;
+    $("tVon").min = $("tBis").min = `${d.jahr}-01-01`; $("tVon").max = $("tBis").max = `${d.jahr}-12-31`;
+    pruefen();
+  }
+
+  function pruefen() {
+    W().sortiereTermine(d.termine);
+    const f = W().pruefeDaten(d);
+    $("pruefung").innerHTML = f.length ? `<p><strong>${f.length} ${f.length === 1 ? "Punkt" : "Punkte"} entsprechen nicht dem Standard:</strong></p><ul class="fehler klein">${f.slice(0, 60).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ok">Alle Angaben entsprechen dem Standard.</p>`;
+    $("laden").disabled = f.length > 0;
+    const v = $("vorschau");
+    if (wahl) v.setAttribute("kalender", wahl); else v.removeAttribute("kalender");
+    v.daten = JSON.parse(JSON.stringify(d));
+    speichern();
+  }
+
+  $("iWahl").addEventListener("change", e => { wahl = e.target.value; bearbeite = -1; formLeeren(); alles(); });
+
+  $("fInstDaten").addEventListener("submit", e => {
+    e.preventDefault();
+    const kurz = sauber($("iKurz").value), de = sauber($("iDe").value), fr = sauber($("iFr").value);
+    const td = sauber($("iTypDe").value), tf = sauber($("iTypFr").value);
+    if ((td && !tf) || (!td && tf)) { alert("Die Art braucht beide Sprachen oder bleibt leer."); return; }
+    let k = inst();
+    if (!k) {
+      const id = kurz.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (!id || d.kalender.some(x => x.id === id)) { alert("Dieses Kürzel ist schon vergeben."); return; }
+      k = { id, art: "gremium", gebiet: null, kurz, de, fr, quellen: [] };
+      d.kalender.push(k); wahl = id;
+    } else Object.assign(k, { kurz, de, fr });
+    if (td) k.typ = { de: td, fr: tf }; else delete k.typ;
+    alles();
+  });
+
+  $("fQuelle").addEventListener("submit", e => {
+    e.preventDefault();
+    const k = inst(); if (!k) return;
+    const q = { titel: sauber($("qTitel").value), url: $("qUrl").value.trim() };
+    if (!/^https:\/\//.test(q.url)) { alert("Der Link muss mit https:// beginnen."); return; }
+    if ($("qStand").value) q.stand = $("qStand").value;
+    k.quellen.push(q);
+    $("fQuelle").reset(); alles();
+  });
+
+  $("qListe").addEventListener("click", e => {
+    const b = e.target.closest("[data-qweg]"); if (!b) return;
+    const k = inst(), i = +b.dataset.qweg;
+    k.quellen.splice(i, 1);
+    d.termine.forEach(t => { if (t.kal === k.id && t.quelle > i) t.quelle--; });
+    alles();
+  });
+
+  function formLeeren() { $("fTermin").reset(); $("tKnopf").textContent = "Termin hinzufügen"; $("tAbbruch").hidden = true; bearbeite = -1; }
+
+  $("fTermin").addEventListener("submit", e => {
+    e.preventDefault();
+    const k = inst(); if (!k) return;
+    let von = $("tVon").value, bis = $("tBis").value || von;
+    if (bis < von) [von, bis] = [bis, von];
+    const t = { kal: k.id, von, bis, de: sauber($("tDe").value), fr: sauber($("tFr").value) };
+    const ort = sauber($("tOrt").value); if (ort) t.ort = ort;
+    if ($("tPlenum").checked) t.plenum = true;
+    if ($("tUng").checked) t.ungeprueft = true;
+    t.quelle = +$("tQuelle").value || 0;
+    if (bearbeite >= 0) d.termine[bearbeite] = t; else d.termine.push(t);
+    formLeeren(); alles();
+  });
+  $("tAbbruch").addEventListener("click", () => formLeeren());
+
+  $("tListe").addEventListener("click", e => {
+    const w = e.target.closest("[data-weg]"), b = e.target.closest("[data-bearb]");
+    if (w) { const t = d.termine[+w.dataset.weg]; if (confirm(`Termin «${t.de}» vom ${datum(t.von)} löschen?`)) { d.termine.splice(+w.dataset.weg, 1); formLeeren(); alles(); } }
+    if (b) {
+      bearbeite = +b.dataset.bearb; const t = d.termine[bearbeite];
+      $("tVon").value = t.von; $("tBis").value = t.bis !== t.von ? t.bis : ""; $("tDe").value = t.de; $("tFr").value = t.fr; $("tOrt").value = t.ort || "";
+      $("tPlenum").checked = !!t.plenum; $("tUng").checked = !!t.ungeprueft; $("tQuelle").value = t.quelle || 0;
+      $("tKnopf").textContent = "Änderung speichern"; $("tAbbruch").hidden = false; $("tVon").focus();
+    }
+  });
+
+  $("laden").addEventListener("click", () => {
+    d.stand = heute();
+    W().sortiereTermine(d.termine);
+    if (W().pruefeDaten(d).length) { pruefen(); return; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([W().datenText(d)], { type: "application/json" }));
+    a.download = `oberrhein-${d.jahr}.json`; document.body.appendChild(a); a.click(); a.remove();
+    speichern();
+  });
+  $("verwerfen").addEventListener("click", () => {
+    if (!confirm("Entwurf verwerfen und die veröffentlichten Daten neu laden?")) return;
+    try { localStorage.removeItem(ENTWURF); } catch (e) { }
+    formLeeren(); start();
+  });
+
+  if (window.OberrheinKalenderWerkzeug) start(); else window.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body>
+</html>
