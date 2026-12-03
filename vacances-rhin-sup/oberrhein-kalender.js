@@ -46,7 +46,9 @@ const T = {
     download: "Herunterladen", dlAuswahl: "Auswahl als .ics", dlAlle: "Alle Kalender als .ics", dlDaten: "Daten als JSON",
     dlInfo: "Kalenderdateien (.ics) lassen sich in Outlook, Apple Kalender und Google Kalender importieren. Die Adresse eines einzelnen Kalenders kann dort auch abonniert werden.",
     einbetten: "Auf einer anderen Seite einbetten", kopieren: "Kopieren", kopiert: "Kopiert",
-    stand: "Stand", suche: "In der Liste suchen", eintraege: n => `${n} Einträge`,
+    einbettenScript: "Variante 1: zwei Zeilen Code. Passt sich der Seite an.",
+    einbettenIframe: "Variante 2: iframe. Für Seiten, die keine fremden Scripts zulassen.",
+    stand: "Stand", suche: "In der Liste suchen", eintraege: n => n === 1 ? "1 Eintrag" : `${n} Einträge`,
     hinweisTeil: "* nur in einem Teil der Gemeinden oder halbtags",
     legende: "Raster: Schulferien. Fett unterstrichen: Feiertag. Punkt: Sitzung. Blau: gefundenes Zeitfenster.",
     wd: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
@@ -77,7 +79,9 @@ const T = {
     download: "Télécharger", dlAuswahl: "Sélection en .ics", dlAlle: "Tous les calendriers en .ics", dlDaten: "Données en JSON",
     dlInfo: "Les fichiers de calendrier (.ics) s’importent dans Outlook, Calendrier Apple et Google Agenda. L’adresse d’un calendrier peut aussi y être ajoutée comme abonnement.",
     einbetten: "Intégrer sur un autre site", kopieren: "Copier", kopiert: "Copié",
-    stand: "État au", suche: "Rechercher dans la liste", eintraege: n => `${n} entrées`,
+    einbettenScript: "Variante 1 : deux lignes de code. S’adapte à la page.",
+    einbettenIframe: "Variante 2 : iframe. Pour les sites qui n’acceptent pas de scripts externes.",
+    stand: "État au", suche: "Rechercher dans la liste", eintraege: n => n === 1 ? "1 entrée" : `${n} entrées`,
     hinweisTeil: "* dans une partie des communes seulement ou demi-journée",
     legende: "Trame : vacances scolaires. Gras souligné : jour férié. Point : séance. Bleu : plage libre trouvée.",
     wd: ["di", "lu", "ma", "me", "je", "ve", "sa"],
@@ -103,6 +107,7 @@ function spanne(von, bis, lang) {
   if (von === bis) return kurzDatum(von, lang, true);
   return `${kurzDatum(von, lang, von.slice(0, 4) !== bis.slice(0, 4))}–${kurzDatum(bis, lang, true)}`;
 }
+const datumCH = s => s.split("-").reverse().map((x, i) => i < 2 ? String(+x) : x).join(".");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ---------- Kalenderdatei (RFC 5545) ---------- */
@@ -138,8 +143,8 @@ function ics(daten, termine, lang, name) {
       continue;
     }
     const k = kal[t.kal];
-    const q = k.quellen || [];
-    const besch = [T[lang].quellen + ":", ...q.map(x => x.titel + (x.url ? " " + x.url : "")), T[lang].stand + " " + daten.stand.split("-").reverse().join(".")];
+    const q = [k.quellen[t.quelle || 0]];
+    const besch = [T[lang].quelle + ":", ...q.map(x => x.titel + (x.stand ? ` (${T[lang].stand} ${datumCH(x.stand)})` : "") + (x.url ? " " + x.url : "")), T[lang].stand + " " + datumCH(daten.stand)];
     if (t.teilweise) besch.unshift(T[lang].teilweise);
     if (t.ungeprueft) besch.unshift(T[lang].ungeprueft);
     L.push("BEGIN:VEVENT",
@@ -149,13 +154,96 @@ function ics(daten, termine, lang, name) {
       "DTEND;VALUE=DATE:" + plus(t.bis, 1).replace(/-/g, ""),
       "SUMMARY:" + icsText(`${k[lang]}: ${terminText(t, k, lang)}`),
       "DESCRIPTION:" + icsText(besch.join("\n")),
-      "CATEGORIES:" + icsText(T[lang][k.art === "gremium" ? "gremium" : k.art]),
+      "CATEGORIES:" + icsText(T[lang][k.art]),
       "TRANSP:TRANSPARENT");
+    if (t.ort) L.push("LOCATION:" + icsText(t.ort));
     if (q[0] && q[0].url) L.push("URL:" + q[0].url);
     L.push("END:VEVENT");
   }
   L.push("END:VCALENDAR");
   return L.map(falten).join("\r\n") + "\r\n";
+}
+
+/* ---------- Datenstandard (Format 2) ----------
+   Gilt für alle Kalender gleich. Wird von der Seite, der Eingabeseite und werkzeug/datenpruefung.js benutzt. */
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const gueltigesDatum = s => typeof s === "string" && ISO.test(s) && iso(parse(s)) === s;
+function pruefeDaten(d) {
+  const f = [], text = v => typeof v === "string" && v.trim() !== "" && v === v.trim();
+  const zwei = (o, wo) => { if (!o || !text(o.de) || !text(o.fr)) f.push(`${wo}: de und fr müssen beide ausgefüllt sein`); };
+  const nur = (o, erlaubt, wo) => Object.keys(o || {}).forEach(k => { if (!erlaubt.includes(k)) f.push(`${wo}: unbekanntes Feld «${k}»`); });
+  if (!d || typeof d !== "object") return ["Keine Daten"];
+  nur(d, ["format", "jahr", "stand", "titel", "hinweis", "gebiete", "kalender", "termine"], "Datei");
+  if (d.format !== 2) f.push("Datei: format muss 2 sein");
+  if (!Number.isInteger(d.jahr)) f.push("Datei: jahr fehlt");
+  if (!gueltigesDatum(d.stand)) f.push("Datei: stand muss JJJJ-MM-TT sein");
+  zwei(d.titel, "Datei titel"); zwei(d.hinweis, "Datei hinweis");
+  const gIds = new Set();
+  for (const g of d.gebiete || []) {
+    const wo = `Gebiet ${g.id}`;
+    nur(g, ["id", "kurz", "land", "de", "fr", "lang"], wo);
+    if (!/^[a-z]+$/.test(g.id || "") || gIds.has(g.id)) f.push(`${wo}: id fehlt, ist doppelt oder nicht klein geschrieben`);
+    gIds.add(g.id);
+    if (!text(g.kurz)) f.push(`${wo}: kurz fehlt`);
+    if (!["ch", "de", "fr"].includes(g.land)) f.push(`${wo}: land muss ch, de oder fr sein`);
+    zwei(g, wo); if (g.lang) zwei(g.lang, wo + " lang");
+  }
+  const kal = {};
+  for (const k of d.kalender || []) {
+    const wo = `Kalender ${k.id}`;
+    nur(k, ["id", "art", "gebiet", "kurz", "typ", "de", "fr", "hinweis", "quellen"], wo);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(k.id || "") || kal[k.id]) f.push(`${wo}: id fehlt, ist doppelt oder enthält unzulässige Zeichen`);
+    kal[k.id] = k;
+    if (!ARTEN.includes(k.art)) f.push(`${wo}: art muss ${ARTEN.join(", ")} sein`);
+    if (k.art === "gremium" ? k.gebiet !== null : !gIds.has(k.gebiet)) f.push(`${wo}: gebiet ${k.art === "gremium" ? "muss null sein" : "fehlt oder ist unbekannt"}`);
+    if (!text(k.kurz) || k.kurz.length > 6) f.push(`${wo}: kurz fehlt oder ist länger als 6 Zeichen`);
+    zwei(k, wo);
+    if (k.typ !== undefined) zwei(k.typ, wo + " typ");
+    if (k.hinweis !== undefined) zwei(k.hinweis, wo + " hinweis");
+    if (!Array.isArray(k.quellen) || !k.quellen.length) f.push(`${wo}: mindestens eine Quelle nötig`);
+    (k.quellen || []).forEach((q, i) => {
+      nur(q, ["titel", "url", "stand"], `${wo} Quelle ${i}`);
+      if (!text(q.titel)) f.push(`${wo} Quelle ${i}: titel fehlt`);
+      if (!/^https:\/\/[^\s]+$/.test(q.url || "")) f.push(`${wo} Quelle ${i}: url muss mit https:// beginnen`);
+      if (q.stand !== undefined && !gueltigesDatum(q.stand)) f.push(`${wo} Quelle ${i}: stand muss JJJJ-MM-TT sein`);
+    });
+  }
+  const gesehen = new Set();
+  let vorher = "";
+  (d.termine || []).forEach((t, i) => {
+    const wo = `Termin ${i + 1} (${t.kal} ${t.von})`;
+    nur(t, ["kal", "von", "bis", "de", "fr", "ort", "plenum", "teilweise", "ungeprueft", "quelle"], wo);
+    const k = kal[t.kal];
+    if (!k) { f.push(`${wo}: Kalender unbekannt`); return; }
+    if (!gueltigesDatum(t.von) || !gueltigesDatum(t.bis)) f.push(`${wo}: von und bis müssen gültige Daten JJJJ-MM-TT sein`);
+    else {
+      if (t.bis < t.von) f.push(`${wo}: bis liegt vor von`);
+      if (t.bis < `${d.jahr}-01-01` || t.von > `${d.jahr}-12-31`) f.push(`${wo}: liegt nicht im Jahr ${d.jahr}`);
+    }
+    zwei(t, wo);
+    if (t.ort !== undefined && !text(t.ort)) f.push(`${wo}: ort leer`);
+    for (const b of ["plenum", "teilweise", "ungeprueft"]) if (t[b] !== undefined && t[b] !== true) f.push(`${wo}: ${b} nur als true angeben oder weglassen`);
+    if (t.teilweise && k.art !== "feiertage") f.push(`${wo}: teilweise gilt nur für Feiertage`);
+    if (t.plenum && !["parlament", "gremium"].includes(k.art)) f.push(`${wo}: plenum gilt nur für Parlamente und Gremien`);
+    if (!(Number.isInteger(t.quelle) && k.quellen && k.quellen[t.quelle])) f.push(`${wo}: quelle fehlt oder verweist auf keine Quelle des Kalenders`);
+    const id = [t.kal, t.von, t.bis, t.de].join("|");
+    if (gesehen.has(id)) f.push(`${wo}: doppelt`);
+    gesehen.add(id);
+    const sort = t.von + "|" + t.kal;
+    if (sort < vorher) f.push(`${wo}: Reihenfolge (nach von, dann kal sortieren)`);
+    vorher = sort;
+  });
+  return f;
+}
+/* Datei-Text: eine Zeile pro Eintrag, damit Änderungen gut lesbar bleiben */
+function datenText(d) {
+  const z = x => JSON.stringify(x);
+  return "{\n" + Object.entries(d).map(([k, v]) => Array.isArray(v)
+    ? ` ${z(k)}: [\n${v.map(e => "  " + z(e)).join(",\n")}\n ]`
+    : ` ${z(k)}: ${z(v)}`).join(",\n") + "\n}\n";
+}
+function sortiereTermine(termine) {
+  return termine.sort((a, b) => a.von.localeCompare(b.von) || a.kal.localeCompare(b.kal) || a.bis.localeCompare(b.bis) || a.de.localeCompare(b.de));
 }
 
 /* ---------- Eingaben «Termine prüfen» ---------- */
@@ -305,10 +393,14 @@ const STERN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09
 
 /* ---------- Baustein ---------- */
 class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElement : class {}) {
+  /* Daten direkt übergeben, z. B. für eine Vorschau: element.daten = {...} */
+  set daten(d) { this._vorgabe = d; if (this._root) this.start(d); }
+
   connectedCallback() {
     if (this._root) return;
     this._root = this.attachShadow({ mode: "open" });
     this._root.innerHTML = `<style>${CSS}</style><div class="w"><p>${T.de.laden}</p></div>`;
+    if (this._vorgabe) { this.start(this._vorgabe); return; }
     const url = this.getAttribute("daten") || (BASE + "daten/oberrhein-2027.json");
     fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => this.start(d))
@@ -434,7 +526,7 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
       <div class="scroll"><table class="matrix"><thead><tr><th>${L.gebiet}</th>${spalten.map(a => `<th class="c"><button type="button" class="lnk" data-spalte="${a}">${L[a]}</button></th>`).join("")}</tr></thead>
       <tbody>${rows}</tbody>
       <thead><tr><th style="padding-top:22px">${L.gremien}</th><th class="c" style="padding-top:22px" colspan="3"><button type="button" class="lnk" data-spalte="gremium">${L.sitzungen}</button></th></tr></thead>
-      <tbody>${gremien.map(k => `<tr><td><span class="kz">${esc(k.kurz)}</span>${esc(this.name(k))}</td><td class="c" colspan="3">${cb(k.id)}</td></tr>`).join("")}</tbody></table></div>
+      <tbody>${gremien.map(k => `<tr><td><span class="kz">${esc(k.kurz)}</span>${esc(this.name(k))}${k.typ ? ` <span class="meta">${esc(this.name(k.typ))}</span>` : ""}</td><td class="c" colspan="3">${cb(k.id)}</td></tr>`).join("")}</tbody></table></div>
       <label class="opt klein"><input type="checkbox" data-aussch ${this.st.aussch ? "checked" : ""}>${L.ausschuesse}</label>`;
   }
 
@@ -488,10 +580,12 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     return this.st.lang === "de" ? `${L.wdLang[wtag(k)]}, ${d}. ${L.mon[m - 1]} ${y}` : `${L.wdLang[wtag(k)]} ${d} ${L.mon[m - 1]} ${y}`;
   }
 
-  quelleLink(k) {
-    const q = (k.quellen || [])[0];
+  quelleLink(t) {
+    const k = this.kal[t.kal];
+    const q = (k.quellen || [])[t.quelle || 0];
     if (!q) return "";
-    return q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" title="${esc(q.titel)}">${this.L.quelle} ↗</a>` : `<span title="${esc(q.titel)}">${this.L.quelle}: ${esc(q.titel)}</span>`;
+    const titel = q.titel + (q.stand ? ` (${this.L.stand} ${datumCH(q.stand)})` : "");
+    return `<a href="${esc(q.url)}" target="_blank" rel="noopener" title="${esc(titel)}">${this.L.quelle} ↗</a>`;
   }
 
   zDetail(el) {
@@ -508,7 +602,7 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     if (t.teilweise) z.push(L.teilweise);
     if (t.ungeprueft) z.push(L.ungeprueft);
     return `<li><span class="kz">${esc(k.kurz)}</span><span>${esc(this.name(k))}: <strong>${esc(t[this.st.lang])}</strong>${z.length ? ` (${z.join(", ")})` : ""}
-      <span class="meta">${mitSpanne && t.von !== t.bis ? esc(spanne(t.von, t.bis, this.st.lang)) + " · " : ""}${this.quelleLink(k)} · <button type="button" class="lnk" style="font-size:11px" data-ics="${this.d.termine.indexOf(t)}">ICS</button></span></span></li>`;
+      <span class="meta">${mitSpanne && t.von !== t.bis ? esc(spanne(t.von, t.bis, this.st.lang)) + " · " : ""}${t.ort ? esc(t.ort) + " · " : ""}${this.quelleLink(t)} · <button type="button" class="lnk" style="font-size:11px" data-ics="${this.d.termine.indexOf(t)}">ICS</button></span></span></li>`;
   }
 
   zJahr(el) {
@@ -533,17 +627,17 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     const ts = this.sichtbareTermine().filter(t => {
       if (!f) return true;
       const k = this.kal[t.kal];
-      return (t[this.st.lang] + " " + k[this.st.lang] + " " + k.kurz + " " + spanne(t.von, t.bis, this.st.lang)).toLowerCase().includes(f);
+      return (t[this.st.lang] + " " + k[this.st.lang] + " " + k.kurz + " " + (t.ort || "") + " " + spanne(t.von, t.bis, this.st.lang)).toLowerCase().includes(f);
     });
     let rows = "", mon = 0;
     for (const t of ts) {
-      const m = +t.von.slice(5, 7);
+      const m = t.von < `${this.d.jahr}-01-01` ? 1 : +t.von.slice(5, 7);
       if (m !== mon) { mon = m; rows += `<tr class="mon"><td colspan="4">${L.mon[m - 1]}</td></tr>`; }
       const k = this.kal[t.kal], z = [];
       if (t.teilweise) z.push(L.teilweise);
       if (t.ungeprueft) z.push(L.ungeprueft);
-      rows += `<tr><td>${esc(spanne(t.von, t.bis, this.st.lang))}</td><td>${esc(k.kurz)}</td><td>${esc(this.name(k))}: ${esc(t[this.st.lang])}${z.length ? ` <span class="meta">(${z.join(", ")})</span>` : ""}</td>
-        <td class="meta">${this.quelleLink(k)} · <button type="button" class="lnk" style="font-size:11px" data-ics="${this.d.termine.indexOf(t)}">ICS</button></td></tr>`;
+      rows += `<tr><td>${esc(spanne(t.von, t.bis, this.st.lang))}</td><td>${esc(k.kurz)}</td><td>${esc(this.name(k))}: ${esc(t[this.st.lang])}${t.ort ? `, ${esc(t.ort)}` : ""}${z.length ? ` <span class="meta">(${z.join(", ")})</span>` : ""}</td>
+        <td class="meta">${this.quelleLink(t)} · <button type="button" class="lnk" style="font-size:11px" data-ics="${this.d.termine.indexOf(t)}">ICS</button></td></tr>`;
     }
     const alt = el.querySelector("input[data-filter]");
     if (!alt) {
@@ -618,12 +712,17 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     const gruppen = [...this.d.gebiete.map(g => ({ titel: `${g.kurz} ${this.name(g)}`, k: this.d.kalender.filter(k => k.gebiet === g.id) })),
       { titel: L.gremien, k: this.d.kalender.filter(k => k.art === "gremium") }];
     const snippet = `<script src="${BASE}oberrhein-kalender.js" defer></script>\n<oberrhein-kalender lang="${lang}"></oberrhein-kalender>`;
+    const iframe = `<iframe src="${BASE}?lang=${lang}&rand=nein" title="${esc(this.name(this.d.titel))}" style="width:100%;height:1400px;border:0"></iframe>`;
     el.innerHTML = `<p class="klein" style="max-width:70ch;margin-bottom:14px">${L.dlInfo}</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px"><button class="btn" type="button" data-act="dl-auswahl">${L.dlAuswahl}</button><a class="btn leer" href="${dir}alle.ics" download>${L.dlAlle}</a><a class="btn leer" href="${BASE}daten/oberrhein-${this.d.jahr}.json" download>${L.dlDaten}</a></div>
       <div class="qgr">${gruppen.map(g => `<div><h3 class="klein" style="font-weight:700">${esc(g.titel)}</h3><ul style="list-style:none;padding:0">${g.k.map(k => `<li><a href="${dir}${k.id}.ics" download>${esc(this.name(k))} (.ics)</a></li>`).join("")}</ul></div>`).join("")}</div>
       <h3 class="klein" style="font-weight:700;margin:26px 0 8px">${L.einbetten}</h3>
+      <p class="klein" style="margin-bottom:6px">${L.einbettenScript}</p>
       <textarea class="code" readonly>${esc(snippet)}</textarea>
-      <div style="margin-top:10px"><button class="btn leer" type="button" data-act="kopieren">${L.kopieren}</button></div>`;
+      <div style="margin:10px 0 18px"><button class="btn leer" type="button" data-act="kopieren" data-ziel="0">${L.kopieren}</button></div>
+      <p class="klein" style="margin-bottom:6px">${L.einbettenIframe}</p>
+      <textarea class="code" readonly>${esc(iframe)}</textarea>
+      <div style="margin-top:10px"><button class="btn leer" type="button" data-act="kopieren" data-ziel="1">${L.kopieren}</button></div>`;
   }
 
   zQuellen(el) {
@@ -632,9 +731,9 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
       ...this.d.kalender.filter(k => k.art === "gremium").map(k => ({ titel: `${k.kurz} ${this.name(k)}`, k: [k] }))];
     el.innerHTML = `<div class="qgr">${gruppen.map(g => {
       const seen = new Set(), items = [];
-      for (const k of g.k) for (const q of k.quellen || []) { const id = q.titel + q.url; if (!seen.has(id)) { seen.add(id); items.push(q); } }
+      for (const k of g.k) for (const q of k.quellen || []) { const id = q.titel + q.url + (q.stand || ""); if (!seen.has(id)) { seen.add(id); items.push(q); } }
       const hin = [...new Set(g.k.map(k => k.hinweis && k.hinweis[this.st.lang]).filter(Boolean))];
-      return `<div><h3 class="klein" style="font-weight:700">${esc(g.titel)}</h3><ul>${items.map(q => `<li>${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel)} ↗</a>` : esc(q.titel)}</li>`).join("")}</ul>${hin.map(h => `<p class="klein">${esc(h)}</p>`).join("")}</div>`;
+      return `<div><h3 class="klein" style="font-weight:700">${esc(g.titel)}</h3><ul>${items.map(q => `<li><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel)} ↗</a>${q.stand ? ` <span class="meta">(${L.stand} ${datumCH(q.stand)})</span>` : ""}</li>`).join("")}</ul>${hin.map(h => `<p class="klein">${esc(h)}</p>`).join("")}</div>`;
     }).join("")}</div>`;
   }
 
@@ -703,7 +802,7 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
       }
       if (D.act === "mark-weg") { this.hits = new Set(); this.hitListe = null; this.zeichnen(); return; }
       if (D.act === "kopieren") {
-        const ta = R.querySelector("textarea.code");
+        const ta = R.querySelectorAll("textarea.code")[+(D.ziel || 0)];
         const fertig = () => { b.textContent = L.kopiert; setTimeout(() => b.textContent = L.kopieren, 1500); };
         if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(fertig, () => { ta.select(); });
         else ta.select();
@@ -748,5 +847,6 @@ OberrheinKalender.prototype.zeichnen = function () {
 };
 
 if (typeof customElements !== "undefined" && !customElements.get("oberrhein-kalender")) customElements.define("oberrhein-kalender", OberrheinKalender);
-if (typeof module !== "undefined") module.exports = { ics, leseZeile, T };
+if (typeof window !== "undefined") window.OberrheinKalenderWerkzeug = { ics, pruefeDaten, sortiereTermine, datenText, T };
+if (typeof module !== "undefined") module.exports = { ics, leseZeile, pruefeDaten, sortiereTermine, datenText, T };
 })();
