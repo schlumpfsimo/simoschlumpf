@@ -24,7 +24,9 @@ const BASE = (typeof document !== "undefined" && document.currentScript && docum
 /* ---------- Texte ---------- */
 const T = {
   de: {
-    sprache: "Sprache", auswahl: "Auswahl", gebiet: "Gebiet", ferien: "Schulferien", feiertage: "Feiertage",
+    sprache: "Sprache", auswahl: "Auswahl", gebiete: "Gebiete", anzeige: "Anzeigen", fein: "Einzelne Kalender wählen",
+    teilweiseKurz: "Feiertag teilweise", freiesFenster: "freies Zeitfenster", schulfrei: "schulfrei",
+    intro: "Schulferien, Feiertage und Sitzungen der Parlamente und grenzüberschreitenden Gremien am Oberrhein. Kalender ein- und ausblenden, freie Zeitfenster suchen, Termine prüfen und als Kalenderdatei herunterladen.", gebiet: "Gebiet", ferien: "Schulferien", feiertage: "Feiertage",
     parlament: "Parlament", gremium: "Gremium", gremien: "Grenzüberschreitende Gremien", sitzungen: "Sitzungen",
     ausschuesse: "Ausschüsse und Fraktionen der Parlamente einblenden",
     alle: "Alle", keine: "Keine", p_ch: "Schweiz", p_de: "Deutschland", p_fr: "Frankreich",
@@ -57,7 +59,9 @@ const T = {
     laden: "Daten werden geladen …", fehler: "Die Daten konnten nicht geladen werden."
   },
   fr: {
-    sprache: "Langue", auswahl: "Sélection", gebiet: "Territoire", ferien: "Vacances scolaires", feiertage: "Jours fériés",
+    sprache: "Langue", auswahl: "Sélection", gebiete: "Territoires", anzeige: "Afficher", fein: "Choisir les calendriers un par un",
+    teilweiseKurz: "Férié partiel", freiesFenster: "plage libre", schulfrei: "congé scolaire",
+    intro: "Vacances scolaires, jours fériés et séances des parlements et des instances transfrontalières du Rhin supérieur. Afficher ou masquer les calendriers, chercher des plages libres, vérifier des dates et les télécharger en fichier de calendrier.", gebiet: "Territoire", ferien: "Vacances scolaires", feiertage: "Jours fériés",
     parlament: "Parlement", gremium: "Instance", gremien: "Instances transfrontalières", sitzungen: "Séances",
     ausschuesse: "Afficher les commissions et groupes politiques des parlements",
     alle: "Tous", keine: "Aucun", p_ch: "Suisse", p_de: "Allemagne", p_fr: "France",
@@ -278,118 +282,180 @@ function leseZeile(zeile, jahr) {
 
 /* ---------- Gestaltung ---------- */
 const CSS = `
-:host{display:block;container-type:inline-size;--ok-fg:#000;--ok-bg:#fff;--ok-akzent:#003399;--ok-raster:#a8a8a8;
-  color:var(--ok-fg);background:var(--ok-bg);font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:500;font-size:16px;line-height:1.5;text-align:left}
+:host{display:block;container-type:inline-size;
+  --bg:#ffffff;--fg:#1b2333;--muted:#5d6678;--line:#d5dae3;--we:#e4e7ee;--cell:#ffffff;--panel:#f3f5f9;
+  --head:#24438f;--flag:#c8102e;--ok:#d9f1e1;--okfg:#17663a;--sel:#24438f;--warn:#b07d00;
+  --bw:#1f3f99;--rp:#1a9a4a;--als:#e8b400;--bas:#8a2a7a;--so:#e46f1b;--ju:#1aa6d9;--ag:#d7192b;--bl:#8c5a24;
+  --pl:#d6e4f5;--co:#fbe5cc;--orr:#0b6a80;--ork:#3b3f96;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--f-disp:"Source Serif 4",Georgia,serif;
+  color:var(--fg);background:var(--bg);font-family:var(--f-body);font-size:15px;line-height:1.45;text-align:left;color-scheme:light}
+@media (prefers-color-scheme:dark){:host(:not([theme="light"])){
+  --bg:#141922;--fg:#e7eaf0;--muted:#9aa3b5;--line:#2e3646;--we:#232a37;--cell:#181e29;--panel:#1d2431;
+  --head:#8fa8ec;--flag:#ff5a6e;--ok:#1d3a2a;--okfg:#7fdca4;--sel:#8fa8ec;--warn:#f2c933;
+  --bw:#5d7fe0;--rp:#3cc073;--als:#f2c933;--bas:#c45cb2;--so:#f08a3c;--ju:#3cc0ee;--ag:#ff4d5c;--bl:#c98b4a;
+  --pl:#1f3150;--co:#3a2c1c;--orr:#4cc3dc;--ork:#a3a8f5;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-.w{display:flex;flex-direction:column;gap:44px}
-h1{font-size:clamp(22px,4cqi,34px);font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.15;margin:0}
-h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:0 0 14px}
-h3{font-size:17px;font-weight:700;margin:0}
+.w{display:flex;flex-direction:column;gap:22px}
 p{margin:0}
-.kopf{display:flex;flex-direction:column;gap:14px}
-.sterne{display:flex;gap:6px}
-.sterne svg{width:14px;height:14px}
-.lead{max-width:70ch}
-.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
-.klein{font-size:14px}
-a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.wahl{display:flex;flex-wrap:wrap;gap:4px 0;align-items:baseline}
-.wahl>*+*::before{content:"·";padding:0 .55em;font-weight:500}
-.lnk{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:none;border:0;padding:0;color:inherit;cursor:pointer}
-.lnk:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.lnk[aria-current="true"]{cursor:default;text-decoration:none;color:var(--ok-akzent)}
-.btn{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:var(--ok-fg);color:var(--ok-bg);border:0;padding:.95em 1.4em;cursor:pointer;border-radius:0}
-.btn.leer{background:none;color:var(--ok-fg);box-shadow:inset 0 0 0 1.5px var(--ok-fg)}
-:focus-visible{outline:2px solid var(--ok-akzent);outline-offset:2px}
-input[type=checkbox]{accent-color:var(--ok-fg);width:17px;height:17px;margin:0;vertical-align:middle;cursor:pointer}
-input[type=date],input[type=number],input[type=search],textarea{font:inherit;font-size:16px;color:inherit;background:var(--ok-bg);border:1.5px solid var(--ok-fg);border-radius:0;padding:7px 9px;min-width:0}
-textarea{width:100%;min-height:8em;resize:vertical}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid var(--ok-fg)}
-th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
-/* Auswahl */
-.matrix{width:auto;min-width:min(100%,560px)}
-.matrix td,.matrix th{border-bottom:1px solid #000;padding:7px 18px 7px 0}
-.matrix td.c,.matrix th.c{text-align:center;padding-right:18px}
-.matrix th .lnk{letter-spacing:.14em}
-.matrix .zeile{font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;color:inherit;text-align:left}
-.matrix .zeile:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.matrix .kz{display:inline-block;min-width:3.2em}
-.opt{display:flex;gap:10px;align-items:center;margin-top:14px}
-.reihe{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;margin-bottom:14px}
-.scroll{overflow-x:auto}
-/* Monat */
-.mkopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
-.mkopf h3{font-size:20px;text-transform:uppercase;letter-spacing:.12em}
-.monat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1.5px solid #000;border-left:1px solid #000}
-.monat .wk{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;padding:6px;border-right:1px solid #000;border-bottom:1.5px solid #000}
-.tag{font:inherit;text-align:left;background:var(--ok-bg);color:inherit;border:0;border-right:1px solid #000;border-bottom:1px solid #000;min-height:96px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tag.aus{cursor:default;background:var(--ok-bg)}
-.tag .n{font-weight:700;font-size:15px}
-.tag.we .n{font-weight:500}
-.tag.fei .n{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
-.tag .z{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
-.tag .z b{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;margin-right:3px}
-.tag.fer{background-image:radial-gradient(var(--ok-raster) 1px,transparent 1.2px);background-size:6px 6px}
-.tag.fer .z,.tag.fer .n{background:var(--ok-bg);align-self:flex-start;padding:0 2px}
-.tag.hit{box-shadow:inset 0 0 0 3px var(--ok-akzent)}
-.tag.sel{box-shadow:inset 0 0 0 3px #000}
-.tag.hit.sel{box-shadow:inset 0 0 0 3px #000,inset 0 0 0 6px var(--ok-akzent)}
-@container (max-width:640px){
-  .tag{min-height:58px;padding:3px}
-  .tag .z b{display:none}
-  .tag .z{font-size:10.5px}
-  .tag .z .lg{display:none}
-}
-/* Jahr */
-.jahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 32px}
-.mini h3{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
-.mini h3 button{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
-.mini h3 button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.mg .wk{font-size:10px;font-weight:700;text-transform:uppercase;text-align:center}
-.mt{font:inherit;font-size:12px;height:26px;border:0;background:none;color:inherit;cursor:pointer;padding:0;position:relative;font-variant-numeric:tabular-nums}
-.mt.we{color:#000;font-weight:500}
-.mt.fer{background-image:radial-gradient(var(--ok-raster) 1px,transparent 1.2px);background-size:4px 4px}
-.mt.fei{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
-.mt.sit::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;background:#000;border-radius:50%}
-.mt.hit{box-shadow:inset 0 0 0 2px var(--ok-akzent)}
-.mt.sel{box-shadow:inset 0 0 0 2px #000}
-.mt:disabled{cursor:default}
-/* Tagesdetail */
-.detail{margin-top:22px;border-top:1.5px solid #000;padding-top:14px}
-.detail ul,.erg ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.detail li{display:grid;grid-template-columns:4.2em 1fr;gap:10px}
-.kz{font-weight:700}
+a{color:var(--head)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font-family:var(--f-disp);font-size:clamp(24px,3.6cqi,40px);margin:0;color:var(--head);text-wrap:balance;line-height:1.1}
+h1 small{display:block;font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+h2{font-family:var(--f-disp);font-size:21px;margin:0;color:var(--head)}
+h3{margin:0}
+.hr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.year{font-family:var(--f-disp);font-size:clamp(40px,6cqi,64px);font-weight:600;line-height:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:center}
+.lang button{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border:0;background:var(--cell);color:var(--head);cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--head);color:var(--bg)}
+.intro{max-width:85ch}
+.muted,.meta{color:var(--muted)}
 .meta{font-size:13px}
+.klein{font-size:14px}
+/* Steuerleiste */
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:150px}
+.chip{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--cell);color:var(--fg);cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:3px;background:var(--c);display:inline-block;opacity:.25}
+.chip[aria-pressed="true"]{border-color:var(--c)}
+.chip[aria-pressed="true"] i{opacity:1}
+.chip[aria-pressed="mixed"]{border-color:var(--c);border-style:dashed}
+.chip[aria-pressed="mixed"] i{opacity:.6}
+.chip[aria-pressed="false"]{color:var(--muted)}
+.btn{font:inherit;font-size:13px;padding:5px 11px;border-radius:6px;border:1px solid var(--line);background:var(--cell);color:var(--head);cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover,.chip:hover{border-color:var(--head)}
+.btn[aria-pressed="true"]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.btn.primary{background:var(--head);color:var(--bg);border-color:var(--head);padding:7px 14px}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+details.fein summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--head)}
+.matrix{border-collapse:collapse;margin-top:8px;font-size:14px}
+.matrix th,.matrix td{padding:4px 14px 4px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.matrix th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.matrix .c{text-align:center}
+.matrix th button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--head);cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+.matrix input{accent-color:var(--c);width:16px;height:16px;cursor:pointer}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);vertical-align:-1px;margin-right:6px}
+input[type=checkbox]{accent-color:var(--head)}
+/* Legende */
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;align-items:center}
+.leg .lbl{min-width:0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg .q{width:11px;height:11px;background:var(--c);display:inline-block}
+.leg .q.reg{background:transparent;outline:1.5px solid var(--c);outline-offset:-1.5px}
+.leg .bal{width:3px;height:14px;background:var(--c);display:inline-block}
+/* Ansicht */
+.vkopf{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--cell)}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(104px,1fr));min-width:1250px}
+.month{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.month:first-child{border-left:0}
+.mh{font-weight:700;font-size:13px;padding:8px 8px 7px;color:var(--head);border-bottom:2px solid var(--flag);white-space:nowrap;display:flex;justify-content:space-between;gap:4px}
+.mh>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mh button{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.mh em{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--muted)}
+.mh button{display:block;font-size:14px;text-transform:capitalize}
+.mh .cnt{color:var(--okfg);font-weight:700}
+.day{font:inherit;display:flex;align-items:stretch;height:24px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums;width:100%}
+.day.pl{background:var(--pl)}
+.day.we{background:var(--we)}
+.day:hover{box-shadow:inset 0 0 0 1.5px var(--head)}
+.day.sel{box-shadow:inset 0 0 0 2px var(--sel)}
+.day.empty{cursor:default;border-bottom-color:transparent}
+.day.empty:hover{box-shadow:none}
+.plan .day.free{background:var(--ok)}
+.plan .day:not(.free):not(.empty){opacity:.55}
+.dn{width:25px;flex:none;box-sizing:border-box;padding-left:7px;text-align:left;font-weight:600;font-size:12px;padding-top:4px;color:var(--head)}
+.wd{width:18px;flex:none;text-align:left;font-size:10.5px;padding-top:5px;color:var(--muted)}
+.day.hol .dn{color:var(--flag)}
+.sq{flex:1;display:flex;flex-wrap:wrap;align-content:center;gap:1px;padding:0 3px;min-width:0}
+.sq b{width:7px;height:7px;display:block;background:var(--c)}
+.sq b.reg{background:transparent;outline:1.5px solid var(--c);outline-offset:-1.5px}
+.sq em{font-style:normal;font-size:8.5px;font-weight:700;line-height:1;padding:1px 2px;border-radius:2px;color:var(--bg);background:var(--c)}
+.lanes{display:flex;gap:1px;padding-right:2px}
+.lanes s{width:3px;display:block;text-decoration:none;background:var(--c)}
+.lanes s.off{background:transparent}
+/* Monat */
+.mkopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mkopf h3{font-family:var(--f-disp);font-size:22px;color:var(--head)}
+.monat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--cell)}
+.monat .wk{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--flag)}
+.tag{font:inherit;text-align:left;background:var(--cell);color:inherit;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:92px;padding:5px 6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tag:nth-child(7n){border-right:0}
+.tag.aus{cursor:default;background:var(--panel)}
+.tag.we{background:var(--we)}
+.tag.pl{background:var(--pl)}
+.tag .n{font-weight:700;font-size:14px;color:var(--head)}
+.tag.hol .n{color:var(--flag)}
+.tag:hover{box-shadow:inset 0 0 0 1.5px var(--head)}
+.tag.sel{box-shadow:inset 0 0 0 2px var(--sel)}
+.plan .tag.free{background:var(--ok)}
+.plan .tag:not(.free):not(.aus){opacity:.55}
+.pills{display:flex;flex-wrap:wrap;gap:2px}
+.pill{font-size:10px;font-weight:700;line-height:1;padding:2px 4px;border-radius:3px;color:#fff;background:var(--c)}
+.pill.fe{background:transparent;color:var(--fg);box-shadow:inset 3px 0 0 var(--c);border-radius:0;padding-left:6px}
+.pill.ft{background:var(--c)}
+.pill.reg{background:transparent;color:var(--fg);outline:1.5px solid var(--c);outline-offset:-1.5px}
+.pill.au{background:var(--co);color:var(--fg)}
+.tag .gr{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+@container (max-width:700px){.tag{min-height:62px;padding:3px}.tag .gr .lg{display:none}}
+/* Tagesdetail */
+.detail{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:14px;align-items:start}
+.detail h3{font-family:var(--f-disp);font-size:22px;color:var(--head);line-height:1.15}
+.dlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 18px;min-width:0}
+.ditem{display:flex;gap:8px;align-items:flex-start;font-size:14px;min-width:0}
+.ditem>i{flex:none;width:10px;height:10px;border-radius:2px;background:var(--c);margin-top:5px}
+.tg{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:4px;margin-right:4px;background:var(--we);color:var(--fg)}
+.tg.h{background:var(--flag);color:var(--bg)}
+.tg.p{background:var(--pl)}
+.tg.c{background:var(--co)}
+.lnk{font:inherit;font-size:12px;font-weight:600;background:none;border:0;padding:0;color:var(--head);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+@container (max-width:640px){.detail{grid-template-columns:1fr}.lbl{min-width:0;width:100%}}
 /* Liste */
-.lkopf{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:12px}
+.lkopf{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:10px}
+input[type=date],input[type=number],input[type=search],textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--cell);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
 .lkopf input{width:min(100%,320px)}
+table.liste{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.liste td{padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .liste td:nth-child(1){white-space:nowrap;width:1%}
-.liste td:nth-child(2){white-space:nowrap;width:1%;font-weight:700}
-.liste td:last-child{white-space:nowrap;width:1%;text-align:right;padding-right:0}
-.liste tr.mon td{border-bottom:1.5px solid #000;padding-top:22px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
-/* Formulare */
-.form{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
-.form label{display:flex;flex-direction:column;gap:4px}
+.liste td:nth-child(2){white-space:nowrap;width:1%}
+.liste td:last-child{white-space:nowrap;width:1%;text-align:right;padding-right:6px}
+.liste tr.mon td{width:auto;text-align:left;font-size:15px;border-bottom:2px solid var(--flag);padding-top:18px;font-weight:700;color:var(--head)}
+.kz{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;color:var(--bg);background:var(--c);white-space:nowrap}
+/* Boxen */
+.box{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 .form input[type=number]{width:6em}
 .wt{display:flex;gap:10px;flex-wrap:wrap}
-.wt label{flex-direction:row;align-items:center;gap:4px;font-size:14px}
-.erg{margin-top:18px}
-.erg li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.st{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;min-width:6.5em}
-.st.ok{color:var(--ok-akzent)}
-.pr td ul{margin:0;padding-left:1.1em}
-.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;min-height:5em}
-.fuss{font-size:13px;display:flex;flex-direction:column;gap:4px}
-.qgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px 32px}
-.qgr ul{margin:6px 0 0;padding-left:1.1em;font-size:14px;overflow-wrap:anywhere}
-.qgr .klein{margin-top:6px}
+.wt label{flex-direction:row;align-items:center;gap:4px;font-weight:400;font-size:14px}
+textarea{width:100%;min-height:7em;resize:vertical}
+.erg ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.ergl{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.ergl button{font:inherit;font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--okfg);background:var(--ok);color:var(--fg);cursor:pointer}
+.pr{display:flex;flex-direction:column;gap:8px}
+.pr-item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:6px;background:var(--panel);border-left:4px solid var(--st)}
+.pr-item.ok{--st:var(--okfg)}.pr-item.warn{--st:var(--warn)}.pr-item.bad{--st:var(--flag)}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--st);color:var(--bg);white-space:nowrap}
+.pr-item h4{margin:0;font-size:15px}
+.pr-item h4 button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--head);cursor:pointer;text-align:left}
+.pr-item ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.dlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px 22px}
+.dlg h3{font-size:14px;display:flex;align-items:center}
+.dlg ul{list-style:none;margin:4px 0 0;padding:0;font-size:14px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;min-height:4.5em}
+.qgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.qk{border-top:4px solid var(--c);padding-top:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qk h3{font-size:16px}
+.qk ul{margin:0;padding-left:18px;font-size:13px;overflow-wrap:anywhere}
+.fuss{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (prefers-reduced-motion:no-preference){.day,.chip,.btn,.tag{transition:background-color .15s,opacity .15s,border-color .15s}}
 `;
+const FARBEN_EXTRA = ["#7a3e9d", "#2f7f6f", "#b5651d", "#a0306e", "#5a6e1f", "#3d6fb6", "#8a6d00"];
 
-const STERN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z" fill="#000"/></svg>';
 
 /* ---------- Baustein ---------- */
 class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElement : class {}) {
@@ -399,6 +465,12 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
   connectedCallback() {
     if (this._root) return;
     this._root = this.attachShadow({ mode: "open" });
+    if (this.getAttribute("schrift") !== "nein" && !document.querySelector("link[data-oberrhein-schrift]")) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.dataset.oberrheinSchrift = "";
+      l.href = "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap";
+      document.head.appendChild(l);
+    }
     this._root.innerHTML = `<style>${CSS}</style><div class="w"><p>${T.de.laden}</p></div>`;
     if (this._vorgabe) { this.start(this._vorgabe); return; }
     const url = this.getAttribute("daten") || (BASE + "daten/oberrhein-2027.json");
@@ -421,7 +493,7 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     const lang0 = (this.getAttribute("lang") || (navigator.language || "fr")).slice(0, 2).toLowerCase() === "de" ? "de" : "fr";
     this.st = {
       lang: lang0, on: this.vorauswahl(this.getAttribute("kalender")), aussch: true,
-      ansicht: ["monat", "jahr", "liste"].includes(this.getAttribute("ansicht")) ? this.getAttribute("ansicht") : "monat",
+      ansicht: ["monat", "jahr", "liste"].includes(this.getAttribute("ansicht")) ? this.getAttribute("ansicht") : "jahr",
       monat: 1, sel: null, filter: "", pruefText: "",
       suche: { von: `${J}-01-01`, bis: `${J}-12-31`, dauer: 1, wt: [1, 2, 3, 4, 5], teilFrei: true }
     };
@@ -466,39 +538,53 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
   amTag(k) { return (this.idx[k] || []).filter(t => this.sichtbar(t)); }
   sichtbareTermine() { return this.d.termine.filter(t => this.sichtbar(t)); }
 
+
+  /* ----- Farben ----- */
+  farbe(k) {
+    if (k.gebiet) return `var(--${k.gebiet})`;
+    if (k.id === "orr" || k.id === "ork") return `var(--${k.id})`;
+    const gr = this.d.kalender.filter(x => x.art === "gremium" && x.id !== "orr" && x.id !== "ork");
+    return FARBEN_EXTRA[Math.max(0, gr.indexOf(k)) % FARBEN_EXTRA.length];
+  }
+  andere() { return this.st.lang === "de" ? "fr" : "de"; }
+  zweisprachig(o) {
+    const a = o[this.st.lang], b = o[this.andere()];
+    return a === b ? esc(a) : `${esc(a)} <span class="muted">/ ${esc(b)}</span>`;
+  }
+
   /* ----- Grundgerüst ----- */
   aufbauen() {
     const L = this.L, J = this.d.jahr, has = x => this.teile.has(x);
     const w = this._root.querySelector(".w");
+    const sprache = `<div class="lang" role="group" aria-label="${L.sprache}">${["fr", "de"].map(l => `<button type="button" data-lang="${l}" lang="${l}" aria-pressed="${l === this.st.lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
     w.innerHTML = `
-      ${has("kopf") ? `<header class="kopf">
-        <div class="wahl" role="group" aria-label="${L.sprache}">${["de", "fr"].map(l => `<button type="button" class="lnk" data-lang="${l}" ${l === this.st.lang ? 'aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}</div>
-        <h1>${esc(this.name(this.d.titel))} ${J}</h1>
-        <div class="sterne">${STERN.repeat(3)}</div>
-        <p class="lead">${this.st.lang === "de"
-          ? "Schulferien, Feiertage und Sitzungstermine der Parlamente und grenzüberschreitenden Gremien in Baden-Württemberg, Rheinland-Pfalz, im Elsass und in der Nordwestschweiz. Kalender wählen, Zeitfenster suchen, Termine prüfen und als Kalenderdatei herunterladen."
-          : "Vacances scolaires, jours fériés et séances des parlements et des instances transfrontalières en Bade-Wurtemberg, en Rhénanie-Palatinat, en Alsace et dans le nord-ouest de la Suisse. Choisir les calendriers, chercher une plage libre, vérifier des dates et les télécharger en fichier de calendrier."}</p>
-      </header>` : (has("auswahl") || has("ansicht") ? `<div class="wahl" role="group" aria-label="${L.sprache}">${["de", "fr"].map(l => `<button type="button" class="lnk" data-lang="${l}" ${l === this.st.lang ? 'aria-current="true"' : ""}>${l.toUpperCase()}</button>`).join("")}</div>` : "")}
-      ${has("auswahl") ? `<section><h2>${L.auswahl}</h2><div class="auswahl"></div></section>` : ""}
-      ${has("ansicht") ? `<section><div class="reihe"><h2 style="margin:0">${L.ansicht}</h2><div class="wahl" role="group" aria-label="${L.ansicht}">${["monat", "jahr", "liste"].map(a => `<button type="button" class="lnk" data-ansicht="${a}">${L[a]}</button>`).join("")}</div></div><div class="view"></div></section>` : ""}
-      ${has("suche") ? `<section><h2>${L.suchen}</h2>
-        <p class="klein" style="max-width:70ch;margin-bottom:14px">${L.sucheInfo}</p>
+      ${has("kopf") ? `<header>
+        <h1>${esc(this.name(this.d.titel))}<small>${esc(this.d.titel[this.andere()])}</small></h1>
+        <div class="hr">${sprache}<div class="year">${J}</div></div>
+      </header>
+      <p class="intro">${L.intro}</p>` : (has("auswahl") || has("ansicht") ? `<div class="hr">${sprache}</div>` : "")}
+      ${has("auswahl") ? `<section class="controls" aria-label="${L.auswahl}"></section>` : ""}
+      ${has("ansicht") ? `<section class="view-wrap" style="display:flex;flex-direction:column;gap:14px">
+        <div class="vkopf"><div class="row" role="group" aria-label="${L.ansicht}">${["jahr", "monat", "liste"].map(a => `<button type="button" class="btn" data-ansicht="${a}">${L[a]}</button>`).join("")}</div><div class="leg"></div></div>
+        <div class="view"></div><div class="detail" aria-live="polite" hidden></div></section>` : ""}
+      ${has("suche") ? `<section class="box"><h2>${L.suchen}</h2>
+        <p class="klein muted">${L.sucheInfo}</p>
         <form class="form" data-form="suche">
-          <label><span class="lbl">${L.von}</span><input type="date" name="von" min="${J}-01-01" max="${J}-12-31" value="${this.st.suche.von}" required></label>
-          <label><span class="lbl">${L.bis}</span><input type="date" name="bis" min="${J}-01-01" max="${J}-12-31" value="${this.st.suche.bis}" required></label>
-          <label><span class="lbl">${L.dauer}</span><input type="number" name="dauer" min="1" max="31" value="${this.st.suche.dauer}" required></label>
-          <fieldset style="border:0;margin:0;padding:0"><legend class="lbl" style="padding:0;margin-bottom:4px">${L.wochentage}</legend><div class="wt">${[1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" name="wt" value="${i}" ${this.st.suche.wt.includes(i) ? "checked" : ""}>${L.wd[i]}</label>`).join("")}</div></fieldset>
-          <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="teilFrei" ${this.st.suche.teilFrei ? "checked" : ""}><span class="klein">${L.teilFrei}</span></label>
-          <button class="btn" type="submit">${L.sucheLos}</button>
+          <label>${L.von}<input type="date" name="von" min="${J}-01-01" max="${J}-12-31" value="${this.st.suche.von}" required></label>
+          <label>${L.bis}<input type="date" name="bis" min="${J}-01-01" max="${J}-12-31" value="${this.st.suche.bis}" required></label>
+          <label>${L.dauer}<input type="number" name="dauer" min="1" max="31" value="${this.st.suche.dauer}" required></label>
+          <fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:600;padding:0;margin-bottom:4px">${L.wochentage}</legend><div class="wt">${[1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" name="wt" value="${i}" ${this.st.suche.wt.includes(i) ? "checked" : ""}>${L.wd[i]}</label>`).join("")}</div></fieldset>
+          <label style="flex-direction:row;align-items:center;gap:6px;font-weight:400"><input type="checkbox" name="teilFrei" ${this.st.suche.teilFrei ? "checked" : ""}>${L.teilFrei}</label>
+          <button class="btn primary" type="submit">${L.sucheLos}</button>
         </form><div class="erg" data-erg="suche"></div></section>` : ""}
-      ${has("pruefen") ? `<section><h2>${L.pruefen}</h2>
-        <p class="klein" style="max-width:70ch;margin-bottom:14px">${L.pruefenInfo}</p>
+      ${has("pruefen") ? `<section class="box"><h2>${L.pruefen}</h2>
+        <p class="klein muted">${L.pruefenInfo}</p>
         <form data-form="pruefen"><textarea name="text" aria-label="${L.pruefen}" placeholder="10.3.${J} …">${esc(this.st.pruefText)}</textarea>
-        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap"><button class="btn" type="submit">${L.pruefenLos}</button><button class="btn leer" type="button" data-act="pruef-ics" hidden>${L.alsIcs}</button></div></form>
+        <div class="row" style="margin-top:10px"><button class="btn primary" type="submit">${L.pruefenLos}</button><button class="btn" type="button" data-act="pruef-ics" hidden>${L.alsIcs}</button></div></form>
         <div class="erg" data-erg="pruefen"></div></section>` : ""}
-      ${has("download") ? `<section><h2>${L.download}</h2><div class="dl"></div></section>` : ""}
-      ${has("quellen") ? `<section><h2>${L.quellen}</h2><div class="quellen"></div></section>` : ""}
-      <footer class="fuss"><span>${L.stand}: ${this.d.stand.split("-").reverse().join(".")}</span><span>${esc(this.name(this.d.hinweis))}</span></footer>`;
+      ${has("download") ? `<section class="box"><h2>${L.download}</h2><div class="dl"></div></section>` : ""}
+      ${has("quellen") ? `<section style="display:flex;flex-direction:column;gap:12px"><h2>${L.quellen}</h2><div class="quellen"></div></section>` : ""}
+      <footer class="fuss"><span>${L.stand}: ${datumCH(this.d.stand)}</span><span>${esc(this.name(this.d.hinweis))}</span></footer>`;
     if (!this._ev) { this.ereignisse(); this._ev = true; }
     this.zeichnen();
   }
@@ -506,73 +592,119 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
   zeichnen() {
     this.speichern();
     const q = s => this._root.querySelector(s);
-    if (q(".auswahl")) this.zAuswahl(q(".auswahl"));
-    this._root.querySelectorAll("[data-ansicht]").forEach(b => b.setAttribute("aria-current", String(b.dataset.ansicht === this.st.ansicht)));
+    if (q(".controls")) this.zAuswahl(q(".controls"));
+    this._root.querySelectorAll("[data-ansicht]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ansicht === this.st.ansicht)));
+    if (q(".leg")) this.zLegende(q(".leg"));
     if (q(".view")) this.zAnsicht(q(".view"));
+    if (q(".detail")) this.zDetail(q(".detail"));
     if (q(".dl")) this.zDownload(q(".dl"));
     if (q(".quellen")) this.zQuellen(q(".quellen"));
     if (q('[data-erg="suche"]')) this.zSuche(q('[data-erg="suche"]'));
   }
 
-  /* ----- Auswahl als Raster ----- */
+  /* ----- Auswahl: Gebiete, Ebenen, Gremien; Feinauswahl als Raster ----- */
   zAuswahl(el) {
     const L = this.L, on = this.st.on;
+    const zustand = ids => { const n = ids.filter(id => on[id]).length; return n === 0 ? "false" : n === ids.length ? "true" : "mixed"; };
+    const gebietIds = g => this.d.kalender.filter(k => k.gebiet === g.id).map(k => k.id);
+    const artIds = a => this.d.kalender.filter(k => k.art === a).map(k => k.id);
     const spalten = ["ferien", "feiertage", "parlament"];
-    const cb = id => this.kal[id] ? `<input type="checkbox" data-kal="${id}" ${on[id] ? "checked" : ""} aria-label="${esc(this.name(this.kal[id]))}">` : "";
-    const rows = this.d.gebiete.map(g => `<tr><td><button type="button" class="zeile" data-zeile="${g.id}"><span class="kz">${g.kurz}</span>${esc(this.name(g))}</button></td>
-      ${spalten.map(a => `<td class="c">${cb(`${g.id}-${a}`)}</td>`).join("")}</tr>`).join("");
     const gremien = this.d.kalender.filter(k => k.art === "gremium");
-    el.innerHTML = `<div class="reihe"><div class="wahl">${[["alle", L.alle], ["keine", L.keine], ["ch", L.p_ch], ["de", L.p_de], ["fr", L.p_fr]].map(([k, t]) => `<button type="button" class="lnk" data-preset="${k}">${t}</button>`).join("")}</div></div>
-      <div class="scroll"><table class="matrix"><thead><tr><th>${L.gebiet}</th>${spalten.map(a => `<th class="c"><button type="button" class="lnk" data-spalte="${a}">${L[a]}</button></th>`).join("")}</tr></thead>
-      <tbody>${rows}</tbody>
-      <thead><tr><th style="padding-top:22px">${L.gremien}</th><th class="c" style="padding-top:22px" colspan="3"><button type="button" class="lnk" data-spalte="gremium">${L.sitzungen}</button></th></tr></thead>
-      <tbody>${gremien.map(k => `<tr><td><span class="kz">${esc(k.kurz)}</span>${esc(this.name(k))}${k.typ ? ` <span class="meta">${esc(this.name(k.typ))}</span>` : ""}</td><td class="c" colspan="3">${cb(k.id)}</td></tr>`).join("")}</tbody></table></div>
-      <label class="opt klein"><input type="checkbox" data-aussch ${this.st.aussch ? "checked" : ""}>${L.ausschuesse}</label>`;
+    const offen = el.querySelector("details.fein") && el.querySelector("details.fein").open;
+    const cb = id => this.kal[id] ? `<input type="checkbox" data-kal="${id}" ${on[id] ? "checked" : ""} aria-label="${esc(this.name(this.kal[id]))}">` : "";
+    el.innerHTML = `
+      <div class="row"><span class="lbl">${L.gebiete}</span><div class="row">${this.d.gebiete.map(g => `<button type="button" class="chip" data-zeile="${g.id}" style="--c:var(--${g.id})" aria-pressed="${zustand(gebietIds(g))}"><i></i>${this.zweisprachig(g)}</button>`).join("")}</div></div>
+      <div class="row"><span class="lbl">${L.gremien}</span><div class="row">${gremien.map(k => `<button type="button" class="chip" data-gremium="${k.id}" style="--c:${this.farbe(k)}" aria-pressed="${on[k.id] ? "true" : "false"}"><i></i>${this.zweisprachig(k)}</button>`).join("")}</div></div>
+      <div class="row"><span class="lbl">${L.auswahl}</span>${[["alle", L.alle], ["keine", L.keine], ["ch", L.p_ch], ["de", L.p_de], ["fr", L.p_fr]].map(([k, t]) => `<button type="button" class="btn" data-preset="${k}">${t}</button>`).join("")}</div>
+      <div class="row"><span class="lbl">${L.anzeige}</span>${spalten.map(a => `<button type="button" class="btn" data-spalte="${a}" aria-pressed="${zustand(artIds(a)) !== "false"}">${L[a]}</button>`).join("")}
+        <button type="button" class="btn" data-act="aussch" aria-pressed="${this.st.aussch}" title="${L.ausschuesse}">${L.l_aussch}</button></div>
+      <details class="fein" ${offen ? "open" : ""}><summary>${L.fein}</summary>
+        <div style="overflow-x:auto"><table class="matrix"><thead><tr><th>${L.gebiet}</th>${spalten.map(a => `<th class="c">${L[a]}</th>`).join("")}</tr></thead>
+        <tbody>${this.d.gebiete.map(g => `<tr style="--c:var(--${g.id})"><td><span class="sw"></span>${esc(this.name(g))}</td>${spalten.map(a => `<td class="c">${cb(`${g.id}-${a}`)}</td>`).join("")}</tr>`).join("")}
+        ${gremien.map(k => `<tr style="--c:${this.farbe(k)}"><td><span class="sw"></span>${esc(this.name(k))}${k.typ ? ` <span class="meta">${esc(this.name(k.typ))}</span>` : ""}</td><td class="c" colspan="3">${cb(k.id)}</td></tr>`).join("")}</tbody></table></div>
+      </details>`;
+  }
+
+  zLegende(el) {
+    const L = this.L, a = this.st.ansicht;
+    if (a === "liste") { el.innerHTML = ""; return; }
+    el.innerHTML = `<span><i class="bal" style="--c:var(--head)"></i>${L.l_ferien}</span>
+      <span><i class="q" style="--c:var(--flag)"></i>${L.l_feiertag}</span>
+      <span><i class="q reg" style="--c:var(--flag)"></i>${L.teilweiseKurz}</span>
+      <span><i class="q" style="--c:var(--pl);outline:1px solid var(--line)"></i>${L.l_plenum}</span>
+      ${this.hitListe ? `<span><i class="q" style="--c:var(--ok);outline:1px solid var(--okfg)"></i>${L.freiesFenster}</span>` : ""}`;
   }
 
   /* ----- Ansichten ----- */
   zAnsicht(el) {
     if (this.st.ansicht === "liste") return this.zListe(el);
-    if (this.st.ansicht === "jahr") return this.zJahr(el);
-    return this.zMonat(el);
+    if (this.st.ansicht === "monat") return this.zMonat(el);
+    return this.zJahr(el);
   }
 
   tagInfo(k) {
     const ts = this.amTag(k);
     const by = a => ts.filter(t => this.kal[t.kal].art === a);
     const fer = by("ferien"), fei = by("feiertage"), par = by("parlament"), gre = by("gremium");
-    return { ts, fer, fei, par, gre, feiVoll: fei.some(t => !t.teilweise), sit: par.length + gre.length > 0 };
+    return { ts, fer, fei, par, gre, feiVoll: fei.some(t => !t.teilweise), plen: par.some(t => t.plenum) };
+  }
+
+  tagTitel(k, I) {
+    return esc(this.langDatum(k)) + (I.ts.length ? "\n" + esc(I.ts.map(t => this.kal[t.kal].kurz + " · " + t[this.st.lang]).join("\n")) : "");
+  }
+
+  /* Wandkalender: 12 Monatsspalten wie die gedruckte Fassung */
+  zJahr(el) {
+    const L = this.L, J = this.d.jahr, A = this.andere();
+    const ferKal = this.d.gebiete.map(g => this.kal[`${g.id}-ferien`]).filter(k => k && this.st.on[k.id]);
+    const plan = !!this.hitListe;
+    let html = `<div class="scroll"><div class="cal${plan ? " plan" : ""}">`;
+    for (let m = 1; m <= 12; m++) {
+      const mm = String(m).padStart(2, "0"), letzte = new Date(Date.UTC(J, m, 0)).getUTCDate();
+      let frei = 0, tage = "";
+      for (let d = 1; d <= 31; d++) {
+        if (d > letzte) { tage += `<div class="day empty"></div>`; continue; }
+        const k = `${J}-${mm}-${String(d).padStart(2, "0")}`, I = this.tagInfo(k), w = wtag(k);
+        let sq = "";
+        for (const t of I.gre) { const kk = this.kal[t.kal]; sq += `<em style="--c:${this.farbe(kk)}">${esc(kk.kurz)}</em>`; }
+        for (const t of I.fei) sq += `<b class="${t.teilweise ? "reg" : ""}" style="--c:${this.farbe(this.kal[t.kal])}"></b>`;
+        const fe = new Set(I.fer.map(t => t.kal));
+        const lanes = ferKal.map(k2 => `<s class="${fe.has(k2.id) ? "" : "off"}" style="--c:${this.farbe(k2)}"></s>`).join("");
+        const hit = this.hits.has(k);
+        if (hit) frei++;
+        const cls = ["day", (w === 0 || w === 6) && "we", I.plen && "pl", I.feiVoll && "hol", hit && "free", this.st.sel === k && "sel"].filter(Boolean).join(" ");
+        tage += `<button type="button" class="${cls}" data-tag="${k}" title="${this.tagTitel(k, I)}"><span class="dn">${d}</span><span class="wd">${L.wd[w]}</span><span class="sq">${sq}</span><span class="lanes">${lanes}</span></button>`;
+      }
+      html += `<div class="month"><div class="mh"><span><button type="button" data-monat="${m}" title="${L.monat}">${L.mon[m - 1]}</button><em>${T[A].mon[m - 1]}</em></span>${plan ? `<span class="cnt" title="${L.treffer(frei)}">${frei}</span>` : ""}</div>${tage}</div>`;
+    }
+    el.innerHTML = html + `</div></div><p class="meta" style="margin-top:6px">${L.hinweisTeil}</p>`;
   }
 
   zMonat(el) {
-    const L = this.L, J = this.d.jahr, m = this.st.monat;
-    const erster = `${J}-${String(m).padStart(2, "0")}-01`;
-    const letzte = new Date(Date.UTC(J, m, 0)).getUTCDate();
-    const offset = (wtag(erster) + 6) % 7;
-    const kz = arr => [...new Set(arr.map(t => this.kal[t.kal].kurz + (t.teilweise ? "*" : "")))].join(" ");
-    let zellen = "";
-    for (let i = 0; i < offset; i++) zellen += `<div class="tag aus" aria-hidden="true"></div>`;
+    const L = this.L, J = this.d.jahr, m = this.st.monat, mm = String(m).padStart(2, "0");
+    const erster = `${J}-${mm}-01`, letzte = new Date(Date.UTC(J, m, 0)).getUTCDate();
+    const offset = (wtag(erster) + 6) % 7, plan = !!this.hitListe;
+    const pills = (arr, cls) => [...new Map(arr.map(t => [t.kal + (t.teilweise ? "*" : ""), t])).values()]
+      .map(t => { const k = this.kal[t.kal]; return `<span class="pill ${cls}${t.teilweise ? " reg" : ""}" style="--c:${this.farbe(k)}" title="${esc(this.name(k))}: ${esc(t[this.st.lang])}">${esc(k.kurz)}</span>`; }).join("");
+    let z = "";
+    for (let i = 0; i < offset; i++) z += `<div class="tag aus" aria-hidden="true"></div>`;
     for (let d = 1; d <= letzte; d++) {
-      const k = `${J}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const I = this.tagInfo(k), w = wtag(k);
+      const k = `${J}-${mm}-${String(d).padStart(2, "0")}`, I = this.tagInfo(k), w = wtag(k);
       const plen = I.par.filter(t => t.plenum), aus = I.par.filter(t => !t.plenum);
-      let z = "";
-      if (I.fer.length) z += `<span class="z"><b>${L.l_ferien}</b>${kz(I.fer)}</span>`;
-      if (I.fei.length) z += `<span class="z"><b>${L.l_feiertag}</b>${kz(I.fei)}</span>`;
-      if (plen.length) z += `<span class="z"><b>${L.l_plenum}</b>${kz(plen)}</span>`;
-      if (aus.length) z += `<span class="z"><b>${L.l_aussch}</b>${kz(aus)}</span>`;
-      for (const t of I.gre) z += `<span class="z"><strong>${esc(this.kal[t.kal].kurz)}</strong> <span class="lg">${esc(t[this.st.lang])}</span></span>`;
-      const cls = ["tag", (w === 0 || w === 6) && "we", I.fer.length && "fer", I.feiVoll && "fei", this.hits.has(k) && "hit", this.st.sel === k && "sel"].filter(Boolean).join(" ");
-      zellen += `<button type="button" class="${cls}" data-tag="${k}" aria-label="${esc(this.langDatum(k))}${I.ts.length ? ": " + esc(I.ts.map(t => this.kal[t.kal].kurz + " " + t[this.st.lang]).join("; ")) : ""}"><span class="n">${d}</span>${z}</button>`;
+      let inhalt = "";
+      if (I.fer.length) inhalt += `<span class="pills">${pills(I.fer, "fe")}</span>`;
+      if (I.fei.length) inhalt += `<span class="pills">${pills(I.fei, "ft")}</span>`;
+      if (plen.length) inhalt += `<span class="pills">${pills(plen, "")}</span>`;
+      if (aus.length) inhalt += `<span class="pills">${pills(aus, "au")}</span>`;
+      for (const t of I.gre) { const kk = this.kal[t.kal]; inhalt += `<span class="gr"><span class="pill" style="--c:${this.farbe(kk)}">${esc(kk.kurz)}</span> <span class="lg">${esc(t[this.st.lang])}</span></span>`; }
+      const cls = ["tag", (w === 0 || w === 6) && "we", I.plen && "pl", I.feiVoll && "hol", this.hits.has(k) && "free", this.st.sel === k && "sel"].filter(Boolean).join(" ");
+      z += `<button type="button" class="${cls}" data-tag="${k}" title="${this.tagTitel(k, I)}"><span class="n">${d}</span>${inhalt}</button>`;
     }
-    const rest = (7 - (offset + letzte) % 7) % 7;
-    for (let i = 0; i < rest; i++) zellen += `<div class="tag aus" aria-hidden="true"></div>`;
-    el.innerHTML = `<div class="mkopf"><h3>${L.mon[m - 1]} ${J}</h3>
-      <div class="wahl"><button type="button" class="lnk" data-monat="${m - 1}" ${m === 1 ? "disabled" : ""}>← ${L.zurueck}</button><button type="button" class="lnk" data-monat="${m + 1}" ${m === 12 ? "disabled" : ""}>${L.weiter} →</button></div></div>
-      <div class="monat" role="grid">${[1, 2, 3, 4, 5, 6, 0].map(i => `<div class="wk" role="columnheader">${L.wd[i]}</div>`).join("")}${zellen}</div>
-      <p class="meta" style="margin-top:8px">${L.hinweisTeil}</p>
-      <div class="detail" aria-live="polite"></div>`;
-    this.zDetail(el.querySelector(".detail"));
+    for (let i = 0; i < (7 - (offset + letzte) % 7) % 7; i++) z += `<div class="tag aus" aria-hidden="true"></div>`;
+    el.innerHTML = `<div class="mkopf"><h3>${L.mon[m - 1]} ${J} <span class="muted" style="font-size:15px;font-family:var(--f-body)">${T[this.andere()].mon[m - 1]}</span></h3>
+      <div class="row"><button type="button" class="btn" data-monat="${m - 1}" ${m === 1 ? "disabled" : ""}>← ${L.zurueck}</button><button type="button" class="btn" data-monat="${m + 1}" ${m === 12 ? "disabled" : ""}>${L.weiter} →</button></div></div>
+      <div class="monat${plan ? " plan" : ""}">${[1, 2, 3, 4, 5, 6, 0].map(i => `<div class="wk">${L.wd[i]}</div>`).join("")}${z}</div>
+      <p class="meta" style="margin-top:6px">${L.hinweisTeil}</p>`;
   }
 
   langDatum(k) {
@@ -588,38 +720,28 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     return `<a href="${esc(q.url)}" target="_blank" rel="noopener" title="${esc(titel)}">${this.L.quelle} ↗</a>`;
   }
 
+  artTag(t) {
+    const k = this.kal[t.kal], L = this.L;
+    if (k.art === "feiertage") return `<span class="tg h">${t.teilweise ? L.teilweiseKurz : L.l_feiertag}</span>`;
+    if (k.art === "ferien") return `<span class="tg">${t.von === t.bis ? L.schulfrei : L.l_ferien}</span>`;
+    if (k.art === "parlament") return `<span class="tg ${t.plenum ? "p" : "c"}">${t.plenum ? L.l_plenum : L.l_aussch}</span>`;
+    return t.plenum ? `<span class="tg p">${L.l_plenum}</span>` : "";
+  }
+
   zDetail(el) {
     const k = this.st.sel;
-    if (!k || +k.slice(5, 7) !== this.st.monat) { el.hidden = true; return; }
+    if (!k || this.st.ansicht === "liste") { el.hidden = true; return; }
     el.hidden = false;
     const ts = this.amTag(k), L = this.L;
-    el.innerHTML = `<h3>${esc(this.langDatum(k))}</h3>${ts.length ? `<ul>${ts.map(t => this.zeileHtml(t, true)).join("")}</ul>` : `<p class="klein" style="margin-top:6px">${(wtag(k) === 0 || wtag(k) === 6) ? L.wochenende + ". " : ""}${L.keineEintraege}</p>`}`;
+    el.innerHTML = `<h3>${esc(this.langDatum(k))}</h3>${ts.length ? `<ul class="dlist">${ts.map(t => this.zeileHtml(t)).join("")}</ul>` : `<p class="muted">${(wtag(k) === 0 || wtag(k) === 6) ? L.wochenende + ". " : ""}${L.keineEintraege}</p>`}`;
   }
 
-  zeileHtml(t, mitSpanne) {
-    const k = this.kal[t.kal], L = this.L;
-    const z = [];
+  zeileHtml(t) {
+    const k = this.kal[t.kal], L = this.L, z = [];
     if (t.teilweise) z.push(L.teilweise);
     if (t.ungeprueft) z.push(L.ungeprueft);
-    return `<li><span class="kz">${esc(k.kurz)}</span><span>${esc(this.name(k))}: <strong>${esc(t[this.st.lang])}</strong>${z.length ? ` (${z.join(", ")})` : ""}
-      <span class="meta">${mitSpanne && t.von !== t.bis ? esc(spanne(t.von, t.bis, this.st.lang)) + " · " : ""}${t.ort ? esc(t.ort) + " · " : ""}${this.quelleLink(t)} · <button type="button" class="lnk" style="font-size:11px" data-ics="${this.d.termine.indexOf(t)}">ICS</button></span></span></li>`;
-  }
-
-  zJahr(el) {
-    const L = this.L, J = this.d.jahr;
-    let html = `<p class="meta" style="margin-bottom:14px">${L.legende}</p><div class="jahr">`;
-    for (let m = 1; m <= 12; m++) {
-      const erster = `${J}-${String(m).padStart(2, "0")}-01`, letzte = new Date(Date.UTC(J, m, 0)).getUTCDate();
-      let g = [1, 2, 3, 4, 5, 6, 0].map(i => `<span class="wk">${L.wd[i]}</span>`).join("");
-      for (let i = 0; i < (wtag(erster) + 6) % 7; i++) g += "<span></span>";
-      for (let d = 1; d <= letzte; d++) {
-        const k = `${J}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, I = this.tagInfo(k), w = wtag(k);
-        const cls = ["mt", (w === 0 || w === 6) && "we", I.fer.length && "fer", I.feiVoll && "fei", I.sit && "sit", this.hits.has(k) && "hit", this.st.sel === k && "sel"].filter(Boolean).join(" ");
-        g += `<button type="button" class="${cls}" data-tag="${k}" data-zu-monat="1" title="${esc(this.langDatum(k))}${I.ts.length ? "\n" + esc(I.ts.map(t => this.kal[t.kal].kurz + " " + t[this.st.lang]).join("\n")) : ""}">${d}</button>`;
-      }
-      html += `<div class="mini"><h3><button type="button" data-monat="${m}" data-zu-monat="1">${L.mon[m - 1]}</button></h3><div class="mg">${g}</div></div>`;
-    }
-    el.innerHTML = html + "</div>";
+    return `<li class="ditem" style="--c:${this.farbe(k)}"><i></i><div><strong>${esc(this.name(k))}</strong> – ${this.artTag(t)}${esc(t[this.st.lang])}${t.ort ? `, ${esc(t.ort)}` : ""}${z.length ? ` <span class="muted">(${z.join(", ")})</span>` : ""}
+      <div class="meta">${t.von !== t.bis ? esc(spanne(t.von, t.bis, this.st.lang)) + " · " : ""}${this.quelleLink(t)} · <button type="button" class="lnk" data-ics="${this.d.termine.indexOf(t)}">.ics</button></div></div></li>`;
   }
 
   zListe(el) {
@@ -632,16 +754,15 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     let rows = "", mon = 0;
     for (const t of ts) {
       const m = t.von < `${this.d.jahr}-01-01` ? 1 : +t.von.slice(5, 7);
-      if (m !== mon) { mon = m; rows += `<tr class="mon"><td colspan="4">${L.mon[m - 1]}</td></tr>`; }
+      if (m !== mon) { mon = m; rows += `<tr class="mon"><td colspan="4">${L.mon[m - 1]} <span class="muted" style="font-weight:400">${T[this.andere()].mon[m - 1]}</span></td></tr>`; }
       const k = this.kal[t.kal], z = [];
       if (t.teilweise) z.push(L.teilweise);
       if (t.ungeprueft) z.push(L.ungeprueft);
-      rows += `<tr><td>${esc(spanne(t.von, t.bis, this.st.lang))}</td><td>${esc(k.kurz)}</td><td>${esc(this.name(k))}: ${esc(t[this.st.lang])}${t.ort ? `, ${esc(t.ort)}` : ""}${z.length ? ` <span class="meta">(${z.join(", ")})</span>` : ""}</td>
-        <td class="meta">${this.quelleLink(t)} · <button type="button" class="lnk" style="font-size:11px" data-ics="${this.d.termine.indexOf(t)}">ICS</button></td></tr>`;
+      rows += `<tr><td>${esc(spanne(t.von, t.bis, this.st.lang))}</td><td><span class="kz" style="--c:${this.farbe(k)}">${esc(k.kurz)}</span></td><td>${this.artTag(t)}${esc(this.name(k))}: ${esc(t[this.st.lang])}${t.ort ? `, ${esc(t.ort)}` : ""}${z.length ? ` <span class="muted">(${z.join(", ")})</span>` : ""}</td>
+        <td class="meta">${this.quelleLink(t)} · <button type="button" class="lnk" data-ics="${this.d.termine.indexOf(t)}">.ics</button></td></tr>`;
     }
-    const alt = el.querySelector("input[data-filter]");
-    if (!alt) {
-      el.innerHTML = `<div class="lkopf"><input type="search" data-filter placeholder="${L.suche}" aria-label="${L.suche}" value="${esc(this.st.filter)}"><span class="meta" data-anzahl></span></div><div class="scroll"><table class="liste"><tbody></tbody></table></div>`;
+    if (!el.querySelector("input[data-filter]")) {
+      el.innerHTML = `<div class="lkopf"><input type="search" data-filter placeholder="${L.suche}" aria-label="${L.suche}" value="${esc(this.st.filter)}"><span class="meta" data-anzahl></span></div><div class="scroll" style="padding:0 10px"><table class="liste"><tbody></tbody></table></div>`;
     }
     el.querySelector("[data-anzahl]").textContent = L.eintraege(ts.length);
     el.querySelector("tbody").innerHTML = rows || `<tr><td colspan="4">${L.keineEintraege}</td></tr>`;
@@ -666,10 +787,10 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
   }
   zSuche(el) {
     if (!this.hitListe) { el.innerHTML = ""; return; }
-    const L = this.L, max = 40, n = this.hitListe.length;
-    if (!n) { el.innerHTML = `<p>${L.keineTreffer}</p>`; return; }
-    el.innerHTML = `<p><strong>${L.treffer(n)}</strong> · <button type="button" class="lnk" data-act="mark-weg">${L.markLoeschen}</button></p>
-      <ul>${this.hitListe.slice(0, max).map(f => `<li><button type="button" class="lnk" style="font-size:14px;letter-spacing:.04em;text-transform:none" data-tag="${f[0]}" data-zu-monat="1">${esc(f.length === 1 ? kurzDatum(f[0], this.st.lang, true) : `${kurzDatum(f[0], this.st.lang)}–${kurzDatum(f[f.length - 1], this.st.lang, true)}`)}</button></li>`).join("")}</ul>
+    const L = this.L, max = 60, n = this.hitListe.length;
+    if (!n) { el.innerHTML = `<p>${L.keineTreffer} <button type="button" class="lnk" data-act="mark-weg">${L.markLoeschen}</button></p>`; return; }
+    el.innerHTML = `<p style="color:var(--okfg);font-weight:600">${L.treffer(n)} · <button type="button" class="lnk" data-act="mark-weg">${L.markLoeschen}</button></p>
+      <ul class="ergl">${this.hitListe.slice(0, max).map(f => `<li><button type="button" data-tag="${f[0]}" data-zu="1">${esc(f.length === 1 ? kurzDatum(f[0], this.st.lang, true) : `${kurzDatum(f[0], this.st.lang)}–${kurzDatum(f[f.length - 1], this.st.lang, true)}`)}</button></li>`).join("")}</ul>
       ${n > max ? `<p class="meta" style="margin-top:6px">${L.mehr(n - max)}</p>` : ""}`;
   }
 
@@ -683,10 +804,10 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
       if (p.von.slice(0, 4) != J || p.bis.slice(0, 4) != J) return { z, p, fehler: L.ausserhalb(J) };
       const hart = [], weich = [];
       for (const k of tage(p.von, p.bis)) {
-        if (wtag(k) === 0 || wtag(k) === 6) weich.push(`${kurzDatum(k, this.st.lang)} ${L.wochenende}`);
+        if (wtag(k) === 0 || wtag(k) === 6) weich.push(`${kurzDatum(k, this.st.lang)} – ${L.wochenende}`);
         for (const t of this.amTag(k)) {
           const kk = this.kal[t.kal];
-          (t.teilweise ? weich : hart).push(`${kurzDatum(k, this.st.lang)} <span class="kz">${esc(kk.kurz)}</span> ${esc(this.name(kk))}: ${esc(t[this.st.lang])}${t.teilweise ? ` (${L.teilweise})` : ""}`);
+          (t.teilweise ? weich : hart).push(`${kurzDatum(k, this.st.lang)} – <strong>${esc(this.name(kk))}</strong>${this.st.lang === "fr" ? " :" : ":"} ${esc(t[this.st.lang])}${t.teilweise ? ` (${L.teilweise})` : ""}`);
         }
       }
       return { z, p, hart: [...new Set(hart)], weich: [...new Set(weich)] };
@@ -696,12 +817,11 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
     if (btn) btn.hidden = !this.pruefErg.some(r => r.p && !r.fehler);
     if (!el) return;
     if (!this.pruefErg.length) { el.innerHTML = ""; return; }
-    el.innerHTML = `<div class="scroll"><table class="pr"><thead><tr><th>${L.termin}</th><th></th><th></th></tr></thead><tbody>${this.pruefErg.map(r => {
-      if (r.fehler) return `<tr><td>${esc(r.z)}</td><td><span class="st">${esc(r.fehler)}</span></td><td></td></tr>`;
-      const st = r.hart.length ? ["", L.konflikt] : r.weich.length ? ["", L.hinweis] : ["ok", L.frei];
-      return `<tr><td><button type="button" class="lnk" style="font-size:15px;letter-spacing:0;text-transform:none;text-align:left" data-tag="${r.p.von}" data-zu-monat="1">${esc(spanne(r.p.von, r.p.bis, this.st.lang))}</button>${r.p.text ? `<div class="meta">${esc(r.p.text)}</div>` : ""}</td>
-        <td><span class="st ${st[0]}">${st[1]}</span></td><td>${r.hart.length + r.weich.length ? `<ul class="klein">${[...r.hart, ...r.weich].map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</td></tr>`;
-    }).join("")}</tbody></table></div>`;
+    el.innerHTML = `<div class="pr">${this.pruefErg.map(r => {
+      if (r.fehler) return `<div class="pr-item bad"><span class="badge">${esc(r.fehler)}</span><div>${esc(r.z)}</div></div>`;
+      const st = r.hart.length ? ["bad", L.konflikt] : r.weich.length ? ["warn", L.hinweis] : ["ok", L.frei];
+      return `<div class="pr-item ${st[0]}"><span class="badge">${st[1]}</span><div style="min-width:0"><h4><button type="button" data-tag="${r.p.von}" data-zu="1">${esc(spanne(r.p.von, r.p.bis, this.st.lang))}</button>${r.p.text ? ` <span class="muted" style="font-weight:400">${esc(r.p.text)}</span>` : ""}</h4>${r.hart.length + r.weich.length ? `<ul>${[...r.hart, ...r.weich].map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div></div>`;
+    }).join("")}</div>`;
     if (!still) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
@@ -709,33 +829,36 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
   zDownload(el) {
     const L = this.L, lang = this.st.lang;
     const dir = BASE + "ics/" + lang + "/";
-    const gruppen = [...this.d.gebiete.map(g => ({ titel: `${g.kurz} ${this.name(g)}`, k: this.d.kalender.filter(k => k.gebiet === g.id) })),
-      { titel: L.gremien, k: this.d.kalender.filter(k => k.art === "gremium") }];
+    const gruppen = [...this.d.gebiete.map(g => ({ titel: this.name(g), c: `var(--${g.id})`, k: this.d.kalender.filter(k => k.gebiet === g.id) })),
+      ...this.d.kalender.filter(k => k.art === "gremium").map(k => ({ titel: this.name(k), c: this.farbe(k), k: [k] }))];
     const snippet = `<script src="${BASE}oberrhein-kalender.js" defer></script>\n<oberrhein-kalender lang="${lang}"></oberrhein-kalender>`;
-    const iframe = `<iframe src="${BASE}?lang=${lang}&rand=nein" title="${esc(this.name(this.d.titel))}" style="width:100%;height:1400px;border:0"></iframe>`;
-    el.innerHTML = `<p class="klein" style="max-width:70ch;margin-bottom:14px">${L.dlInfo}</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px"><button class="btn" type="button" data-act="dl-auswahl">${L.dlAuswahl}</button><a class="btn leer" href="${dir}alle.ics" download>${L.dlAlle}</a><a class="btn leer" href="${BASE}daten/oberrhein-${this.d.jahr}.json" download>${L.dlDaten}</a></div>
-      <div class="qgr">${gruppen.map(g => `<div><h3 class="klein" style="font-weight:700">${esc(g.titel)}</h3><ul style="list-style:none;padding:0">${g.k.map(k => `<li><a href="${dir}${k.id}.ics" download>${esc(this.name(k))} (.ics)</a></li>`).join("")}</ul></div>`).join("")}</div>
-      <h3 class="klein" style="font-weight:700;margin:26px 0 8px">${L.einbetten}</h3>
-      <p class="klein" style="margin-bottom:6px">${L.einbettenScript}</p>
-      <textarea class="code" readonly>${esc(snippet)}</textarea>
-      <div style="margin:10px 0 18px"><button class="btn leer" type="button" data-act="kopieren" data-ziel="0">${L.kopieren}</button></div>
-      <p class="klein" style="margin-bottom:6px">${L.einbettenIframe}</p>
-      <textarea class="code" readonly>${esc(iframe)}</textarea>
-      <div style="margin-top:10px"><button class="btn leer" type="button" data-act="kopieren" data-ziel="1">${L.kopieren}</button></div>`;
+    const iframe = `<iframe src="${BASE}?lang=${lang}&rand=nein" title="${esc(this.name(this.d.titel))}" style="width:100%;height:1600px;border:0"></iframe>`;
+    el.innerHTML = `<p class="klein muted">${L.dlInfo}</p>
+      <div class="row"><button class="btn primary" type="button" data-act="dl-auswahl">${L.dlAuswahl}</button><a class="btn" href="${dir}alle.ics" download>${L.dlAlle}</a><a class="btn" href="${BASE}daten/oberrhein-${this.d.jahr}.json" download>${L.dlDaten}</a></div>
+      <div class="dlg">${gruppen.map(g => `<div><h3><span class="sw" style="--c:${g.c}"></span>${esc(g.titel)}</h3><ul>${g.k.map(k => `<li><a href="${dir}${k.id}.ics" download>${esc(k.art === "gremium" ? L.sitzungen : L[k.art])} (.ics)</a></li>`).join("")}</ul></div>`).join("")}</div>
+      <details><summary class="klein" style="cursor:pointer;font-weight:600;color:var(--head)">${L.einbetten}</summary>
+        <p class="klein" style="margin:8px 0 6px">${L.einbettenScript}</p>
+        <textarea class="code" readonly>${esc(snippet)}</textarea>
+        <div style="margin:8px 0 14px"><button class="btn" type="button" data-act="kopieren" data-ziel="0">${L.kopieren}</button></div>
+        <p class="klein" style="margin-bottom:6px">${L.einbettenIframe}</p>
+        <textarea class="code" readonly>${esc(iframe)}</textarea>
+        <div style="margin-top:8px"><button class="btn" type="button" data-act="kopieren" data-ziel="1">${L.kopieren}</button></div>
+      </details>`;
   }
 
   zQuellen(el) {
     const L = this.L;
-    const gruppen = [...this.d.gebiete.map(g => ({ titel: `${g.kurz} ${this.name(g)}`, k: this.d.kalender.filter(k => k.gebiet === g.id) })),
-      ...this.d.kalender.filter(k => k.art === "gremium").map(k => ({ titel: `${k.kurz} ${this.name(k)}`, k: [k] }))];
-    el.innerHTML = `<div class="qgr">${gruppen.map(g => {
-      const seen = new Set(), items = [];
-      for (const k of g.k) for (const q of k.quellen || []) { const id = q.titel + q.url + (q.stand || ""); if (!seen.has(id)) { seen.add(id); items.push(q); } }
-      const hin = [...new Set(g.k.map(k => k.hinweis && k.hinweis[this.st.lang]).filter(Boolean))];
-      return `<div><h3 class="klein" style="font-weight:700">${esc(g.titel)}</h3><ul>${items.map(q => `<li><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel)} ↗</a>${q.stand ? ` <span class="meta">(${L.stand} ${datumCH(q.stand)})</span>` : ""}</li>`).join("")}</ul>${hin.map(h => `<p class="klein">${esc(h)}</p>`).join("")}</div>`;
+    const gruppen = [...this.d.gebiete.map(g => ({ titel: this.zweisprachig(g), c: `var(--${g.id})`, k: this.d.kalender.filter(k => k.gebiet === g.id), id: g.id })),
+      ...this.d.kalender.filter(k => k.art === "gremium").map(k => ({ titel: this.zweisprachig(k), c: this.farbe(k), k: [k], id: k.id }))];
+    el.innerHTML = `<div class="qgr">${gruppen.filter(g => g.k.some(k => this.st.on[k.id])).map(g => {
+      const teile = g.k.map(k => {
+        const hin = k.hinweis ? `<p class="meta">${esc(k.hinweis[this.st.lang])}</p>` : "";
+        return `<div><div class="klein" style="font-weight:600">${esc(k.art === "gremium" ? L.sitzungen : L[k.art])}</div><ul>${k.quellen.map(q => `<li><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel)}</a>${q.stand ? ` <span class="muted">(${L.stand} ${datumCH(q.stand)})</span>` : ""}</li>`).join("")}</ul>${hin}</div>`;
+      }).join("");
+      return `<section class="qk" style="--c:${g.c}"><h3>${g.titel}</h3>${teile}</section>`;
     }).join("")}</div>`;
   }
+
 
   laden(name, inhalt, typ) {
     const blob = new Blob([inhalt], { type: typ });
@@ -773,11 +896,15 @@ class OberrheinKalender extends (typeof HTMLElement !== "undefined" ? HTMLElemen
         const an = !ids.every(id => this.st.on[id]);
         ids.forEach(id => this.st.on[id] = an); this.zeichnen(); return;
       }
+      if (D.gremium) { this.st.on[D.gremium] = !this.st.on[D.gremium]; this.zeichnen(); return; }
+      if (D.act === "aussch") { this.st.aussch = !this.st.aussch; this.zeichnen(); return; }
       if (D.tag) {
-        this.st.sel = D.tag;
-        if (D.zuMonat || this.st.ansicht === "monat") { this.st.monat = +D.tag.slice(5, 7); if (this.st.ansicht !== "monat") this.st.ansicht = "monat"; }
+        this.st.sel = this.st.sel === D.tag && !D.zu ? null : D.tag;
+        this.st.monat = +D.tag.slice(5, 7);
+        if (this.st.ansicht === "liste") this.st.ansicht = "jahr";
         this.zeichnen();
-        if (D.zuMonat) { const v = R.querySelector(".view"); if (v) v.scrollIntoView({ block: "start", behavior: "smooth" }); }
+        const ziel = R.querySelector(D.zu ? ".view" : ".detail");
+        if (ziel && !ziel.hidden) ziel.scrollIntoView({ block: "nearest", behavior: "smooth" });
         return;
       }
       if (D.monat !== undefined && D.monat !== "") {

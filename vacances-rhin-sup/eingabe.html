@@ -7,44 +7,44 @@
 <title>Eingabe trinationale Institutionen · Oberrhein-Kalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" data-oberrhein-schrift>
 <style>
   *,*::before,*::after{box-sizing:border-box}
-  html{background:#fff;color:#000}
-  body{margin:0;padding:clamp(20px,4.5vw,72px);font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:500;font-size:16px;line-height:1.5;max-width:1200px}
-  h1{font-size:clamp(22px,4vw,34px);font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.15;margin:0 0 10px}
-  h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 14px}
+  :root{--fg:#1b2333;--muted:#5d6678;--line:#d5dae3;--panel:#f3f5f9;--head:#24438f;--flag:#c8102e;--okfg:#17663a;--bg:#fff}
+  @media (prefers-color-scheme:dark){:root{--fg:#e7eaf0;--muted:#9aa3b5;--line:#2e3646;--panel:#1d2431;--head:#8fa8ec;--flag:#ff5a6e;--okfg:#7fdca4;--bg:#141922}}
+  html{background:var(--bg);color:var(--fg)}
+  body{margin:0 auto;padding:clamp(14px,2.5vw,32px);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;max-width:1200px}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,4vw,36px);font-weight:700;color:var(--head);line-height:1.15;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--flag)}
+  h2{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:700;color:var(--head);margin:40px 0 14px}
   p{margin:0 0 10px;max-width:70ch}
-  a{color:inherit;text-decoration:none}
-  a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-  .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+  a{color:var(--head)}
+  .lbl{font-size:13px;font-weight:600;color:var(--muted)}
   .klein{font-size:14px}
   .form{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
   .form label{display:flex;flex-direction:column;gap:4px}
   .form label.ck{flex-direction:row;align-items:center;gap:8px}
-  input[type=text],input[type=url],input[type=date],select{font:inherit;color:inherit;background:#fff;border:1.5px solid #000;border-radius:0;padding:7px 9px;min-width:0}
-  input[type=checkbox]{accent-color:#000;width:17px;height:17px;margin:0}
+  input[type=text],input[type=url],input[type=date],select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
+  input:focus,select:focus{border-color:var(--head)}
+  input[type=checkbox]{accent-color:var(--head);width:17px;height:17px;margin:0}
   .w6{width:7em}.w20{width:min(100%,20em)}.w30{width:min(100%,30em)}
-  .btn{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:#000;color:#fff;border:0;padding:.95em 1.4em;cursor:pointer}
-  .btn.leer{background:none;color:#000;box-shadow:inset 0 0 0 1.5px #000}
-  .lnk{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:none;border:0;padding:0;cursor:pointer;color:inherit}
-  .lnk:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .btn{font:inherit;font-size:14px;font-weight:600;background:var(--head);color:#fff;border:1.5px solid var(--head);border-radius:6px;padding:7px 14px;cursor:pointer}
+  .btn.leer{background:var(--bg);color:var(--fg);border-color:var(--line)}
+  .btn.leer:hover{border-color:var(--head)}
+  .lnk{font:inherit;font-size:14px;background:none;border:0;padding:0;cursor:pointer;color:var(--head);text-decoration:underline}
   table{border-collapse:collapse;width:100%}
-  th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #000}
-  th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
-  .fehler{list-style:none;padding:0;margin:0}
-  .fehler li{padding:4px 0;border-bottom:1px solid #000}
-  .ok{color:#003399;font-weight:700}
-  .sterne{display:flex;gap:6px;margin-bottom:18px}.sterne svg{width:14px;height:14px}
+  th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+  th{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .fehler{list-style:none;padding:10px 14px;margin:0;background:var(--panel);border-left:4px solid var(--flag);border-radius:6px}
+  .fehler li{padding:3px 0}
+  .ok{color:var(--okfg);font-weight:700}
   .reihe{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
   ol{padding-left:1.3em;max-width:70ch}
-  :focus-visible{outline:2px solid #003399;outline-offset:2px}
+  :focus-visible{outline:2px solid var(--head);outline-offset:2px}
 </style>
 <script src="oberrhein-kalender.js" defer></script>
 </head>
 <body>
 <h1>Eingabe trinationale Institutionen</h1>
-<div class="sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.09 7.26 7.86.7-5.96 5.2 1.78 7.69L12 18.27l-6.77 4.08 1.78-7.69L1.05 9.46l7.86-.7z"/></svg></div>
 <p>Hier werden Sitzungen von Eurodistrikten, Arbeitsgemeinschaften und anderen trinationalen Institutionen erfasst. Jede Angabe braucht einen deutschen und einen französischen Text und eine Quelle mit Link. Der Entwurf bleibt in diesem Browser gespeichert, bis die Datei heruntergeladen und hochgeladen ist.</p>
 <p class="klein" id="status">Daten werden geladen …</p>
 
