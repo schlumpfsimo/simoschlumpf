@@ -1,0 +1,994 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Raumkonzept Oberrhein</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Karte als einzige Oberfläche; Originaltext des Schlussberichts im Seitenfeld. Gestaltung nach dem Bericht: gelber Umschlag, Kapitelfarben, Bahnschrift (Ersatz Barlow). Bewusst ein heller Auftritt. */
+:root{
+  --paper:#FFFFFF; --ink:#1A1A1A; --ink2:#55565A; --line:#CFCFCF; --soft:#F4F3EF;
+  --cover:#F9E980; --einf:#DC9EA9; --anal:#B2BADE; --lage:#93A69A; --konz:#BDAEC5; --empf:#E7888A;
+  --rot:#E8452C; --lila:#7B4E9F; --gruen:#2F6B45; --blau:#3F6FC6; --oliv:#7E9B2E;
+  --fr:"Bahnschrift","Barlow",Arial,sans-serif;
+  --fc:"Bahnschrift SemiCondensed","Barlow Semi Condensed","Bahnschrift","Barlow",Arial,sans-serif;
+  --hh:64px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fr);font-size:16px;line-height:1.45}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+p{margin:0}
+.top{background:var(--cover);height:var(--hh);display:flex;align-items:center;justify-content:space-between;gap:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top h1{margin:0;font-size:clamp(16px,2vw,22px);line-height:1.1;font-weight:700}
+.top h1 span{font-weight:400}
+.top a{font-weight:600;font-size:14.5px;color:var(--ink);white-space:nowrap}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.mapcol{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line)}
+.layers{display:flex;flex-wrap:wrap;gap:4px;padding:8px max(10px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--paper)}
+.layers button{border:1.5px solid var(--ink);background:var(--paper);padding:5px 9px 4px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.layers button i{width:10px;height:10px;display:inline-block;border-radius:50%}
+.layers button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.mapbox{position:relative;flex:1;min-height:0;background:#E3E8EB;overflow:hidden;touch-action:none}
+.mapbox svg{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none}
+.mapbox svg.drag{cursor:grabbing}
+#map text{font-family:var(--fc);pointer-events:none}
+#map .hit{cursor:pointer}
+#map .hit:hover .ring,#map .hit.sel .ring{stroke:var(--rot)}
+.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.zoomctl button{width:36px;height:36px;border:1px solid var(--ink);background:var(--paper);font-size:19px;font-weight:600;cursor:pointer;line-height:1}
+.ovctl{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);border:1px solid var(--ink);padding:7px 10px;display:flex;flex-direction:column;gap:5px;font-size:13px;max-width:calc(100% - 66px)}
+.ovctl label{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600}
+.ovctl input[type=range]{width:140px;max-width:100%;accent-color:var(--ink)}
+.ovctl .row{display:flex;align-items:center;gap:8px}
+.ovctl[data-off] .row{display:none}
+.maphint{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.88);padding:3px 7px;font-size:11.5px;color:var(--ink2);pointer-events:none}
+/* Textfeld */
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--paper)}
+.pnav{border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.pnav .r{display:flex;gap:6px;align-items:center}
+.pnav select{flex:1;min-width:0;font-family:inherit;font-size:14px;padding:7px 8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.pnav button{border:1.5px solid var(--ink);background:var(--paper);padding:6px 11px;font-weight:700;cursor:pointer;font-size:15px}
+.pnav button:disabled{opacity:.3;cursor:default}
+.pnav .cnt{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ortw{position:relative}
+.ortw input{width:100%;font-family:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--paper);border:1.5px solid var(--ink);border-top:0;max-height:300px;overflow:auto;margin:0;padding:0;list-style:none}
+.sugg li{padding:7px 10px;cursor:pointer;font-size:14.5px;display:flex;justify-content:space-between;gap:10px}
+.sugg li span{font-size:12px;color:var(--ink2);white-space:nowrap}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--cover)}
+.near{display:flex;flex-direction:column;gap:8px}
+.near h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:7px}
+.near h3 i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.near ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.near li{border-bottom:1px solid var(--line)}
+.near li button{width:100%;text-align:left;border:0;background:none;padding:7px 0;cursor:pointer;font-size:14.5px;display:flex;justify-content:space-between;gap:10px}
+.near li button:hover{background:var(--soft)}
+.near li button span{font-size:12px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hlbox{border:1.5px solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.hlbox .kick{margin:0}
+.hlbtns{display:flex;flex-wrap:wrap;gap:4px}
+.hlbtns button{border:1px solid var(--ink);background:var(--paper);padding:4px 7px;font-size:13px;cursor:pointer;text-align:left;line-height:1.25}
+.hlbtns button b{font-variant-numeric:tabular-nums;margin-right:4px}
+.hlbtns button.on{background:var(--ink);color:#fff}
+.hlbtns button.lk{background:var(--cover)}
+.hlinfo{font-size:14px;display:flex;flex-direction:column;gap:6px}
+.hlinfo q{quotes:"«" "»"}
+.lang{display:flex;border:1.5px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 9px;font-weight:700;font-size:13.5px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.layers .xbtn{border-style:dashed}
+.layers .xbtn[aria-pressed="true"]{background:var(--cover);color:var(--ink);border-style:solid}
+#xcnt{font-variant-numeric:tabular-nums;font-weight:500}
+.cmp{position:absolute;inset:0;pointer-events:none}
+.cmp[hidden]{display:none}
+.cmp .bar{position:absolute;top:0;bottom:0;width:0;border-left:3px solid var(--ink);pointer-events:none}
+.cmp .grip{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--cover);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;cursor:ew-resize;pointer-events:auto;touch-action:none}
+.cmp .grip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cmp .tag{position:absolute;top:58px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:4px 8px;pointer-events:none;white-space:nowrap}
+.cmp .tag.l{left:10px}.cmp .tag.r{right:58px}
+@media (max-width:600px){.cmp .tag{top:auto;bottom:44px;font-size:11px;padding:3px 6px}.cmp .tag.r{right:10px}}
+.tourbtn{border:1.5px solid var(--ink);background:var(--cover);padding:6px 10px;font-weight:700;font-size:13.5px;cursor:pointer;align-self:flex-start}
+.tourhd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tourhd button{border:1.5px solid var(--ink);background:var(--paper);padding:6px 11px;font-weight:700;cursor:pointer;font-size:14px}
+.tourhd button:disabled{opacity:.3;cursor:default}
+.tourhd .n{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;margin-right:auto}
+.tdots{display:flex;gap:3px}
+.tdots button{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);padding:0;cursor:pointer}
+.tdots button.on{background:var(--ink)}
+.nform textarea{width:100%;min-height:110px;font-family:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--ink);resize:vertical}
+.nform .r{display:flex;gap:6px;flex-wrap:wrap}
+.nform button,.ncard button{border:1.5px solid var(--ink);background:var(--paper);padding:6px 11px;font-weight:700;cursor:pointer;font-size:14px}
+.nform button.pri{background:var(--ink);color:#fff}
+.nmeta{font-size:12.5px;color:var(--ink2)}
+.ntext{white-space:pre-wrap;font-size:15.5px;background:#FFF8D6;border-left:4px solid #E0B400;padding:10px 12px}
+.zoomctl button.on{background:#FFE36B}
+.notehint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;pointer-events:none}
+.chapbar{display:flex;gap:2px}
+.chapbar button{flex:1;height:8px;border:0;padding:0;cursor:pointer;opacity:.45}
+.chapbar button.on{opacity:1;height:8px}
+.pbody{flex:1;overflow:auto;padding:16px 18px 28px;display:flex;flex-direction:column;gap:12px}
+.kick{font-family:var(--fc);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.kick i{display:inline-block;width:12px;height:12px}
+.pbody h2{margin:0;font-size:22px;line-height:1.15;font-weight:700}
+.pbody h2 span{display:block;font-weight:400;font-size:17px;margin-top:2px}
+.pbody p{font-size:15.5px;line-height:1.5}
+.pbody ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.pg{font-size:12px;color:var(--ink2);white-space:nowrap}
+.pg a{color:var(--ink2)}
+.figsec{display:flex;flex-direction:column;gap:4px}
+.figsec b{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.pair{background:var(--lage);color:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.pair .a{font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:5px}
+.btns button{border:1px solid var(--ink);background:var(--paper);padding:5px 9px;font-size:13.5px;cursor:pointer}
+.btns button.on,.btns button:hover{background:var(--ink);color:#fff}
+.card{border-top:4px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.lg{background:var(--soft);padding:9px 11px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.lg b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.fund{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.fund div{border-bottom:1px solid var(--line);padding:8px 0;font-size:14.5px;display:flex;flex-direction:column;gap:4px}
+.fund mark{background:var(--cover);color:var(--ink)}
+.fund button{align-self:flex-start;border:0;background:none;padding:0;font-size:12.5px;color:var(--ink2);text-decoration:underline;cursor:pointer}
+.back{align-self:flex-start;border:0;background:none;padding:0;font-size:14px;text-decoration:underline;cursor:pointer}
+.empty{font-size:14px;color:var(--ink2)}
+.foot{font-size:11.5px;color:var(--ink2);border-top:1px solid var(--line);padding:8px 16px}
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:#222;display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:14px}
+.lb-bar button{border:0;background:var(--cover);color:var(--ink);padding:9px 13px;font-weight:700;cursor:pointer;font-size:14px}
+.lb-img{flex:1;overflow:auto;min-height:0;text-align:center}
+.lb-img img{max-width:none;width:min(1000px,100%);height:auto;background:#fff}
+.lb-img.zoom img{width:1900px}
+@media (max-width:860px){
+  :root{--hh:auto}
+  .top{height:auto;padding-block:10px;flex-wrap:wrap}
+  .app{display:flex;flex-direction:column;height:auto}
+  .mapcol{height:62vh;height:62dvh;border-right:0;border-bottom:1px solid var(--line)}
+  .pbody{overflow:visible}
+}
+</style>
+
+<header class="top">
+  <h1>Raumkonzept Oberrhein <span>· Projet de territoire du Rhin supérieur · Schlussbericht 05/2025</span></h1>
+  <span style="display:flex;gap:14px;align-items:center"><span class="lang" role="group" aria-label="Sprache · Langue"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></span><a id="pdflink" href="https://www.oberrheinkonferenz.org/de/raumordnung/uebersicht-news/aktuelle-informationen/raumkonzept-oberrhein.html?file=files/assets/raumordnung/docs_de/Raumkonzept_Projet-de-territoire_FINAL.pdf" target="_blank" rel="noopener"><span id="pdft">Bericht als PDF</span> ↗</a></span>
+</header>
+<main class="app">
+  <div class="mapcol">
+    <div class="layers" id="layers" role="group" aria-label="Kartenebenen">
+      <button type="button" data-l="stadt" aria-pressed="false"><i style="background:var(--rot)"></i>Städtesystem</button>
+      <button type="button" data-l="mob" aria-pressed="false"><i style="background:var(--lila)"></i>Personenmobilität</button>
+      <button type="button" data-l="eco" aria-pressed="false"><i style="background:var(--blau)"></i>Energie und Wirtschaft</button>
+      <button type="button" data-l="kult" aria-pressed="false"><i style="background:var(--oliv)"></i>Kultur und Erlebnis</button>
+      <button type="button" data-l="land" aria-pressed="false"><i style="background:var(--gruen)"></i>Landschaft und Klima</button>
+      <button type="button" data-l="rfl" aria-pressed="false"><i style="background:var(--lage)"></i>Raumfiguren</button>
+      <button type="button" data-l="notes" aria-pressed="false" id="notesbtn" hidden><i style="background:#E0B400"></i>Notizen</button>
+      <button type="button" data-l="akt" aria-pressed="false"><i style="background:var(--einf)"></i>Akteure</button>
+      <button type="button" data-l="plan" aria-pressed="false"><i style="background:var(--anal)"></i>Planungssysteme</button>
+      <button type="button" id="cmpbtn" class="xbtn" aria-pressed="false"><i style="background:linear-gradient(90deg,var(--lage) 50%,var(--konz) 50%)"></i><span id="cmpbl">Heute ↔ 2050</span></button>
+      <button type="button" id="xbtn" class="xbtn" aria-pressed="false"><i style="background:var(--cover);border:1.5px solid var(--ink)"></i><span id="xlbl">Nur Grenzüberschreitendes</span><span id="xcnt"></span></button>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Interaktive Karte des Oberrheins mit den Inhalten des Raumkonzepts"></svg>
+      <div class="ovctl" id="ovctl" data-off><label><input type="checkbox" id="ovon"> Originalkarte unterlegen</label><div class="row"><span>Deckkraft</span><input type="range" id="ovop" min="0" max="100" value="75" aria-label="Deckkraft der Originalkarte"></div></div>
+      <div class="cmp" id="cmp" hidden><div class="bar" id="cmpbar"></div><div class="grip" id="cmpgrip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Vergleich heute – 2050">⇆</div><div class="tag l" id="cmpl">Raumfiguren (Situation heute)</div><div class="tag r" id="cmpr">Raumbild 2050</div></div>
+      <div class="zoomctl"><button type="button" id="zin" aria-label="Hineinzoomen">+</button><button type="button" id="zout" aria-label="Herauszoomen">−</button><button type="button" id="zrs" aria-label="Ganze Karte" style="font-size:12px">⤢</button><button type="button" id="naddb" aria-label="Notiz setzen" title="Notiz setzen" hidden>✎</button></div>
+      <div class="notehint" id="nhint" hidden>Auf die Karte tippen, um die Notiz zu setzen</div>
+      <div class="maphint">Grundkarte: Natural Earth · Inhalte, Texte und Originalkarten: Raumkonzept Oberrhein (ORK 2025)</div>
+    </div>
+  </div>
+  <aside class="panel" aria-label="Text des Berichts">
+    <div class="pnav">
+      <div class="ortw"><input type="search" id="ortq" placeholder="Gemeinde oder Region suchen" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Gemeinde oder Region suchen"><ul class="sugg" id="sugg" role="listbox" hidden></ul></div>
+      <button type="button" class="tourbtn" id="tourbtn">Rundgang Basel–Karlsruhe starten</button>
+      <div class="chapbar" id="chapbar"></div>
+      <div class="r"><button type="button" id="prev" aria-label="Vorheriger Abschnitt">←</button><select id="stepsel" aria-label="Abschnitt des Berichts"></select><button type="button" id="next" aria-label="Nächster Abschnitt">→</button></div>
+      <div class="cnt" id="cnt"></div>
+    </div>
+    <div class="pbody" id="pbody" aria-live="polite"></div>
+    <div class="foot">Texte im Wortlaut aus: Oberrheinkonferenz (2025). <i>Raumkonzept Oberrhein. Schlussbericht.</i> Interaktive Fassung, kein offizielles Dokument der ORK.</div>
+  </aside>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-t">
+  <div class="lb-bar"><span id="lb-t"></span><span style="display:flex;gap:8px"><button id="lb-z" type="button">Zoom</button><button id="lb-x" type="button">Schliessen</button></span></div>
+  <div class="lb-img" id="lb-i"><img alt="" id="lb-img"></div>
+</div>
+
+<script src="geo.js"></script>
+<script src="content.js"></script>
+<script src="rf.js"></script>
+<script>
+(function(){
+var G=window.GEO, NS='http://www.w3.org/2000/svg';
+function P(lat,lon){return [(lon-G.L0)*G.C*G.K,(G.B1-lat)*G.K]}
+/* Georeferenzierung der Originalkarten (affin, aus 18 Passpunkten, mittlere Abweichung ca. 1,5 km) */
+var MAT=[0.377053,-0.007198,0.003277,0.386465,348.241,231.283];
+function I(px,py){return [MAT[0]*px+MAT[2]*py+MAT[4],MAT[1]*px+MAT[3]*py+MAT[5]]}
+function el(n,a,t){var e=document.createElementNS(NS,n);if(a)for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+
+/* ---------- Orte (Koordinaten genähert) ---------- */
+var L={Karlsruhe:[49.009,8.404],Strasbourg:[48.573,7.752],Freiburg:[47.999,7.842],Basel:[47.558,7.588],Mulhouse:[47.750,7.336],Colmar:[48.079,7.358],Haguenau:[48.816,7.790],Offenburg:[48.473,7.944],Landau:[49.198,8.118],Kehl:[48.572,7.815],Saverne:[48.741,7.362],Rastatt:[48.858,8.204],'Baden-Baden':[48.761,8.240],Lahr:[48.340,7.869],'Sélestat':[48.259,7.454],Brumath:[48.733,7.711],Molsheim:[48.541,7.492],Obernai:[48.462,7.481],Erstein:[48.422,7.663],'Bühl':[48.696,8.135],Achern:[48.631,8.075],Oberkirch:[48.531,8.079],Gaggenau:[48.804,8.320],Germersheim:[49.222,8.364],Bruchsal:[49.124,8.598],Bretten:[49.036,8.706],'Wörth':[49.049,8.260],Wissembourg:[49.037,7.945],'Annweiler':[49.203,7.966],Dahn:[49.150,7.778],'Bad Bergzabern':[49.103,7.998],'Niederbronn-les-Bains':[48.952,7.642],'Sarre-Union':[48.940,7.090],Schirmeck:[48.483,7.220],Forbach:[48.683,8.357],'Haslach-Hausach-Wolfach':[48.278,8.087],'Sainte-Marie-aux-Mines':[48.247,7.183],Munster:[48.041,7.135],'Titisee-Neustadt':[47.913,8.213],'St. Blasien':[47.762,8.130],Porrentruy:[47.416,7.076],'Saignelégier':[47.256,6.996],Moutier:[47.279,7.371],Lauterbourg:[48.975,8.180],Roeschwoog:[48.826,8.037],Iffezheim:[48.822,8.143],Drusenheim:[48.762,7.951],Rust:[48.266,7.722],Marckolsheim:[48.163,7.545],'Endingen':[48.142,7.702],Ottmarsheim:[47.787,7.508],Laufenburg:[47.560,8.063],Emmendingen:[48.121,7.849],Waldkirch:[48.094,7.961],'Breisach/Neuf-Brisach':[48.025,7.565],Guebwiller:[47.910,7.210],'Thann-Cernay':[47.807,7.103],'Bad Krozingen':[47.917,7.702],'Neuenburg am Rhein':[47.815,7.561],'Müllheim':[47.808,7.630],Altkirch:[47.624,7.239],'Lörrach':[47.615,7.661],'Weil am Rhein':[47.594,7.621],'Saint-Louis':[47.590,7.560],Rheinfelden:[47.554,7.794],Liestal:[47.484,7.734],'Bad Säckingen':[47.554,7.947],Frick:[47.508,8.014],'Waldshut-Tiengen':[47.623,8.215],'Brugg-Windisch':[47.481,8.208],'Baden-Wettingen':[47.473,8.307],Aarau:[47.393,8.044],Lenzburg:[47.388,8.180],Wohlen:[47.350,8.278],Olten:[47.350,7.903],Zofingen:[47.288,7.946],Solothurn:[47.208,7.537],Grenchen:[47.192,7.396],'Delémont':[47.365,7.344],Mannheim:[49.489,8.467],'Saarbrücken':[49.233,6.997],Appenweier:[48.540,7.980],Sarreguemines:[49.110,7.070],Bitche:[49.052,7.429],Schaffhausen:[47.697,8.634],EuroAirport:[47.597,7.529],Belfort:[47.638,6.863],'Chalampé':[47.818,7.543],Huningue:[47.592,7.583],Sissach:[47.464,7.812],Kandern:[47.713,7.662]};
+
+/* ---------- Städtesystem (aus Karte S. 84 abgelesen) ---------- */
+var TYPES={pol:['Oberrheinpol','Pôle du Rhin supérieur','«Hauptstädte» des Oberrheins mit überregionaler Bedeutung in Politik, Bildung, Kultur und Wirtschaft. Wichtige Knoten im internationalen Personen- und Güterverkehr.'],
+ anker:['Ankerstadt','Ville d’ancrage','Wichtige Zentren neben den Oberrheinpolen, mit breitem Angebot an spezialisierter Versorgung. Sie sind morphologisch darauf ausgelegt, als 15-Minuten-Räume zu funktionieren.'],
+ haupt:['Hauptort','Chef-lieu','Wichtig für umliegende Kleinstädte und Orte; sichert die Grundversorgung mit Einkauf, Gesundheit, Bildung und Kultur.'],
+ berg:['Berganker','Ancre de montagne','Orte in Vogesen, Schwarzwald, Jura und Pfälzerwald mit besonderer Bedeutung für die Grundversorgung der ländlichen Umgebung.'],
+ rhein:['Rheinanker','Ancre du Rhin','Orte nahe am Rhein mit zentraler Rolle für den grenzüberschreitenden Austausch und die Erlebbarkeit des Rheins.'],
+ trans:['Transformationsraum','Espace de transformation','Ort, dessen Rolle im Städtesystem sich in eine höhere Kategorie entwickeln soll.']};
+var C=[
+ ['Karlsruhe','pol',{agg:1}],['Strasbourg','pol',{agg:1}],['Freiburg','pol'],['Basel','pol',{agg:1}],
+ ['Mulhouse','anker',{tr:1,note:'Mulhouse hat das Potenzial, sich zum fünften Pol am Oberrhein zu entwickeln, gestützt auf die Neugestaltung der Innenstadt, Industriebrachen und Gewerbeflächen mit Bahnanschluss. Der Bericht regt eine Verantwortungsgemeinschaft mit Basel an.'}],
+ ['Colmar','anker'],['Haguenau','anker'],['Offenburg','anker'],['Landau','anker'],
+ ['Saverne','haupt',{tr:1}],['Rastatt','haupt',{tr:1}],['Baden-Baden','haupt',{tr:1}],['Lahr','haupt',{tr:1}],['Sélestat','haupt',{tr:1}],['Germersheim','haupt'],['Bruchsal','haupt',{tr:1}],['Wörth','haupt'],['Emmendingen','haupt'],['Liestal','haupt',{tr:1}],['Aarau','haupt',{tr:1}],['Olten','haupt',{tr:1}],['Lenzburg','haupt'],['Zofingen','haupt'],['Solothurn','haupt',{tr:1}],['Grenchen','haupt'],['Delémont','haupt'],['Brugg-Windisch','haupt'],['Baden-Wettingen','haupt',{tr:1}],
+ ['Kehl','grenz',{tr:1}],['Wissembourg','grenz',{tr:1}],['Breisach/Neuf-Brisach','grenz',{tr:1}],['Neuenburg am Rhein','grenz'],['Lörrach','grenz',{tr:1}],['Weil am Rhein','grenz'],['Saint-Louis','grenz'],['Rheinfelden','grenz'],['Bad Säckingen','grenz'],['Waldshut-Tiengen','grenz'],
+ ['Brumath','tr'],['Molsheim','tr'],['Obernai','tr'],['Erstein','tr'],['Bühl','tr'],['Achern','tr'],['Oberkirch','tr'],['Gaggenau','tr'],['Bretten','tr'],['Waldkirch','tr'],['Guebwiller','tr'],['Thann-Cernay','tr'],['Bad Krozingen','tr'],['Müllheim','tr'],['Altkirch','tr'],['Frick','tr'],['Wohlen','tr'],
+ ['Annweiler','berg'],['Dahn','berg'],['Bad Bergzabern','berg'],['Niederbronn-les-Bains','berg'],['Sarre-Union','berg'],['Schirmeck','berg'],['Forbach','berg'],['Haslach-Hausach-Wolfach','berg'],['Sainte-Marie-aux-Mines','berg'],['Munster','berg'],['Titisee-Neustadt','berg'],['St. Blasien','berg'],['Porrentruy','berg'],['Saignelégier','berg'],['Moutier','berg'],
+ ['Lauterbourg','rhein'],['Roeschwoog','rhein'],['Iffezheim','rhein'],['Drusenheim','rhein'],['Rust','rhein'],['Marckolsheim','rhein'],['Endingen','rhein'],['Ottmarsheim','rhein'],['Laufenburg','rhein']
+];
+var POLNOTE={Basel:'Der Ballungsraum reicht über den Rhein und über drei Landesgrenzen. Das Herzstück Basel soll einen Quantensprung für die trinationale S-Bahn ermöglichen.',Strasbourg:'Der Ballungsraum reicht über den Rhein bis Kehl. Wachstum und Verflechtung verlangen binationale Zusammenarbeit.',Karlsruhe:'Der Ballungsraum reicht über den Rhein bis Wörth.',Freiburg:'Oberrheinpol mit Universität und Knoten der Rheintalbahn; Ziel einer Reaktivierung der Strecke nach Colmar über Breisach.'};
+var TIMES=[['Karlsruhe','Strasbourg','45 min'],['Strasbourg','Freiburg','45 min'],['Strasbourg','Mulhouse','50 min'],['Karlsruhe','Freiburg','50 min'],['Mulhouse','Basel','20 min'],['Freiburg','Basel','20 min'],['Strasbourg','Offenburg','*'],['Mulhouse','Freiburg','*'],['Landau','Strasbourg','*']];
+
+/* ---------- Personenmobilität (Karte S. 92, Legende S. 93) ---------- */
+var MOB=[
+ {n:1,t:'Binationale S-Bahn Strasbourg (REME)',f:'Réseau express régional binational Strasbourg (REME)',r:['Strasbourg','Kehl','Appenweier','Offenburg'],d:'Grenzüberschreitender Angebotsausbau, inkl. Taktverdichtung Strasbourg–Offenburg (Vorschlag).'},
+ {n:2,t:'Trinationale S-Bahn Basel',f:'RER trinational de Bâle',r:[['Liestal','Basel','Saint-Louis','EuroAirport'],['Basel','Lörrach'],['Basel','Rheinfelden']],d:'Ausbau inkl. Anbindung EuroAirport (Vorschlag). Die trinationale S-Bahn gilt im Bericht als Vorlage für weitere grenzüberschreitende Angebote.'},
+ {n:3,t:'S-Bahn Colmar–Neuf-Brisach–Breisach–Freiburg',f:'S-Bahn Colmar – Neuf-Brisach – Breisach – Fribourg',r:['Colmar','Breisach/Neuf-Brisach','Freiburg'],d:'Reaktivierung der Bahnstrecke. Ziel ist nicht die schnellste Verbindung, sondern viele Orte dazwischen anzubinden und touristische Ziele von beiden Seiten erreichbar zu machen.'},
+ {n:4,t:'Angebotsausbau Mulhouse–Freiburg',f:'Extension de l’offre Mulhouse – Fribourg',r:['Mulhouse','Chalampé','Neuenburg am Rhein','Müllheim','Freiburg'],d:'S-Bahn und Fernverkehr. Die Verbindung Mulhouse–Müllheim ist auch für den Fernverkehr wichtig.'},
+ {n:5,t:'TER/RE Basel–Mulhouse–Strasbourg–Karlsruhe',f:'TER/RE Bâle – Mulhouse – Strasbourg – Karlsruhe',r:['Basel','Saint-Louis','Mulhouse','Colmar','Sélestat','Strasbourg','Roeschwoog','Lauterbourg','Wörth','Karlsruhe'],d:'Durchgehende Verbindung auf der linksrheinischen Achse (Vorschlag).'},
+ {n:6,t:'TER/RE Saarbrücken–Haguenau–Rastatt(–Karlsruhe)',f:'TER/RE Sarrebruck – Haguenau – Rastatt (– Karlsruhe)',r:['Saarbrücken','Sarreguemines','Bitche','Niederbronn-les-Bains','Haguenau','Roeschwoog','Rastatt','Karlsruhe'],d:'Mit Ausbauten zwischen Rastatt und Haguenau wäre auch eine schnellere Verbindung Karlsruhe–Saarbrücken möglich.'},
+ {n:7,t:'TER/RE Strasbourg–Offenburg–Freiburg',f:'TER/RE Strasbourg – Offenburg – Fribourg',r:['Strasbourg','Kehl','Offenburg','Lahr','Emmendingen','Freiburg'],d:'Grenzüberschreitende Verbindung über die Kurve Appenweier (Vorschlag).'},
+ {n:8,t:'Hochrhein-Bodensee-Express',f:'Hochrhein-Bodensee-Express HBE',r:['Basel','Rheinfelden','Bad Säckingen','Laufenburg','Waldshut-Tiengen','Schaffhausen'],d:'Basel–Waldshut–Schaffhausen–St. Gallen. Über die deutsche Strecke wird eine schnellere Verbindung Basel–St. Gallen möglich; die Strecke soll elektrifiziert werden.'}
+];
+var MOBP=[
+ ['Herzstück Basel','Basel',[47.548,7.60],'Unterirdische Verbindung im Knoten Basel. Laut Bericht ein Quantensprung für die S-Bahn im trinationalen Metropolitanraum.'],
+ ['Ausbau Kurve Appenweier','Appenweier',null,'Verbindung Strasbourg–Appenweier, auch für den Fernverkehr wichtig.'],
+ ['Neubau Bahnhof Müllheim/Neuenburg','Müllheim',null,'Neuer Bahnhof an der Verbindung Mulhouse–Freiburg.'],
+ ['ÖV-Anbindung Europa-Park','Rust',null,'Anbindung des Europa-Parks an den öffentlichen Verkehr.'],
+ ['Knotenpunkt Nordelsass','Haguenau',null,'Carrefour de l’Alsace du Nord: Knoten für die Strecken Richtung Saarbrücken, Wörth/Landau und Rastatt.'],
+ ['Rheinbrücke Basel–Huningue','Huningue',null,'Neue Rheinbrücke als regionales Verbindungsstück zwischen französischer und deutscher Achse.'],
+ ['EuroAirport','EuroAirport',null,'Flughafen Basel-Mulhouse-Freiburg; Anbindung an die trinationale S-Bahn vorgeschlagen.']
+];
+var NBS=['Karlsruhe','Rastatt','Baden-Baden','Bühl','Achern','Appenweier','Offenburg','Lahr','Emmendingen','Freiburg','Bad Krozingen','Müllheim','Weil am Rhein','Basel'];
+var TGV=['Mulhouse','Belfort'];
+var HW=['Haguenau','Wissembourg','Wörth','Landau'];
+
+/* ---------- Energie und Wirtschaft (Karte S. 100) ---------- */
+/* Positionen in Pixeln der Originalkarte S. 100, über I() georeferenziert */
+var PORTS=[['Hafen Germersheim',[1508,198]],['Hafen Wörth',[1467,400]],['Hafen Karlsruhe',[1490,427]],['Port de Lauterbourg (PAS)',[1346,544]],['Hafen Kehl',[996,1106]],['Port de Strasbourg (PAS)',[990,1150]],['Port de Colmar Neuf-Brisach',[785,1769]],['Euro Rhein Ports',[717,2106]],['Gateway Basel Nord',[785,2356]],['Schweizerische Rheinhäfen',[871,2452]]];
+var UNIS=[['Universität Strasbourg',[881,1010]],['Hochschule Kehl',[1077,1067]],['Hochschule Offenburg',[1096,1221]],['KIT Karlsruhe',[1588,467]],['Université de Haute-Alsace, Colmar',[529,1760]],['Université de Haute-Alsace, Mulhouse',[521,2131]],['Universität Freiburg',[1063,1846]],['Universität Basel',[765,2462]]];
+var H2=[['Karlsruhe',[1525,452]],['Lauterbourg',[1373,515]],['Strasbourg/Kehl',[1012,1029]],['Lahr',[1010,1423]],['Freiburg Nord',[1006,1760]],['Ottmarsheim',[752,2129]],['Basel',[813,2394]],['Rheinfelden',[967,2394]],['Albbruck',[1294,2360]]];
+var RENEW=[['Südpfalz',[1390,269]],['Kraichgau',[1765,404]],['Rheinebene Achern',[1150,952]],['Westlich von Strasbourg',[669,894]],['Rheinebene bei Sélestat',[688,1519]],['Rheinebene bei Marckolsheim',[881,1625]],['Fessenheim',[583,1933]],['Sundgau',[496,2423]]];
+var PROJ=[['STEP Lac Noir / Lac Blanc',[342,1677],'Projekt für ein Pumpspeicherkraftwerk in den Vogesen.'],['Prüfauftrag Photovoltaik entlang grosser Infrastrukturen',[1288,2215],'Prüfauftrag aus der Raumsystemkarte: Photovoltaik entlang von Autobahnen und anderen grossen Infrastrukturen am Hochrhein.'],['Ausbau Güterverkehrsachse in Diskussion',[1592,173],'Ausbau einer Güterverkehrsachse nördlich von Karlsruhe ist in Diskussion. Der Bericht verlangt, Optionen ergebnisoffen und unabhängig von Partikularinteressen weiterzutreiben.'],['Prüfauftrag Schienengüterverkehr',[977,288],'Prüfauftrag zur Erhöhung von Kapazität und Redundanz im Schienengüterverkehr, auch über alternative Routen westlich des Rheins.']];
+var ECO=[
+ ['Rastatt: Tunnelhavarie 2017','Rastatt','Das Unglück beim Tunnelbau bei Rastatt 2017 zeigte, dass der Güterverkehr am Oberrhein nicht robust aufgestellt ist. Der Bericht fordert alternative Routen, auch weiter westlich durch Frankreich.'],
+ ['Abwärme Badische Stahlwerke','Kehl','Sechs deutsche und französische Partner nutzen die Abwärme der Badischen Stahlwerke im Hafen Kehl, um Wohnungen und Unternehmen in Strassburg und Kehl mit Wärme zu versorgen. Beispiel für Restwärmenutzung.'],
+ ['startkLahr','Lahr','Grosser Gewerbe- und Industriestandort mit Bahnanschluss auf dem ehemaligen Flugplatz Lahr.'],
+ ['Speicher Laufenburg','Laufenburg','Batteriespeicher und «Stern von Laufenburg», ein Knoten des europäischen Stromnetzes.'],
+ ['Schluchseewerke','St. Blasien','Pumpspeicherwerke an mehreren Standorten im Südschwarzwald.']
+];
+var CORR=[
+ {t:'Rhein-Alpen-Korridor',f:'Corridor Rhin-Alpes',r:['Mannheim','Bruchsal','Karlsruhe','Rastatt','Offenburg','Freiburg','Basel','Olten'],d:'Rotterdam–Genua. Der Ausbau der Rheintalbahn zwischen Karlsruhe und Basel sowie Karlsruhe–Mannheim schafft neue Kapazität für den Güterverkehr.'},
+ {t:'Nordsee-Mittelmeer-Korridor',f:'Corridor Mer du Nord-Méditerranée',r:['Saverne','Strasbourg','Sélestat','Colmar','Mulhouse','Belfort'],d:'Rotterdam, Paris und Le Havre nach Marseille. Durch den neuen TEN-Korridor North Sea–Rhine–Mediterranean ist der Oberrhein doppelt angebunden.'},
+ {t:'Rhein-Donau-Korridor',f:'Corridor Rhin-Danube',r:['Strasbourg','Kehl','Appenweier','Baden-Baden','Karlsruhe','Bretten'],d:'Strasbourg–Karlsruhe–Budapest.'}
+];
+
+/* ---------- Kultur und Erlebnis (Karte S. 110) ---------- */
+var BRIDGES=[['Passerelle des Deux Rives','Kehl',[48.568,7.800],'Fuss- und Velobrücke Strasbourg–Kehl; der Bericht nennt sie als Vorbild für neue Rheinquerungen.'],['Dreiländerbrücke','Weil am Rhein',[47.588,7.592],'Fuss- und Velobrücke Weil am Rhein–Huningue; Vorbild für neue Rheinquerungen.'],['Breisach / Neuf-Brisach','Breisach/Neuf-Brisach',[48.03,7.585],'Erlebnisort am Rhein mit Orten beidseits des Flusses; vom Bericht als Beispiel genannt.']];
+var WINE=[['Südliche Weinstrasse',[49.15,8.05]],['Elsässer Weinstrasse',[48.20,7.33]],['Kaiserstuhl',[48.10,7.66]],['Markgräflerland',[47.79,7.66]],['Ortenau',[48.53,8.08]]];
+var PARKS=[['Biosphärenreservat Pfälzerwald-Vosges du Nord','Réserve de biosphère Vosges du Nord-Pfälzerwald',[49.03,7.62],46],['Nationalpark Schwarzwald','Parc national de la Forêt-Noire',[48.60,8.22],22],['Biosphärengebiet Schwarzwald','Réserve de biosphère Forêt-Noire',[47.80,7.95],34],['Parc naturel régional des Ballons des Vosges','Parc naturel régional des Ballons des Vosges',[47.90,6.98],36]];
+var EV=[{t:'EuroVelo 15 Rheinradweg',f:'EuroVelo 15 Véloroute du Rhin',rh:1,d:'Rheinradweg von der Quelle bis an die Nordsee, durchgehend entlang des Rheins.'},
+ {t:'EuroVelo 5 Via Romea Francigena',f:'EuroVelo 5 Via Romea Francigena',r:['Saverne','Strasbourg','Erstein','Marckolsheim','Breisach/Neuf-Brisach','Ottmarsheim','Basel','Liestal','Olten'],d:'Von Calais über Strassburg und Basel nach Italien.'},
+ {t:'EuroVelo 6 Atlantik–Schwarzes Meer',f:'EuroVelo 6 Atlantique–Mer Noire',r:['Belfort','Mulhouse','Saint-Louis','Basel','Rheinfelden','Bad Säckingen','Laufenburg','Waldshut-Tiengen','Schaffhausen'],d:'Von Nantes über Mulhouse und Basel bis Constanța.'}];
+/* Kultur: Pixel der Originalkarte S. 110 */
+var HIST=[['Gochsheim',1885,330],['Gondelsheim',1772,432],['Hunspach',1130,555],['Ettlingen',1520,583],['Baden-Baden',1380,805],['Bermersbach',1490,925],['Mittelbergheim',655,1300],['Gengenbach',1180,1290],['Zell am Harmersbach',1215,1385],['Wolfach',1365,1450],['Ettenheim',1020,1490],['Bergheim',600,1550],['Hunawihr',575,1595],['Riquewihr',570,1615],['Endingen',905,1630],['Eguisheim',535,1785],['Neuf-Brisach',745,1825],['Staufen',920,2020],['Sulzburg',893,2065],['Rheinfelden',955,2400],['Bad Säckingen',1105,2400],['Laufenburg',1215,2400],['Waldshut-Tiengen',1395,2330],['Liestal',930,2490],['Brugg',1300,2515],['Baden',1440,2565],['Lenzburg',1305,2675],['Aarau',1205,2665],['Zofingen',1095,2795],['Solothurn',720,2905],['Porrentruy',310,2600],['Laufen',695,2625],['Delémont',560,2700],['Basel',785,2445]];
+var BAD=[['Bad Schönborn',1760,195],['Bad Bergzabern',1180,365],['Niederbronn-les-Bains',870,585],['Morsbronn-les-Bains',960,625],['Waldbronn',1570,600],['Gaggenau',1455,775],['Baden-Baden',1395,845],['Bad Krozingen',875,1985],['Titisee',1330,1995],['Badenweiler',875,2105],['Bad Bellingen',760,2220],['St. Blasien',1285,2160],['Rheinfelden',935,2385],['Bad Zurzach',1410,2410],['Baden',1460,2565],['Schinznach Bad',1310,2600]];
+var HOT=[['Hippodrome de la Hardt',1185,483],['Volksschauspiele Ötigheim',1385,645],['Baden-Galopp Iffezheim',1310,730],['Baden-Baden',1365,840],['Strasbourg',945,1065],['Europa-Park',910,1490],['Freilichtmuseum Vogtsbauernhof',1375,1500]];
+var SYM=[['Karlsruhe',1560,483],['Strasbourg',930,1040],['Freiburg',1035,1860],['Grand Ballon',375,1985],['Belchen',1000,2130],['Belchenflue',900,2665]];
+var ERH=[['UNESCO-Biosphärenreservat Pfälzerwald',985,230,210],['UNESCO-Biosphärenreservat Vosges du Nord',800,545,215],['Nationalpark Schwarzwald',1555,1085,110],['Parc naturel régional des Ballons des Vosges',290,1950,190],['UNESCO-Biosphärengebiet Schwarzwald',1230,2150,230],['Sundgau',440,2410,80],['Parc du Doubs',240,2685,130],['Naturpark Thal',870,2700,90],['Jurapark Aargau',1110,2490,90],['Taubergiessen',870,1445,50],['Kaiserstuhl',885,1700,60],['Kandel',1170,1745,50],['Schauinsland',1020,1960,60],['Feldberg',1135,2040,60],['Schluchsee',1250,2080,50],['Wutachschlucht',1445,2085,55],['Hallwilersee',1385,2780,55],['Annweiler am Trifels',1110,215,45],['Munster',395,1785,55],['Petite Camargue Alsacienne',720,2290,45]];
+var RQ=[['bei Karlsruhe',1470,425],['bei Iffezheim',1262,708],['bei Gambsheim',1098,898],['Strasbourg–Kehl',960,1040],['bei Gerstheim',880,1300],['bei Rhinau (Fähre)',840,1545],['bei Marckolsheim',815,1610],['Breisach–Neuf-Brisach',735,1765],['Basel',785,2440]];
+var AIR=[['EuroAirport Basel-Mulhouse-Freiburg',[47.597,7.529]],['Baden-Airpark (Karlsruhe/Baden-Baden)',[48.779,8.081]],['Flughafen Strasbourg-Entzheim',[48.538,7.628]]];
+/* Städtesystem: Fokusräume, Pixel der Originalkarte S. 84 */
+var FOK=[['Haguenau–Rastatt–Baden-Baden',[[996,744],[1110,790],[1230,745],[1350,700],[1395,790]]],['Strasbourg–Kehl–Offenburg',[[930,1056],[1010,1060],[1116,1224]]],['Erstein–Lahr–Offenburg',[[840,1270],[930,1330],[1035,1395],[1116,1224]]],['Sélestat–Rust–Lahr',[[648,1460],[760,1480],[900,1460],[1035,1395]]],['Colmar–Breisach/Neuf-Brisach–Freiburg',[[564,1731],[700,1790],[780,1795],[900,1790],[1020,1836]]],['Mulhouse–Basel',[[540,2166],[640,2280],[740,2390]]],['Bad Säckingen–Laufenburg–Frick',[[1100,2430],[1170,2430],[1210,2480],[1170,2530]]],['Waldshut-Tiengen–Brugg-Windisch',[[1410,2346],[1395,2450],[1360,2500]]]];
+var WINE2=[[1251,100],[1122,404],[1927,355],[1327,973],[1273,1104],[485,1669],[869,1682],[460,1884],[827,2069]];
+/* Akteure (Liste S. 11; Sitz genähert) */
+var AKT=[['Collectivité européenne d’Alsace (CeA)','Strasbourg',[48.585,7.745],'#DC9EA9'],['Région Grand Est','Strasbourg',[48.578,7.770],'#DC9EA9'],['DREAL Grand Est, Préfecture de la région Grand Est','Strasbourg',[48.587,7.758],'#DC9EA9'],['ADEUS – Agence d’urbanisme de Strasbourg Rhin supérieur','Strasbourg',[48.575,7.735],'#DC9EA9'],
+ ['Ministerium für Landesentwicklung und Wohnen Baden-Württemberg (MLW)','Stuttgart',[48.778,9.180],'#B2BADE'],['Regierungspräsidium Freiburg (RPF)','Freiburg',[48.000,7.835],'#B2BADE'],['Regierungspräsidium Karlsruhe (RPK)','Karlsruhe',[49.012,8.398],'#B2BADE'],['Regionalverband Südlicher Oberrhein (RVSO)','Freiburg',[47.990,7.850],'#B2BADE'],['Regionalverband Mittlerer Oberrhein (RVMO)','Karlsruhe',[49.005,8.412],'#B2BADE'],['Regionalverband Hochrhein-Bodensee (RVHB)','Waldshut-Tiengen',[47.623,8.215],'#B2BADE'],['Verband Region Rhein-Neckar','Mannheim',[49.489,8.467],'#B2BADE'],['Struktur- und Genehmigungsdirektion Süd (SGD Süd)','Neustadt an der Weinstrasse',[49.352,8.139],'#B2BADE'],['Planungsgemeinschaft Westpfalz','Kaiserslautern',[49.444,7.769],'#B2BADE'],
+ ['Kanton Basel-Stadt','Basel',[47.558,7.588],'#93A69A'],['Kanton Basel-Landschaft','Liestal',[47.484,7.734],'#93A69A'],['Kanton Aargau','Aarau',[47.393,8.044],'#93A69A']];
+var KULT=[['Europa-Park','Rust','Besucherintensives Angebot; der Bericht verlangt bessere Erreichbarkeit mit ÖV und Velo.'],['Flusskreuzfahrt Basel–Nordsee','Basel','Ausgangspunkt der Flusskreuzschifffahrt auf dem Rhein.']];
+
+/* ---------- Landschaft und Klima (Karte S. 118, schematisch) ---------- */
+var KEYS=[[49.005,8.30],[48.885,8.13],[48.79,8.02],[48.70,7.91],[48.50,7.76],[48.40,7.72],[48.25,7.66],[48.15,7.60],[48.05,7.58],[47.90,7.56],[47.80,7.54],[47.70,7.55],[47.60,7.58],[47.56,7.80],[47.55,7.95],[47.58,8.12],[47.60,8.23],[49.13,7.72],[49.12,7.95]];
+var CORRS=[[[48.75,7.35],[48.70,8.30]],[[48.45,7.30],[48.40,8.20]],[[48.15,7.20],[48.10,8.05]],[[47.80,7.15],[47.85,8.00]],[[47.35,7.55],[47.80,8.05]],[[47.40,8.10],[47.80,8.20]],[[49.20,7.70],[48.95,8.50]]];
+var MOUNT=[['Vogesen','Vosges',[48.30,7.12]],['Schwarzwald','Forêt-Noire',[48.10,8.15]],['Jura','Jura',[47.32,7.20]],['Pfälzerwald','Forêt palatine',[49.25,7.75]]];
+
+/* ---------- Ebenenbeschreibungen ---------- */
+var LAYERS={
+ stadt:{t:'Städtesystem und regionale Entwicklungsstrategie',f:'Système urbain et stratégie de développement territorial',img:'img/staedtesystem.jpg',ov:'ov/staedtesystem.jpg',pg:'S. 84–89',c:'var(--rot)',
+  d:'Ein trinationales Städtenetz mit fünf urbanen Raumtypen, unabhängig von den nationalen Kategorien. Massgebend ist die Bedeutung eines Orts für den ganzen Oberrhein, nicht seine Einwohnerzahl. Die Pfeile zeigen angestrebte Bahnfahrzeiten 2050.'},
+ mob:{t:'Personenmobilität',f:'Mobilité des personnes',img:'img/mobilitaet.jpg',ov:'ov/mobilitaet.jpg',pg:'S. 92–97',c:'var(--lila)',
+  d:'Die Schiene wird Rückgrat. Ziel ist ein Helix-förmiges Netz zwischen Karlsruhe und Basel mit direkten Verbindungen über den Rhein. Die Zahlen bezeichnen die acht vorgeschlagenen grenzüberschreitenden Angebote.'},
+ eco:{t:'Energie und Wirtschaft',f:'Énergie et économie',img:'img/energie.jpg',ov:'ov/energie.jpg',pg:'S. 100–107',c:'var(--blau)',
+  d:'Industrie, Güterverkehr auf Wasser und Schiene und Energieversorgung zusammen gedacht. Im Oberrheingraben ist das Potenzial der Tiefengeothermie gross, verbunden mit der Gewinnung von Lithium. Der Umgang mit Wasserstoff muss zeitnah geklärt werden.'},
+ kult:{t:'Kultur- und Erlebnisregion',f:'Région de culture et de découverte',img:'img/kultur.jpg',ov:'ov/kultur.jpg',pg:'S. 110–114',c:'var(--oliv)',
+  d:'Der Rhein als erlebbares Identitätsmerkmal. Fernradwege schliessen, Rheinquerungen für Fuss und Velo, Kulturgüter und Weinregionen. Im Mittelpunkt steht die Bevölkerung des Oberrheins.'},
+ fig:{t:'Raumfiguren des Oberrheins',f:'Figures spatiales du Rhin supérieur',img:'img/raumfiguren.jpg',ov:'ov/raumfiguren.jpg',ovw:2162.2,ovh:3058.9,pg:'S. 39–46',c:'var(--lage)',
+  d:'Zehn Raumfiguren lesen den Oberrhein neu: Teilräume mit ähnlicher Ausgangslage, ähnlichen Begabungen und Herausforderungen, unabhängig von den Landesgrenzen. Die Originalkarte ist unterlegt.'},
+ bild:{t:'Raumbild 2050',f:'Vision spatiale 2050',img:'img/raumbild2050.jpg',ov:'ov/raumbild2050.jpg',pg:'S. 124–127',c:'var(--konz)',
+  d:'Das Raumbild zeigt die erwünschte räumliche Struktur 2050. Es baut auf den Raumfiguren auf und fasst die wichtigsten Elemente der fünf Raumsysteme zusammen. Die Originalkarte ist unterlegt.'},
+ land:{t:'Landschaft und Klima',f:'Paysage et climat',img:'img/landschaft.jpg',ov:'ov/landschaft.jpg',pg:'S. 118–123',c:'var(--gruen)',
+  d:'Grenzüberschreitende Wildtierkorridore zwischen Vogesen, Jura, Schwarzwald und Pfälzerwald, mit Schlüsselstellen am Rhein. Hochwasserschutz und Auenrenaturierung entlang des Rheins (Integriertes Rheinprogramm). Netto-Null beim Flächenverbrauch.'}
+};
+
+/* ---------- Karte aufbauen ---------- */
+var svg=document.getElementById('map'),box=document.getElementById('mapbox');
+var W=G.W,H=G.H,view={x:0,y:0,w:W,h:H};
+var gRoot=el('g'),gBase=el('g'),gOv=el('g'),gLay=el('g'),gLbl=el('g');
+svg.appendChild(el('rect',{x:-2000,y:-2000,width:5000,height:5000,fill:'#E3E8EB'}));
+gRoot.appendChild(gBase);gRoot.appendChild(gOv);gRoot.appendChild(gLay);gRoot.appendChild(gLbl);svg.appendChild(gRoot);
+var CF={FRA:'#F5F2EA',DEU:'#F1EFE8',CHE:'#EFECE4'};
+for(var k in G.countries)gBase.appendChild(el('path',{d:G.countries[k],fill:CF[k]||'#ECEBE6',stroke:'none'}));
+gBase.appendChild(el('path',{d:G.admin,fill:'none',stroke:'#B9B6AC','stroke-width':.8,'stroke-dasharray':'2 3','vector-effect':'non-scaling-stroke'}));
+gBase.appendChild(el('path',{d:G.borders,fill:'none',stroke:'#5D5D5D','stroke-width':1.3,'stroke-dasharray':'7 4','vector-effect':'non-scaling-stroke'}));
+['ill','aare','neckar'].forEach(function(r){if(G.rivers[r])gBase.appendChild(el('path',{d:G.rivers[r],fill:'none',stroke:'#8FB0E3','stroke-width':1.6,'vector-effect':'non-scaling-stroke'}))});
+var rhinePath=el('path',{d:G.rivers.rhein,fill:'none',stroke:'#3F6FC6','stroke-width':4,'stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});
+gBase.appendChild(rhinePath);
+
+var active={stadt:true}, sel=null, k=1;
+function pt(n){var c=L[n];return P(c[0],c[1])}
+function smooth(pts){if(pts.length<3)return 'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L');var d='M'+pts[0][0]+' '+pts[0][1];for(var i=0;i<pts.length-1;i++){var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}return d}
+function label(x,y,t,o){o=o||{};var s=(o.size||12)*k,tx=el('text',{x:x+(o.dx==null?7:o.dx)*k,y:y+(o.dy==null?4:o.dy)*k,'font-size':s,'font-weight':o.w||500,fill:o.fill||'#1A1A1A','text-anchor':o.anchor||'start',stroke:'#fff','stroke-width':3*k,'paint-order':'stroke','stroke-linejoin':'round'},t);if(o.italic)tx.setAttribute('font-style','italic');gLbl.appendChild(tx);return tx}
+function hit(g,item){REG[item.id]=item;g.setAttribute('data-id',item.id||'');if(isCross(item))g.setAttribute('data-x','1');g.setAttribute('data-em',emTag(item));g.setAttribute('data-sys',sysOf(item.id||''));g.setAttribute('class','hit'+(sel&&sel.id===item.id?' sel':''));g.addEventListener('click',function(e){e.stopPropagation();if(moved)return;select(item)});return g}
+
+function render(){
+  gLay.textContent='';gLbl.textContent='';
+  k=view.w/Math.max(300,box.clientWidth)*(box.clientWidth<520?.8:1);var z=home?view.w/home.w:1;
+  var r=function(v){return v*k};
+  var shown={};
+  // Landschaft
+  if(active.land){
+    MOUNT.forEach(function(m){var p=P(m[2][0],m[2][1]);label(p[0],p[1],m[0],{size:15,w:700,fill:'#2F6B45',anchor:'middle',dx:0,italic:true})});
+    var ir=el('path',{d:G.rivers.rhein,fill:'none',stroke:'#2F6B45','stroke-width':11,'stroke-opacity':.22,'vector-effect':'non-scaling-stroke'});
+    var gi=hit(el('g'),{id:'irp',kind:'Landschaft und Klima',t:'Hochwasserschutz am Rhein',f:'Protection contre les crues du Rhin',d:'Rückhalteräume und Dammrückverlegungen entlang des Rheins und seiner Zuflüsse, Renaturierung der Auen, Weiterführung des Integrierten Rheinprogramms. Der Bericht empfiehlt eine grenzüberschreitende Gefahrenkarte für den Oberrhein.',pg:'S. 120–121'});
+    gi.appendChild(ir);gLay.appendChild(gi);
+    CORRS.forEach(function(c,i){var a=P(c[0][0],c[0][1]),b=P(c[1][0],c[1][1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-25;
+      var g=hit(el('g'),{id:'wk'+i,kind:'Landschaft und Klima',t:'Grenzüberschreitender Wildtierkorridor',f:'Corridor faunistique transfrontalier',d:'Verbindung grosser Waldgebiete wie Vogesen, Jura, Schwarzwald und Pfälzerwald. Die Durchgängigkeit über den Rhein sichert die genetische Vielfalt; fehlende Verbindungen sollen ergänzt werden. Lage schematisch.',pg:'S. 121'});
+      g.appendChild(el('path',{d:'M'+a[0]+' '+a[1]+'Q'+mx+' '+my+' '+b[0]+' '+b[1],fill:'none',stroke:'#2F6B45','stroke-width':5,'stroke-linecap':'round','stroke-opacity':.75,'vector-effect':'non-scaling-stroke'}));
+      g.appendChild(el('path',{d:'M'+a[0]+' '+a[1]+'Q'+mx+' '+my+' '+b[0]+' '+b[1],fill:'none',stroke:'transparent','stroke-width':16,'vector-effect':'non-scaling-stroke'}));
+      gLay.appendChild(g)});
+    KEYS.forEach(function(c,i){var p=P(c[0],c[1]);var g=hit(el('g'),{id:'ks'+i,kind:'Landschaft und Klima',t:'Schlüsselstelle Biotopverbund',f:'Point clé de la trame écologique',d:'Schlüsselstelle im Grenzraum für einen grenzüberschreitenden Biotopverbund; hier soll die Durchgängigkeit für Wildtiere gesichert oder hergestellt werden, auch an Verkehrsinfrastrukturen. Lage nach Karte S. 118, genähert.',pg:'S. 121'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(6),fill:'#fff',stroke:'#2F6B45','stroke-width':r(3)}));gLay.appendChild(g)});
+  }
+  // Kultur
+  if(active.kult){
+    ERH.forEach(function(e,i){var p=I(e[1],e[2]);var g=hit(el('g'),{id:'er'+i,kind:'Kultur und Erlebnis · Erholungsgebiet',t:e[0],f:'',d:'Landschaftsbezogener Erholungsort. Der Bericht verlangt eine nachhaltige Erschliessung und Gestaltung, damit die Bevölkerung des ganzen Oberrheins die Vielfalt der Kultur- und Naturlandschaften nutzen kann.',pg:'S. 110–113'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:e[3]*.38,fill:'#7E9B2E','fill-opacity':.08,stroke:'#1A1A1A','stroke-width':1.4,'stroke-dasharray':'1 4','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));gLay.appendChild(g);if(z<.7||e[3]>150)label(p[0],p[1],e[0],{size:10.5,anchor:'middle',dx:0,dy:3,fill:'#3D4A14',italic:true})});
+    RQ.forEach(function(q,i){var p=I(q[1],q[2]);var g=hit(el('g'),{id:'rq'+i,kind:'Kultur und Erlebnis · Rheinquerung',t:'Rheinquerung '+q[0],f:'Traversée du Rhin',d:'Rheinquerung für die aktiven Mobilitätsformen optimieren: bestehende Rheinbrücken fahrradfreundlich gestalten oder neue Verbindungen aktivieren (Brücken oder Fähren). Bestehende Querungen sollen zu Erlebnisorten werden.',pg:'S. 112'});
+      for(var a=0;a<12;a++){var an=a*Math.PI/6;g.appendChild(el('line',{x1:p[0]+Math.cos(an)*r(8),y1:p[1]+Math.sin(an)*r(8),x2:p[0]+Math.cos(an)*r(13),y2:p[1]+Math.sin(an)*r(13),stroke:'#3F6FC6','stroke-width':r(2.4)}))}
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(6),fill:'#3F6FC6'}));gLay.appendChild(g)});
+    HIST.forEach(function(h,i){var p=I(h[1],h[2]);var g=hit(el('g'),{id:'hi'+i,kind:'Kultur und Erlebnis · Historisches Ortsbild',t:h[0],f:'Site historique',d:'Historisch wertvolles Ortsbild, das gesichert und geschützt werden soll. Die gemeinsame Geschichte und die Kulturgüter des Oberrheins sollen gepflegt und in ihrem Stellenwert gestärkt werden.',pg:'S. 112'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(5.5),fill:'#F08A6C',stroke:'#1A1A1A','stroke-width':r(1),'stroke-dasharray':r(1.5)+' '+r(1.5)}));gLay.appendChild(g);if(z<.55)label(p[0],p[1],h[0],{size:10.5,dx:8,fill:'#B33A1E',w:600})});
+    function star(p,fill,stroke){var d='';for(var a=0;a<10;a++){var rr=a%2?r(3.6):r(8.5),an=-Math.PI/2+a*Math.PI/5;d+=(a?'L':'M')+(p[0]+Math.cos(an)*rr).toFixed(1)+' '+(p[1]+Math.sin(an)*rr).toFixed(1)}return el('path',{d:d+'Z',fill:fill,stroke:stroke,'stroke-width':r(1.3)})}
+    BAD.forEach(function(b,i){var p=I(b[1],b[2]);var g=hit(el('g'),{id:'ba'+i,kind:'Kultur und Erlebnis · Bäderkultur',t:b[0],f:'Culture thermale',d:'Ort der oberrheinweiten Bäderkultur, die gestärkt werden soll. Besucherintensive Angebote sind mit hohem Anspruch an Nachhaltigkeit zu gestalten und mit ÖV und Velo besser erreichbar zu machen.',pg:'S. 113'});g.appendChild(star(p,'#4F79C9','#fff'));gLay.appendChild(g)});
+    HOT.forEach(function(b,i){var p=I(b[1],b[2]);var g=hit(el('g'),{id:'ho'+i,kind:'Kultur und Erlebnis · Tourismushotspot',t:b[0],f:'Hotspot touristique',d:'Besucherstarker Tourismushotspot, der nachhaltig und integriert weiterentwickelt werden soll, mit gezielter Lenkung der Besucherströme und besserer Erreichbarkeit mit ÖV und Velo.',pg:'S. 113–114'});g.appendChild(star(p,'#1F4A2E','#fff'));gLay.appendChild(g)});
+    SYM.forEach(function(b,i){var p=I(b[1],b[2]);var g=hit(el('g'),{id:'sy'+i,kind:'Kultur und Erlebnis · Symbolort',t:b[0],f:'Lieu symbolique du Rhin supérieur',d:'Symbolort des Oberrheins: Ort, Denkmal oder Landschaft von besonderer Bedeutung für den ganzen Oberrhein. Er stärkt die gemeinsame Identität; in seiner Nähe ist beim Bau von Windanlagen Zurückhaltung geboten.',pg:'S. 112'});g.appendChild(star(p,'#fff','#2F6B45'));gLay.appendChild(g)});
+    EV.forEach(function(e,i){var g=hit(el('g'),{id:'ev'+i,kind:'Kultur und Erlebnis · Fernradweg',t:e.t,f:e.f,d:e.d+' Der Bericht will Lücken im Fernradwegnetz schliessen und Rheinbrücken velofreundlich machen.',pg:'S. 112'});
+      var d=e.rh?G.rivers.rhein:smooth(e.r.map(pt));
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'#5A4A1E','stroke-width':e.rh?3:3,'stroke-dasharray':e.rh?'1 6':'8 5','stroke-linecap':'round','vector-effect':'non-scaling-stroke','transform':e.rh?'translate('+r(7)+',0)':''}));
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'transparent','stroke-width':14,'vector-effect':'non-scaling-stroke'}));gLay.appendChild(g)});
+  }
+  // Energie und Wirtschaft
+  if(active.eco){
+    var gt=P(48.45,7.62);label(gt[0],gt[1],'Suchräume für Geothermie und Lithium',{size:11,italic:true,fill:'#2C5195',anchor:'middle',dx:0});
+    CORR.forEach(function(c,i){var g=hit(el('g'),{id:'co'+i,kind:'Energie und Wirtschaft · TEN-Korridor',t:c.t,f:c.f,d:c.d,pg:'S. 102, 106'});var d=smooth(c.r.map(pt));
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'#7B4E9F','stroke-width':9,'stroke-opacity':.28,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'#7B4E9F','stroke-width':1.5,'vector-effect':'non-scaling-stroke'}));gLay.appendChild(g)});
+    PORTS.forEach(function(pp,i){var p=I(pp[1][0],pp[1][1]);var g=hit(el('g'),{id:'po'+i,kind:'Energie und Wirtschaft · Rheinhafen',t:pp[0],f:'Port rhénan',d:'Die Rheinhäfen sind ein äusserst wertvoller Standortvorteil, den es zu nutzen und zu erhalten gilt, auch weil die Schiffbarkeit des Rheins durch den Klimawandel teilweise eingeschränkt ist. Verknüpfung von Schiene und Binnenschifffahrt stärken; Hafenareale eignen sich für die Anlieferung von Wasserstoff.',pg:'S. 102–104'});
+      g.appendChild(el('rect',{x:p[0]-r(7),y:p[1]-r(7),width:r(14),height:r(14),fill:'#2C5195',stroke:'#fff','stroke-width':r(2)}));g.appendChild(el('path',{d:'M'+(p[0]-r(3.5))+' '+(p[1]+r(1))+'L'+(p[0]+r(3.5))+' '+(p[1]+r(1))+'M'+p[0]+' '+(p[1]-r(4))+'L'+p[0]+' '+(p[1]+r(4)),stroke:'#fff','stroke-width':r(1.6)}));gLay.appendChild(g);
+      if(z<.6)label(p[0],p[1],pp[0],{size:10.5,dx:9,fill:'#2C5195',w:600})});
+    RENEW.forEach(function(e,i){var p=I(e[1][0],e[1][1]);var g=hit(el('g'),{id:'re'+i,kind:'Energie und Wirtschaft · Erneuerbare Energien',t:'Grosser Produktionsstandort: '+e[0],f:'Grand site de production d’énergie renouvelable',d:'Suchraum für grosse Produktionsstandorte von Wind- und Solarenergie. Frankreich: koordinierte Standortfindung für Windenergie und Agrivoltaik; Deutschland: Photovoltaik-Freiflächen, ideal gekoppelt an Infrastrukturen oder als Agri-Photovoltaik. Lage nach Karte, genähert.',pg:'S. 100–103'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(15),fill:'#B9D66B','fill-opacity':.55,stroke:'#C9D300','stroke-width':r(3),'stroke-dasharray':r(2)+' '+r(2)}));g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(5),fill:'#6E8F1E'}));gLay.appendChild(g)});
+    H2.forEach(function(e,i){var p=I(e[1][0],e[1][1]);var g=hit(el('g'),{id:'h2'+i,kind:'Energie und Wirtschaft · Wasserstoff',t:'Wasserstoff-Produktionsstandort in Planung: '+e[0],f:'Site de production d’hydrogène en projet',d:'Mehrere kleinere Wasserstoffprojekte sind am Oberrhein in Planung. Sie könnten später in ein internationales Wasserstoffnetz eingegliedert werden. Die drei Länder sollen ihre Haltung zeitnah klären, damit Industrie und Gewerbe Planungssicherheit haben.',pg:'S. 104'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(8),fill:'#1F4FB8',stroke:'#fff','stroke-width':r(1.6)}));g.appendChild(el('text',{x:p[0],y:p[1]+r(3.6),'font-size':r(9.5),'font-weight':700,'text-anchor':'middle',fill:'#fff'},'H₂'));gLay.appendChild(g)});
+    PROJ.forEach(function(e,i){var p=I(e[1][0],e[1][1]);var g=hit(el('g'),{id:'pj'+i,kind:'Energie und Wirtschaft · Projekt',t:e[0],f:'',d:e[2],pg:'S. 100–106'});
+      g.appendChild(el('rect',{x:p[0]-r(7),y:p[1]-r(7),width:r(14),height:r(14),rx:r(3),fill:'#A35BB5',stroke:'#fff','stroke-width':r(1.6)}));gLay.appendChild(g)});
+    UNIS.forEach(function(u,i){var p=I(u[1][0],u[1][1]);p=[p[0]+r(11),p[1]+r(9)];var g=hit(el('g'),{id:'un'+i,kind:'Energie und Wirtschaft · Wissen',t:u[0],f:'Site universitaire',d:'Universitäten und Forschungseinrichtungen sollen weiter vernetzt werden und sich auf die Aufgaben des Raumkonzepts ausrichten, etwa Geothermie und Klimaanpassung.',pg:'S. 105'});
+      g.appendChild(el('circle',{cx:p[0]-r(11),cy:p[1]-r(9),r:r(6.5),fill:'#EE8A2A',stroke:'#fff','stroke-width':r(2)}));gLay.appendChild(g)});
+    ECO.forEach(function(e,i){var p=pt(e[1]);var g=hit(el('g'),{id:'ec'+i,kind:'Energie und Wirtschaft',t:e[0],f:'',d:e[2],pg:'S. 100–104'});
+      g.appendChild(el('circle',{cx:p[0]+r(10),cy:p[1]+r(9),r:r(7),fill:'#fff',stroke:'#7B4E9F','stroke-width':r(3)}));g.appendChild(el('circle',{cx:p[0]+r(10),cy:p[1]+r(9),r:r(2.5),fill:'#7B4E9F'}));gLay.appendChild(g)});
+  }
+  // Mobilität
+  if(active.mob){
+    var gn=hit(el('g'),{id:'nbs',kind:'Personenmobilität · Infrastruktur',t:'Aus- und Neubaustrecke Karlsruhe–Basel',f:'Aménagement de la ligne Karlsruhe – Bâle',d:'Ohne den Ausbau der Rheintalbahn, einer der am stärksten frequentierten Achsen Europas, ist genügend Kapazität für Regional-, Fern- und Güterverkehr nicht gesichert.',pg:'S. 95, 102'});
+    var dn=smooth(NBS.map(pt));gn.appendChild(el('path',{d:dn,fill:'none',stroke:'#3B2350','stroke-width':7,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));gn.appendChild(el('path',{d:dn,fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'4 4','vector-effect':'non-scaling-stroke'}));gLay.appendChild(gn);
+    var gt2=hit(el('g'),{id:'tgv',kind:'Personenmobilität · Infrastruktur',t:'TGV Rhin-Rhône, 2. Etappe',f:'LGV Rhin-Rhône, phase 2',d:'Hochgeschwindigkeitsverbindung von Mulhouse Richtung Lyon.',pg:'S. 92'});var dt=smooth(TGV.map(pt));gt2.appendChild(el('path',{d:dt,fill:'none',stroke:'#3B2350','stroke-width':7,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));gLay.appendChild(gt2);
+    var gh=hit(el('g'),{id:'hw',kind:'Personenmobilität · Infrastruktur',t:'Haguenau–Wörth/Landau',f:'Haguenau – Wörth/Landau',d:'Regionale Verbindung in wichtigen grenzüberschreitenden Räumen. Dazu kommt die Elektrifizierung bestehender Strecken im Nordelsass, in der Pfalz und am Hochrhein.',pg:'S. 95'});var dh=smooth(HW.map(pt));gh.appendChild(el('path',{d:dh,fill:'none',stroke:'#7B4E9F','stroke-width':3,'stroke-dasharray':'2 5','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));gh.appendChild(el('path',{d:dh,fill:'none',stroke:'transparent','stroke-width':14,'vector-effect':'non-scaling-stroke'}));gLay.appendChild(gh);
+    MOB.forEach(function(m,i){var routes=typeof m.r[0]==='string'?[m.r]:m.r;var g=hit(el('g'),{id:'m'+m.n,kind:'Personenmobilität · Angebot '+m.n,t:m.t,f:m.f,d:m.d,pg:'S. 93–96'});
+      var off=((i%3)-1)*2.6;
+      routes.forEach(function(rt){var pts=rt.map(function(n){var p=pt(n);return [p[0]+off*k,p[1]]});var d=smooth(pts);
+        g.appendChild(el('path',{d:d,fill:'none',stroke:'#fff','stroke-width':6,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));
+        g.appendChild(el('path',{d:d,fill:'none',stroke:'#7B4E9F','stroke-width':3,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));
+        g.appendChild(el('path',{d:d,fill:'none',stroke:'transparent','stroke-width':14,'vector-effect':'non-scaling-stroke'}))});
+      var rt0=routes[0],mid=pt(rt0[Math.floor((rt0.length-1)/2)]),mid2=pt(rt0[Math.ceil((rt0.length-1)/2)]);var bx=(mid[0]+mid2[0])/2+off*k,by=(mid[1]+mid2[1])/2;
+      if(m.n===5){var a=pt('Colmar'),b=pt('Sélestat');bx=(a[0]+b[0])/2-r(4);by=(a[1]+b[1])/2}
+      if(m.n===7){var a7=pt('Lahr'),b7=pt('Emmendingen');bx=(a7[0]+b7[0])/2+r(8);by=(a7[1]+b7[1])/2}
+      if(m.n===6){var a6=pt('Bitche'),b6=pt('Niederbronn-les-Bains');bx=(a6[0]+b6[0])/2;by=(a6[1]+b6[1])/2}
+      g.appendChild(el('circle',{cx:bx,cy:by,r:r(9),fill:'#fff',stroke:'#E8452C','stroke-width':r(2.2)}));
+      var tx=el('text',{x:bx,y:by+r(4),'font-size':r(11.5),'font-weight':700,'text-anchor':'middle',fill:'#E8452C'},String(m.n));g.appendChild(tx);gLay.appendChild(g)});
+    AIR.forEach(function(a,i){var p=P(a[1][0],a[1][1]);var g=hit(el('g'),{id:'ai'+i,kind:'Personenmobilität · Flughafen',t:a[0],f:'Aéroport',d:'Die Flughäfen am Oberrhein bleiben ein Standortvorteil. Der Bericht empfiehlt eine möglichst hohe Komplementarität der angebotenen Reiseziele und eine bessere Verknüpfung von Bahn und Flug.',pg:'S. 97'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(9),fill:'#E58AA0',stroke:'#fff','stroke-width':r(1.6)}));g.appendChild(el('path',{d:'M'+(p[0]-r(5))+' '+(p[1]+r(1))+'L'+(p[0]+r(5))+' '+(p[1]-r(1))+'M'+(p[0]+r(1))+' '+(p[1]-r(5))+'L'+(p[0]-r(1))+' '+(p[1]+r(5)),stroke:'#fff','stroke-width':r(2),'stroke-linecap':'round'}));gLay.appendChild(g)});
+    MOBP.forEach(function(m,i){var p=m[2]?P(m[2][0],m[2][1]):pt(m[1]);var g=hit(el('g'),{id:'mp'+i,kind:'Personenmobilität · Infrastruktur',t:m[0],f:'',d:m[3],pg:'S. 92–96'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(7.5),fill:'#3B2350',stroke:'#fff','stroke-width':r(2)}));gLay.appendChild(g)});
+  }
+  // Städtesystem
+  if(active.stadt){
+    FOK.forEach(function(f,i){var pts=f[1].map(function(q){return I(q[0],q[1])});var d=smooth(pts);var g=hit(el('g'),{id:'fo'+i,kind:'Städtesystem · Fokusraum',t:'Fokusraum '+f[0],f:'Zoom spatial',d:'Grenzüberschreitender oder regionaler Beziehungsraum, der seine Verbindungen und gegenseitigen Abhängigkeiten künftig durch Potenzialstärkung und -ausbau weiter fördert.',pg:'S. 84–88'});
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'#E8452C','stroke-width':16,'stroke-opacity':.16,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'#E8452C','stroke-width':1.6,'stroke-dasharray':'6 4','vector-effect':'non-scaling-stroke'}));gLay.appendChild(g)});
+    TIMES.forEach(function(t,i){var a=pt(t[0]),b=pt(t[1]);var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,bend=len*.16*(i%2?1:-1);
+      var mx=(a[0]+b[0])/2+nx*bend,my=(a[1]+b[1])/2+ny*bend;var g=hit(el('g'),{id:'tt'+i,kind:'Städtesystem · Fahrzeit 2050',t:t[0]+' – '+t[1]+(t[2]==='*'?'':': '+t[2]),f:'Temps de trajet ferroviaire visé 2050',d:t[2]==='*'?'Fahrzeitverkürzung angestrebt, ohne festgelegten Zielwert.':'Angestrebte Fahrzeit mit der Bahn 2050 nach Ausbau von Infrastruktur und Angebot.',pg:'S. 84–85'});
+      var d='M'+a[0]+' '+a[1]+'Q'+mx+' '+my+' '+b[0]+' '+b[1];
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'#9E7BBE','stroke-width':2,'stroke-dasharray':t[2]==='*'?'5 4':'','vector-effect':'non-scaling-stroke'}));
+      g.appendChild(el('path',{d:d,fill:'none',stroke:'transparent','stroke-width':12,'vector-effect':'non-scaling-stroke'}));
+      var lx=.25*a[0]+.5*mx+.25*b[0],ly=.25*a[1]+.5*my+.25*b[1],tw=r(t[2]==='*'?12:40);
+      g.appendChild(el('rect',{x:lx-tw/2,y:ly-r(8),width:tw,height:r(16),fill:'#9E7BBE',rx:r(2)}));
+      g.appendChild(el('text',{x:lx,y:ly+r(4.5),'font-size':r(11),'font-weight':700,'text-anchor':'middle',fill:'#fff'},t[2]));gLay.appendChild(g)});
+    C.forEach(function(c){var p=pt(c[0]),o=c[2]||{},ty=c[1],g;
+      var info={id:'c'+c[0],kind:'Städtesystem',t:c[0],city:c};
+      g=hit(el('g'),info);
+      if(o.agg)g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(26),fill:'#E8452C','fill-opacity':.22,stroke:'#E8452C','stroke-width':r(3)}));
+      if(ty==='berg'||ty==='rhein'){g.appendChild(el('circle',{class:'ring',cx:p[0],cy:p[1],r:r(5),fill:ty==='berg'?'#2F6B45':'#4F79C9',stroke:'#1A1A1A','stroke-width':r(1.2)}));}
+      else if(ty==='tr'){g.appendChild(el('circle',{class:'ring',cx:p[0],cy:p[1],r:r(8),fill:'#fff','fill-opacity':.6,stroke:'#1A1A1A','stroke-width':r(2.4),'stroke-dasharray':r(1.5)+' '+r(2.2)}));}
+      else{
+        if(o.tr)g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(ty==='pol'?21:ty==='anker'?17:12.5),fill:'none',stroke:'#1A1A1A','stroke-width':r(2.4),'stroke-dasharray':r(1.5)+' '+r(2.2)}));
+        if(ty==='grenz')g.appendChild(el('circle',{class:'ring',cx:p[0],cy:p[1],r:r(8),fill:'#7B4E9F',stroke:'#1A1A1A','stroke-width':r(2.2)}));
+        var rings=ty==='pol'?[17,11.5,6]:ty==='anker'?[13,7]:ty==='haupt'?[8]:[];
+        rings.forEach(function(rr,j){g.appendChild(el('circle',{class:'ring',cx:p[0],cy:p[1],r:r(rr),fill:j===0?'#fff':'none','fill-opacity':.7,stroke:'#1A1A1A','stroke-width':r(2.3)}))});
+      }
+      gLay.appendChild(g);
+      var big=ty==='pol'||ty==='anker'||c[0]==='Mulhouse';
+      var LEFT={Strasbourg:1,Basel:1,Mulhouse:1,Colmar:1,'Saint-Louis':1,Saverne:1,'Sélestat':1};var lx0=ty==='pol'?20:ty==='anker'?15:10;
+      if((big||z<.75||(ty!=='berg'&&ty!=='rhein'&&ty!=='tr'&&z<.95)||z<.5)&&!(c[0]==='Kehl'&&z>.6))label(p[0],p[1],c[0],{size:big?(ty==='pol'?15:13):11,w:big?700:500,dx:LEFT[c[0]]?-lx0:lx0,anchor:LEFT[c[0]]?'end':'start',fill:ty==='pol'?'#C7321D':'#1A1A1A'});
+    });
+  } else {
+    ['Karlsruhe','Strasbourg','Freiburg','Basel','Mulhouse','Colmar','Haguenau','Offenburg','Landau','Saverne','Sélestat','Lahr','Rastatt','Baden-Baden','Lörrach','Liestal','Aarau','Olten','Solothurn','Delémont','Waldshut-Tiengen','Emmendingen','Kehl','Wissembourg'].forEach(function(n){var p=pt(n),main=['Karlsruhe','Strasbourg','Freiburg','Basel','Mulhouse'].indexOf(n)>=0;
+      gLay.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(main?4.5:3),fill:'#1A1A1A'}));if(main||z<.8)label(p[0],p[1],n,{size:main?14:11,w:main?700:500,dx:6})});
+  }
+  if(active.kult){WINE2.forEach(function(w,i){var p=I(w[0],w[1]);var g=hit(el('g'),{id:'wi'+i,t:'Weinregion',f:'Région viticole'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:r(9),fill:'#9CC04E',stroke:'#fff','stroke-width':r(1.5)}));[[-2.5,-1.5],[2.5,-1.5],[0,2.5]].forEach(function(q){g.appendChild(el('circle',{cx:p[0]+r(q[0]),cy:p[1]+r(q[1]),r:r(2.2),fill:'#fff'}))});gLay.appendChild(g)})}
+  if(active.rfl&&window.RFP){var gF=el('g');Object.keys(RFC).forEach(function(k){if(!RFP[k])return;var g=hit(el('g'),{id:'rf'+k,rf:k,t:(STEPS.filter(function(s){return s.id==='rf_'+k})[0]||{}).t||k});
+      g.appendChild(el('path',{d:RFP[k],fill:RFC[k],'fill-opacity':k==='gebirge'||k==='agrar'?.42:.62,stroke:RFC[k],'stroke-width':.8,'stroke-opacity':.9,'vector-effect':'non-scaling-stroke','fill-rule':'evenodd'}));gF.appendChild(g)});gLay.insertBefore(gF,gLay.firstChild)}
+  if(active.notes&&NOTES){NOTES.forEach(function(n){var g=hit(el('g'),{id:'nt'+n.id,note:n.id,t:''});var x=n.x,y=n.y;
+      g.appendChild(el('path',{d:'M'+x+' '+y+'l'+(-r(9))+' '+(-r(16))+'h'+r(18)+'z',fill:'#E0B400',stroke:'#1A1A1A','stroke-width':r(1.3)}));
+      g.appendChild(el('rect',{x:x-r(9),y:y-r(30),width:r(18),height:r(16),fill:'#FFE36B',stroke:'#1A1A1A','stroke-width':r(1.3)}));
+      g.appendChild(el('text',{x:x,y:y-r(18),'font-size':r(11),'font-weight':700,'text-anchor':'middle',fill:'#1A1A1A'},'✎'));gLay.appendChild(g)})}
+  if(STATE.pending){var pp2=STATE.pending;gLay.appendChild(el('circle',{cx:pp2[0],cy:pp2[1],r:r(7),fill:'#FFE36B',stroke:'#1A1A1A','stroke-width':r(2)}))}
+  if(active.plan){[['DEU','Deutschland','Allemagne'],['FRA','Frankreich','France'],['CHE','Schweiz','Suisse']].forEach(function(c){var g=hit(el('g'),{id:'pl'+c[0],t:c[1],f:c[2],plan:c[0]});g.appendChild(el('path',{d:G.countries[c[0]],fill:c[0]==='DEU'?'#B2BADE':c[0]==='FRA'?'#DC9EA9':'#93A69A','fill-opacity':.45,stroke:'#1A1A1A','stroke-width':1.2,'vector-effect':'non-scaling-stroke'}));gLay.insertBefore(g,gLay.firstChild)})}
+  if(active.akt){AKT.forEach(function(a,i){var p=P(a[2][0],a[2][1]);var g=hit(el('g'),{id:'ak'+i,t:a[0],f:a[1],akt:1});g.appendChild(el('rect',{x:p[0]-r(6),y:p[1]-r(6),width:r(12),height:r(12),fill:a[3],stroke:'#1A1A1A','stroke-width':r(1.2)}));gLay.appendChild(g);if(z<.75)label(p[0],p[1],a[0],{size:10.5,dx:9,w:600})})}
+  if(STATE.cross){var seenX={};gLay.querySelectorAll('g.hit').forEach(function(g){if(g.getAttribute('data-x')){seenX[g.getAttribute('data-id')]=1;g.removeAttribute('opacity')}else{g.setAttribute('opacity','.07');g.style.pointerEvents='none'}});var nx=Object.keys(seenX).length;document.getElementById('xcnt').textContent=' ('+nx+')'}else{var xc=document.getElementById('xcnt');if(xc)xc.textContent=''}
+  if(!STATE.cross&&STATE.hl&&hlSys().length){var hs=hlSys();gLay.querySelectorAll('g.hit').forEach(function(g){var sy=g.getAttribute('data-sys');if(sy&&hs.indexOf(sy)<0)g.setAttribute('opacity','.12')})}
+  if(!STATE.cross&&STATE.em){gLay.querySelectorAll('g.hit').forEach(function(g){if(g.getAttribute('data-em')!==STATE.em)g.setAttribute('opacity','.14')})}
+  if(STATE.place){var pp=STATE.place.xy;var rr=46.8;gLay.appendChild(el('circle',{cx:pp[0],cy:pp[1],r:rr,fill:'#F9E980','fill-opacity':.18,stroke:'#1A1A1A','stroke-width':1.5,'stroke-dasharray':'6 5','vector-effect':'non-scaling-stroke'}));gLay.appendChild(el('circle',{cx:pp[0],cy:pp[1],r:r(5),fill:'#1A1A1A',stroke:'#F9E980','stroke-width':r(2.5)}));if(!L[STATE.place.n]||!active.stadt)label(pp[0],pp[1]-r(14),STATE.place.n,{size:13,w:700,anchor:'middle',dx:0})}
+  // Ländernamen
+  [['FRANKREICH · FRANCE',48.95,7.05],['DEUTSCHLAND · ALLEMAGNE',48.35,8.55],['SCHWEIZ · SUISSE',47.28,7.72]].forEach(function(c){var p=P(c[1],c[2]);label(p[0],p[1],c[0],{size:11,w:700,fill:'#7A776D',anchor:'middle',dx:0})});
+  var rp=P(48.86,8.04);label(rp[0],rp[1],'Rhein · Rhin',{size:12,italic:true,fill:'#3F6FC6',dx:0});
+}
+
+/* ---------- Zoom und Pan ---------- */
+function fitBox(){var c=G.core,bw=box.clientWidth,bh=box.clientHeight;var a=c[2]/c[3],b=bw/bh;if(b>a){var w=c[3]*b;return {x:c[0]-(w-c[2])/2,y:c[1],w:w,h:c[3]}}var h=c[2]/b;return {x:c[0],y:c[1]-(h-c[3])/2,w:c[2],h:h}}
+var home;
+function apply(){svg.setAttribute('viewBox',view.x+' '+view.y+' '+view.w+' '+view.h);if(typeof updClip==='function')updClip()}
+var pend=false;function rerender(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;render()})}
+function zoomAt(f,cx,cy){var nw=Math.max(home.w*.06,Math.min(Math.max(home.w*1.05,Math.min(W,home.w*1.8)),view.w*f));var s=nw/view.w;view.x=cx-(cx-view.x)*s;view.y=cy-(cy-view.y)*s;view.h=view.h*s;view.w=nw;apply();rerender()}
+function toUser(e){var r=svg.getBoundingClientRect();return [view.x+(e.clientX-r.left)/r.width*view.w,view.y+(e.clientY-r.top)/r.height*view.h]}
+function reset(){home=fitBox();view={x:home.x,y:home.y,w:home.w,h:home.h};apply();render()}
+svg.addEventListener('wheel',function(e){e.preventDefault();var u=toUser(e);zoomAt(e.deltaY>0?1.18:1/1.18,u[0],u[1])},{passive:false});
+var ptrs={},start=null,moved=false;
+svg.addEventListener('pointerdown',function(e){ptrs[e.pointerId]=[e.clientX,e.clientY];moved=false;start={v:Object.assign({},view),p:Object.assign({},ptrs)};svg.classList.add('drag')});
+svg.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(ptrs),r=svg.getBoundingClientRect();
+  if(ids.length===1&&start&&start.p[ids[0]]){var s0=start.p[ids[0]],dx=e.clientX-s0[0],dy=e.clientY-s0[1];if(Math.abs(dx)+Math.abs(dy)>4&&!moved){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}}if(!moved)return;view.x=start.v.x-dx/r.width*start.v.w;view.y=start.v.y-dy/r.height*start.v.h;apply()}
+  else if(ids.length===2&&start&&start.p[ids[0]]&&start.p[ids[1]]){moved=true;var a0=start.p[ids[0]],b0=start.p[ids[1]],a1=ptrs[ids[0]],b1=ptrs[ids[1]];var d0=Math.hypot(a0[0]-b0[0],a0[1]-b0[1]),d1=Math.hypot(a1[0]-b1[0],a1[1]-b1[1]);if(d0<10)return;
+    var s=d0/d1,nw=Math.max(home.w*.06,Math.min(Math.max(home.w*1.05,Math.min(W,home.w*1.8)),start.v.w*s));s=nw/start.v.w;var cx0=(a0[0]+b0[0])/2-r.left,cy0=(a0[1]+b0[1])/2-r.top,cx1=(a1[0]+b1[0])/2-r.left,cy1=(a1[1]+b1[1])/2-r.top;
+    var ux=start.v.x+cx0/r.width*start.v.w,uy=start.v.y+cy0/r.height*start.v.h;view.w=nw;view.h=start.v.h*s;view.x=ux-cx1/r.width*view.w;view.y=uy-cy1/r.height*view.h;apply();rerender()}});
+function up(e){delete ptrs[e.pointerId];svg.classList.remove('drag');start={v:Object.assign({},view),p:Object.assign({},ptrs)};if(!Object.keys(ptrs).length)setTimeout(function(){moved=false},0)}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('click',function(){if(!moved&&sel){sel=null;showLayer();render()}});
+document.getElementById('zin').onclick=function(){zoomAt(1/1.4,view.x+view.w/2,view.y+view.h/2)};
+document.getElementById('zout').onclick=function(){zoomAt(1.4,view.x+view.w/2,view.y+view.h/2)};
+document.getElementById('zrs').onclick=reset;
+window.addEventListener('resize',function(){setTimeout(function(){if(typeof updClip==='function')updClip()},0);var c=[view.x+view.w/2,view.y+view.h/2],z=view.w/home.w;home=fitBox();view.w=home.w*z;view.h=home.h*z;view.x=c[0]-view.w/2;view.y=c[1]-view.h/2;apply();rerender()});
+
+
+/* ================= Bericht ↔ Karte ================= */
+var PDF=document.getElementById('pdflink').href;
+var STEPS=window.STEPS, REG={}, STATE={i:0,em:null,ov:null};
+var CH={einf:['Einführung','Introduction','#DC9EA9'],anal:['Analyse','Analyse','#B2BADE'],lage:['Lagebeurteilung','Évaluation de la situation','#93A69A'],konz:['Raumkonzept','Projet de territoire','#BDAEC5'],empf:['Empfehlung/Ausblick','Recommandation/perspectives','#E7888A']};
+var OV={stadt:['ov/staedtesystem.jpg','Städtesystem und regionale Entwicklungsstrategie',84],mob:['ov/mobilitaet.jpg','Personenmobilität',92],eco:['ov/energie.jpg','Energie und Wirtschaft',100],kult:['ov/kultur.jpg','Kultur- und Erlebnisregion',110],land:['ov/landschaft.jpg','Landschaft und Klima',118],fig:['ov/raumfiguren.jpg','Raumfiguren des Oberrheins (Situation heute)',40,2162.2,3058.9],bild:['ov/raumbild2050.jpg','Raumbild 2050',124],
+ p20:['ov/p20.jpg','Strukturkarte aus den formellen Planwerken im groben Massstab',20],p23:['ov/p23.jpg','Strukturkarte aus den formellen Planwerken auf detaillierter Massstab',23],p24:['ov/p24.jpg','Mobilität – grober Massstab',24],p25:['ov/p25.jpg','Mobilität – detaillierter Massstab',25],p26:['ov/p26.jpg','Natur und Umwelt – grober Massstab',26],p27:['ov/p27.jpg','Natur und Umwelt – detaillierter Massstab',27]};
+var IMG={p34:['ov/p34.jpg','Der Oberrhein in Europa, Übersichtskarte',34],p36:['ov/p36.jpg','Räumliche Übersicht',36]};
+/* Legendentexte im Wortlaut der Originalkarten */
+var LG={
+ pol:['Oberrheinpol','«Hauptstädte» des Oberrheins. Überregionale Bedeutung in Politik, Kultur und Wirtschaft',85],
+ anker:['Ankerstadt','Wichtige Zentren neben den Oberrheinpolen, breites Angebot an spezialisierter Versorgung',85],
+ haupt:['Hauptort','Wichtige Bedeutung umliegende Kleinstädte und Orte. Sicherstellung Grundversorgung',85],
+ berg:['Berganker','Orte mit beonderer Bedeutung für die Sicherstellung der Grundversorgung',85],
+ rhein:['Rheinanker','Orte mit zentraler Bedeutung für den grenzüberschreitenden Austausch und die Erlebbarkeit des Rheins',85],
+ tr:['Transformationsraum','Ort, dessen Rolle im städtischen System in eine höhere Kategorie entwickelt werden soll',85],
+ grenz:['Grenzvermittler','Städte und Orte mit einer besonderen grenzüberschreitenden Funktion und Ausstrahlung',85],
+ agg:['Agglomerationspol','Agglomerationsraum um Oberrheinpol der eine interaktive nachhaltige Urbanisierung und Lebensqualität durch gezielte Infrastruktur-, Wirtschafts- und Sozialentwicklung fördert und dabei die Identität der integrierten Städte wahrt',85],
+ fok:['Fokusraum','Grenzüberschreitender Beziehungsraum der künftig seine Verbindung durch Potenzialstärkung und -ausbau weiter fördert',85],
+ tt:['Angestrebte Fahrzeiten Bahn 2050','zwischen den grossen Zentren nach Ausbau der Infrastruktur und des Angebots',85],
+ tt2:['Fahrzeitverkürzung','angestrebt ohne festgelegten Zielwert',85],
+ angebot:['Grenzüberschreitender Angebotsausbau Bahn (Vorschläge)','',93],
+ ausbau:['Entwicklung Schieneninfrastruktur','Ausbau/Elektrifizierung',93],
+ reakt:['Entwicklung Schieneninfrastruktur','Reaktivierung/Neubau',93],
+ bhf:['Entwicklung Schieneninfrastruktur','Ausbau/Umbau Bahnhof',93],
+ air:['Flughafen','Passagieraufkommen gross / klein',93],
+ port:['Prüfauftrag: Gewerbe- & Industriestandorte auf Basis der Erschliessung entwickeln','Industrie- und Hafenareale am Rhein: Konzentriert nutzen, weitere Ausbreitung in Rheinauen beschränken und Entwickeln von Strategien für den Umgang mit Niedrigwasser',101],
+ uni:['Eigenproduktion von Gütern und Wissen im Oberrhein stärken','Grosse Universitäts- & Forschungsstandorte stärken und Austausch fördern',101],
+ h2:['Umgang mit Wasserstoff klären und planen','Wasserstoffproduktionsstandort in Planung',101],
+ renew:['Potenzial nachhaltiger Energieträger testen & nutzen','FR: Koordinierte Standortfindung für grosse Produktionsstandorte von Windenergie und Agrivoltaik · D: Identifizieren von Standorten für PV-Freiflächenanlagen, idealerweise gekoppelt an Infrastrukturen (bsp. Autobahn) oder Agrarflächen (bsp. Agri-Photovoltaik)',101],
+ restw:['Potenzial nachhaltiger Energieträger testen & nutzen','Restwärmepotenzial von Gewerbe- & Industriestandorten sowie anderen Restwärmequellen für kollektive Wärmenetze prüfen und nutzen',101],
+ speicher:['Informationsebene','Energiespeicher (Auswahl)',101],
+ gv:['Mehr Effizienz für den Güterverkehr am OR','Hauptachse Güterschienenverkehr bestehend · Ausbau der Bahnstrecke für den Güterverkehr · Neubau von Bahnstrecken für den Güterverkehr',101],
+ geo:['Potenzial nachhaltiger Energieträger testen & nutzen','Suchräume für Geothermie- und Lithium im Oberrheingraben',101],
+ erh:['Tourismusorte und Erholungsgebiete stärken','Nachhaltige Erschliessung und Gestaltung landschaftsbezogener Erholungsorte',111],
+ wein:['Tourismusorte und Erholungsgebiete stärken','Weinregion als Tourismusanker der Region stärken',111],
+ rq:['Lückenschluss Touristische Fernradwegenetz','Rheinquerungen für die aktiven Mobilitätsformen optimieren',111],
+ ev:['Lückenschluss Touristische Fernradwegenetz','Europäische Fernradwege qualifizieren',111],
+ hist:['Bewahren von Historischen Kulturgütern','Historisch wertvolle Ortsbilder sichern und schützen',111],
+ sym:['Bewahren von Historischen Kulturgütern','Symbolorte des Oberrheins',111],
+ hot:['Erhaltung und Qualifizierung umsatzstarker touristischer Angebote','Besucherstarke Tourismushotspots nachhaltig und integriert weiterentwickeln',111],
+ bad:['Erhaltung und Qualifizierung umsatzstarker touristischer Angebote','Bäderkultur stärken',111],
+ irp:['Hochwasserschutz am Rhein und seinen Zuflüssen als trinationale Gemeinschaftsaufgabe bestreiten','Rückhalteräume entwickeln und sichern – Integriertes Rheinprogramm · Dammrückverlegung – Integriertes Rheinprogramm',119],
+ wild:['Ökologischen Schutz und Vernetzung fördern','Sicherung und Entwicklung grenzüberschreitender Schlüsselstellen des Biotopverbunds und grossräumiger Biotopverbundkorridore, Herstellen der Durchgängigkeit an Verkehrsinfrastrukturen',119]
+};
+var LGF={pol:['Pôle du Rhin supérieur','«Capitales» du Rhin supérieur. Importance régionale en politique, culture et économie'],anker:['Ville d’ancrage','Centres importants au-delà des pôles du Rhin supérieur, large offre spécialisée'],haupt:['Chefs-lieux','Importants pour les localités environnantes. Assurer l’approvisionnement du quotidien'],berg:['Ancre de montagne','Localités revêtant une importance particulière pour la garantie de l’approvisionnement quotidien'],rhein:['Ancre du Rhin','Localités revêtant une importance particulière pour les échanges transfrontaliers et la découverte du Rhin'],tr:['Espace de transformation','Ville dont le rôle dans le système urbain est à faire évoluer vers une catégorie supérieure'],grenz:['Trait d’union frontalier','Villes et lieux ayant une fonction et un rayonnement transfrontaliers particuliers'],agg:['Pôle d’agglomération','Espace d’agglomération autour d’un pôle du Rhin supérieur qui requiert une urbanisation durable interactive et une qualité de vie par un développement ciblé des infrastructures, de l’économie et du social, tout en préservant l’identité des villes intégrées'],fok:['Zoom spatial','Espace relationnel transfrontalier qui, à l’avenir, continuera à promouvoir ses coopérations en s’appuyant et en renforçant ses atouts liés à sa situation géographique'],tt:['Temps de trajet ferroviaire visé 2050','entre les grands pôles après amélioration de l’infrastructure et de l’offre'],tt2:['Réduction du temps de trajet','sans objectif prédéterminé'],angebot:['Développement transfrontalier de l’offre ferroviaire (propositions)',''],ausbau:['Développement de l’infrastructure ferroviaire','Extension/Électrification'],reakt:['Développement de l’infrastructure ferroviaire','Réactivation/ Nouvelle construction'],bhf:['Développement de l’infrastructure ferroviaire','Extension/Transformation d’une Gare'],air:['Aéroport','Traffic passager dense/ moins dense'],port:['Etude de faisabilité : développer les activités économiques sur les sites raccordés au fer','Zones industrielles et ports le long du Rhin : utilisation concentrée, limitation de l’extension dans les zones alluviales du Rhin et mise au point de stratégies de gestion des étiages'],uni:['Renforcer l’autoproduction de biens et de connaissances dans la région du Rhin supérieur','Les grands sites universitaires et d’innovation'],h2:['Clarifier et planifier la gestion de l’hydrogène','Site de production d’hydrogène en projet'],renew:['Tester & utiliser le potentiel des sources d’énergie durables','FR: Identification coordonnée de grands sites de production d’énergie renouvelable (éolien et photovoltaïque) · D: Identifier des sites pour des installations photovoltaïques au sol, idéalement couplées à des infrastructures (p. ex. autoroute) ou des surfaces agricoles (p. ex. agrivoltaïque)'],restw:['Tester & utiliser le potentiel des sources d’énergie durables','Exploiter le potentiel d’énergie fatale des zones industrielles en vue d’alimenter les réseaux de chaleur'],gv:['Plus d’efficacité pour le transport de marchandises dans le RS','Axes principaux de fret sur lignes ferroviaires existantes · Aménagement des lignes ferroviaires pour le fret · Construction de lignes ferroviaires pour le fret'],geo:['Tester & utiliser le potentiel des sources d’énergie durables','Espaces d’exploration pour la géothermie et le lithium dans le Rhin supérieur'],erh:['Renforcer les sites touristiques et les espaces de loisirs','Accès et développement durable des sites de détente en relation avec le paysage'],wein:['Renforcer les sites touristiques et les espaces de loisirs','Renforcer la région viticole en tant que référence touristique de la région'],rq:['Assurer la continuité des pistes cyclables','Optimiser les traversées du Rhin pour les mobilités actives'],ev:['Assurer la continuité des pistes cyclables','Requalifier les itinéraires cyclables européens'],hist:['Préserver le patrimoine historique','Sauvegarder et protéger les sites historiques'],sym:['Préserver le patrimoine historique','Lieux symboliques du Rhin supérieur'],hot:['Maintien et qualification d’offres touristiques générant un chiffre d’affaires élevé','Développer les hotspots touristiques à forte fréquentation de manière durable et intégrée'],bad:['Maintien et qualification d’offres touristiques générant un chiffre d’affaires élevé','Renforcer la culture de la station thermale'],irp:['Se mobiliser pour la protection contre les crues du Rhin et de ses affluents en tant que communauté trinationale','Développer et sauvegarder les espaces de rétention – Programme intégré pour le Rhin · Recul du barrage – Programme intégré pour le Rhin'],wild:['Promouvoir la protection écologique et la mise en réseau','Préserver et renforcer les continuités écologiques transfrontalières majeures (faune et flore) et systématiser les dispositifs de franchissement des axes de circulation.']};
+function lgOf(c){var a=LG[c];if(!a)return null;if(LANG==='fr'&&LGF[c])return [LGF[c][0],LGF[c][1],a[2]];return a}
+var CITYTYPE={};
+function cityTags(c){var o=c[2]||{},t=c[1],a=[];if(t==='grenz')a.push('grenz');else a.push(t);if(o.agg)a.push('agg');if(o.tr&&t!=='tr')a.push('tr');return a}
+function catOf(it){var id=it.id;
+ if(it.city)return cityTags(it.city);
+ if(it.akt||it.plan)return [];
+ var pre=id.replace(/[0-9]+$/,'');
+ var m={tt:'tt',fo:'fok',m:'angebot',nbs:'ausbau',tgv:'ausbau',hw:'reakt',ai:'air',po:'port',un:'uni',h2:'h2',re:'renew',er:'erh',wi:'wein',rq:'rq',ev:'ev',hi:'hist',sy:'sym',ho:'hot',ba:'bad',irp:'irp',wk:'wild',ks:'wild',co:'gv'};
+ if(pre==='mp')return [it.t.indexOf('Bahnhof')>=0?'bhf':'ausbau'];
+ if(pre==='ec')return [['gv','restw','renew','speicher','speicher'][+id.slice(2)]||'speicher'];
+ if(pre==='pj')return [['speicher','renew','gv','gv'][+id.slice(2)]];
+ if(pre==='tt')return [it.t.indexOf(':')>=0?'tt':'tt2'];
+ return m[pre]?[m[pre]]:[];
+}
+function emTag(it){var id=it.id||'';if(it.rf)return 'rf'+it.rf;
+ if(it.city){var t=it.city[1],o=it.city[2]||{};if(STATE.em==='agg'&&o.agg)return 'agg';if(t==='berg'||t==='rhein')return 'bergrhein';return t}
+ var pre=id.replace(/[0-9]+$/,'');
+ var m={fo:'fok',m:'angebot',nbs:'infra',tgv:'infra',hw:'infra',mp:'infra',ai:'air',co:'gv',ec:'energie',pj:'energie',re:'energie',h2:'h2',po:'ports',un:'uni',ev:'rad',rq:'rq',hi:'hist',sy:'hist',er:'erh',wi:'erh',ho:'hot',ba:'hot',irp:'irp',wk:'wild',ks:'wild'};
+ if(id==='ec0')return 'gv';
+ return m[pre]||'';
+}
+/* Satzindex über den ganzen Bericht */
+var SENT=[];
+var LANG='de';try{if(localStorage.getItem('rk-lang')==='fr')LANG='fr'}catch(e){}
+var SENTF=[];
+STEPS.forEach(function(s,si){
+  (s.xf||[]).forEach(function(p){p.t.split(/(?<=[.!?»])\s+(?=[A-ZÀÂÉÈÊÎÔÛÇ«>0-9])|\s>\s/).forEach(function(z){z=z.trim();if(z.length>25)SENTF.push({s:z,i:si,p:p.p[0]})})});
+  if(s.ff)Object.keys(s.ff).forEach(function(k){s.ff[k].forEach(function(z){SENTF.push({s:z,i:si,p:s.pg})})});
+});
+var UI={de:{back_t:'← Zurück zum Text: ',back_p:'← Zurück zum Ort: ',fund:'Fundstellen im Bericht',none:'Der Ort ist im Text des Berichts nicht genannt; er erscheint nur auf der Originalkarte.',leg:'Legende',near:'Im Umkreis von 10 km',ab:'Abschnitt',von:'von',orig:'Originalkarte',full:'Originalkarte in voller Grösse',S:'S.',q:'Gemeinde oder Region suchen',hl:'Auf der Karte hervorheben · Grafik S. 58',auf:'Aufgaben',str:'Allgemeine Strategien',hlon:'Hervorgehoben:',hloff:'Hervorhebung aufheben',hlnone:'keine Raumsysteme mit ausdrücklichem Bezug im Text',hlno:'Diese Aufgabe ist in der Grafik S. 58 mit keiner Strategie verbunden.',ueber:'über',ov:'Originalkarte unterlegen',op:'Deckkraft',pdf:'Bericht als PDF',hier:'hier',nonear:'Keine Elemente der Raumsysteme im Umkreis von 10 km.',ort:'Ort',nosug:'Kein Ort auf der Karte',foot:'Texte im Wortlaut aus: Oberrheinkonferenz (2025). <i>Raumkonzept Oberrhein. Schlussbericht.</i> Interaktive Fassung, kein offizielles Dokument der ORK.',akt:'Partner der Erarbeitung (S. 11). Sitz: ',deonly:''},
+ fr:{back_t:'← Retour au texte : ',back_p:'← Retour au lieu : ',fund:'Occurrences dans le rapport',none:'Ce lieu n’est pas cité dans le texte du rapport ; il figure seulement sur la carte originale.',leg:'Légende',near:'Dans un rayon de 10 km',ab:'Section',von:'sur',orig:'Carte originale',full:'Carte originale en grand format',S:'p.',q:'Rechercher une commune ou une région',hl:'Mettre en évidence sur la carte · graphique p. 58',auf:'Missions',str:'Stratégies générales d’action',hlon:'Mis en évidence :',hloff:'Annuler la mise en évidence',hlnone:'aucun système spatial cité expressément dans le texte',hlno:'Cette mission n’est reliée à aucune stratégie dans le graphique p. 58.',ueber:'via',ov:'Superposer la carte originale',op:'Opacité',pdf:'Rapport en PDF',hier:'ici',nonear:'Aucun élément des systèmes spatiaux dans un rayon de 10 km.',ort:'Lieu',nosug:'Aucun lieu sur la carte',foot:'Textes cités tels quels de : Conférence du Rhin supérieur (2025). <i>Projet de territoire du Rhin supérieur. Rapport final.</i> Version interactive, pas un document officiel de la CRS.',akt:'Partenaires de l’élaboration (p. 11). Siège : ',deonly:' (texte allemand)'}};
+function T(k){return UI[LANG][k]}
+var CHF={einf:'Introduction',anal:'Analyse',lage:'Évaluation de la situation',konz:'Projet de territoire',empf:'Recommandation/perspectives'};
+function stT(s){return LANG==='fr'&&s.f?s.f:s.t}
+function stSub(s){return LANG==='fr'?s.t:s.f}
+STEPS.forEach(function(s,si){
+  s.x.forEach(function(p){p.t.split(/(?<=[.!?»])\s+(?=[A-ZÄÖÜ„«>0-9])|\s>\s/).forEach(function(z){z=z.trim();if(z.length>25)SENT.push({s:z,i:si,p:p.p[0]})})});
+  if(s.fig)Object.keys(s.fig).forEach(function(k){s.fig[k].forEach(function(z){SENT.push({s:z,i:si,p:s.pg})})});
+});
+function rx(term){return new RegExp('(^|[^A-Za-zÀ-ÿ\\-])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-zÀ-ÿ\\-])','i')}
+var ALIAS={'Strasbourg':['Strasbourg','Straßburg','Strassburg'],'Sélestat':['Sélestat','Séléstat'],'Breisach/Neuf-Brisach':['Breisach','Neuf-Brisach','Neuf Brisach'],'Saint-Louis':['Saint-Louis','Saint Louis'],'Waldshut-Tiengen':['Waldshut'],'Brugg-Windisch':['Brugg'],'Thann-Cernay':['Thann'],'Neuenburg am Rhein':['Neuenburg'],'Haslach-Hausach-Wolfach':['Haslach'],'Niederbronn-les-Bains':['Niederbronn'],'Basel':['Basel','Bâle'],'Freiburg':['Freiburg']};
+var ALIASF={'Basel':['Bâle'],'Freiburg':['Fribourg'],'Offenburg':['Offenbourg'],'Breisach/Neuf-Brisach':['Brisach','Neuf-Brisach'],'Sélestat':['Sélestat'],'Saint-Louis':['Saint-Louis'],'Waldshut-Tiengen':['Waldshut'],'Saarbrücken':['Sarrebruck'],'Landau':['Landau'],'Rastatt':['Rastatt'],'Mulhouse':['Mulhouse'],'Strasbourg':['Strasbourg']};
+function termsFR(it){var n=it.t||'';
+  if(it.city)return (ALIASF[n]||[n]).map(function(a){return [a]});
+  if(it.akt)return [[it.t.replace(/\s*\(.*$/,'').split(',')[0]]];
+  if(it.plan)return {DEU:[['Allemagne']],FRA:[['France']],CHE:[['Suisse']]}[it.plan];
+  var Q={m1:[['Appenweier']],m2:[['Euroairport'],['Bâle','RER']],m3:[['Colmar','Fribourg']],m4:[['Mulhouse','Müllheim'],['Mulhouse','Fribourg']],m5:[['Karlsruhe','Strasbourg']],m6:[['Haguenau','Rastatt'],['Sarrebruck']],m7:[['Fribourg','Strasbourg']],m8:[['Saint-Gall']],nbs:[['Karlsruhe','Bâle']],hw:[['Haguenau','Wörth']]};
+  if(Q[it.id])return Q[it.id];
+  var pre=(it.id||'').replace(/[0-9]+$/,'');
+  var gen={tt:[['temps de trajet']],fo:[['espace spécifique']],ai:[['aéroports'],['aéroport']],co:[['corridor']],po:[['ports rhénans'],['port']],un:[['universités']],h2:[['hydrogène']],re:[['renouvelables'],['solaire'],['éolien']],er:[['loisirs']],wi:[['viticoles'],['viticole']],rq:[['traversées'],['franchissements']],ev:[['pistes cyclables'],['itinéraires cyclables']],hi:[['patrimoine'],['historiques']],sy:[['symboliques']],ho:[['forte fréquentation']],ba:[['thermale'],['thermal']],irp:[['Programme intégré pour le Rhin'],['crues']],wk:[['corridors'],['trame']],ks:[['continuités']]}[pre]||[];
+  var own=[];var nm=n.replace(/^(Hafen|Port de|Rheinquerung bei|Rheinquerung|Fokusraum|Wasserstoff-Produktionsstandort in Planung:|Grosser Produktionsstandort:)\s*/,'').replace(/\s*\(.*\)$/,'');
+  nm.split(/\s*[–\/]\s*/).forEach(function(w){w=w.trim();if(w.length>3&&!/^(bei|Rheinquerung)$/.test(w))own.push([ALIASF[w]?ALIASF[w][0]:w])});
+  if(pre==='ec')own={0:[['Rastatt']],1:[['aciéries'],['chaleur fatale']],2:[['Lahr']],3:[['Laufenburg']],4:[['Schluchsee']]}[+it.id.slice(2)];
+  return own.concat(gen)}
+function termsFor(it){
+  if(LANG==='fr')return termsFR(it);
+  if(it.q)return it.q;
+  var n=it.t||'';
+  if(it.city)return (ALIAS[n]||[n]).map(function(a){return [a]});
+  if(it.akt)return [[it.t.replace(/\s*\(.*$/,'').split(',')[0]]];
+  if(it.plan)return {DEU:[['deutsche Planungssystem'],['Landesentwicklungsplan'],['Deutschland']],FRA:[['Frankreich'],['SCoT'],['SRADDET']],CHE:[['Schweiz']]}[it.plan];
+  var pre=(it.id||'').replace(/[0-9]+$/,'');
+  var Q={m1:[['Appenweier'],['Kehl','Offenburg']],m2:[['S-Bahn Basel'],['Euroairport'],['EuroAirport']],m3:[['Colmar','Freiburg']],m4:[['Mulhouse','Müllheim'],['Mulhouse','Freiburg']],m5:[['Karlsruhe','Strasbourg','Basel'],['Strasbourg','Karlsruhe']],m6:[['Haguenau','Rastatt'],['Saarbrücken']],m7:[['Freiburg','Strasbourg']],m8:[['St. Gallen'],['Hochrhein']],nbs:[['Rheintalbahn']],tgv:[['Fernverkehr']],hw:[['Haguenau','Wörth']]};
+  if(Q[it.id])return Q[it.id];
+  var gen={tt:[['Fahrzeit'],['Reisezeit']],fo:[['Fokusraum']],ai:[['Flughäfen'],['Flug']],co:[['Korridor']],po:[['Rheinhäfen'],['Hafen']],un:[['Universitäten'],['Forschungseinrichtungen']],h2:[['Wasserstoff']],re:[['erneuerbare'],['Solar'],['Wind']],er:[['Erholung']],wi:[['Weinregion'],['Weinbau']],rq:[['Rheinquerung'],['Querung']],ev:[['Fernradweg'],['Fahrradweg']],hi:[['Kulturgüter'],['historisch']],sy:[['Symbolorte']],ho:[['besucherstarke'],['Tourismushotspots'],['besucherintensive']],ba:[['Bäderkultur']],irp:[['Integrierten Rheinprogramms'],['Hochwasserschutz']],wk:[['Wildtierkorridor'],['Biotopverbund']],ks:[['Biotopverbund'],['Schlüsselstellen']]}[pre]||[];
+  var own=[];var nm=n.replace(/^(Hafen|Port de|Rheinquerung bei|Rheinquerung|Fokusraum|Wasserstoff-Produktionsstandort in Planung:|Grosser Produktionsstandort:)\s*/,'').replace(/\s*\(.*\)$/,'');
+  nm.split(/\s*[–\/]\s*/).forEach(function(w){w=w.trim();if(w.length>3&&!/^(bei|Rheinquerung)$/.test(w))own.push([w])});
+  if(pre==='mp'){own=[[{Herzstück:'Herzstück',Ausbau:'Appenweier',Neubau:'Müllheim','ÖV-Anbindung':'Europapark',Knotenpunkt:'Haguenau',Rheinbrücke:'Huningue',EuroAirport:'Euroairport'}[n.split(' ')[0]]||n]]}
+  if(pre==='ec')own={0:[['Rastatt']],1:[['Badischen Stahlwerke'],['Abwärme']],2:[['Lahr']],3:[['Laufenburg']],4:[['Schluchsee']]}[+it.id.slice(2)];
+  return own.concat(gen);
+}
+function fund(it){var g=termsFor(it),out=[],seen={},SS=LANG==='fr'?SENTF:SENT;
+  g.forEach(function(grp){var rs=grp.map(rx);SS.forEach(function(x,j){if(seen[j])return;if(rs.every(function(r){return r.test(x.s)})){seen[j]=1;out.push({x:x,g:grp})}})});
+  return out.slice(0,40);
+}
+function hl(s,grp){var h=esc(s);grp.forEach(function(t){h=h.replace(new RegExp('('+esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return h}
+function fundHTML(f){var h='<div class="kick">'+T('fund')+' ('+f.length+(f.length===40?'+':'')+')</div>';
+  if(f.length)h+='<div class="fund">'+f.map(function(r){return '<div><span>«'+hl(r.x.s,r.g)+'»</span><button type="button" data-i="'+r.x.i+'">'+T('S')+' '+r.x.p+' · '+esc(stT(STEPS[r.x.i]))+'</button></div>'}).join('')+'</div>';
+  else h+='<p class="empty">'+T('none')+'</p>';return h}
+function pgl(p){return '<span class="pg"><a href="'+PDF+'#page='+p+'" target="_blank" rel="noopener">'+T('S')+' '+p+'</a></span>'}
+
+/* Overlay */
+var ovon=document.getElementById('ovon'),ovop=document.getElementById('ovop'),ovctl=document.getElementById('ovctl'),ovImg=null,curOv=null;
+function ovKey(){if(STATE.ov)return STATE.ov;var ks=Object.keys(active).filter(function(k){return active[k]&&OV[k]});return ks[ks.length-1]||null}
+var cmpPos=50,clipRect=null;
+function updClip(){if(!STATE||!STATE.cmp||!clipRect)return;
+  var r=svg.getBoundingClientRect(),bw=r.width,bh=r.height;if(!bw)return;
+  /* preserveAspectRatio xMidYMid meet: sichtbare Breite in Karteneinheiten */
+  var sc=Math.min(bw/view.w,bh/view.h),vw=bw/sc,x0=view.x-(vw-view.w)/2;
+  clipRect.setAttribute('x',x0-5000);clipRect.setAttribute('y',-5000);clipRect.setAttribute('width',5000+vw*cmpPos/100);clipRect.setAttribute('height',20000);
+  document.getElementById('cmpbar').style.left=cmpPos+'%';document.getElementById('cmpgrip').style.left=cmpPos+'%';document.getElementById('cmpgrip').setAttribute('aria-valuenow',Math.round(cmpPos))}
+function setCmp(on){STATE.cmp=on;document.getElementById('cmpbtn').setAttribute('aria-pressed',on);document.getElementById('cmp').hidden=!on;
+  if(on){for(var x in active)active[x]=false;STATE.cross=false;document.getElementById('xbtn').setAttribute('aria-pressed','false');STATE.hl=null;STATE.em=null;syncBtns()}
+  render();updateOverlay()}
+document.getElementById('cmpbtn').onclick=function(){setCmp(!STATE.cmp)};
+(function(){var g=document.getElementById('cmpgrip'),drag=false;
+  function setX(cx){var r=box.getBoundingClientRect();cmpPos=Math.max(0,Math.min(100,(cx-r.left)/r.width*100));updClip()}
+  g.addEventListener('pointerdown',function(e){drag=true;g.setPointerCapture(e.pointerId);e.stopPropagation();e.preventDefault()});
+  g.addEventListener('pointermove',function(e){if(drag){setX(e.clientX);e.stopPropagation()}});
+  g.addEventListener('pointerup',function(e){drag=false;e.stopPropagation()});g.addEventListener('pointercancel',function(){drag=false});
+  g.addEventListener('click',function(e){e.stopPropagation()});
+  g.addEventListener('keydown',function(e){var d={ArrowLeft:-2,ArrowRight:2,PageDown:-10,PageUp:10}[e.key];if(e.key==='Home'){cmpPos=0;updClip();e.preventDefault()}else if(e.key==='End'){cmpPos=100;updClip();e.preventDefault()}else if(d){cmpPos=Math.max(0,Math.min(100,cmpPos+d));updClip();e.preventDefault();e.stopPropagation()}})})();
+function updateOverlay(){
+  if(STATE.cmp){ovctl.style.display='none';gOv.textContent='';ovImg=null;
+    var defs=svg.querySelector('defs')||svg.insertBefore(el('defs'),svg.firstChild);defs.textContent='';
+    var cp=el('clipPath',{id:'cmpclip',clipPathUnits:'userSpaceOnUse'});clipRect=el('rect',{x:0,y:0,width:0,height:0});cp.appendChild(clipRect);defs.appendChild(cp);
+    var tr='matrix('+MAT.join(' ')+')';
+    gOv.appendChild(el('image',{href:OV.bild[0],x:0,y:0,width:2162,height:3057,preserveAspectRatio:'none',transform:tr,style:'mix-blend-mode:multiply'}));
+    var gl=el('g',{'clip-path':'url(#cmpclip)'});gl.appendChild(el('image',{href:OV.fig[0],x:0,y:0,width:OV.fig[3],height:OV.fig[4],preserveAspectRatio:'none',transform:tr}));gOv.appendChild(gl);
+    updClip();return}
+  var key=ovKey(),on=ovon.checked&&key;
+  if(key)ovctl.removeAttribute('data-off');else ovctl.setAttribute('data-off','');
+  ovctl.style.display=key?'':'none';
+  gOv.textContent='';ovImg=null;if(!on)return;var o=OV[key];
+  ovImg=el('image',{href:o[0],x:0,y:0,width:o[3]||2162,height:o[4]||3057,preserveAspectRatio:'none',transform:'matrix('+MAT.join(' ')+')',opacity:ovop.value/100,style:'mix-blend-mode:multiply'});gOv.appendChild(ovImg)}
+ovon.addEventListener('change',updateOverlay);
+ovop.addEventListener('input',function(){if(ovImg)ovImg.setAttribute('opacity',ovop.value/100)});
+
+/* Layer-Knöpfe */
+function syncBtns(){document.querySelectorAll('#layers button[data-l]').forEach(function(b){b.setAttribute('aria-pressed',!!active[b.dataset.l])})}
+document.querySelectorAll('#layers button[data-l]').forEach(function(b){b.onclick=function(){var l=b.dataset.l;active[l]=!active[l];if(l==='notes')STATE.notesOn=active.notes;STATE.em=null;if(active[l]&&OV[l])STATE.ov=null;syncBtns();render();updateOverlay()}});
+
+/* Ansicht auf Ausschnitt */
+function fitTo(bb){var a=P(bb[2],bb[1]),b=P(bb[0],bb[3]);var x0=Math.min(a[0],b[0]),y0=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);
+  var bw=box.clientWidth,bh=box.clientHeight,r1=bw/bh;if(w/h>r1){var nh=w/r1;y0-=(nh-h)/2;h=nh}else{var nw=h*r1;x0-=(nw-w)/2;w=nw}
+  var pad=.06;view={x:x0-w*pad,y:y0-h*pad,w:w*(1+2*pad),h:h*(1+2*pad)};apply()}
+
+/* Textfeld */
+var pbody=document.getElementById('pbody'),sel2=document.getElementById('stepsel');
+function chN(c){return LANG==='fr'?CHF[c]:CH[c][0]}
+function buildNav(){var h='',last='';STEPS.forEach(function(s,i){if(s.ch!==last){if(last)h+='</optgroup>';h+='<optgroup label="'+chN(s.ch)+'">';last=s.ch}h+='<option value="'+i+'">'+esc(stT(s))+'</option>'});sel2.innerHTML=h+'</optgroup>';
+document.getElementById('chapbar').innerHTML=Object.keys(CH).map(function(c){var i=STEPS.findIndex(function(s){return s.ch===c});return '<button type="button" data-c="'+c+'" data-i="'+i+'" style="background:'+CH[c][2]+'" aria-label="'+chN(c)+'" title="'+chN(c)+'"></button>'}).join('');
+document.querySelectorAll('#chapbar button').forEach(function(b){b.onclick=function(){go(+b.dataset.i)}})}
+buildNav();
+sel2.onchange=function(){go(+sel2.value)};
+document.getElementById('prev').onclick=function(){go(STATE.i-1)};
+document.getElementById('next').onclick=function(){go(STATE.i+1)};
+function stepHTML(s){var c=CH[s.ch],FRm=LANG==='fr';
+  var h='<div class="kick"><i style="background:'+c[2]+'"></i>'+(FRm?CHF[s.ch]+' · '+c[0]:c[0]+' · '+c[1])+'</div><h2>'+esc(stT(s))+(stSub(s)?'<span>'+esc(stSub(s))+'</span>':'')+'</h2>';
+  var X=FRm&&s.xf&&s.xf.length?s.xf:s.x;
+  if(s.fig){var FG=FRm&&s.ff?s.ff:s.fig;Object.keys(FG).forEach(function(k){h+='<div class="figsec"><b>'+k+'</b><ul>'+FG[k].map(function(z){return '<li>'+esc(z)+'</li>'}).join('')+'</ul></div>'});h+=pgl(s.pg)}
+  else if(s.pairs){for(var j=0;j<X.length;j+=2){h+='<div class="pair"><div>'+esc(X[j].t)+'</div>'+(X[j+1]?'<div class="a">'+esc(X[j+1].t)+'</div>':'')+'</div>'}h+=pgl(X[0].p[0])+' '+pgl(X[X.length-1].p[0])}
+  else X.forEach(function(p){var t=p.t;if(/(^|\s)>\s/.test(t)&&t.split(/\s>\s|^>\s/).length>2){var parts=t.split(/\s*>>?\s+/);var head=parts.shift();h+=(head?'<p>'+esc(head)+'</p>':'')+'<ul>'+parts.map(function(z){return '<li>'+esc(z)+'</li>'}).join('')+'</ul><div>'+p.p.map(pgl).join(' ')+'</div>'}else h+='<p>'+esc(t)+' '+p.p.map(pgl).join(' ')+'</p>'});
+  if(s.ovs)h+='<div class="btns" id="ovsel">'+s.ovs.map(function(k){return '<button type="button" data-k="'+k+'"'+(STATE.ov===k?' class="on"':'')+'>'+esc(OV[k][1])+' ('+T('S')+' '+OV[k][2]+')</button>'}).join('')+'</div>';
+  if(s.img)h+='<div class="btns"><button type="button" data-img="'+s.img+'">'+T('orig')+': '+esc(IMG[s.img][1])+' ('+T('S')+' '+IMG[s.img][2]+')</button></div>';
+  if(/^(lage|raumfiguren|bild|konzept)$/.test(s.id)||/^rf_|^bild_/.test(s.id))h+='<div class="btns"><button type="button" data-cmp="1">'+(LANG==='fr'?'Comparer aujourd’hui ↔ 2050':'Vergleich heute ↔ 2050')+'</button></div>';
+  if(s.id==='uebersicht')h+='<div class="btns"><button type="button" data-img="p36">'+T('orig')+': '+esc(IMG.p36[1])+' ('+T('S')+' 36)</button></div>';
+  var k=ovKey();if(k)h+='<div class="btns"><button type="button" data-full="'+k+'">'+T('full')+': '+esc(OV[k][1])+' ('+T('S')+' '+OV[k][2]+')</button></div>';
+  return h}
+function bindStep(){
+  pbody.querySelectorAll('[data-cmp]').forEach(function(b){b.onclick=function(){setCmp(!STATE.cmp);b.classList.toggle('on',STATE.cmp)}});
+  pbody.querySelectorAll('#ovsel button').forEach(function(b){b.onclick=function(){STATE.ov=b.dataset.k;ovon.checked=true;updateOverlay();pbody.querySelectorAll('#ovsel button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  pbody.querySelectorAll('[data-img]').forEach(function(b){b.onclick=function(){var o=IMG[b.dataset.img];openLb(o[0],o[1]+' · S. '+o[2],b)}});
+  pbody.querySelectorAll('[data-full]').forEach(function(b){b.onclick=function(){var o=OV[b.dataset.full];openLb(o[0],o[1]+' · S. '+o[2],b)}});
+}
+function go(i,keepView){i=Math.max(0,Math.min(STEPS.length-1,i));STATE.i=i;STATE.place=null;if(STATE.tour!=null){STATE.tour=null;document.getElementById('tourbtn').hidden=false}flyId++;if(STATE.cmp&&!keepView){STATE.cmp=false;document.getElementById('cmp').hidden=true;document.getElementById('cmpbtn').setAttribute('aria-pressed','false')}var s=STEPS[i],m=s.m||{};
+  for(var x in active)active[x]=false;(m.L||[]).forEach(function(l){active[l]=true});active.notes=!!STATE.notesOn;
+  STATE.ov=m.ov||null;STATE.em=m.em||null;sel=null;
+  var sm=/^str(\d+)$/.exec(s.id);STATE.hl=sm?{t:'s',i:+sm[1]}:(HLSTEPS[s.id]&&STATE.hl?STATE.hl:null);
+  if(STATE.hl){['stadt','mob','eco','kult','land'].forEach(function(l){active[l]=true})}
+  if(STATE.cmp){for(var x2 in active)active[x2]=false}
+  if(/^rf_/.test(s.id)){active.rfl=true;STATE.em='rf'+s.id.slice(3);STATE.ov=null}
+  ovon.checked=!!m.ov;
+  syncBtns();
+  if(!keepView){if(m.bb)fitTo(m.bb);else{home=fitBox();view={x:home.x,y:home.y,w:home.w,h:home.h};if(m.z==='out'){var cx=view.x+view.w/2,cy=view.y+view.h/2;view.w*=1.8;view.h*=1.8;view.x=cx-view.w/2;view.y=cy-view.h/2}apply()}}
+  render();updateOverlay();
+  sel2.value=i;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===STEPS.length-1;
+  document.getElementById('cnt').textContent=T('ab')+' '+(i+1)+' '+T('von')+' '+STEPS.length+' · '+chN(s.ch);
+  document.querySelectorAll('#chapbar button').forEach(function(b){b.classList.toggle('on',b.dataset.c===s.ch)});
+  pbody.innerHTML=stepHTML(s)+((HLSTEPS[s.id]||/^str\d+$/.test(s.id))?hlBox():'');bindStep();bindHl();pbody.scrollTop=0;
+  try{history.replaceState(null,'','#'+s.id.replace(/_/g,'-'))}catch(e){}
+}
+function showLayer(){go(STATE.i,true)}
+function select(it){if(it.note){showNote(it.note);return}if(it.rf){var ix=STEPS.findIndex(function(s){return s.id==='rf_'+it.rf});if(ix>=0){go(ix,true);active.rfl=true;syncBtns();render();return}}sel=it;render();
+  var cats=catOf(it),h='<button type="button" class="back" id="back">'+(STATE.place?T('back_p')+esc(STATE.place.n):T('back_t')+esc(stT(STEPS[STATE.i])))+'</button><div class="card"><h2>'+esc(it.t)+(it.f?'<span>'+esc(it.f)+'</span>':'')+'</h2>';
+  if(it.akt)h+='<div class="lg"><b>Akteure · Les acteurs</b>'+T('akt')+esc(AKT[+it.id.slice(2)][1])+'</div>';
+  cats.forEach(function(c){var L2=lgOf(c);if(L2)h+='<div class="lg"><b>'+T('leg')+' · '+esc(L2[0])+'</b>'+esc(L2[1]||L2[0])+' '+pgl(L2[2])+'</div>'});
+  h+=fundHTML(fund(it));
+  h+='</div>';
+  pbody.innerHTML=h;pbody.scrollTop=0;
+  document.getElementById('back').onclick=function(){sel=null;if(STATE.place)showPlace(STATE.place,true);else go(STATE.i,true)};
+  pbody.querySelectorAll('.fund button').forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+}
+
+/* Lightbox */
+var lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lt=document.getElementById('lb-t'),lw=document.getElementById('lb-i'),lastBtn=null;
+function openLb(src,title,btn){lastBtn=btn||null;li.src=src;li.alt=title;lt.textContent=title;lw.classList.remove('zoom');lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lb-x').focus()}
+function closeLb(){lb.hidden=true;document.body.style.overflow='';if(lastBtn)lastBtn.focus()}
+document.getElementById('lb-x').onclick=closeLb;document.getElementById('lb-z').onclick=function(){lw.classList.toggle('zoom')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb();
+  if(lb.hidden&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.id!=='cmpgrip'){if(STATE.tour!=null){if(e.key==='ArrowRight'||e.key===' '){tourGo(STATE.tour+1);e.preventDefault()}if(e.key==='ArrowLeft'){tourGo(STATE.tour-1);e.preventDefault()}if(e.key==='Escape')tourEnd();return}if(e.key==='ArrowRight')go(STATE.i+1);if(e.key==='ArrowLeft')go(STATE.i-1)}});
+
+/* ================= Aufgaben ↔ Strategien (Grafik S. 58) ================= */
+function sysOf(id){var pre=id.replace(/[0-9]+$/,'');if(id[0]==='c'&&pre!=='co')return 'stadt';
+  return {fo:'stadt',tt:'stadt',m:'mob',mp:'mob',nbs:'mob',tgv:'mob',hw:'mob',ai:'mob',co:'eco',po:'eco',un:'eco',h2:'eco',re:'eco',pj:'eco',ec:'eco',er:'kult',rq:'kult',hi:'kult',ba:'kult',ho:'kult',sy:'kult',wi:'kult',ev:'kult',irp:'land',wk:'land',ks:'land'}[pre]||''}
+var TH=STEPS.filter(function(s){return s.id==='thesen'})[0];
+var AUFG=[];for(var q=1;q<TH.x.length;q+=2)AUFG.push(TH.x[q].t);
+var STRS=STEPS.filter(function(s){return /^str\d+$/.test(s.id)});
+/* Linien der Grafik S. 58: Aufgabe (Index 0–9 in der Reihenfolge S. 48–49) → Strategien 1–10 */
+var GRAPH={0:[1,2,3,4,5,6,7],1:[1,10],2:[3,5,6,7,8,9],3:[7,8,9],4:[4,6,7],9:[1,10]};
+/* Ausdrückliche Bezüge im Text: [Raumsystem, Satzanfang im Bericht] */
+var AREF={0:[['land','Das Raumsystem Landschaft und Klima basiert zum einen auf der übergeordnet formulierten Aufgabe']],1:[['kult','Das Raumsystem „Kultur- und Erlebnisregion“ basiert auf der Strategie, den Rhein']],3:[['stadt','Das Raumsystem „Städtesystem und regionale Entwicklungsstrategie“ basiert auf der Strategie, ein klar differenziertes']],4:[['mob','Daher ist eine zentrale Aufgabe des Raumkonzepts Oberrhein einen Modal-shift']],9:[['kult','Das Raumsystem „Kultur- und Erlebnisregion“ basiert auf der Strategie, den Rhein']]};
+var SREF={1:[['land','Zum anderen ist die Strategie der 4-fachen Landschaftsentwicklung'],['kult','Die Strategie der „4-fachen Landschaftsentwicklung“ wird durch']],2:[['eco','Das Raumsystem Energie und Wirtschaft basiert auf den Strategien']],5:[['stadt','Mit den Strategien „qualitätsvolle Innenentwicklung“']],6:[['stadt','Mit den Strategien „qualitätsvolle Innenentwicklung“ und „Entwicklung an ÖV-Haltepunkten“']],9:[['stadt','Die Strategie „Entwicklung einer regionalen Wachstumsstrategie“'],['eco','Das Raumsystem Energie und Wirtschaft basiert auf den Strategien']]};
+function sentOf(start){for(var j=0;j<SENT.length;j++)if(SENT[j].s.indexOf(start)===0||SENT[j].s.indexOf(start)>=0)return SENT[j];return null}
+function linkedA(sn){var a=[];Object.keys(GRAPH).forEach(function(k){if(GRAPH[k].indexOf(sn)>=0)a.push(+k)});return a}
+function hlSys(){var h=STATE.hl,out=[];if(!h)return out;
+  function addR(r){(r||[]).forEach(function(x){if(out.indexOf(x[0])<0)out.push(x[0])})}
+  if(h.t==='a'){addR(AREF[h.i]);(GRAPH[h.i]||[]).forEach(function(sn){addR(SREF[sn])})}
+  else{addR(SREF[h.i]);linkedA(h.i).forEach(function(ai){addR(AREF[ai])})}
+  return out}
+function hlBox(){var h=STATE.hl;
+  var b='<div class="hlbox"><div class="kick">'+T('hl')+'</div>';var AU=LANG==='fr'&&TH.xf&&TH.xf.length>=20?TH.xf.filter(function(x,j){return j%2===1}).map(function(x){return x.t}):AUFG;
+  var la=h&&h.t==='s'?linkedA(h.i):[],ls=h&&h.t==='a'?(GRAPH[h.i]||[]):[];
+  b+='<b style="font-size:13px">'+T('auf')+'</b><div class="hlbtns">'+AU.map(function(t,i){return '<button type="button" data-t="a" data-i="'+i+'" class="'+(h&&h.t==='a'&&h.i===i?'on':la.indexOf(i)>=0?'lk':'')+'"><b>'+(i+1)+'</b>'+esc(t)+'</button>'}).join('')+'</div>';
+  b+='<b style="font-size:13px">'+T('str')+'</b><div class="hlbtns">'+STRS.map(function(s,i){var n=i+1;return '<button type="button" data-t="s" data-i="'+n+'" class="'+(h&&h.t==='s'&&h.i===n?'on':ls.indexOf(n)>=0?'lk':'')+'"><b>'+n+'</b>'+esc(stT(s))+'</button>'}).join('')+'</div>';
+  if(h){var refs=[];
+    if(h.t==='a'){(AREF[h.i]||[]).forEach(function(r){refs.push([r,'Aufgabe'])});(GRAPH[h.i]||[]).forEach(function(sn){(SREF[sn]||[]).forEach(function(r){refs.push([r,'Strategie '+sn])})})}
+    else{(SREF[h.i]||[]).forEach(function(r){refs.push([r,'Strategie'])});linkedA(h.i).forEach(function(ai){(AREF[ai]||[]).forEach(function(r){refs.push([r,'Aufgabe '+(ai+1)])})})}
+    var hs=hlSys(),seenR={};
+    b+='<div class="hlinfo">';
+    if(h.t==='a'&&!GRAPH[h.i])b+='<p class="empty">'+T('hlno')+'</p>';
+    b+='<div><b>'+T('hlon')+'</b> '+(hs.length?hs.map(function(x){return sysN(x)}).join(', '):T('hlnone'))+'</div>';
+    refs.forEach(function(rr){var k=rr[0][1];if(seenR[k])return;seenR[k]=1;var se=sentOf(k);if(se)b+='<div><q>'+esc(se.s)+'</q>'+T('deonly')+' <span class="pg">'+esc(sysN(rr[0][0]))+' · '+T('ueber')+' '+rr[1]+' · <a href="'+PDF+'#page='+se.p+'" target="_blank" rel="noopener">'+T('S')+' '+se.p+'</a></span></div>'});
+    b+='<button type="button" class="back" id="hloff">'+T('hloff')+'</button></div>'}
+  return b+'</div>'}
+function bindHl(){pbody.querySelectorAll('.hlbtns button').forEach(function(bt){bt.onclick=function(){var t=bt.dataset.t,i=+bt.dataset.i;STATE.hl=(STATE.hl&&STATE.hl.t===t&&STATE.hl.i===i)?null:{t:t,i:i};applyHl()}});var o=document.getElementById('hloff');if(o)o.onclick=function(){STATE.hl=null;applyHl()}}
+function applyHl(){if(STATE.hl){['stadt','mob','eco','kult','land'].forEach(function(l){active[l]=true});STATE.em=null;STATE.ov=null;ovon.checked=false;syncBtns()}
+  render();updateOverlay();var bx=pbody.querySelector('.hlbox');if(bx){var tmp=document.createElement('div');tmp.innerHTML=hlBox();bx.replaceWith(tmp.firstChild);bindHl()}}
+var HLSTEPS={strategien:1,zukunft:1,thesen:1};
+
+/* ================= Raumfiguren als Flächen (aus Karte S. 40) ================= */
+var RFC={gebirge:'#1E4D35',agrar:'#D6DC8C',wein:'#A9CC4E',rheinland:'#5F8A7A',knoten:'#E2602E',basel:'#B8235E',hochrhein:'#8A6FB0',mittelland:'#DD6066',perlen:'#E5858A',pfalz:'#D9AABB'};
+var RFPTS={};if(window.RFP)Object.keys(RFP).forEach(function(k){RFPTS[k]=(RFP[k].match(/M[^Z]+Z/g)||[]).map(function(sub){return sub.slice(1,-1).split('L').map(function(q){return q.split(' ').map(Number)})})});
+function inPoly(p,poly){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
+function figAt(p){var out=[];Object.keys(RFPTS).forEach(function(k){if(RFPTS[k].some(function(pl){return inPoly(p,pl)}))out.push(k)});return out}
+
+/* ================= Nur Grenzüberschreitendes ================= */
+function isCross(it){var id=it.id||'',pre=id.replace(/[0-9]+$/,'');
+  if(it.city){var t=it.city[1],o=it.city[2]||{};return t==='grenz'||t==='rhein'||!!o.agg}
+  return pre==='fo'||(pre==='m'&&/^m[1-8]$/.test(id))||pre==='rq'||pre==='wk'||pre==='ks'||pre==='co'}
+document.getElementById('xbtn').onclick=function(){STATE.cross=!STATE.cross;this.setAttribute('aria-pressed',STATE.cross);
+  if(STATE.cross){['stadt','mob','eco','kult','land'].forEach(function(l){active[l]=true});STATE.ov=null;ovon.checked=false;syncBtns()}
+  render();updateOverlay()};
+
+/* ================= Ortssuche ================= */
+var KM=111.2/G.K; /* Kilometer je Karteneinheit */
+function dSeg(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function dLine(p,pts){if(pts.length===1)return Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1]);var m=1e9;for(var i=0;i<pts.length-1;i++)m=Math.min(m,dSeg(p,pts[i],pts[i+1]));return m}
+/* alle Kartenelemente mit Lage, unabhängig von der eingeschalteten Ebene */
+var ELEMS=[];(function(){
+  function add(id,sys,t,pts,rad){ELEMS.push({id:id,sys:sys,t:t,pts:pts,rad:rad||0})}
+  C.forEach(function(c){add('c'+c[0],'stadt',c[0],[pt(c[0])])});
+  FOK.forEach(function(f,i){add('fo'+i,'stadt','Fokusraum '+f[0],f[1].map(function(q){return I(q[0],q[1])}))});
+  MOB.forEach(function(m){var rs=typeof m.r[0]==='string'?[m.r]:m.r;rs.forEach(function(r,j){add('m'+m.n,'mob',m.n+' · '+m.t,r.map(pt))})});
+  add('nbs','mob','Aus- und Neubaustrecke Karlsruhe–Basel',NBS.map(pt));add('tgv','mob','TGV Rhin-Rhône, 2. Etappe',TGV.map(pt));add('hw','mob','Haguenau–Wörth/Landau',HW.map(pt));
+  MOBP.forEach(function(m,i){add('mp'+i,'mob',m[0],[m[2]?P(m[2][0],m[2][1]):pt(m[1])])});
+  AIR.forEach(function(a,i){add('ai'+i,'mob',a[0],[P(a[1][0],a[1][1])])});
+  CORR.forEach(function(c,i){add('co'+i,'eco',c.t,c.r.map(pt))});
+  PORTS.forEach(function(q,i){add('po'+i,'eco',q[0],[I(q[1][0],q[1][1])])});
+  UNIS.forEach(function(q,i){add('un'+i,'eco',q[0],[I(q[1][0],q[1][1])])});
+  H2.forEach(function(q,i){add('h2'+i,'eco','Wasserstoff-Produktionsstandort in Planung: '+q[0],[I(q[1][0],q[1][1])])});
+  RENEW.forEach(function(q,i){add('re'+i,'eco','Grosser Produktionsstandort: '+q[0],[I(q[1][0],q[1][1])])});
+  PROJ.forEach(function(q,i){add('pj'+i,'eco',q[0],[I(q[1][0],q[1][1])])});
+  ECO.forEach(function(q,i){add('ec'+i,'eco',q[0],[pt(q[1])])});
+  ERH.forEach(function(q,i){add('er'+i,'kult',q[0],[I(q[1],q[2])],q[3]*.38)});
+  RQ.forEach(function(q,i){add('rq'+i,'kult','Rheinquerung '+q[0],[I(q[1],q[2])])});
+  HIST.forEach(function(q,i){add('hi'+i,'kult',q[0],[I(q[1],q[2])])});
+  BAD.forEach(function(q,i){add('ba'+i,'kult',q[0],[I(q[1],q[2])])});
+  HOT.forEach(function(q,i){add('ho'+i,'kult',q[0],[I(q[1],q[2])])});
+  SYM.forEach(function(q,i){add('sy'+i,'kult',q[0],[I(q[1],q[2])])});
+  WINE2.forEach(function(q,i){add('wi'+i,'kult','Weinregion',[I(q[0],q[1])])});
+  EV.forEach(function(e,i){if(!e.rh)add('ev'+i,'kult',e.t,e.r.map(pt))});
+  KEYS.forEach(function(q,i){add('ks'+i,'land','Schlüsselstelle Biotopverbund',[P(q[0],q[1])])});
+  CORRS.forEach(function(q,i){add('wk'+i,'land','Grenzüberschreitender Wildtierkorridor',[P(q[0][0],q[0][1]),P(q[1][0],q[1][1])])});
+})();
+var SYSN={stadt:['Städtesystem','var(--rot)','Système urbain'],mob:['Personenmobilität','var(--lila)','Mobilité des personnes'],eco:['Energie und Wirtschaft','var(--blau)','Énergie et économie'],kult:['Kultur und Erlebnis','var(--oliv)','Région de culture et de découverte'],land:['Landschaft und Klima','var(--gruen)','Paysage et climat']};
+function sysN(k){return SYSN[k][LANG==='fr'?2:0]}
+/* Ortsverzeichnis: alle benannten Orte der Karte plus Regionen */
+var GAZ=[],seenN={};
+function gaz(n,xy,kind,extra){var k=n.toLowerCase();if(seenN[k])return;seenN[k]=1;GAZ.push(Object.assign({n:n,xy:xy,k:kind},extra||{}))}
+Object.keys(L).forEach(function(n){if(n==='EuroAirport')return;var c=C.filter(function(x){return x[0]===n})[0];gaz(n,pt(n),c?(LG[cityTags(c)[0]]||[''])[0]:'Ort')});
+[['Hunspach'],['Ettlingen'],['Gochsheim'],['Gondelsheim'],['Bermersbach'],['Mittelbergheim'],['Gengenbach'],['Zell am Harmersbach'],['Wolfach'],['Ettenheim'],['Bergheim'],['Hunawihr'],['Riquewihr'],['Eguisheim'],['Neuf-Brisach'],['Staufen'],['Sulzburg'],['Brugg'],['Baden'],['Laufen']].forEach(function(a){var h=HIST.filter(function(x){return x[0]===a[0]})[0];if(h)gaz(h[0],I(h[1],h[2]),'Historisches Ortsbild')});
+BAD.forEach(function(b){gaz(b[0],I(b[1],b[2]),'Bäderkultur')});
+SYM.concat(HOT).forEach(function(b){gaz(b[0],I(b[1],b[2]),'Kultur und Erlebnis')});
+ERH.forEach(function(e){gaz(e[0],I(e[1],e[2]),'Erholungsgebiet')});
+MOUNT.forEach(function(m){gaz(m[0],P(m[2][0],m[2][1]),'Region')});
+STEPS.forEach(function(s,i){if(s.fig&&s.m&&s.m.bb){var b=s.m.bb;gaz(s.t,P((b[0]+b[2])/2,(b[1]+b[3])/2),'Raumfigur',{step:i})}});
+[['Bâle','Basel'],['Fribourg','Freiburg'],['Offenbourg','Offenburg'],['Sarrebruck','Saarbrücken'],['Brisach','Breisach/Neuf-Brisach'],['Mannheim','Mannheim']].forEach(function(x){var o=GAZ.filter(function(g){return g.n===x[1]})[0];if(o&&x[0]!==x[1])gaz(x[0],o.xy,o.k,{ref:x[1]})});
+function slug(t){return nrm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function nrm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')}
+var ortq=document.getElementById('ortq'),sugg=document.getElementById('sugg'),sIdx=-1,sList=[];
+function suggest(){var q=nrm(ortq.value.trim());if(!q){sugg.hidden=true;ortq.setAttribute('aria-expanded','false');return}
+  sList=GAZ.filter(function(g){return nrm(g.n).indexOf(q)>=0}).sort(function(a,b){var x=nrm(a.n).indexOf(q),y=nrm(b.n).indexOf(q);return x-y||a.n.length-b.n.length}).slice(0,12);
+  sIdx=sList.length?0:-1;
+  sugg.innerHTML=sList.length?sList.map(function(g,i){return '<li role="option" id="sg'+i+'" aria-selected="'+(i===sIdx)+'" data-i="'+i+'">'+esc(g.n)+'<span>'+esc(g.k)+'</span></li>'}).join(''):'<li aria-disabled="true">'+T('nosug')+'</li>';
+  sugg.hidden=false;ortq.setAttribute('aria-expanded','true');
+  sugg.querySelectorAll('li[data-i]').forEach(function(li){li.onmousedown=function(e){e.preventDefault();pick(sList[+li.dataset.i])}})}
+function mark(){sugg.querySelectorAll('li[data-i]').forEach(function(li){li.setAttribute('aria-selected',+li.dataset.i===sIdx)});if(sIdx>=0)ortq.setAttribute('aria-activedescendant','sg'+sIdx)}
+function pick(g){if(g.ref)g=GAZ.filter(function(x){return x.n===g.ref})[0]||g;sugg.hidden=true;ortq.setAttribute('aria-expanded','false');ortq.value=g.n;if(g.step!=null){go(g.step);return}showPlace(g)}
+ortq.addEventListener('input',suggest);
+ortq.addEventListener('keydown',function(e){if(e.key==='ArrowDown'&&sList.length){sIdx=(sIdx+1)%sList.length;mark();e.preventDefault()}else if(e.key==='ArrowUp'&&sList.length){sIdx=(sIdx-1+sList.length)%sList.length;mark();e.preventDefault()}else if(e.key==='Enter'){if(sIdx>=0&&sList[sIdx])pick(sList[sIdx]);e.preventDefault()}else if(e.key==='Escape'){sugg.hidden=true}});
+ortq.addEventListener('blur',function(){setTimeout(function(){sugg.hidden=true;ortq.setAttribute('aria-expanded','false')},150)});
+function showPlace(g,keep){
+  STATE.place=g;STATE.em=null;STATE.ov=null;STATE.hl=null;if(STATE.tour!=null){STATE.tour=null;document.getElementById('tourbtn').hidden=false}flyId++;ovon.checked=false;sel=null;
+  ['stadt','mob','eco','kult','land'].forEach(function(l){active[l]=true});active.akt=false;active.plan=false;syncBtns();
+  if(!keep){var w=46.8*2.6;var bw=box.clientWidth,bh=box.clientHeight,ar=bw/bh,vw=w*Math.max(1,ar),vh=vw/ar;view={x:g.xy[0]-vw/2,y:g.xy[1]-vh/2,w:vw,h:vh};apply()}
+  render();updateOverlay();
+  var near=ELEMS.map(function(e){return {e:e,d:Math.max(0,dLine(g.xy,e.pts)-e.rad)*KM}}).filter(function(x){return x.d<=10&&x.e.t!==g.n}).sort(function(a,b){return a.d-b.d});
+  var seenId={};near=near.filter(function(x){if(seenId[x.e.id])return false;seenId[x.e.id]=1;return true});
+  var h='<div class="kick"><i style="background:#F9E980"></i>Ort · Lieu</div><h2>'+esc(g.n)+'</h2>';
+  var self=C.filter(function(c){return c[0]===g.n})[0];
+  if(self)cityTags(self).forEach(function(c){var L2=lgOf(c);if(L2)h+='<div class="lg"><b>'+sysN('stadt')+' · '+esc(L2[0])+'</b>'+esc(L2[1])+' '+pgl(L2[2])+'</div>'});
+  else if(g.k&&g.k!=='Ort'&&g.k!=='Region')h+='<div class="lg"><b>'+esc(g.k)+'</b></div>';
+  var figs=figAt(g.xy);if(figs.length){h+='<div class="kick"><i style="background:var(--lage)"></i>'+(LANG==='fr'?'Figure spatiale':'Raumfigur')+'</div><div class="btns">'+figs.map(function(k){var ix=STEPS.findIndex(function(s){return s.id==='rf_'+k});return '<button type="button" data-step="'+ix+'">'+esc(stT(STEPS[ix]))+'</button>'}).join('')+'</div>'}
+  h+='<div class="kick">'+T('near')+' ('+near.length+')</div><div class="near">';
+  Object.keys(SYSN).forEach(function(sy){var ls=near.filter(function(x){return x.e.sys===sy});if(!ls.length)return;
+    h+='<h3><i style="background:'+SYSN[sy][1]+'"></i>'+sysN(sy)+'</h3><ul>'+ls.map(function(x){return '<li><button type="button" data-id="'+x.e.id+'">'+esc(x.e.t)+'<span>'+(x.d<.5?T('hier'):x.d.toFixed(0)+' km')+'</span></button></li>'}).join('')+'</ul>'});
+  if(!near.length)h+='<p class="empty">'+T('nonear')+'</p>';
+  h+='</div>';
+  h+=fundHTML(fund(self?{t:g.n,city:self}:{t:g.n,id:'x'}));
+  h+='<button type="button" class="back" id="backtxt">'+T('back_t')+esc(stT(STEPS[STATE.i]))+'</button>';
+  pbody.innerHTML=h;pbody.scrollTop=0;
+  pbody.querySelectorAll('.near button').forEach(function(b){b.onclick=function(){var it=REG[b.dataset.id];if(it)select(it)}});
+  pbody.querySelectorAll('[data-step]').forEach(function(b){b.onclick=function(){go(+b.dataset.step)}});
+  pbody.querySelectorAll('.fund button').forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+  document.getElementById('backtxt').onclick=function(){go(STATE.i)};
+  try{history.replaceState(null,'','#ort-'+slug(g.n))}catch(e){}
+}
+
+/* ================= Rundgang ================= */
+var TOUR=[['Basel',['basel'],['Basel','Saint-Louis','Weil am Rhein','Lörrach']],
+ ['Schweizer Mittelland',['mittelland'],['Aarau','Olten','Baden-Wettingen','Solothurn']],
+ ['Hochrhein',['hochrhein'],['Rheinfelden','Bad Säckingen','Laufenburg','Waldshut-Tiengen']],
+ ['Mulhouse',['knoten'],['Mulhouse','Thann-Cernay','Altkirch']],
+ ['Colmar – Breisach – Freiburg',['knoten','perlen'],['Colmar','Breisach/Neuf-Brisach','Freiburg']],
+ ['Sélestat – Lahr',['knoten','perlen'],['Sélestat','Rust','Lahr']],
+ ['Strasbourg – Kehl',['knoten'],['Strasbourg','Kehl']],
+ ['Offenburg',['perlen'],['Offenburg','Appenweier']],
+ ['Haguenau – Rastatt',['knoten','perlen'],['Haguenau','Rastatt','Roeschwoog']],
+ ['Baden-Baden',['perlen'],['Baden-Baden','Gaggenau','Bühl']],
+ ['Karlsruhe',['perlen'],['Karlsruhe','Wörth']],
+ ['Landau – Pfälzer Band',['pfalz','wein'],['Landau','Wissembourg','Germersheim']]];
+var TOURF={'Schweizer Mittelland':'Plateau suisse','Hochrhein':'Hochrhein','Colmar – Breisach – Freiburg':'Colmar – Brisach – Fribourg','Haguenau – Rastatt':'Haguenau – Rastatt','Landau – Pfälzer Band':'Landau – Ruban du Palatinat','Basel':'Bâle'};
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),flyId=0;
+function flyTo(t,done){var id=++flyId,s0={x:view.x,y:view.y,w:view.w,h:view.h},T0=performance.now(),D=RM?0:1100;
+  function step(now){if(id!==flyId)return;var k2=D?Math.min(1,(now-T0)/D):1,e=k2<.5?4*k2*k2*k2:1-Math.pow(-2*k2+2,3)/2;
+    /* leicht herauszoomen in der Mitte des Flugs */
+    var bump=1+(D?Math.sin(Math.PI*k2)*0.35:0);
+    var w=(s0.w+(t.w-s0.w)*e)*bump,h=(s0.h+(t.h-s0.h)*e)*bump,cx=s0.x+s0.w/2+((t.x+t.w/2)-(s0.x+s0.w/2))*e,cy=s0.y+s0.h/2+((t.y+t.h/2)-(s0.y+s0.h/2))*e;
+    view={x:cx-w/2,y:cy-h/2,w:w,h:h};apply();if(k2<1)requestAnimationFrame(step);else{view=t;apply();render();if(done)done()}}
+  requestAnimationFrame(step)}
+function tourView(st){var pts=st[2].map(pt),x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
+  var pad=70,w=Math.max(x1-x0+2*pad,280),h=Math.max(y1-y0+2*pad,280),cx=(x0+x1)/2,cy=(y0+y1)/2,bw=box.clientWidth,bh=box.clientHeight,ar=bw/bh;
+  if(w/h>ar)h=w/ar;else w=h*ar;return {x:cx-w/2,y:cy-h/2,w:w,h:h}}
+function tourStart(){STATE.tour=-1;tourGo(0)}
+function tourEnd(){STATE.tour=null;STATE.place=null;document.getElementById('tourbtn').hidden=false;go(STATE.i)}
+function tourGo(n){if(n<0||n>=TOUR.length)return;STATE.tour=n;var st=TOUR[n];
+  STATE.place=null;STATE.hl=null;STATE.em=null;STATE.ov=null;STATE.cross=false;sel=null;if(STATE.cmp){STATE.cmp=false;document.getElementById('cmp').hidden=true;document.getElementById('cmpbtn').setAttribute('aria-pressed','false')}
+  for(var x in active)active[x]=false;active.stadt=true;active.mob=true;ovon.checked=false;syncBtns();document.getElementById('xbtn').setAttribute('aria-pressed','false');
+  document.getElementById('tourbtn').hidden=true;
+  render();updateOverlay();flyTo(tourView(st));
+  var FRm=LANG==='fr',name=FRm&&TOURF[st[0]]?TOURF[st[0]]:st[0];
+  var h='<div class="tourhd"><span class="n">'+(FRm?'Visite guidée':'Rundgang')+' · '+(n+1)+' / '+TOUR.length+'</span><button type="button" id="tprev" aria-label="'+(FRm?'Étape précédente':'Vorherige Station')+'"'+(n===0?' disabled':'')+'>←</button><button type="button" id="tnext" aria-label="'+(FRm?'Étape suivante':'Nächste Station')+'"'+(n===TOUR.length-1?' disabled':'')+'>→</button><button type="button" id="tend">'+(FRm?'Terminer':'Beenden')+'</button><button type="button" id="tfull" aria-label="'+(FRm?'Plein écran':'Vollbild')+'">⛶</button></div>';
+  h+='<div class="tdots">'+TOUR.map(function(t,i){return '<button type="button" data-n="'+i+'" class="'+(i===n?'on':'')+'" aria-label="'+esc(t[0])+'"></button>'}).join('')+'</div>';
+  h+='<h2>'+esc(name)+'</h2>';
+  st[1].forEach(function(k){var sx=STEPS.filter(function(s){return s.id==='rf_'+k})[0];if(!sx)return;var FG=FRm&&sx.ff?sx.ff:sx.fig;
+    h+='<div class="kick"><i style="background:var(--lage)"></i>'+(FRm?'Figure spatiale':'Raumfigur')+' · '+esc(stT(sx))+'</div>';
+    Object.keys(FG).forEach(function(kk){h+='<div class="figsec"><b>'+kk+'</b><ul>'+FG[kk].map(function(z){return '<li>'+esc(z)+'</li>'}).join('')+'</ul></div>'});h+=pgl(sx.pg)});
+  st[2].forEach(function(cn){var c=C.filter(function(x){return x[0]===cn})[0];
+    h+='<div class="kick" style="margin-top:6px"><i style="background:var(--rot)"></i>'+esc(cn)+'</div>';
+    if(c)cityTags(c).forEach(function(t){var L2=lgOf(t);if(L2)h+='<div class="lg"><b>'+sysN('stadt')+' · '+esc(L2[0])+'</b>'+esc(L2[1])+' '+pgl(L2[2])+'</div>'});
+    var f=fund(c?{t:cn,city:c}:{t:cn,id:'x'}).slice(0,6);
+    if(f.length)h+='<div class="fund">'+f.map(function(r){return '<div><span>«'+hl(r.x.s,r.g)+'»</span><button type="button" data-i="'+r.x.i+'">'+T('S')+' '+r.x.p+' · '+esc(stT(STEPS[r.x.i]))+'</button></div>'}).join('')+'</div>';});
+  pbody.innerHTML=h;pbody.scrollTop=0;
+  document.getElementById('tprev').onclick=function(){tourGo(n-1)};document.getElementById('tnext').onclick=function(){tourGo(n+1)};document.getElementById('tend').onclick=tourEnd;
+  document.getElementById('tfull').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else{var pr=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(pr&&pr.catch)pr.catch(function(){})}}catch(e){}};
+  pbody.querySelectorAll('.tdots button').forEach(function(b){b.onclick=function(){tourGo(+b.dataset.n)}});
+  pbody.querySelectorAll('.fund button').forEach(function(b){b.onclick=function(){STATE.tour=null;document.getElementById('tourbtn').hidden=false;go(+b.dataset.i)}});
+  try{history.replaceState(null,'','#rundgang-'+(n+1))}catch(e){}}
+document.getElementById('tourbtn').onclick=tourStart;
+
+/* ================= Notizen (gemeinsam gespeichert, Fähigkeit db) ================= */
+var NOTES=null,DB=null,USER=null,MYID=null,CANEDIT=false;STATE.addNote=false;
+var NT={de:{add:'Notiz setzen',hint:'Auf die Karte tippen, um die Notiz zu setzen',new:'Neue Notiz',ph:'Kommentar zu dieser Stelle',save:'Speichern',cancel:'Abbrechen',del:'Löschen',delq:'Wirklich löschen?',yes:'Ja, löschen',by:'von',someone:'Jemand',saved:'Gespeichert.',err:'Speichern nicht möglich: ',errdel:'Löschen nicht möglich: ',none:'Diese Notiz gibt es nicht mehr.',ro:'Sie können hier nur lesen.',load:'Notizen werden geladen …',slow:'Notizen sind noch nicht erreichbar.',back:'← Zurück'},
+ fr:{add:'Ajouter une note',hint:'Touchez la carte pour placer la note',new:'Nouvelle note',ph:'Commentaire sur cet endroit',save:'Enregistrer',cancel:'Annuler',del:'Supprimer',delq:'Supprimer vraiment ?',yes:'Oui, supprimer',by:'par',someone:'Quelqu’un',saved:'Enregistré.',err:'Enregistrement impossible : ',errdel:'Suppression impossible : ',none:'Cette note n’existe plus.',ro:'Vous pouvez seulement lire ici.',load:'Chargement des notes …',slow:'Les notes ne sont pas encore accessibles.',back:'← Retour'}};
+function N_(k){return NT[LANG][k]}
+var naddb=document.getElementById('naddb'),nhint=document.getElementById('nhint'),notesbtn=document.getElementById('notesbtn');
+naddb.onclick=function(){STATE.addNote=!STATE.addNote;naddb.classList.toggle('on',STATE.addNote);nhint.hidden=!STATE.addNote;nhint.textContent=N_('hint')};
+svg.addEventListener('click',function(e){if(!STATE.addNote||moved)return;var u=toUser(e);STATE.addNote=false;naddb.classList.remove('on');nhint.hidden=true;STATE.pending=u;active.notes=true;STATE.notesOn=true;syncBtns();render();noteForm(u)});
+function noteForm(u){sel=null;var h='<div class="kick"><i style="background:#E0B400"></i>'+N_('new')+'</div><form class="nform" id="nform"><textarea id="ntext" maxlength="1000" required placeholder="'+N_('ph')+'" aria-label="'+N_('ph')+'"></textarea><div class="r"><button type="submit" class="pri">'+N_('save')+'</button><button type="button" id="ncancel">'+N_('cancel')+'</button></div><p class="nmeta" id="nstat"></p></form>';
+  pbody.innerHTML=h;var ta=document.getElementById('ntext');ta.focus();
+  document.getElementById('ncancel').onclick=function(){STATE.pending=null;render();go(STATE.i,true)};
+  document.getElementById('nform').onsubmit=function(ev){ev.preventDefault();var t=ta.value.trim();if(!t)return;var bt=this.querySelector('button[type=submit]');bt.disabled=true;
+    var x=Math.round(u[0]*10)/10,y=Math.round(u[1]*10)/10;
+    DB.collection('notes').add({x:x,y:y,lat:+(G.B1-y/G.K).toFixed(5),lon:+(x/(G.C*G.K)+G.L0).toFixed(5),text:t.slice(0,1000),author:MYID||'',t:Date.now()}).then(function(ref){STATE.pending=null;showNote(ref.id)}).catch(function(e){bt.disabled=false;document.getElementById('nstat').textContent=N_('err')+((e&&e.code)||'')})}}
+function showNote(id){var n=(NOTES||[]).filter(function(x){return x.id===id})[0];sel={id:'nt'+id,note:id};render();
+  if(!n){pbody.innerHTML='<p class="empty">'+N_('none')+'</p>';return}
+  var h='<button type="button" class="back" id="nback">'+N_('back')+'</button><div class="kick"><i style="background:#E0B400"></i>'+LCH.notes[LANG==='fr'?1:0]+'</div><div class="ntext"></div><p class="nmeta" id="nmeta"></p>';
+  var mine=MYID&&n.author===MYID;if(mine||CANEDIT)h+='<div class="ncard" id="ndel"><button type="button" id="ndelb">'+N_('del')+'</button></div>';
+  pbody.innerHTML=h;pbody.querySelector('.ntext').textContent=n.text||'';
+  var d=new Date(n.t||0),ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()+', '+('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);
+  var meta=document.getElementById('nmeta');meta.textContent=ds;
+  if(USER&&n.author&&USER.profiles){USER.profiles([n.author]).then(function(ps){var nm=(ps&&ps[n.author]&&ps[n.author].name)||N_('someone');meta.textContent=N_('by')+' '+nm+' · '+ds}).catch(function(){})}
+  document.getElementById('nback').onclick=function(){sel=null;go(STATE.i,true)};
+  var db2=document.getElementById('ndelb');if(db2)db2.onclick=function(){var w=document.getElementById('ndel');w.innerHTML='<span class="nmeta">'+N_('delq')+'</span> <button type="button" id="nyes">'+N_('yes')+'</button> <button type="button" id="nno">'+N_('cancel')+'</button>';
+    document.getElementById('nno').onclick=function(){showNote(id)};
+    document.getElementById('nyes').onclick=function(){DB.doc('notes/'+id).delete().then(function(){sel=null;go(STATE.i,true)}).catch(function(e){w.innerHTML='<span class="nmeta">'+N_('errdel')+esc((e&&e.code)||'')+'</span>'})}}}
+(function(){if(!window.claude||!window.claude.use)return;
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(a){DB=a[0];USER=a[1];if(!DB)return;
+    notesbtn.hidden=false;naddb.hidden=false;notesbtn.title=N_('load');
+    if(USER){USER.id().then(function(i){MYID=i}).catch(function(){});USER.canEdit().then(function(c){CANEDIT=!!c}).catch(function(){});USER.can&&USER.can('data.write').then(function(c){if(c===false){naddb.hidden=true}}).catch(function(){})}
+    var tm=setTimeout(function(){notesbtn.title=N_('slow')},10000);
+    DB.collection('notes').orderBy('t','desc').limit(500).onSnapshot(function(snap){if(!snap.metadata.fromCache){clearTimeout(tm);notesbtn.title=''}
+      NOTES=snap.docs.map(function(d){var o=d.data()||{};return {id:d.id,x:+o.x,y:+o.y,text:String(o.text||''),author:String(o.author||''),t:+o.t||0}}).filter(function(n){return isFinite(n.x)&&isFinite(n.y)});
+      if(active.notes)render();if(sel&&sel.note)showNote(sel.note)},function(){clearTimeout(tm);notesbtn.title=N_('slow')})
+  }).catch(function(){})})();
+
+/* Sprache */
+var LCH={stadt:['Städtesystem','Système urbain'],mob:['Personenmobilität','Mobilité des personnes'],eco:['Energie und Wirtschaft','Énergie et économie'],kult:['Kultur und Erlebnis','Culture et découverte'],land:['Landschaft und Klima','Paysage et climat'],akt:['Akteure','Acteurs'],plan:['Planungssysteme','Systèmes de planification'],rfl:['Raumfiguren','Figures spatiales'],notes:['Notizen','Notes']};
+var XL=['Nur Grenzüberschreitendes','Transfrontalier uniquement'];
+function setLang(l,rerender){LANG=l;try{localStorage.setItem('rk-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+  document.querySelectorAll('#layers button').forEach(function(b){var n=LCH[b.dataset.l];if(n)b.lastChild.textContent=n[l==='fr'?1:0]});
+  document.querySelector('#ovctl label').lastChild.textContent=' '+T('ov');document.querySelector('#ovctl .row span').textContent=T('op');
+  document.getElementById('pdft').textContent=T('pdf');naddb.setAttribute('aria-label',N_('add'));naddb.title=N_('add');document.getElementById('xlbl').textContent=XL[l==='fr'?1:0];document.getElementById('cmpbl').textContent=l==='fr'?'Aujourd’hui ↔ 2050':'Heute ↔ 2050';document.getElementById('cmpl').textContent=l==='fr'?'Figures spatiales (situation actuelle)':'Raumfiguren (Situation heute)';document.getElementById('cmpr').textContent=l==='fr'?'Vision spatiale 2050':'Raumbild 2050';document.getElementById('cmpgrip').setAttribute('aria-label',l==='fr'?'Comparaison aujourd’hui – 2050':'Vergleich heute – 2050');ortq.placeholder=T('q');ortq.setAttribute('aria-label',T('q'));
+  document.querySelector('.foot').innerHTML=T('foot');
+  buildNav();sel2.value=STATE.i;
+  document.getElementById('tourbtn').textContent=l==='fr'?'Démarrer la visite Bâle–Karlsruhe':'Rundgang Basel–Karlsruhe starten';
+  if(rerender&&STATE.tour!=null){tourGo(STATE.tour);return}
+  if(rerender){if(sel)select(sel);else if(STATE.place)showPlace(STATE.place,true);else go(STATE.i,true)}}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang,true)}});
+
+/* Start */
+home=fitBox();setLang(LANG,false);
+var h0=location.hash.slice(1).replace(/-/g,'_'),i0=STEPS.findIndex(function(s){return s.id===h0});
+go(i0>=0?i0:0);
+var mt=/^#rundgang-(\d+)$/.exec(location.hash);if(mt)tourGo(Math.max(0,Math.min(TOUR.length-1,+mt[1]-1)));
+var mo=/^#ort-([a-z0-9-]+)$/.exec(location.hash);if(mo){var gg=GAZ.filter(function(g){return slug(g.n)===mo[1]})[0];if(gg){ortq.value=gg.n;showPlace(gg)}}
+})();
+</script>
+
+</body></html>
