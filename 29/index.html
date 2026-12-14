@@ -10,64 +10,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:#a8a8a8;--blue:#003399}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Stil nach «The Hotel of Babel»: weiss, schwarz, zentriert, Georgia und Courier, dünne Linien */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "IBM Plex Sans",Arial,sans-serif;overflow-x:clip}
-main{max-width:560px;padding:20px max(18px,4.5vw) 40px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.lab{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
-h1{font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.15;font-size:15px;margin:0}
-.stars{display:flex;gap:6px;margin:10px 0 0}
-.stars svg{width:14px;height:14px;fill:var(--ink)}
-.prompt{font-weight:700;font-size:clamp(52px,16vw,88px);line-height:1.02;margin:12vh 0 10vh;letter-spacing:-.01em}
-button,.btn{appearance:none;border:0;border-radius:0;background:var(--ink);color:var(--bg);font:700 14px/1 "IBM Plex Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;padding:.95em 1.4em;min-height:48px;cursor:pointer;display:inline-flex;align-items:center}
-button:disabled{opacity:.35;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.small{font-size:14px;margin-top:22px}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:#000;font:400 17px/1.55 Georgia,"Times New Roman",serif;overflow-x:clip;text-align:center}
+main{max-width:520px;margin:0 auto;padding:56px 20px 48px}
+.mono,button,label,input,.count,.wait,#clock,a{font-family:"Courier New",Courier,monospace}
+h1,.solo{font-weight:400;font-size:clamp(34px,9vw,44px);line-height:1.15;margin:0}
+.emb{width:88px;height:88px;display:block;margin:30px auto}
+#clock{font-size:14px;min-height:1.4em;margin:0}
+.big{font-size:30px;line-height:1.2;margin:8px 0 24px}
+.motto{font-weight:700;font-style:italic;font-size:15px;margin:28px 0 0}
+#poster,#final{width:100%;height:auto;display:block;margin:0 auto;border:1px solid #000}
+label{display:block;font-size:14px;margin:28px 0 8px}
+input[type=text]{width:100%;font:400 16px/1.4 "Courier New",Courier,monospace;padding:11px 12px;border:1px solid #000;border-radius:0;background:#fff;color:#000;min-height:46px;text-align:center}
+.count{font-size:12px;margin-top:6px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+button{appearance:none;border:1px solid #000;border-radius:0;background:#fff;color:#000;font-size:15px;line-height:1;padding:14px 16px;min-height:46px;cursor:pointer}
+button:hover:not(:disabled){background:#000;color:#fff}
+button:disabled{color:#999;border-color:#999;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #000;outline-offset:3px}
+a{color:#000;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.small{font-size:14px;margin:18px 0 0}
+.wait{font-size:14px;margin:0 0 14px}
 .hide{display:none!important}
-#poster{width:100%;height:auto;display:block;margin:18px 0 0;background:#f7f4ec;box-shadow:none}
-#final{width:100%;display:block;margin:18px 0 0}
-label{display:block;margin:24px 0 8px}
-.field{display:flex;gap:10px;align-items:stretch}
-input[type=text]{flex:1;font:500 16px/1.4 "IBM Plex Sans",Arial,sans-serif;padding:12px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);min-height:48px}
-.count{font-size:13px;color:var(--mute);margin-top:6px}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.big{font-weight:700;font-size:clamp(40px,12vw,64px);line-height:1.05;margin:10vh 0 16px}
-.wait{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-top:18px}
-.solo{font-weight:700;font-size:clamp(44px,13vw,96px);line-height:1.02;margin:30vh 0 0}
-#inv{margin-top:40px;white-space:pre-line}
-.row button+button{margin-left:0}
-footer{margin-top:48px;font-size:13px;color:var(--mute)}
-footer button{background:none;color:var(--mute);padding:0;min-height:0;font:500 13px/1.5 "IBM Plex Sans",Arial,sans-serif;text-transform:none;letter-spacing:0;text-decoration:underline}
+#s-nokey{padding-top:22vh}
+#inv{margin-top:36px;white-space:pre-line;font-size:19px}
+footer{margin-top:56px;font:400 12px/1.5 "Courier New",Courier,monospace;color:#666}
+footer button{border:0;background:none;padding:0;min-height:0;font-size:12px;color:#666;text-decoration:underline}
+footer button:hover:not(:disabled){background:none;color:#000}
 </style>
 </head>
 <body>
 <main>
-  <div class="top" id="head">
-    <div>
-      <h1>¡No pasaraños!</h1>
-      <div class="stars" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z"/></svg>
-      </div>
-    </div>
-    <div class="lab" id="clock" aria-live="polite"></div>
-  </div>
+  <header id="head">
+    <h1>¡No pasaraños!</h1>
+    <svg class="emb" viewBox="0 0 120 120" aria-hidden="true"><rect x="8.5" y="8.5" width="103" height="103" fill="none" stroke="currentColor" stroke-width="3.40"/><rect x="13.5" y="13.5" width="93" height="93" fill="none" stroke="currentColor" stroke-width="3.06"/><rect x="18.5" y="18.5" width="83" height="83" fill="none" stroke="currentColor" stroke-width="2.75"/><rect x="23.5" y="23.5" width="73" height="73" fill="none" stroke="currentColor" stroke-width="2.48"/><rect x="28.5" y="28.5" width="63" height="63" fill="none" stroke="currentColor" stroke-width="2.23"/><rect x="33.5" y="33.5" width="53" height="53" fill="none" stroke="currentColor" stroke-width="2.01"/><rect x="38.5" y="38.5" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1.81"/><rect x="43.5" y="43.5" width="33" height="33" fill="none" stroke="currentColor" stroke-width="1.63"/><rect x="48.5" y="48.5" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.46"/><rect x="53.5" y="53.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.32"/></svg>
+    <p id="clock" aria-live="polite"></p>
+  </header>
 
   <section id="s-edit" class="hide">
-    <p class="wait hide" id="wait">Wird gedruckt …</p>
+    <p class="wait hide" id="wait">wird gedruckt …</p>
     <canvas id="poster" width="1000" height="1414" aria-label="Vorschau des Plakats"></canvas>
-    <label class="lab" for="title">Titel</label>
-    <div class="field"><input id="title" type="text" maxlength="60" placeholder="Eine Zeile" autocomplete="off" enterkeyhint="done"></div>
+    <label for="title">titel</label>
+    <input id="title" type="text" maxlength="60" placeholder="eine zeile" autocomplete="off" enterkeyhint="done">
     <div class="count" id="count">0 / 60</div>
-    <div class="row"><button id="shoot" type="button">Foto machen</button><button id="send" type="button" disabled>Absenden</button></div>
-    <p class="small"><a href="#" id="pick">Bild aus der Galerie wählen</a></p>
+    <div class="row"><button id="shoot" type="button">foto machen</button><button id="send" type="button" disabled>absenden</button></div>
+    <p class="small"><a href="#" id="pick">bild aus der galerie</a></p>
     <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
     <input id="gal" class="hide" type="file" accept="image/*">
     <p class="small hide" id="err" role="alert"></p>
+    <p class="motto">Hoffnung und Widerstand</p>
   </section>
 
   <section id="s-done" class="hide">
@@ -76,7 +69,7 @@ footer button{background:none;color:var(--mute);padding:0;min-height:0;font:500 
   </section>
 
   <section id="s-load">
-    <p class="wait">Einen Moment …</p>
+    <p class="wait">einen moment …</p>
   </section>
 
   <section id="s-nokey" class="hide">
@@ -88,10 +81,11 @@ footer button{background:none;color:var(--mute);padding:0;min-height:0;font:500 
   </section>
 
   <section id="s-inv" class="hide">
+    <svg class="emb" viewBox="0 0 120 120" aria-hidden="true"><rect x="8.5" y="8.5" width="103" height="103" fill="none" stroke="currentColor" stroke-width="3.40"/><rect x="13.5" y="13.5" width="93" height="93" fill="none" stroke="currentColor" stroke-width="3.06"/><rect x="18.5" y="18.5" width="83" height="83" fill="none" stroke="currentColor" stroke-width="2.75"/><rect x="23.5" y="23.5" width="73" height="73" fill="none" stroke="currentColor" stroke-width="2.48"/><rect x="28.5" y="28.5" width="63" height="63" fill="none" stroke="currentColor" stroke-width="2.23"/><rect x="33.5" y="33.5" width="53" height="53" fill="none" stroke="currentColor" stroke-width="2.01"/><rect x="38.5" y="38.5" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1.81"/><rect x="43.5" y="43.5" width="33" height="33" fill="none" stroke="currentColor" stroke-width="1.63"/><rect x="48.5" y="48.5" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.46"/><rect x="53.5" y="53.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.32"/></svg>
     <div id="inv"></div>
   </section>
 
-  <footer id="proto" class="hide">Prototyp ohne Server. Es wird nichts gesendet, alles bleibt auf diesem Gerät. <button id="reset" type="button">Zurücksetzen</button></footer>
+  <footer id="proto" class="hide">prototyp ohne server · es wird nichts gesendet · <button id="reset" type="button">zurücksetzen</button></footer>
 </main>
 
 <script src="config.js"></script>
@@ -155,7 +149,7 @@ function tick() {
   if (state.sent) { $('clock').textContent = ''; return; }
   const ms = left();
   if (ms <= 0) { $('clock').textContent = ''; if (!sending) show('s-over'); clearInterval(timer); return; }
-  $('clock').textContent = 'Noch ' + Math.ceil(ms / 60000) + ' Min.';
+  $('clock').textContent = 'noch ' + Math.ceil(ms / 60000) + ' min.';
 }
 
 /* ---------- Bild ---------- */
@@ -434,7 +428,7 @@ $('send').addEventListener('click', async () => {
   const png = $('poster').toDataURL('image/png');
   if (PROTO) { finish(png); return; }
   sending = true;
-  $('send').disabled = true; $('send').textContent = 'Wird gesendet …';
+  $('send').disabled = true; $('send').textContent = 'wird gesendet …';
   $('err').classList.add('hide');
   try {
     const r = await api('senden', {zeile: $('title').value.trim(), foto: photoData(photo), plakat: png, farbe: state.no % PALETTES.length});
@@ -443,12 +437,12 @@ $('send').addEventListener('click', async () => {
     if (r.fehler === 'schon') { state.sent = true; show('s-done'); $('final').classList.add('hide'); return; }
     throw new Error(r.text || 'server');
   } catch (e) {
-    $('err').textContent = 'Das hat nicht geklappt. Noch einmal versuchen.';
+    $('err').textContent = 'das hat nicht geklappt · noch einmal versuchen';
     $('err').classList.remove('hide');
     $('send').disabled = false;
   } finally {
     sending = false;
-    $('send').textContent = 'Absenden';
+    $('send').textContent = 'absenden';
   }
 });
 $('reset').addEventListener('click', () => {
@@ -466,7 +460,7 @@ async function init() {
     if (!code) { show('s-nokey'); return; }
     let r;
     try { r = await api('start'); }
-    catch (e) { $('s-load').querySelector('p').textContent = 'Keine Verbindung. Seite neu laden.'; return; }
+    catch (e) { $('s-load').querySelector('p').textContent = 'keine verbindung · seite neu laden'; return; }
     if (!r.ok) { show(r.fehler === 'unbekannt' ? 's-nokey' : 's-over'); return; }
     skew = r.jetzt - Date.now();
     state = {start: r.start, no: r.nr, sent: r.gesendet};
