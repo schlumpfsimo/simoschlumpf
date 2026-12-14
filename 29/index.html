@@ -60,7 +60,6 @@ footer button:hover:not(:disabled){background:none;color:#000}
     <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
     <input id="gal" class="hide" type="file" accept="image/*">
     <p class="small hide" id="err" role="alert"></p>
-    <p class="motto">Hoffnung und Widerstand</p>
   </section>
 
   <section id="s-done" class="hide">
@@ -330,7 +329,7 @@ function placeholder(x, px, py, pw, ph) {
   x.strokeRect(px + 1.5, py + 1.5, pw - 3, ph - 3);
   x.setLineDash([]); x.fillStyle = pal.a; x.textAlign = 'center';
   x.font = '700 26px "IBM Plex Sans", Arial, sans-serif';
-  x.fillText('HOFFNUNG UND WIDERSTAND', px + pw / 2, py + ph / 2 + 9);
+  
   x.restore();
 }
 
@@ -398,7 +397,7 @@ function drawSwiss() {
     }
   }
   else { x.fillStyle = '#e6e6e6'; x.fillRect(0, 0, W, photoH); x.fillStyle = '#000';
-    x.font = '500 24px Inter, Arial, sans-serif'; x.fillText('hoffnung und widerstand', G, photoH / 2); }
+    }
   // Rotes Quadrat auf dem Raster, mit der 29
   const q = 3 * (W - 2 * G) / 8;
   x.fillStyle = RED; x.fillRect(G, photoH - q / 2, q, q);
@@ -442,7 +441,7 @@ function drawThirties() {
   x.fillStyle = INK; x.fillRect(-pw / 2 - 10, -ph / 2 - 10, pw + 20, ph + 20);
   if (layers) x.drawImage(layers.photo, -pw / 2, -ph / 2, pw, ph);
   else { x.fillStyle = PAP; x.fillRect(-pw / 2, -ph / 2, pw, ph); x.fillStyle = INK;
-    x.font = '400 40px Anton, Impact, sans-serif'; x.fillText('HOFFNUNG UND WIDERSTAND', 0, 14); }
+    }
   x.restore();
   // Rotes Schrägband mit der Zeile
   x.save(); x.translate(W / 2, 1110); x.rotate(-0.09);
