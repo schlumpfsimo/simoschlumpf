@@ -26,6 +26,11 @@ button:disabled{color:#999;border-color:#999;cursor:default}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid img,#over{width:100%;display:block;border:1px solid #000}
 #over{margin-top:10px}
+.grid img,#over{cursor:pointer}
+img.sel{outline:3px solid #000;outline-offset:3px}
+#room{width:100%;height:auto;display:block;touch-action:manipulation}
+#room .slot{cursor:pointer}
+#room text{font-family:"Courier New",Courier,monospace}
 .pal{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .pal button{width:44px;height:44px;padding:0;border:1px solid #000}
 .pal button.on{outline:3px solid #000;outline-offset:3px}
@@ -51,7 +56,12 @@ button:disabled{color:#999;border-color:#999;cursor:default}
   <section id="result" class="hide">
     <div class="grid"><img id="r1" alt="Nachgezeichnet"><img id="r2" alt="Aus dem Kopf"></div>
     <img id="over" alt="Beide übereinander">
-    <div class="row"><button id="again" type="button">von vorn</button></div>
+    <div class="row"><button id="hang" type="button">aufhängen</button><button id="again" type="button">von vorn</button></div>
+  </section>
+
+  <section id="gallery" class="hide">
+    <svg id="room" viewBox="40 30 920 790" aria-label="Galerieraum"></svg>
+    <div class="row"><button id="backres" type="button">zurück</button></div>
   </section>
 </main>
 
@@ -67,7 +77,7 @@ let work = [{strokes: [], fills: []}, {strokes: [], fills: []}];
 const W = () => work[step < 2 ? 0 : 1];
 const filling = () => step === 1;
 
-function show(id) { for (const s of ['start', 'draw', 'result']) $(s).classList.toggle('hide', s !== id); }
+function show(id) { for (const s of ['start', 'draw', 'result', 'gallery']) $(s).classList.toggle('hide', s !== id); }
 
 function size() {
   const r = $('stage').getBoundingClientRect(), d = window.devicePixelRatio || 1;
@@ -307,6 +317,87 @@ function finish() {
   show('result');
 }
 $('again').onclick = () => { clearInterval(timer); show('start'); };
+
+/* ---------- Galerie: Raum von schräg oben, Strichzeichnung ---------- */
+
+let chosen = 'over', hungAt = -1;
+for (const id of ['r1', 'r2', 'over']) $(id).onclick = () => {
+  chosen = id; for (const o of ['r1', 'r2', 'over']) $(o).classList.toggle('sel', o === id);
+};
+
+const S = 55, B = [500, 365];                       // Massstab, hintere Bodenecke
+const Lv = [-0.866, 0.5], Rv = [0.866, 0.5];        // Richtungen der beiden Wände
+const P = (l, r, u) => [B[0] + (l * Lv[0] + r * Rv[0]) * S, B[1] + (l * Lv[1] + r * Rv[1] - u) * S];
+const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+const WALL = 8, HIGH = 5.6, FW = 1.7, FH = 1.7 * RATIO, FB = 1.5;
+const SLOTS = [];
+for (const a of [0.9, 3.15, 5.4]) SLOTS.push({wall: 'l', a});
+for (const a of [0.9, 3.15, 5.4]) SLOTS.push({wall: 'r', a});
+
+function frameMatrix(sl) {
+  // Abbildung Bild (Einheiten) auf die Wand: x entlang der Wand, y senkrecht nach unten
+  if (sl.wall === 'l') {
+    const o = P(sl.a + FW, 0, FB + FH);
+    return [-Lv[0] * S, -Lv[1] * S, 0, S, o[0], o[1]];
+  }
+  const o = P(0, sl.a, FB + FH);
+  return [Rv[0] * S, Rv[1] * S, 0, S, o[0], o[1]];
+}
+
+function box(l0, r0, dl, dr, h) {
+  // Quader (Bank, Sockel): sichtbar sind Deckel und die beiden vorderen Seiten
+  const top = [P(l0, r0, h), P(l0 + dl, r0, h), P(l0 + dl, r0 + dr, h), P(l0, r0 + dr, h)];
+  const fl = [P(l0 + dl, r0, h), P(l0 + dl, r0 + dr, h), P(l0 + dl, r0 + dr, 0), P(l0 + dl, r0, 0)];
+  const fr = [P(l0, r0 + dr, h), P(l0 + dl, r0 + dr, h), P(l0 + dl, r0 + dr, 0), P(l0, r0 + dr, 0)];
+  let hatch = '';
+  for (let t = 0.12; t < dl; t += 0.12) hatch += `<line x1="${P(l0 + t, r0 + dr, h)[0]}" y1="${P(l0 + t, r0 + dr, h)[1]}" x2="${P(l0 + t, r0 + dr, 0)[0]}" y2="${P(l0 + t, r0 + dr, 0)[1]}"/>`;
+  return `<polygon points="${pts(fl)}" fill="#fff"/><polygon points="${pts(fr)}" fill="#fff"/>` +
+    `<g stroke-width=".6">${hatch}</g><polygon points="${pts(top)}" fill="#fff"/>` +
+    `<g fill="none" stroke-width="1.6"><polygon points="${pts(fl)}"/><polygon points="${pts(fr)}"/><polygon points="${pts(top)}"/></g>`;
+}
+
+function drawRoom() {
+  let g = '';
+  // Boden mit Fugen
+  g += `<polygon points="${pts([P(0, 0, 0), P(WALL, 0, 0), P(WALL, WALL, 0), P(0, WALL, 0)])}" fill="#fff"/>`;
+  g += '<g stroke-width=".5">';
+  for (let i = 1; i < WALL; i++) {
+    g += `<line x1="${P(i, 0, 0)[0]}" y1="${P(i, 0, 0)[1]}" x2="${P(i, WALL, 0)[0]}" y2="${P(i, WALL, 0)[1]}"/>`;
+    g += `<line x1="${P(0, i, 0)[0]}" y1="${P(0, i, 0)[1]}" x2="${P(WALL, i, 0)[0]}" y2="${P(WALL, i, 0)[1]}"/>`;
+  }
+  g += '</g>';
+  // Wände: weiss mit feiner senkrechter Schraffur, oben die Mauerkrone
+  for (const wall of ['l', 'r']) {
+    const Q = (t, u) => wall === 'l' ? P(t, 0, u) : P(0, t, u);
+    g += `<polygon points="${pts([Q(0, 0), Q(WALL, 0), Q(WALL, HIGH), Q(0, HIGH)])}" fill="#fff"/>`;
+    g += '<g stroke-width=".45">';
+    for (let t = 0.16; t < WALL; t += 0.16) g += `<line x1="${Q(t, 0)[0]}" y1="${Q(t, 0)[1]}" x2="${Q(t, HIGH)[0]}" y2="${Q(t, HIGH)[1]}"/>`;
+    g += '</g>';
+    const out = (t, u) => wall === 'l' ? P(t, -0.35, u) : P(-0.35, t, u);
+    g += `<polygon points="${pts([Q(0, HIGH), Q(WALL, HIGH), out(WALL, HIGH), out(-0.35, HIGH)])}" fill="#fff" stroke-width="1.6"/>`;
+    g += `<polyline points="${pts([Q(WALL, 0), Q(WALL, HIGH), out(WALL, HIGH), out(WALL, 0)])}" fill="#fff" stroke-width="1.6"/>`;
+    g += `<polyline points="${pts([Q(0, 0), Q(WALL, 0)])}" fill="none" stroke-width="2"/>`;
+  }
+  g += `<line x1="${P(0, 0, 0)[0]}" y1="${P(0, 0, 0)[1]}" x2="${P(0, 0, HIGH)[0]}" y2="${P(0, 0, HIGH)[1]}" stroke-width="1.6"/>`;
+  // Rahmen
+  const img = hungAt >= 0 ? $(chosen).src : '';
+  SLOTS.forEach((sl, i) => {
+    const m = frameMatrix(sl).map(v => v.toFixed(3)).join(' ');
+    const mine = i === hungAt;
+    g += `<g class="slot" data-i="${i}" transform="matrix(${m})">` +
+      `<rect x="-.08" y="-.08" width="${FW + .16}" height="${FH + .16}" fill="#fff" stroke="#000" stroke-width="${mine ? .07 : .04}"/>` +
+      (mine ? `<image href="${img}" x="0" y="0" width="${FW}" height="${FH}" preserveAspectRatio="none"/>` : '') +
+      `<rect x="0" y="0" width="${FW}" height="${FH}" fill="none" stroke="#000" stroke-width=".02"/>` +
+      `<text x="${FW / 2}" y="${FH + .55}" font-size=".3" text-anchor="middle" fill="#000" stroke="none">Nº ${String(i + 1).padStart(2, '0')}</text></g>`;
+  });
+  // Bank in der Mitte
+  g += box(4.2, 4.6, 2.2, 0.8, 0.8);
+  $('room').innerHTML = `<g stroke="#000" stroke-linecap="square">${g}</g>`;
+  for (const el of $('room').querySelectorAll('.slot')) el.onclick = () => { hungAt = +el.dataset.i; drawRoom(); };
+}
+
+$('hang').onclick = () => { if (!$('r1').classList.contains('sel') && !$('r2').classList.contains('sel')) $('over').classList.add('sel'); show('gallery'); drawRoom(); };
+$('backres').onclick = () => show('result');
 window.addEventListener('resize', () => { if (!$('draw').classList.contains('hide')) size(); });
 }
 </script>
