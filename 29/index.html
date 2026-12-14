@@ -32,7 +32,6 @@ img.sel{outline:3px solid #000;outline-offset:3px}
 #room .slot{cursor:pointer}
 #room text{font-family:"Courier New",Courier,monospace}
 .card{border:1px solid #000;padding:28px 22px 30px;margin:0 auto;max-width:420px}
-.card .emb{width:40px;height:40px;display:block;margin:0 auto 14px}
 .card h2{font-weight:400;font-size:30px;line-height:1.15;margin:0}
 .card .sub,.card .cap,.card .facts{font-family:"Courier New",Courier,monospace}
 .card .sub{font-size:13px;margin:6px 0 18px}
@@ -76,7 +75,6 @@ img.sel{outline:3px solid #000;outline-offset:3px}
 
   <section id="invite" class="hide">
     <div class="card" id="card">
-      <svg class="emb" viewBox="0 0 120 120" aria-hidden="true" id="cardemb"></svg>
       <h2 id="i-title"></h2>
       <p class="sub" id="i-sub"></p>
       <img id="i-img" alt="Dein Werk">
@@ -441,7 +439,6 @@ const INV = {
 function caption() { return `${INV.artist}, ${INV.work}, 2027, ${INV.medium}`; }
 
 function fillCard() {
-  $('cardemb').innerHTML = [...Array(9)].map((_, i) => `<rect x="${8.5 + i * 5.5}" y="${8.5 + i * 5.5}" width="${103 - i * 11}" height="${103 - i * 11}" fill="none" stroke="#000" stroke-width="${(3.4 * 0.88 ** i).toFixed(2)}"/>`).join('');
   $('i-title').textContent = INV.title;
   $('i-sub').textContent = INV.sub;
   $('i-img').src = $(chosen).src;
@@ -474,16 +471,10 @@ function pdfBlob(jpegBytes, iw, ih) {
     for (const w of t.split(' ')) { const tt = line ? line + ' ' + w : w; if (width(tt, css, size) > maxW && line) { out.push(line); line = w; } else line = tt; }
     if (line) out.push(line); return out;
   };
-  // Emblem
-  const ex = PW / 2 - 14, ey = 40;
-  for (let i = 0; i < 9; i++) {
-    const o = i * 1.6, sz = 28 - 2 * o;
-    c += `${(1 * 0.88 ** i).toFixed(2)} w ${(ex + o).toFixed(2)} ${(PH - ey - 28 + o).toFixed(2)} ${sz.toFixed(2)} ${sz.toFixed(2)} re S\n`;
-  }
-  text(INV.title, 'F1', 26, 102, 'normal');
-  text(INV.sub, 'F3', 9, 118, 'Courier');
+  text(INV.title, 'F1', 26, 70, 'normal');
+  text(INV.sub, 'F3', 9, 88, 'Courier');
   // Bild mit Rahmen
-  const bw = 196, bh = bw * ih / iw, bx = (PW - bw) / 2, by = 132;
+  const bw = 196, bh = bw * ih / iw, bx = (PW - bw) / 2, by = 104;
   c += `q ${bw.toFixed(2)} 0 0 ${bh.toFixed(2)} ${bx.toFixed(2)} ${(PH - by - bh).toFixed(2)} cm /Im1 Do Q\n`;
   c += `0.7 w ${bx.toFixed(2)} ${(PH - by - bh).toFixed(2)} ${bw.toFixed(2)} ${bh.toFixed(2)} re S\n`;
   let y = by + bh + 14;
