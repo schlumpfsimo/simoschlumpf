@@ -1,5 +1,7 @@
 # 29
 
+Auf /29/ liegt der Zeichentest (Porträt nachzeichnen, färben, aus dem Kopf, Galerie, Einladung). Der frühere Plakat-Editor liegt unter /29/plakat/, sein Server unter gas/.
+
 Plakat-Editor fürs Handy. Foto, eine Zeile, daraus ein Plakat. Jeder Link hat einen eigenen Code (`?g=…`),
 ab dem ersten Öffnen läuft die Zeit.
 
@@ -9,7 +11,7 @@ ab dem ersten Öffnen läuft die Zeit.
 2. Inhalt von `gas/Code.gs` einfügen. Unter Projekteinstellungen «appsscript.json im Editor anzeigen» einschalten und `gas/appsscript.json` einfügen.
 3. Funktion `einrichten` ausführen und Zugriff erlauben. Das legt das Blatt «Gaeste» und einen Drive-Ordner an.
 4. Bereitstellen → Neue Bereitstellung → Web-App. Ausführen als «Ich», Zugriff «Jeder». URL kopieren.
-5. URL in `config.js` eintragen.
+5. URL in `plakat/config.js` eintragen.
 6. Im Blatt «Gaeste» in Spalte A die Namen eintragen, dann `codesErzeugen` ausführen. Spalte D enthält die Links für die QR-Codes.
 
 Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten → Stift → Version «Neue Version».
