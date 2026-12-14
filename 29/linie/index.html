@@ -23,6 +23,7 @@ button{appearance:none;border:1px solid #000;border-radius:0;background:#fff;col
 button:hover:not(:disabled){background:#000;color:#fff}
 button:disabled{color:#999;border-color:#999;cursor:default}
 button.on{background:#000;color:#fff}
+a{color:#000;text-decoration:underline;text-underline-offset:3px}
 .hide{display:none!important}
 #start .big{font-size:22px;margin:22vh 0 28px}
 .label{margin:22px auto 0;max-width:340px;text-align:left;font:400 13px/1.45 "Courier New",Courier,monospace;border-top:1px solid #000;padding-top:10px}
@@ -37,8 +38,9 @@ footer{margin-top:40px;font:400 12px/1.5 "Courier New",Courier,monospace;color:#
   <h1>¡No pasaraños!</h1>
 
   <section id="start">
-    <p class="big">Fotografiere, was du verteidigst.</p>
-    <div class="row"><button id="shoot" type="button">foto machen</button><button id="pick" type="button">aus der galerie</button></div>
+    <p class="big">Zeichne Simo.</p>
+    <div class="row"><button id="begin" type="button">beginnen</button></div>
+    <p class="hint" style="margin-top:28px">test: <a href="#" id="pick">eigenes bild statt porträt</a></p>
     <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
     <input id="gal" class="hide" type="file" accept="image/*">
   </section>
@@ -58,8 +60,8 @@ footer{margin-top:40px;font:400 12px/1.5 "Courier New",Courier,monospace;color:#
     <p class="hint">so hängt es</p>
     <img id="out" alt="Deine Linie">
     <input id="title" type="text" maxlength="60" placeholder="titel" autocomplete="off">
-    <div class="label"><span id="lname">Name</span><br><b id="ltitle">Ohne Titel</b>, 2027<br>Linie auf Papier, 84 × 119 cm<br>Nº <span id="lno">07</span></div>
-    <div class="row"><button id="back" type="button">weiter zeichnen</button><button id="again" type="button">neues foto</button></div>
+    <div class="label"><span id="lname">Name</span><br><b id="ltitle">Ohne Titel</b>, 2027<br>Bildnis des Gastgebers<br>Linie auf Papier, 84 × 119 cm<br>Nº <span id="lno">07</span></div>
+    <div class="row"><button id="back" type="button">weiter zeichnen</button><button id="again" type="button">von vorn</button></div>
   </section>
 
   <footer>test ohne server · es wird nichts gesendet</footer>
@@ -148,8 +150,14 @@ function load(file) {
   im.src = URL.createObjectURL(file);
 }
 
-$('shoot').onclick = () => $('cam').click();
-$('pick').onclick = () => $('gal').click();
+$('begin').onclick = () => {
+  // Offizielles Porträt; fehlt es, die gezeichnete Silhouette
+  const im = new Image();
+  im.onload = () => { photo = im; strokes = []; show('draw'); size(); buttons(); };
+  im.onerror = () => { im.onerror = null; im.src = 'platzhalter.svg'; };
+  im.src = 'portrait.jpg';
+};
+$('pick').onclick = e => { e.preventDefault(); $('gal').click(); };
 $('cam').onchange = e => load(e.target.files[0]);
 $('gal').onchange = e => load(e.target.files[0]);
 $('undo').onclick = () => { strokes.pop(); paintInk(ink); buttons(); };
