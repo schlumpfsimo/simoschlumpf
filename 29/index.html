@@ -356,8 +356,8 @@ function gray(im, w, h, zoom) {
   return {L, w, h, c, x, id};
 }
 
-function swissPhoto(im, w, h) {
-  const g = gray(im, w, h, 1.04), d = g.id.data;
+function swissPhoto(im, w, h, zoom) {
+  const g = gray(im, w, h, zoom || 1.04), d = g.id.data;
   for (let i = 0; i < g.L.length; i++) { const v = Math.round(g.L[i] * 255); d[i*4] = d[i*4+1] = d[i*4+2] = v; d[i*4+3] = 255; }
   g.x.putImageData(g.id, 0, 0);
   return g.c;
@@ -384,12 +384,19 @@ function halftone(im, w, h, cell, ink, paper) {
 
 function drawSwiss() {
   const c = $('poster'), x = c.getContext('2d');
-  const RED = '#e30613', G = 60, photoH = 860;
+  const RED = '#000', G = 60, photoH = 860;
   const text = $('title').value.trim();
   const no = 'nº ' + String(state.no).padStart(2, '0');
   x.globalCompositeOperation = 'source-over'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-  if (layers) x.drawImage(layers.photo, 0, 0, W, photoH);
+  if (layers) {
+    // Collage auf dem Raster: vier Spalten, abwechselnd Gesamtbild und vergrösserter Ausschnitt
+    const cw = W / 4;
+    for (let i = 0; i < 4; i++) {
+      const src = i % 2 ? layers.detail : layers.photo, dy = i % 2 ? 60 : 0;
+      x.drawImage(src, i * cw, 0, cw, photoH, i * cw, dy, cw, photoH);
+    }
+  }
   else { x.fillStyle = '#e6e6e6'; x.fillRect(0, 0, W, photoH); x.fillStyle = '#000';
     x.font = '500 24px Inter, Arial, sans-serif'; x.fillText('hoffnung und widerstand', G, photoH / 2); }
   // Rotes Quadrat auf dem Raster, mit der 29
@@ -399,7 +406,7 @@ function drawSwiss() {
   x.save(); x.beginPath(); x.rect(G, photoH - q / 2, q, q); x.clip();
   x.fillText('29', G + 14, photoH + q / 2 - 26); x.restore();
   // Titel rechts vom Quadrat, linksbündig, Flattersatz
-  const tx = G + q + 28, tw = W - G - tx, top = photoH + 40;
+  const tx = G + q + 28, tw = W - G - tx, top = photoH + 84;
   if (text) {
     let size = 96, lines;
     for (; size >= 30; size -= 2) {
@@ -514,7 +521,7 @@ async function take(file) {
     const im = await loadImage(file);
     photo = im;
     if (STIL === 'schweiz' || STIL === 'dreissiger') await document.fonts.load(STIL === 'schweiz' ? '700 40px Inter' : '40px Anton').catch(() => {});
-    layers = STIL === 'schweiz' ? {photo: swissPhoto(im, W, 860)}
+    layers = STIL === 'schweiz' ? {photo: swissPhoto(im, W, 860), detail: swissPhoto(im, W, 860, 1.7)}
       : STIL === 'dreissiger' ? {photo: halftone(im, 900, 820, 9, '#151515', '#fff')}
       : STIL === 'raster' ? build(im)
       : STIL === 'fahne' ? {flat: flat(im, W - 52, H - 52 - 300)} : {flat: flat(im, W, H)};
