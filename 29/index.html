@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@700&family=Inter:wght@500;700&family=Anton&display=swap" rel="stylesheet">
 <style>
 /* Stil nach «The Hotel of Babel»: weiss, schwarz, zentriert, Georgia und Courier, dünne Linien */
 *{box-sizing:border-box;min-width:0}
@@ -103,8 +103,8 @@ const PALETTES = [
   {name: 'Blau und Rot', a: '#2f4b85', b: '#f15060'},
   {name: 'Schwarz und Orange', a: '#1d1d1b', b: '#ff6c2f'}
 ];
-const PAPER = '#f7f4ec';
-// Gestaltung: 'raster' (Riso), 'fahne' (Rahmen und Textband unten), 'banner' (Spruchband über dem Bild)
+const PAPER = '#fff';
+// Gestaltung: 'schweiz' (Zürcher Schule), 'dreissiger' (1930er, Zeitungsraster), 'raster' (Riso), 'fahne', 'banner'
 const STIL = new URLSearchParams(location.search).get('stil') || window.NP_STIL || 'raster';
 
 const $ = id => document.getElementById(id);
@@ -334,7 +334,133 @@ function placeholder(x, px, py, pw, ph) {
   x.restore();
 }
 
+function gray(im, w, h, zoom) {
+  // Ausschnitt in Graustufen mit kräftigem Kontrast, als Werte 0..1
+  const ratio = w / h;
+  let sw = im.naturalWidth, sh = im.naturalHeight;
+  if (sw / sh > ratio) sw = sh * ratio; else sh = sw / ratio;
+  sw /= zoom; sh /= zoom;
+  const sx = (im.naturalWidth - sw) / 2, sy = (im.naturalHeight - sh) / 2;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+  const id = x.getImageData(0, 0, w, h), d = id.data, n = w * h, L = new Float32Array(n);
+  for (let i = 0; i < n; i++) L[i] = (0.2126 * d[i*4] + 0.7152 * d[i*4+1] + 0.0722 * d[i*4+2]) / 255;
+  const so = Float32Array.from(L).sort();
+  const lo = so[Math.floor(n * .03)], hi = so[Math.floor(n * .97)], sp = Math.max(hi - lo, .05);
+  for (let i = 0; i < n; i++) {
+    let v = Math.min(1, Math.max(0, (L[i] - lo) / sp));
+    v = v * v * (3 - 2 * v);                       // S-Kurve
+    L[i] = v;
+  }
+  return {L, w, h, c, x, id};
+}
+
+function swissPhoto(im, w, h) {
+  const g = gray(im, w, h, 1.04), d = g.id.data;
+  for (let i = 0; i < g.L.length; i++) { const v = Math.round(g.L[i] * 255); d[i*4] = d[i*4+1] = d[i*4+2] = v; d[i*4+3] = 255; }
+  g.x.putImageData(g.id, 0, 0);
+  return g.c;
+}
+
+function halftone(im, w, h, cell, ink, paper) {
+  // Grober Zeitungsraster unter 45 Grad, wie in den Illustrierten der 1930er
+  const s = 4, gw = Math.ceil(w / s), gh = Math.ceil(h / s);
+  const g = gray(im, gw, gh, 1.08);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.fillStyle = paper; x.fillRect(0, 0, w, h); x.fillStyle = ink;
+  const a = Math.PI / 4, ca = Math.cos(a), sa = Math.sin(a), R = Math.hypot(w, h);
+  for (let u = -R; u < R; u += cell) for (let v = -R; v < R; v += cell) {
+    const px = w / 2 + u * ca - v * sa, py = h / 2 + u * sa + v * ca;
+    if (px < -cell || py < -cell || px > w + cell || py > h + cell) continue;
+    const gx = Math.min(gw - 1, Math.max(0, Math.floor(px / s))), gy = Math.min(gh - 1, Math.max(0, Math.floor(py / s)));
+    const t = 1 - g.L[gy * gw + gx];
+    const r = cell * 0.72 * Math.sqrt(t);
+    if (r > 0.4) { x.beginPath(); x.arc(px, py, r, 0, 2 * Math.PI); x.fill(); }
+  }
+  return c;
+}
+
+function drawSwiss() {
+  const c = $('poster'), x = c.getContext('2d');
+  const RED = '#e30613', G = 60, photoH = 860;
+  const text = $('title').value.trim();
+  const no = 'nº ' + String(state.no).padStart(2, '0');
+  x.globalCompositeOperation = 'source-over'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  if (layers) x.drawImage(layers.photo, 0, 0, W, photoH);
+  else { x.fillStyle = '#e6e6e6'; x.fillRect(0, 0, W, photoH); x.fillStyle = '#000';
+    x.font = '500 24px Inter, Arial, sans-serif'; x.fillText('hoffnung und widerstand', G, photoH / 2); }
+  // Rotes Quadrat auf dem Raster, mit der 29
+  const q = 3 * (W - 2 * G) / 8;
+  x.fillStyle = RED; x.fillRect(G, photoH - q / 2, q, q);
+  x.fillStyle = '#fff'; x.font = '700 250px Inter, Arial, sans-serif';
+  x.save(); x.beginPath(); x.rect(G, photoH - q / 2, q, q); x.clip();
+  x.fillText('29', G + 14, photoH + q / 2 - 26); x.restore();
+  // Titel rechts vom Quadrat, linksbündig, Flattersatz
+  const tx = G + q + 28, tw = W - G - tx, top = photoH + 40;
+  if (text) {
+    let size = 96, lines;
+    for (; size >= 30; size -= 2) {
+      x.font = `700 ${size}px Inter, Arial, sans-serif`;
+      lines = wrap(x, text, tw);
+      if (lines.length * size * 1.05 <= H - 150 - top && lines.every(l => x.measureText(l).width <= tw)) break;
+    }
+    x.fillStyle = '#000'; x.textBaseline = 'top';
+    lines.forEach((l, i) => x.fillText(l, tx, top + i * size * 1.05));
+    x.textBaseline = 'alphabetic';
+  }
+  // Fusszeile in drei Spalten
+  x.font = '500 22px Inter, Arial, sans-serif'; x.fillStyle = '#000';
+  const col = (W - 2 * G) / 3, by = H - G;
+  x.fillText('¡no pasaraños!', G, by); x.fillText('freitag 29.1.2027', G + col, by); x.fillText('basel  ' + no, G + 2 * col, by);
+  x.fillRect(G, by - 44, W - 2 * G, 2);
+}
+
+function drawThirties() {
+  const c = $('poster'), x = c.getContext('2d');
+  const RED = '#c8102e', INK = '#151515', PAP = '#fff';
+  const text = $('title').value.trim().toUpperCase();
+  const no = 'Nº ' + String(state.no).padStart(2, '0');
+  x.globalCompositeOperation = 'source-over'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = PAP; x.fillRect(0, 0, W, H);
+  // Kopf: rote Fläche mit Titel
+  x.fillStyle = RED; x.fillRect(0, 0, W, 170);
+  x.fillStyle = PAP; x.font = '400 118px Anton, Impact, sans-serif'; x.textAlign = 'center';
+  x.fillText('¡NO PASARAÑOS!', W / 2, 140);
+  // Foto im Zeitungsraster, leicht schräg
+  x.save(); x.translate(W / 2, 640); x.rotate(-0.045);
+  const pw = 900, ph = 820;
+  x.fillStyle = INK; x.fillRect(-pw / 2 - 10, -ph / 2 - 10, pw + 20, ph + 20);
+  if (layers) x.drawImage(layers.photo, -pw / 2, -ph / 2, pw, ph);
+  else { x.fillStyle = PAP; x.fillRect(-pw / 2, -ph / 2, pw, ph); x.fillStyle = INK;
+    x.font = '400 40px Anton, Impact, sans-serif'; x.fillText('HOFFNUNG UND WIDERSTAND', 0, 14); }
+  x.restore();
+  // Rotes Schrägband mit der Zeile
+  x.save(); x.translate(W / 2, 1110); x.rotate(-0.09);
+  let size = 130, lines = [];
+  if (text) for (; size >= 44; size -= 4) {
+    x.font = `400 ${size}px Anton, Impact, sans-serif`;
+    lines = wrap(x, text, W - 160);
+    if (lines.length * size * 1.0 <= 300 && lines.every(l => x.measureText(l).width <= W - 160)) break;
+  }
+  const bh = Math.max(1, lines.length) * size + 60;
+  x.fillStyle = RED; x.fillRect(-W, -bh / 2, 2 * W, bh);
+  x.fillStyle = PAP; x.textAlign = 'center'; x.textBaseline = 'top';
+  x.font = `400 ${size}px Anton, Impact, sans-serif`;
+  lines.forEach((l, i) => x.fillText(l, 0, -bh / 2 + 30 + i * size));
+  x.restore();
+  // Fuss
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = INK;
+  x.font = '400 40px Anton, Impact, sans-serif';
+  x.fillText('29.1.2027 · BASEL', 60, H - 56);
+  x.textAlign = 'right'; x.fillText(no, W - 60, H - 56); x.textAlign = 'left';
+}
+
 function draw() {
+  if (STIL === 'schweiz') return drawSwiss();
+  if (STIL === 'dreissiger') return drawThirties();
   if (STIL !== 'raster') return drawFlat();
   const c = $('poster'), x = c.getContext('2d');
   x.globalCompositeOperation = 'source-over';
@@ -387,7 +513,10 @@ async function take(file) {
     await document.fonts.load('700 22px "IBM Plex Sans"').catch(() => {});
     const im = await loadImage(file);
     photo = im;
-    layers = STIL === 'raster' ? build(im)
+    if (STIL === 'schweiz' || STIL === 'dreissiger') await document.fonts.load(STIL === 'schweiz' ? '700 40px Inter' : '40px Anton').catch(() => {});
+    layers = STIL === 'schweiz' ? {photo: swissPhoto(im, W, 860)}
+      : STIL === 'dreissiger' ? {photo: halftone(im, 900, 820, 9, '#151515', '#fff')}
+      : STIL === 'raster' ? build(im)
       : STIL === 'fahne' ? {flat: flat(im, W - 52, H - 52 - 300)} : {flat: flat(im, W, H)};
     draw();
     $('send').disabled = false;
