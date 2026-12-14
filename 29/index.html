@@ -36,13 +36,16 @@ input[type=text]{flex:1;font:500 16px/1.4 "IBM Plex Sans",Arial,sans-serif;paddi
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .big{font-weight:700;font-size:clamp(40px,12vw,64px);line-height:1.05;margin:10vh 0 16px}
 .wait{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-top:18px}
+.solo{font-weight:700;font-size:clamp(44px,13vw,96px);line-height:1.02;margin:30vh 0 0}
+#inv{margin-top:40px;white-space:pre-line}
+.row button+button{margin-left:0}
 footer{margin-top:48px;font-size:13px;color:var(--mute)}
 footer button{background:none;color:var(--mute);padding:0;min-height:0;font:500 13px/1.5 "IBM Plex Sans",Arial,sans-serif;text-transform:none;letter-spacing:0;text-decoration:underline}
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
+  <div class="top" id="head">
     <div>
       <h1>¡No pasaraños!</h1>
       <div class="stars" aria-hidden="true">
@@ -54,27 +57,21 @@ footer button{background:none;color:var(--mute);padding:0;min-height:0;font:500 
     <div class="lab" id="clock" aria-live="polite"></div>
   </div>
 
-  <section id="s-start" class="hide">
-    <p class="prompt" id="prompt">Widerstand.</p>
-    <button id="shoot" type="button">Foto machen</button>
-    <p class="small"><a href="#" id="pick">Bild aus der Galerie wählen</a></p>
-    <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
-    <input id="gal" class="hide" type="file" accept="image/*">
-  </section>
-
   <section id="s-edit" class="hide">
-    <p class="wait" id="wait">Wird gedruckt …</p>
+    <p class="wait hide" id="wait">Wird gedruckt …</p>
     <canvas id="poster" width="1000" height="1414" aria-label="Vorschau des Plakats"></canvas>
     <label class="lab" for="title">Titel</label>
     <div class="field"><input id="title" type="text" maxlength="60" placeholder="Eine Zeile" autocomplete="off" enterkeyhint="done"></div>
     <div class="count" id="count">0 / 60</div>
-    <div class="row"><button id="send" type="button" disabled>Absenden</button></div>
+    <div class="row"><button id="shoot" type="button">Foto machen</button><button id="send" type="button" disabled>Absenden</button></div>
+    <p class="small"><a href="#" id="pick">Bild aus der Galerie wählen</a></p>
+    <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
+    <input id="gal" class="hide" type="file" accept="image/*">
     <p class="small hide" id="err" role="alert"></p>
   </section>
 
   <section id="s-done" class="hide">
     <p class="big">Angekommen.</p>
-    <p>Bis am 29.1.</p>
     <img id="final" alt="Dein Plakat">
   </section>
 
@@ -83,13 +80,15 @@ footer button{background:none;color:var(--mute);padding:0;min-height:0;font:500 
   </section>
 
   <section id="s-nokey" class="hide">
-    <p class="big">Kein Code.</p>
-    <p>Diese Seite öffnet sich nur über den QR-Code auf der Einladung.</p>
+    <p class="solo">¡No pasaraños!</p>
   </section>
 
   <section id="s-over" class="hide">
     <p class="big">Die Zeit ist um.</p>
-    <p>Schreib Simo.</p>
+  </section>
+
+  <section id="s-inv" class="hide">
+    <div id="inv"></div>
   </section>
 
   <footer id="proto" class="hide">Prototyp ohne Server. Es wird nichts gesendet, alles bleibt auf diesem Gerät. <button id="reset" type="button">Zurücksetzen</button></footer>
@@ -140,8 +139,14 @@ async function api(action, data) {
 let layers = null; // {a: canvas, b: canvas}
 let timer = null;
 
+let invitation = '';
 function show(id) {
-  for (const s of ['s-load', 's-nokey', 's-start', 's-edit', 's-done', 's-over']) $(s).classList.toggle('hide', s !== id);
+  for (const s of ['s-load', 's-nokey', 's-edit', 's-done', 's-over']) $(s).classList.toggle('hide', s !== id);
+  $('head').classList.toggle('hide', id === 's-nokey');
+  // Nach dem Absenden oder nach Ablauf der Zeit folgt die Einladung
+  const inv = id === 's-done' || id === 's-over';
+  $('s-inv').classList.toggle('hide', !inv);
+  if (inv) $('inv').textContent = invitation || 'Einladung folgt.';
 }
 
 function left() { return state.start ? LIMIT - (Date.now() + skew - state.start) : LIMIT; }
@@ -295,7 +300,7 @@ function drawFlat() {
     const F = 26, band = 300;
     x.fillStyle = pal.a; x.fillRect(0, 0, W, H);
     x.fillStyle = PAPER; x.fillRect(F, F, W - 2 * F, H - 2 * F - band);
-    if (layers) x.drawImage(layers.flat, F, F, W - 2 * F, H - 2 * F - band);
+    if (layers) x.drawImage(layers.flat, F, F, W - 2 * F, H - 2 * F - band); else placeholder(x, F, F, W - 2 * F, H - 2 * F - band);
     x.fillStyle = PAPER;
     if (text) {
       const f = fit(x, text, W - 2 * M, band - 110, 120, 40, 1.0);
@@ -310,7 +315,7 @@ function drawFlat() {
   }
   // banner
   x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
-  if (layers) x.drawImage(layers.flat, 0, 0, W, H);
+  if (layers) x.drawImage(layers.flat, 0, 0, W, H); else placeholder(x, 40, 500, W - 80, H - 560);
   const words = text ? text.split(/\s+/).join(' · ') : '';
   x.save();
   x.translate(W / 2, 250); x.rotate(-0.025);
@@ -321,6 +326,17 @@ function drawFlat() {
   f.lines.forEach((l, i) => x.fillText(l, 0, -bh / 2 + 34 + i * f.size));
   x.font = '700 22px "IBM Plex Sans", Arial, sans-serif'; x.textBaseline = 'alphabetic';
   x.fillText('¡NO PASARAÑOS! · 29.1.2027 · BASEL · ' + no, 0, bh / 2 - 30);
+  x.restore();
+}
+
+function placeholder(x, px, py, pw, ph) {
+  // Leeres Bildfeld, bis ein Foto da ist
+  x.save();
+  x.strokeStyle = pal.a; x.lineWidth = 3; x.setLineDash([14, 10]);
+  x.strokeRect(px + 1.5, py + 1.5, pw - 3, ph - 3);
+  x.setLineDash([]); x.fillStyle = pal.a; x.textAlign = 'center';
+  x.font = '700 26px "IBM Plex Sans", Arial, sans-serif';
+  x.fillText('HOFFNUNG UND WIDERSTAND', px + pw / 2, py + ph / 2 + 9);
   x.restore();
 }
 
@@ -338,6 +354,7 @@ function draw() {
   x.textAlign = 'right'; x.fillText(no, W - M, 84); x.textAlign = 'left';
 
   // Bild in zwei Farben, leicht versetzt wie beim Risographen
+  if (!layers) placeholder(x, IMG.x, IMG.y, IMG.w, IMG.h);
   if (layers) {
     x.imageSmoothingEnabled = false;
     x.globalCompositeOperation = 'multiply';
@@ -370,7 +387,6 @@ function draw() {
 
 async function take(file) {
   if (!file || left() <= 0) return;
-  show('s-edit');
   $('wait').classList.remove('hide');
   try {
     await document.fonts.load('700 40px "IBM Plex Sans Condensed"').catch(() => {});
@@ -422,7 +438,7 @@ $('send').addEventListener('click', async () => {
   $('err').classList.add('hide');
   try {
     const r = await api('senden', {zeile: $('title').value.trim(), foto: photoData(photo), plakat: png, farbe: state.no % PALETTES.length});
-    if (r.ok) { finish(png); return; }
+    if (r.ok) { if (r.einladung) invitation = r.einladung; finish(png); return; }
     if (r.fehler === 'zeit') { show('s-over'); return; }
     if (r.fehler === 'schon') { state.sent = true; show('s-done'); $('final').classList.add('hide'); return; }
     throw new Error(r.text || 'server');
@@ -454,11 +470,12 @@ async function init() {
     if (!r.ok) { show(r.fehler === 'unbekannt' ? 's-nokey' : 's-over'); return; }
     skew = r.jetzt - Date.now();
     state = {start: r.start, no: r.nr, sent: r.gesendet};
+    invitation = r.einladung || '';
   }
   pal = PALETTES[state.no % PALETTES.length];
   if (state.sent) { show('s-done'); $('final').alt = 'Dein Plakat wurde abgeschickt.'; $('final').classList.add('hide'); }
   else if (left() <= 0) show('s-over');
-  else show('s-start');
+  else show('s-edit');
   tick();
   timer = setInterval(tick, 15000);
   draw();

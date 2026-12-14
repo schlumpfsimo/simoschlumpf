@@ -5,8 +5,11 @@
  * «codesErzeugen» ausführen: Jede Zeile bekommt einen Code und den Link für den QR-Code.
  *
  * Die Webseite schickt POST mit Content-Type text/plain (kein CORS-Preflight), Body JSON:
- *   { aktion: 'start',  code }                              → { ok, start, jetzt, nr, gesendet }
- *   { aktion: 'senden', code, zeile, foto, plakat, farbe }  → { ok }
+ *   { aktion: 'start',  code }                              → { ok, start, jetzt, nr, gesendet, einladung }
+ *   { aktion: 'senden', code, zeile, foto, plakat, farbe }  → { ok, einladung }
+ *
+ * Die Einladung steht im Blatt «Einladung», Zelle A1 (Zeilenumbrüche mit Alt+Enter).
+ * Sie geht nur an gültige Codes und steht so nicht im öffentlichen Quelltext der Seite.
  * Fehler: { ok: false, fehler: 'unbekannt' | 'zeit' | 'schon' | 'anfrage' | 'server', text }
  */
 
@@ -21,6 +24,8 @@ function einrichten() {
   sh.getRange(1, 1, 1, KOPF.length).setValues([KOPF]).setFontWeight('bold');
   sh.setFrozenRows(1);
   sh.getRange('B:B').setNumberFormat('@');
+  var inv = ss.getSheetByName('Einladung') || ss.insertSheet('Einladung');
+  if (!inv.getRange('A1').getValue()) inv.getRange('A1').setValue('Einladung folgt.');
   ['Tabelle1', 'Sheet1'].forEach(function (n) {
     var s = ss.getSheetByName(n);
     if (s && s.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s);
@@ -64,7 +69,7 @@ function doPost(e) {
     if (q.aktion === 'start') {
       var start = g.start;
       if (!start) { start = jetzt; sh.getRange(g.zeile, 5).setValue(new Date(start)); }
-      return json_({ ok: true, start: start, jetzt: jetzt, nr: g.nr, gesendet: !!g.gesendet });
+      return json_({ ok: true, start: start, jetzt: jetzt, nr: g.nr, gesendet: !!g.gesendet, einladung: einladung_() });
     }
 
     if (q.aktion === 'senden') {
@@ -78,7 +83,7 @@ function doPost(e) {
       lock.waitLock(20000);
       sh.getRange(g.zeile, 6, 1, 5).setValues([[new Date(jetzt), String(q.zeile || '').slice(0, 60),
         foto ? foto.getUrl() : '', plakat ? plakat.getUrl() : '', q.farbe]]);
-      return json_({ ok: true });
+      return json_({ ok: true, einladung: einladung_() });
     }
     return json_({ ok: false, fehler: 'anfrage', text: 'Unbekannte Aktion.' });
   } catch (x) {
@@ -86,6 +91,11 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (y) {}
   }
+}
+
+function einladung_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Einladung');
+  return sh ? String(sh.getRange('A1').getValue()) : '';
 }
 
 function blatt_() {

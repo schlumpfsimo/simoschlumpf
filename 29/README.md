@@ -16,4 +16,6 @@ Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten →
 
 Ein Gast neu starten lassen: im Apps-Script-Editor `gastZuruecksetzen(zeile)` aufrufen oder die Spalten E bis J der Zeile leeren.
 
-Ohne eingetragene URL läuft die Seite als Prototyp: nichts wird gesendet, die Zeit zählt auf dem Gerät.
+Die Einladung steht im Blatt «Einladung» in Zelle A1. Die Seite zeigt sie nach dem Absenden oder wenn die Zeit um ist.
+
+Ohne Code zeigt die Seite nur den Titel. Ohne eingetragene URL läuft die Seite als Prototyp: nichts wird gesendet, die Zeit zählt auf dem Gerät.
