@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>¡No pasaraños! · Linie</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+/* Test: Foto nachzeichnen. Stil wie /29/ (Georgia, Courier, schwarz auf weiss) */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:#000;font:400 17px/1.55 Georgia,"Times New Roman",serif;text-align:center;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:36px 16px 48px}
+h1{font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1.15;margin:0 0 6px}
+.mono,button,label,input,a,.hint{font-family:"Courier New",Courier,monospace}
+.hint{font-size:14px;margin:0 0 18px;min-height:1.5em}
+.stage{position:relative;width:100%;aspect-ratio:1/1.4142;border:1px solid #000;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bg{opacity:.38;transition:opacity .2s}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+button{appearance:none;border:1px solid #000;border-radius:0;background:#fff;color:#000;font-size:15px;line-height:1;padding:13px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){background:#000;color:#fff}
+button:disabled{color:#999;border-color:#999;cursor:default}
+button.on{background:#000;color:#fff}
+.hide{display:none!important}
+#start .big{font-size:22px;margin:22vh 0 28px}
+.label{margin:22px auto 0;max-width:340px;text-align:left;font:400 13px/1.45 "Courier New",Courier,monospace;border-top:1px solid #000;padding-top:10px}
+.label b{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:15px}
+input[type=text]{width:100%;font:400 16px/1.4 "Courier New",Courier,monospace;padding:10px 12px;border:1px solid #000;border-radius:0;margin-top:18px;text-align:center}
+#out{width:100%;display:block;border:1px solid #000}
+footer{margin-top:40px;font:400 12px/1.5 "Courier New",Courier,monospace;color:#666}
+</style>
+</head>
+<body>
+<main>
+  <h1>¡No pasaraños!</h1>
+
+  <section id="start">
+    <p class="big">Fotografiere, was du verteidigst.</p>
+    <div class="row"><button id="shoot" type="button">foto machen</button><button id="pick" type="button">aus der galerie</button></div>
+    <input id="cam" class="hide" type="file" accept="image/*" capture="environment">
+    <input id="gal" class="hide" type="file" accept="image/*">
+  </section>
+
+  <section id="draw" class="hide">
+    <p class="hint">fahr die umrisse mit dem finger nach</p>
+    <div class="stage" id="stage"><canvas id="bg"></canvas><canvas id="ink"></canvas></div>
+    <div class="row">
+      <button id="undo" type="button" disabled>zurück</button>
+      <button id="toggle" type="button">foto aus</button>
+      <button id="clear" type="button" disabled>neu</button>
+      <button id="done" type="button" disabled>fertig</button>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <p class="hint">so hängt es</p>
+    <img id="out" alt="Deine Linie">
+    <input id="title" type="text" maxlength="60" placeholder="titel" autocomplete="off">
+    <div class="label"><span id="lname">Name</span><br><b id="ltitle">Ohne Titel</b>, 2027<br>Linie auf Papier, 84 × 119 cm<br>Nº <span id="lno">07</span></div>
+    <div class="row"><button id="back" type="button">weiter zeichnen</button><button id="again" type="button">neues foto</button></div>
+  </section>
+
+  <footer>test ohne server · es wird nichts gesendet</footer>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const RATIO = Math.SQRT2;          // A-Format hochkant
+const LINE = 0.0055;               // Strichstärke relativ zur Breite
+let photo = null, strokes = [], cur = null, showBg = true;
+
+function show(id) { for (const s of ['start', 'draw', 'result']) $(s).classList.toggle('hide', s !== id); }
+
+function size() {
+  // Leinwände auf Gerätepixel einstellen
+  const r = $('stage').getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  for (const c of [$('bg'), $('ink')]) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
+  paintBg(); paintInk($('ink'));
+}
+
+function paintBg() {
+  const c = $('bg'), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  if (!photo) return;
+  // Mittiger Ausschnitt im A-Format, in Graustufen
+  let sw = photo.naturalWidth, sh = photo.naturalHeight;
+  if (sw / sh > 1 / RATIO) sw = sh / RATIO; else sh = sw * RATIO;
+  x.filter = 'grayscale(1) contrast(1.2)';
+  x.drawImage(photo, (photo.naturalWidth - sw) / 2, (photo.naturalHeight - sh) / 2, sw, sh, 0, 0, c.width, c.height);
+  x.filter = 'none';
+}
+
+function path(x, pts, w, h) {
+  // Glatte Linie durch die Punkte (Mittelpunkte als Ankerpunkte)
+  x.beginPath();
+  x.moveTo(pts[0][0] * w, pts[0][1] * h);
+  if (pts.length === 1) { x.lineTo(pts[0][0] * w + .01, pts[0][1] * h); }
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+    x.quadraticCurveTo(pts[i][0] * w, pts[i][1] * h, mx * w, my * h);
+  }
+  if (pts.length > 1) { const l = pts[pts.length - 1]; x.lineTo(l[0] * w, l[1] * h); }
+  x.stroke();
+}
+
+function paintInk(c, all) {
+  const x = c.getContext('2d'), w = c.width, h = c.height;
+  if (all) { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); } else x.clearRect(0, 0, w, h);
+  x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = LINE * w;
+  for (const s of strokes) path(x, s, w, h);
+  if (cur) path(x, cur, w, h);
+}
+
+function pos(e) {
+  const r = $('ink').getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+}
+
+function buttons() {
+  $('undo').disabled = $('clear').disabled = $('done').disabled = strokes.length === 0;
+}
+
+const ink = $('ink');
+ink.addEventListener('pointerdown', e => {
+  e.preventDefault(); ink.setPointerCapture(e.pointerId);
+  cur = [pos(e)]; paintInk(ink);
+});
+ink.addEventListener('pointermove', e => {
+  if (!cur) return;
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  for (const ev of evs) {
+    const p = pos(ev), l = cur[cur.length - 1];
+    if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 0.002) cur.push(p);
+  }
+  paintInk(ink);
+});
+const end = () => { if (!cur) return; strokes.push(cur); cur = null; paintInk(ink); buttons(); };
+ink.addEventListener('pointerup', end);
+ink.addEventListener('pointercancel', end);
+
+function load(file) {
+  if (!file) return;
+  const im = new Image();
+  im.onload = () => { photo = im; strokes = []; show('draw'); size(); buttons(); };
+  im.src = URL.createObjectURL(file);
+}
+
+$('shoot').onclick = () => $('cam').click();
+$('pick').onclick = () => $('gal').click();
+$('cam').onchange = e => load(e.target.files[0]);
+$('gal').onchange = e => load(e.target.files[0]);
+$('undo').onclick = () => { strokes.pop(); paintInk(ink); buttons(); };
+$('clear').onclick = () => { strokes = []; paintInk(ink); buttons(); };
+$('toggle').onclick = () => {
+  showBg = !showBg; $('bg').style.opacity = showBg ? '' : '0';
+  $('toggle').textContent = showBg ? 'foto aus' : 'foto an'; $('toggle').classList.toggle('on', !showBg);
+};
+$('done').onclick = () => {
+  // Druckfassung: nur die Linie, 1600 px breit
+  const c = document.createElement('canvas'); c.width = 1600; c.height = Math.round(1600 * RATIO);
+  paintInk(c, true);
+  $('out').src = c.toDataURL('image/png');
+  show('result');
+};
+$('title').oninput = e => { $('ltitle').textContent = e.target.value.trim() || 'Ohne Titel'; };
+$('back').onclick = () => { show('draw'); size(); };
+$('again').onclick = () => { photo = null; strokes = []; show('start'); };
+window.addEventListener('resize', () => { if (!$('draw').classList.contains('hide')) size(); });
+$('lno').textContent = String(1 + Math.floor(Math.random() * 40)).padStart(2, '0');
+}
+</script>
+</body>
+</html>
