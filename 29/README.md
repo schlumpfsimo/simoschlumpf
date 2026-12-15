@@ -66,7 +66,7 @@ Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Tex
 
 ## Demobetrieb
 
-Solange in `config.js` keine Adresse steht, läuft alles im Browser mit Platzhaltern. Daten bleiben im Browser.
+Die Seite läuft mit dem echten Sheet. Zum Ausprobieren `?demo` an die Adresse hängen (z. B. `simoschlumpf.ch/29/?demo&g=10001` oder `abend.html?t=DEMOADMIN&demo`): Dann läuft alles im Browser mit Platzhaltern, und nichts landet im Sheet.
 Gäste: Codes `10001` bis `10012` (10005 hat Englisch; 10011 und 10012 haben noch nicht geantwortet und sehen zuerst das Save the date; im Demobetrieb ist der Katalog offen; 10009 und 10011 sind abwesend und dürfen vorbieten; Los 1 und 3 haben schriftliche Gebote), als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
 
 ## Einrichten

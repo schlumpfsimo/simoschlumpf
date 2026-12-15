@@ -32,7 +32,7 @@
   var S = { daten: null, filter: '' };
 
   // Code aus dem QR-Link (?g=48213 oder ?48213), sonst der auf diesem Gerät gemerkte
-  var SCHLUESSEL = 'simothebys-code';
+  var SCHLUESSEL = A.demo ? 'simothebys-code-demo' : 'simothebys-code';
   var q = new URLSearchParams(location.search);
   var ausLink = (q.get('g') || (/^\?\d{5}$/.test(location.search) ? location.search.slice(1) : '')).replace(/\s+/g, '');
   var gemerkt = '';
