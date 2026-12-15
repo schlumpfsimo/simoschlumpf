@@ -75,7 +75,7 @@ Gäste: Codes `10001` bis `10012` (10005 hat Englisch; 10011 und 10012 haben noc
 2. Die Dateien aus `gas/` als gleichnamige Skriptdateien anlegen. Unter Projekteinstellungen «appsscript.json im Editor anzeigen» einschalten und `gas/appsscript.json` einfügen.
 3. Funktion `einrichten` ausführen und Zugriff erlauben. Das legt die Blätter, den Admin-Code und den Bilderordner an. Der Link zur Abendseite steht im Ausführungsprotokoll.
 4. Bereitstellen → Neue Bereitstellung → Web-App. Ausführen als «Ich», Zugriff «Jeder». URL in `config.js` eintragen.
-5. Funktion `kartenErzeugen` ausführen. Sie legt die Bietnummern 1 bis 50 mit fünfstelligem Code und Link an. Name, Vorname, Adresse und «Abwesend» trägst du danach im Blatt «Gaeste» ein. Die Adresse liest keine Seite. Bietkarten ohne Namen haben eine leere Linie zum Beschriften.
+5. Funktion `kartenErzeugen` ausführen. Sie legt die Bietnummern 1 bis 100 mit fünfstelligem Code und Link an. Name, Vorname, Adresse und «Abwesend» trägst du danach im Blatt «Gaeste» ein. Die Adresse liest keine Seite. Bietkarten ohne Namen haben eine leere Linie zum Beschriften.
 
 Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten → Stift → Version «Neue Version».
 

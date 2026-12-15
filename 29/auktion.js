@@ -8,7 +8,7 @@
   var URL_API = window.AUKTION_API || '';
   // Demobetrieb: ohne Web-App-Adresse, oder zum Ausprobieren mit ?demo in der Adresse
   var DEMO = !/^https:\/\//.test(URL_API) || /[?&]demo\b/.test(location.search);
-  var DEMO_SCHLUESSEL = 'simothebys-demo-8';
+  var DEMO_SCHLUESSEL = 'simothebys-demo-9';
   var demoBereit = null;
 
   function demoLaden() {

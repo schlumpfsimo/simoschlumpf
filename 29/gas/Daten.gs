@@ -7,7 +7,7 @@
 
 /** Spalten jedes Tabellenblatts. */
 var BLAETTER = {
-  // kartenErzeugen() legt 50 Bietnummern mit Code und Link an. Name, Vorname und Adresse trägst du ein.
+  // kartenErzeugen() legt 100 Bietnummern mit Code und Link an. Name, Vorname und Adresse trägst du ein.
   // Die Adresse bleibt im Blatt: Keine Seite liest sie. Antwort (komme, online, nicht) und Adresse kommen vom Save the date.
   // Sprache: de oder en (leer = de), Standardsprache der Seite für diesen Gast.
   // Abwesend «ja» setzt nur Simo: Gast hat sich definitiv abgemeldet und darf vorbieten.

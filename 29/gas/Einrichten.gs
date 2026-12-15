@@ -41,10 +41,10 @@ function einrichten() {
 }
 
 /** So viele Bietkarten legt kartenErzeugen() an. */
-var KARTEN = 50;
+var KARTEN = 100;
 
 /**
- * Legt die Bietnummern 1 bis 50 im Blatt «Gaeste» an, je mit Code (fünf Ziffern) und Link.
+ * Legt die Bietnummern 1 bis 100 im Blatt «Gaeste» an, je mit Code (fünf Ziffern) und Link.
  * Kann mehrmals laufen: Bestehende Nummern und Codes bleiben, nur Fehlendes kommt dazu.
  * Name, Vorname und Adresse trägst du danach ein, wann du willst.
  */
@@ -66,7 +66,7 @@ function kartenErzeugen() {
       if (g['Link'] !== link) { g['Link'] = link; neu = true; }
       if (neu) aktualisieren_('Gaeste', g);
     });
-    // Auffüllen bis 50
+    // Auffüllen bis KARTEN
     var anzahl = gaeste.length;
     while (anzahl < KARTEN) {
       var c = neuerCode();
