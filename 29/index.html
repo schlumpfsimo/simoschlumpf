@@ -239,6 +239,7 @@
     inhalt.innerHTML = '<h1 class="seitentitel">Save the date</h1>' +
       '<p class="unterzeile">Auktion 29</p><p class="unterzeile">Basel, Freitag, 29. Januar 2027</p>' +
       '<p class="thema">' + esc(SP.text('Thema')) + '</p>' +
+      '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext')) + '</div>' +
       '<div class="leittext">' + SP.absaetze(SP.text('Save the date: Text')) + '</div>' +
       '<p class="unterzeile">Die Einladung mit Ihrer Bietkarte folgt Anfang Januar per Post.</p>' +
       '<form class="vordruck" id="antwortform" novalidate><div class="vkopf"><span>Antwort</span><span class="typ">Nr. ' + esc(g.bieternummer) + '</span></div><div class="vinhalt">' +
