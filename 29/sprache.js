@@ -94,6 +94,17 @@
     'schriftlich': 'written', 'online': 'online',
     'Sie haben das Höchstgebot.': 'You have the highest bid.',
     'Gebot gesendet. Es erscheint gleich in der Liste.': 'Bid sent. It will appear in the list shortly.',
+    // Die Geschichte des Abends
+    'Programm': 'Programme',
+    'Bis zur Auktion': 'Until the auction',
+    'Jetzt live': 'Live now',
+    'Zur Live-Seite': 'Go to the live page',
+    'Die Auktion ist beendet.': 'The auction has ended.',
+    'Erlös des Abends': 'Proceeds of the evening',
+    'Als Nächstes': 'Up next',
+    'Bisher': 'So far',
+    'Erlös bisher': 'Proceeds so far',
+    'Lose aufgerufen': 'Lots called',
     // Meldungen des Servers
     'Diesen Code gibt es nicht.': 'This code does not exist.',
     'Zu viele falsche Codes. Bitte in einer Stunde nochmals versuchen.': 'Too many wrong codes. Please try again in an hour.',
@@ -149,7 +160,10 @@
 
   // Texte aus dem Sheet: { id: { de, en } }
   var EIGENE = {};
-  var STANDARD = { 'Thema': { de: '¡No pasaraños!', en: '¡No pasaraños!' } };
+  var STANDARD = {
+    'Thema': { de: '¡No pasaraños!', en: '¡No pasaraños!' },
+    'Programm: Ablauf': { de: '19.00 Türöffnung\n19.30 Begrüssung\n20.00 Auktion, erster Teil\n21.15 Pause\n21.45 Auktion, zweiter Teil\n23.00 Bezahlen und Abholen', en: '19.00 Doors open\n19.30 Welcome\n20.00 Auction, part one\n21.15 Interval\n21.45 Auction, part two\n23.00 Payment and collection' }
+  };
   function laden(liste) {
     EIGENE = {};
     (liste || []).forEach(function (t) { if (t && t.id) EIGENE[t.id] = { de: t.de || '', en: t.en || '' }; });

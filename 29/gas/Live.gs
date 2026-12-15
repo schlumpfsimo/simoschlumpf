@@ -50,15 +50,29 @@ function standLesen_() {
   return st ? JSON.parse(st) : null;
 }
 
-/** Was die Live-Seite zeigt. Wird beim Speichern des Stands gebaut und zwischengespeichert. */
+/** Lose in der Reihenfolge des Abends: Spalte «Reihenfolge», sonst Losnummer. */
+function abendFolge_() {
+  return aktiveLose_().slice().sort(function (a, b) {
+    var ra = a['Reihenfolge'] ? zahl_(a['Reihenfolge']) : 1e6 + zahl_(a['Nr']);
+    var rb = b['Reihenfolge'] ? zahl_(b['Reihenfolge']) : 1e6 + zahl_(b['Nr']);
+    return ra - rb;
+  });
+}
+
+/**
+ * Was die Live-Seite (und der Kopf des Katalogs) zeigt: das laufende Los, die Geschichte des Abends
+ * (bisher entschiedene Lose, Erlös) und die nächsten Lose.
+ * Wird beim Speichern des Stands gebaut und zwischengespeichert.
+ */
 function liveBauen_(st) {
   var aus = { beginn: einstellung_('Beginn'), online: jaNein_(einstellung_('Online bieten')), los: null };
+  var namen = {};
+  lesen_('Gaeste').forEach(function (g) { namen[g['Bietnummer']] = anzeigename_(g); });
+  var folge = abendFolge_(), zs = zuschlaege_();
   if (st && st.nr) {
     var l = null;
     try { l = losFinden_(st.nr); } catch (x) { l = null; }
     if (l) {
-      var namen = {};
-      lesen_('Gaeste').forEach(function (g) { namen[g['Bietnummer']] = anzeigename_(g); });
       aus.los = {
         nr: zahl_(l['Nr']), art: l['Art'], titel: l['Titel'], bild: !!l['Bild'],
         preis: st.preis || 0, naechster: st.naechster || 0, status: st.status || '', hammer: st.hammer || 0,
@@ -68,6 +82,29 @@ function liveBauen_(st) {
       };
     }
   }
+  // Bisher entschieden, das Neueste zuerst
+  var bisher = [], erloes = 0;
+  folge.forEach(function (l) {
+    var z = zs[l['Nr']];
+    if (!z) return;
+    var zu = z['Status'] === 'zugeschlagen';
+    if (zu) erloes += zahl_(z['Preis']);
+    bisher.push({
+      nr: zahl_(l['Nr']), titel: l['Titel'], art: l['Art'], zugeschlagen: zu,
+      preis: zu ? zahl_(z['Preis']) : 0, bieter: zu ? z['Bietnummer'] : '', name: zu ? (namen[z['Bietnummer']] || '') : '', zeit: z['Zeit']
+    });
+  });
+  bisher.sort(function (a, b) { return a.zeit < b.zeit ? 1 : a.zeit > b.zeit ? -1 : 0; });
+  // Als Nächstes: noch offene Lose nach dem laufenden, in der Folge des Abends
+  var ab = 0;
+  if (aus.los) folge.forEach(function (l, i) { if (zahl_(l['Nr']) === aus.los.nr) ab = i + 1; });
+  var naechste = folge.slice(ab).filter(function (l) { return !zs[l['Nr']] && (!aus.los || zahl_(l['Nr']) !== aus.los.nr); })
+    .slice(0, 3).map(function (l) { return { nr: zahl_(l['Nr']), titel: l['Titel'], art: l['Art'] }; });
+  aus.bisher = bisher.slice(0, 60);
+  aus.naechste = naechste;
+  aus.erloes = erloes;
+  aus.anzahl = folge.length;
+  aus.entschieden = bisher.length;
   aus.zeit = st ? st.zeit : '';
   return aus;
 }

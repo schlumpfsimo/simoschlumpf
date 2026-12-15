@@ -116,8 +116,8 @@
     seite.innerHTML =
       '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
       '<span class="paddel" id="paddel" hidden></span></header>' +
-      '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
-      '<a href="#meine" data-r="meine">Meine Lose</a><a href="#live" data-r="live">Live</a></nav>' +
+      '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#live" data-r="live">Live</a>' +
+      '<a href="#einliefern" data-r="einliefern">Einliefern</a><a href="#meine" data-r="meine">Meine Lose</a></nav>' +
       '<main id="inhalt"></main>' +
       '<footer class="fuss"><span class="fussteil"><a href="#bedingungen">Bedingungen</a><a href="#antwort">Antwort</a></span>' +
       '<span class="fussteil">' + SP.umschalter() + '<span id="fussname"></span><a href="#" id="abmelden">Abmelden</a></span></footer>';
@@ -136,7 +136,8 @@
 
   // ------------------------------------------------------------------ Live: Countdown, dann das laufende Los
   var liveTimer = null, uhrTimer = null, liveDaten = null, liveBild = null, bestaetigen = 0;
-  function liveStopp() { clearInterval(liveTimer); clearInterval(uhrTimer); liveTimer = uhrTimer = null; }
+  function liveStopp() { clearInterval(liveTimer); liveTimer = null; }
+  uhrTimer = setInterval(uhr, 1000);
   // «2027-01-29 19:30» oder «29.1.2027 19.30» (Zeit in Basel)
   function beginnDatum(s) {
     s = String(s || '');
@@ -151,7 +152,6 @@
     liveDaten = null; liveBild = null;
     liveHolen();
     liveTimer = setInterval(function () { if (!document.hidden) liveHolen(); }, 3000);
-    uhrTimer = setInterval(uhr, 1000);
   }
   function liveHolen() {
     A.api('live').then(function (r) {
@@ -160,8 +160,9 @@
     }, function () { /* nächster Versuch in drei Sekunden */ });
   }
   function uhr() {
-    var u = document.getElementById('countdown'); if (!u || !liveDaten) return;
-    var b = beginnDatum(liveDaten.live.beginn), ms = b ? b - new Date() : 0;
+    var u = document.getElementById('countdown'); if (!u) return;
+    var beg = (liveDaten && liveDaten.live.beginn) || (S.daten && S.daten.beginn);
+    var b = beginnDatum(beg), ms = b ? b - new Date() : 0;
     if (ms <= 0) { u.textContent = 'Gleich geht es los.'; return; }
     var s = Math.floor(ms / 1000), t = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sek = s % 60;
     var zw = function (x) { return String(x).padStart(2, '0'); };
@@ -172,12 +173,11 @@
     var el = document.getElementById('live'); if (!el) return;
     var lv = liveDaten.live, l = lv.los, ich = liveDaten.ich;
     if (!l) {
-      var b = beginnDatum(lv.beginn);
-      el.innerHTML = '<h1 class="seitentitel">Auktion 29</h1><p class="thema">' + esc(SP.text('Thema')) + '</p>' +
-        '<p class="unterzeile">' + (b ? 'Beginn ' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][b.getDay()] + ', ' +
-          b.getDate() + '.' + (b.getMonth() + 1) + '.' + b.getFullYear() + ', ' + b.getHours() + '.' + String(b.getMinutes()).padStart(2, '0') + ' Uhr' : '') + '</p>' +
-        '<div class="countdown" id="countdown" aria-live="off"></div>' +
-        '<p class="klein">Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.' + (lv.online ? ' Wer nicht im Saal ist, bietet hier mit.' : '') + '</p>';
+      liveBild = null;
+      el.innerHTML = held() + '<div id="livegeschichte"></div>' +
+        (lv.entschieden ? '' : programm() + '<p class="klein">Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.' + (lv.online ? ' Wer nicht im Saal ist, bietet hier mit.' : '') + '</p>');
+      heldStatus(lv);
+      geschichte(lv);
       uhr();
       return;
     }
@@ -191,7 +191,8 @@
     }
     if (liveBild !== l.nr) {
       liveBild = l.nr;
-      el.innerHTML = '<div class="livebild" id="livebild">' + (l.bild ? '' : '<span>' + l.nr + '</span>') + '</div><div id="livetext"></div>';
+      el.innerHTML = '<p class="livemarke"><span>Jetzt live</span>' + esc(SP.text('Thema')) + '</p>' +
+        '<div class="livebild" id="livebild">' + (l.bild ? '' : '<span>' + l.nr + '</span>') + '</div><div id="livetext"></div><div id="livegeschichte"></div>';
       if (l.bild) A.bild(l.nr, true).then(function (u) { var b = document.getElementById('livebild'); if (u && b && liveBild === l.nr) b.innerHTML = '<img alt="" src="' + u + '">'; });
     }
     var alt = document.getElementById('bietenStatus');
@@ -207,6 +208,7 @@
       }).join('') + '</ol>';
     var neu = document.getElementById('bietenStatus');
     if (neu && altText) neu.outerHTML = altText;
+    geschichte(lv);
     var k = document.getElementById('bieten');
     if (k) k.onclick = function () {
       if (Date.now() >= bestaetigen) { bestaetigen = Date.now() + 4000; liveZeichnen(); setTimeout(function () { if (hier('live')) liveZeichnen(); }, 4100); return; }
@@ -275,6 +277,65 @@
     });
   }
 
+  // ------------------------------------------------------------------ Die Geschichte des Abends
+  // Kopf in Morado: vor der Auktion Countdown, während der Auktion das laufende Los, danach der Erlös.
+  function held() {
+    return '<section class="held"><p class="heldkicker">Auktion 29</p>' +
+      '<p class="heldthema">' + esc(SP.text('Thema')) + '</p>' +
+      '<p class="heldort">Basel, Freitag, 29. Januar 2027</p><div id="heldstatus"></div></section>';
+  }
+  function heldStatus(lv) {
+    var el = document.getElementById('heldstatus'); if (!el) return;
+    if (lv && lv.los && !(lv.anzahl && lv.entschieden >= lv.anzahl)) {
+      el.innerHTML = '<p class="heldlabel">Jetzt live</p><p class="heldlos"><span>Los ' + lv.los.nr + '</span>' + esc(lv.los.titel) + '</p>' +
+        (hier('live') ? '' : '<a class="knopf weiss" href="#live">Zur Live-Seite</a>');
+    } else if (lv && lv.anzahl && lv.entschieden >= lv.anzahl) {
+      el.innerHTML = '<p class="heldlabel">Die Auktion ist beendet.</p><p class="heldlabel">Erlös des Abends</p>' +
+        '<p class="heldzahl">' + A.chf(lv.erloes) + '</p>';
+    } else {
+      el.innerHTML = '<p class="heldlabel">Bis zur Auktion</p><div class="countdown" id="countdown" aria-live="off"></div>';
+      uhr();
+    }
+  }
+  /** «19.00 Türöffnung» pro Zeile im Text «Programm: Ablauf». */
+  function programm() {
+    var zeilen = SP.text('Programm: Ablauf').split(/\n/).map(function (z) { return z.trim(); }).filter(Boolean);
+    if (!zeilen.length) return '';
+    return '<h2 class="abschnitt">Programm</h2><ol class="programm">' + zeilen.map(function (z) {
+      var m = z.match(/^(\d{1,2}[.:]\d{2})\s+(.*)$/);
+      return '<li><span class="pzeit">' + esc(m ? m[1].replace(':', '.') : '') + '</span><span class="ptext">' + esc(m ? m[2] : z) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  /** Als Nächstes, bisher versteigert, Erlös. */
+  function geschichte(lv) {
+    var el = document.getElementById('livegeschichte'); if (!el || !lv) return;
+    var h = '';
+    if (lv.naechste && lv.naechste.length && lv.los) {
+      h += '<h2 class="abschnitt">Als Nächstes</h2><ol class="loszeilen">' + lv.naechste.map(function (n) {
+        return '<li><span class="lnr">Los ' + n.nr + '</span><span class="ltitel">' + esc(n.titel) + '</span><span class="art">' + esc(n.art) + '</span></li>';
+      }).join('') + '</ol>';
+    }
+    if (lv.bisher && lv.bisher.length) {
+      h += '<h2 class="abschnitt">Bisher</h2>' +
+        '<div class="bilanz"><div><span class="bzahl">' + A.chf(lv.erloes) + '</span><span class="blabel">Erlös bisher</span></div>' +
+        '<div><span class="bzahl">' + lv.entschieden + ' / ' + lv.anzahl + '</span><span class="blabel">Lose aufgerufen</span></div></div>' +
+        '<ol class="loszeilen">' + lv.bisher.map(function (n) {
+          return '<li class="' + (n.zugeschlagen ? 'zu' : 'nicht') + '"><span class="lnr">Los ' + n.nr + '</span><span class="ltitel">' + esc(n.titel) +
+            (n.zugeschlagen ? '<span class="lan">' + esc(n.name || 'Nr. ' + n.bieter) + '</span>' : '') + '</span>' +
+            '<span class="lpreis">' + (n.zugeschlagen ? A.zahl(n.preis) : '<span>Unverkauft</span>') + '</span></li>';
+        }).join('') + '</ol>';
+    }
+    el.innerHTML = h;
+  }
+  /** Katalog: Live-Daten einmal holen, damit der Kopf weiss, ob die Auktion läuft. */
+  var katalogLiveZeit = 0;
+  function katalogLive() {
+    heldStatus(liveDaten ? liveDaten.live : null);
+    if (Date.now() - katalogLiveZeit < 5000) return;
+    katalogLiveZeit = Date.now();
+    A.api('live').then(function (r) { liveDaten = r; if (hier('katalog') || !location.hash) heldStatus(r.live); }, function () {});
+  }
+
   function los(nr) { return S.daten.lose.filter(function (l) { return l.nr === nr; })[0]; }
   function ersetzen(neu) {
     var alt = los(neu.nr);
@@ -339,22 +400,20 @@
 
   function katalog() {
     var k = S.daten.katalog || { sichtbar: true };
+    var kopf = held() + '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext')) + '</div>' + programm();
     if (!k.sichtbar) {
-      inhalt.innerHTML = '<h1 class="seitentitel">Auktion 29</h1><p class="thema">' + esc(SP.text('Thema')) + '</p>' +
-        '<div class="leittext">' + SP.absaetze(SP.text('Leittext')) + '</div>' +
-        '<p class="unterzeile">Basel, Freitag, 29. Januar 2027</p>' +
+      inhalt.innerHTML = kopf + '<h2 class="abschnitt">Katalog</h2>' +
         '<p class="unterzeile">Der Katalog erscheint ' + (k.ab ? 'am ' + esc(k.ab) : 'bald') + '. Einliefern geht schon jetzt und auch danach.</p>' +
         '<p class="zaehlung"><span>' + k.anzahl + '</span>' + (k.anzahl === 1 ? ' Los' : ' Lose') + ' eingeliefert</p>' +
         (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
           '<div class="knopfreihe"><a class="knopf" href="#einliefern">Einliefern</a>' +
           (S.daten.lose.length ? '<a class="knopf hell" href="#meine">Meine Lose</a>' : '') + '</div>' : '');
+      katalogLive();
       return;
     }
     var alle = S.daten.lose;
     var lose = alle.filter(function (l) { return !S.filter || l.art === S.filter; });
-    inhalt.innerHTML = '<h1 class="seitentitel">Auktion 29</h1><p class="thema">' + esc(SP.text('Thema')) + '</p>' +
-      '<div class="leittext">' + SP.absaetze(SP.text('Leittext')) + '</div>' +
-      '<p class="unterzeile">Basel, Freitag, 29. Januar 2027</p>' +
+    inhalt.innerHTML = kopf + '<h2 class="abschnitt">Katalog</h2>' +
       '<p class="unterzeile">' + alle.length + (alle.length === 1 ? ' Los' : ' Lose') + '</p>' +
       (alle.length ? '<div class="filter"><button type="button" data-f="">Alle</button>' + S.daten.arten.map(function (a) {
         return '<button type="button" data-f="' + esc(a) + '">' + esc(MEHRZAHL[a] || a) + '</button>';
@@ -362,7 +421,8 @@
       (lose.length ? '<div class="liste">' + lose.map(eintrag).join('') + '</div>'
         : '<p class="leer-text">' + (alle.length ? 'Keine Lose in dieser Abteilung.' : 'Noch keine Einlieferungen.') + '</p>') +
       (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
-        '<div class="knopfreihe"><a class="knopf hell" href="#einliefern">Einliefern</a></div>' : '');
+        '<div class="knopfreihe"><a class="knopf" href="#einliefern">Einliefern</a></div>' : '');
+    katalogLive();
     inhalt.querySelectorAll('[data-f]').forEach(function (b) {
       b.classList.toggle('an', b.dataset.f === S.filter);
       b.addEventListener('click', function () { S.filter = b.dataset.f; katalog(); });
