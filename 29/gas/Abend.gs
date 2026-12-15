@@ -38,7 +38,7 @@ function adminAbend_() {
 
   var bieter = gaeste.filter(function (g) { return g['Bieternummer']; }).map(function (g) {
     return {
-      nr: g['Bieternummer'], name: anzeigename_(g), benannt: !!(g['Name'] || g['Vorname']), code: g['Code'], link: g['Link'],
+      nr: g['Bieternummer'], name: anzeigename_(g), antwort: g['Antwort'] || '', adresse: !!g['Adresse'], benannt: !!(g['Name'] || g['Vorname']), code: g['Code'], link: g['Link'],
       lose: loseProGast[g['Code']] || 0, angaben: angabenProGast[g['Code']] || 0,
       besuch: g['Letzter Besuch'] || ''
     };
@@ -55,7 +55,8 @@ function adminAbend_() {
       einlieferung: jaNein_(einstellung_('Einlieferung offen')),
       schaetzung: jaNein_(einstellung_('Schätzung offen')),
       ergebnisse: jaNein_(einstellung_('Ergebnisse zeigen')),
-      online: jaNein_(einstellung_('Online bieten'))
+      online: jaNein_(einstellung_('Online bieten')),
+      katalog: jaNein_(einstellung_('Katalog sichtbar'))
     }
   };
 }
@@ -173,7 +174,7 @@ function adminBezahlt_(ctx, a) {
 }
 
 /** Schaltet Einlieferung, Schätzung und Ergebnisse von der Abendseite aus um. */
-var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten' };
+var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar' };
 function adminEinstellung_(ctx, a) {
   var schluessel = UMSCHALTBAR[a.was];
   if (!schluessel) throw fehler_('einstellung', 'Diese Einstellung gibt es nicht.');

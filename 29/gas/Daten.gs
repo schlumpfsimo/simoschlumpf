@@ -8,8 +8,9 @@
 /** Spalten jedes Tabellenblatts. */
 var BLAETTER = {
   // kartenErzeugen() legt 50 Bieternummern mit Code und Link an. Name, Vorname und Adresse trägst du ein.
-  // Die Adresse bleibt im Blatt: Keine Seite liest sie. Abwesend «ja»: Gast hat sich abgemeldet und darf vorbieten.
-  Gaeste: ['Bieternummer', 'Code', 'Name', 'Vorname', 'Adresse', 'Abwesend', 'Link', 'Erster Besuch', 'Letzter Besuch'],
+  // Die Adresse bleibt im Blatt: Keine Seite liest sie. Antwort (komme, online, nicht) und Adresse kommen vom Save the date.
+  // Abwesend «ja» setzt nur Simo: Gast hat sich definitiv abgemeldet und darf vorbieten.
+  Gaeste: ['Bieternummer', 'Code', 'Name', 'Vorname', 'Adresse', 'Antwort', 'Geantwortet', 'Abwesend', 'Link', 'Erster Besuch', 'Letzter Besuch'],
   // Status: eingeliefert, zurückgezogen. Reihenfolge: leer = nach Losnummer; sonst Zahl für den Abend.
   // Bild: grosse Fassung, Vorschau: kleine für den Katalog (beides Drive-IDs).
   // Einlieferer: Bieternummer der Person, die das Los eingeliefert hat (zum Lesen; massgebend ist Code).
@@ -33,6 +34,9 @@ var EINSTELLUNGEN_STANDARD = [
   ['Höchstbetrag', '10000', 'Grösster Betrag, den ein Gast angeben kann (CHF).'],
   ['Ergebnisse zeigen', 'nein', 'ja/nein: Sehen die Gäste Zuschläge, ihre Käufe und wer ihre Lose gekauft hat?'],
   ['Zahlungshinweis', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Text unter der Rechnung der Gäste (Twint, bar).'],
+  ['Katalog sichtbar', 'nein', 'ja/nein: Sehen die Gäste alle Lose? Bei nein nur die eigenen (Einliefern geht trotzdem).'],
+  ['Katalog ab', '8. Januar 2027', 'Text: ab wann der Katalog sichtbar sein wird (Anzeige, öffnet erst mit «Katalog sichtbar»).'],
+  ['Save the date', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Text auf dem Save the date über dem Formular.'],
   ['Beginn', '2027-01-29 20:00', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
   ['Abholhinweis', 'Lorem ipsum dolor sit amet.', 'Text auf dem Beleg beim Zuschlag (Bezahlen und Abholen).']

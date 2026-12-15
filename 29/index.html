@@ -89,7 +89,7 @@
       '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
       '<a href="#meine" data-r="meine">Meine Lose</a><a href="#live" data-r="live">Live</a></nav>' +
       '<main id="inhalt"></main>' +
-      '<footer class="fuss"><a href="#bedingungen">Bedingungen</a>' +
+      '<footer class="fuss"><span><a href="#bedingungen">Bedingungen</a> · <a href="#antwort">Antwort</a></span>' +
       '<span><span id="fussname"></span> · <a href="#" id="abmelden">Abmelden</a></span></footer>';
     inhalt = document.getElementById('inhalt');
     var p = document.getElementById('paddel');
@@ -97,6 +97,8 @@
     p.title = 'Ihre Bieternummer';
     document.getElementById('fussname').textContent = r.gast.name;
     document.getElementById('abmelden').addEventListener('click', function (e) { e.preventDefault(); abmelden(); });
+    // Wer noch nicht auf das Save the date geantwortet hat, landet zuerst dort
+    if (!r.gast.antwort && location.hash !== '#antwort') { location.hash = 'antwort'; return; }
     zeigen();
   }
 
@@ -185,6 +187,57 @@
     };
   }
 
+  // ------------------------------------------------------------------ Save the date: Antwort, Name, Adresse
+  var ANTWORTEN = [['komme', 'Ich bin im Saal'], ['online', 'Ich biete online mit'], ['nicht', 'Ich bin verhindert']];
+  function antwort(danke) {
+    var g = S.daten.gast, wahl = g.antwort;
+    if (danke) {
+      inhalt.innerHTML = '<h1 class="seitentitel">Danke</h1>' +
+        '<p class="unterzeile">' + esc({ komme: 'Wir sehen uns im Saal.', online: 'Am Abend bieten Sie über die Live-Seite mit.', nicht: 'Schade. Einliefern können Sie trotzdem, schriftlich mitbieten nach Rücksprache mit Simo.' }[wahl] || '') + '</p>' +
+        '<p class="unterzeile">Die Einladung mit Ihrer Bieterkarte kommt Anfang Januar per Post.</p>' +
+        (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Schon jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
+          '<div class="knopfreihe"><a class="knopf" href="#einliefern">Einliefern</a><a class="knopf hell" href="#katalog">Zum Katalog</a></div>' : '') +
+        '<p class="klein"><a href="#antwort">Antwort ändern</a></p>';
+      return;
+    }
+    inhalt.innerHTML = '<h1 class="seitentitel">Save the date</h1>' +
+      '<p class="unterzeile">Auktion 29 · Basel, Freitag, 29. Januar 2027</p>' +
+      (S.daten.savethedate ? '<div class="beschreibung">' + esc(S.daten.savethedate) + '</div>' : '') +
+      '<p class="unterzeile">Die Einladung mit Ihrer Bieterkarte folgt Anfang Januar per Post.</p>' +
+      '<form class="vordruck" id="antwortform" novalidate><div class="vkopf"><span>Antwort</span><span class="typ">Nr. ' + esc(g.bieternummer) + '</span></div><div class="vinhalt">' +
+      '<div class="feld"><span class="fnr">1</span><div><span class="flabel">Am Abend der Auktion</span><div class="kreuze">' + ANTWORTEN.map(function (a) {
+        return '<button type="button" class="kreuz" data-antwort="' + a[0] + '" aria-pressed="false"><span class="kaestchen"></span>' + a[1] + '</button>';
+      }).join('') + '</div></div></div>' +
+      '<div class="feld"><span class="fnr">2</span><div><label class="flabel" for="vorname">Vorname</label><input type="text" id="vorname" maxlength="60" autocomplete="given-name" value="' + esc(g.vorname || '') + '"></div></div>' +
+      '<div class="feld"><span class="fnr">3</span><div><label class="flabel" for="nachname">Name</label><input type="text" id="nachname" maxlength="60" autocomplete="family-name" value="' + esc(g.nachname || '') + '"></div></div>' +
+      '<div class="feld"><span class="fnr">4</span><div><span class="flabel">Adresse für die Einladung</span>' +
+      (g.adresse ? '<p class="klein" style="margin:0 0 8px">Ist erfasst. Nur ausfüllen, wenn sie sich ändert.</p>' : '') +
+      '<label class="flabel klein-label" for="strasse">Strasse und Nr.</label><input type="text" id="strasse" maxlength="100" autocomplete="street-address">' +
+      '<label class="flabel klein-label" for="ort">PLZ und Ort</label><input type="text" id="ort" maxlength="100" autocomplete="postal-code address-level2"></div></div>' +
+      '<div class="knopfreihe"><button class="knopf" type="submit" id="antwortSenden">Senden</button></div>' +
+      '<p class="status" id="antwortStatus" role="status"></p></div></form>';
+    var f = document.getElementById('antwortform'), st = document.getElementById('antwortStatus');
+    function zeigeWahl() { f.querySelectorAll('[data-antwort]').forEach(function (b) { var an = b.dataset.antwort === wahl; b.classList.toggle('an', an); b.setAttribute('aria-pressed', an); }); }
+    f.querySelectorAll('[data-antwort]').forEach(function (b) { b.addEventListener('click', function () { wahl = b.dataset.antwort; zeigeWahl(); }); });
+    zeigeWahl();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var w = function (id) { return document.getElementById(id).value.trim(); };
+      if (!wahl) { A.status(st, 'Bitte unter 1 ankreuzen.', true); return; }
+      if (!w('vorname') || !w('nachname')) { A.status(st, 'Bitte Vorname und Name angeben.', true); return; }
+      if (!g.adresse && (!w('strasse') || !w('ort'))) { A.status(st, 'Bitte die Adresse für die Einladung angeben.', true); return; }
+      if ((w('strasse') && !w('ort')) || (!w('strasse') && w('ort'))) { A.status(st, 'Bitte Strasse und Ort angeben.', true); return; }
+      var k = document.getElementById('antwortSenden'); k.disabled = true;
+      A.status(st, 'Wird gesendet.');
+      A.api('antworten', { antwort: wahl, vorname: w('vorname'), name: w('nachname'), strasse: w('strasse'), ort: w('ort') }).then(function (r) {
+        Object.assign(S.daten.gast, r.gast);
+        document.getElementById('fussname').textContent = r.gast.name;
+        document.querySelector('nav.reiter').hidden = false;
+        if (hier('antwort')) { antwort(true); window.scrollTo(0, 0); }
+      }, function (f2) { k.disabled = false; A.status(st, f2.text || 'Nicht gesendet.', true); });
+    });
+  }
+
   function los(nr) { return S.daten.lose.filter(function (l) { return l.nr === nr; })[0]; }
   function ersetzen(neu) {
     var alt = los(neu.nr);
@@ -197,6 +250,10 @@
 
   function zeigen() {
     if (!S.daten) return;
+    // Beim ersten Aufruf zuerst die eigenen Angaben, dann der Rest
+    var erst = !S.daten.gast.antwort;
+    document.querySelector('nav.reiter').hidden = erst;
+    if (erst && location.hash !== '#antwort' && location.hash !== '#bedingungen') { location.hash = 'antwort'; return; }
     var h = location.hash.replace('#', '') || 'katalog';
     var teil = h.split('-'), n = +teil[1];
     var reiter = { los: 'katalog', bearbeiten: 'meine' }[teil[0]] || teil[0];
@@ -207,6 +264,7 @@
     else if (teil[0] === 'meine') meine();
     else if (teil[0] === 'bedingungen') bedingungen();
     else if (teil[0] === 'live') live();
+    else if (teil[0] === 'antwort') antwort(false);
     else katalog();
     if (teil[0] !== 'live') liveStopp();
     window.scrollTo(0, 0);
@@ -243,6 +301,17 @@
   var MEHRZAHL = { Objekt: 'Objekte', Dienstleistung: 'Dienstleistungen', Performance: 'Performances' };
 
   function katalog() {
+    var k = S.daten.katalog || { sichtbar: true };
+    if (!k.sichtbar) {
+      inhalt.innerHTML = '<h1 class="seitentitel">Auktion 29</h1>' +
+        '<p class="unterzeile">Basel, Freitag, 29. Januar 2027</p>' +
+        '<p class="unterzeile">Der Katalog erscheint ' + (k.ab ? 'am ' + esc(k.ab) : 'bald') + '. Einliefern geht schon jetzt und auch danach.</p>' +
+        '<p class="zaehlung"><span>' + k.anzahl + '</span>' + (k.anzahl === 1 ? ' Los' : ' Lose') + ' eingeliefert</p>' +
+        (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
+          '<div class="knopfreihe"><a class="knopf" href="#einliefern">Einliefern</a>' +
+          (S.daten.lose.length ? '<a class="knopf hell" href="#meine">Meine Lose</a>' : '') + '</div>' : '');
+      return;
+    }
     var alle = S.daten.lose;
     var lose = alle.filter(function (l) { return !S.filter || l.art === S.filter; });
     inhalt.innerHTML = '<h1 class="seitentitel">Auktion 29</h1>' +

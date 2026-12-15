@@ -18,6 +18,7 @@ function aktionVorbieten_(ctx, a) {
   return gesperrt_(function () {
     var l = losFinden_(a.nr), nr = l['Nr'];
     if (l['Code'] === ctx.code) throw fehler_('eigen', 'Auf das eigene Los bieten die anderen.');
+    katalogPruefen_();
     if (zuschlaege_()[nr]) throw fehler_('vorbei', 'Los ' + nr + ' ist schon versteigert.');
     var st = standLesen_();
     if (st && String(st.nr) === nr) throw fehler_('vorbei', 'Los ' + nr + ' wird gerade versteigert.');
@@ -40,6 +41,9 @@ function meineVorgebote_(g) {
   });
   return m;
 }
+
+/** Ist dieses Los gerade am Abend aufgerufen? (Bild auf der Live-Seite auch bei geschlossenem Katalog) */
+function losLaeuft_(nr) { var st = standLesen_(); return !!st && String(st.nr) === String(nr); }
 
 function standLesen_() {
   var st = PropertiesService.getScriptProperties().getProperty('ABEND_STAND');

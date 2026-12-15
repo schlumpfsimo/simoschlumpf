@@ -17,6 +17,7 @@ var AKTIONEN = {
   zurueckziehen: aktionZurueckziehen_,
   schaetzen: aktionSchaetzen_,
   vorbieten: aktionVorbieten_,
+  antworten: aktionAntworten_,
   live: aktionLive_,
   bieten: aktionBieten_,
   bild: aktionBild_

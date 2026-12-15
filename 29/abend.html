@@ -432,11 +432,18 @@ h2.abschnitt:first-child{margin-top:28px}
     window.Beleg.drucken(belegDaten(l));
   }
 
+  var ANTWORT_TEXT = { komme: 'im Saal', online: 'online', nicht: 'verhindert' };
+  function antwortZaehlen() {
+    var n = { komme: 0, online: 0, nicht: 0, offen: 0 };
+    S.bieter.forEach(function (b) { if (n[b.antwort] != null) n[b.antwort]++; else if (b.benannt || b.besuch) n.offen++; });
+    return 'Save the date: ' + n.komme + ' im Saal, ' + n.online + ' online, ' + n.nicht + ' verhindert, ' + n.offen + ' noch ohne Antwort.';
+  }
+
   // ------------------------------------------------------------------ Übersicht
   function uebersicht(el) {
     var gesamtAngaben = 0;
     S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
-    var schalter = [['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste']];
+    var schalter = [['katalog', 'Katalog für Gäste'], ['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste']];
     el.innerHTML = '<h2 class="abschnitt">Abend</h2><p class="klein-i">Die Ansicht «Abend» zeigt nur Objekt, Preis und Gebote. Bedient wird sie mit dem Nummernblock. Schritt jetzt: ' + schrittText() + '.</p>' +
       '<table class="tasten">' +
       '<tr><td>7 Enter</td><td>Gebot von Nr. 7. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher.</td></tr>' +
@@ -448,9 +455,9 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
       '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
       var an = !!S.einst[s[0]];
-      return '<div><span>' + s[1] + ': <b>' + (s[0] === 'ergebnisse' ? (an ? 'sichtbar' : 'verborgen') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
+      return '<div><span>' + s[1] + ': <b>' + (s[0] === 'ergebnisse' || s[0] === 'katalog' ? (an ? 'sichtbar' : 'verborgen') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
         '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
-        (s[0] === 'ergebnisse' ? (an ? 'verbergen' : 'zeigen') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
+        (s[0] === 'ergebnisse' || s[0] === 'katalog' ? (an ? 'verbergen' : 'zeigen') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
     }).join('') + '</div><p class="status" id="einstStatus"></p>' +
       '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
       '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die Käuferin mit TWINT-QR, einen fürs Objekt. ' +
@@ -465,10 +472,10 @@ h2.abschnitt:first-child{margin-top:28px}
           '</td><td class="z">' + (l.schaetzung.anzahl || 0) + '</td><td class="z">' + (l.schaetzung.von ? A.zahl(l.schaetzung.von) + '–' + A.zahl(l.schaetzung.bis) : '') +
           '</td><td class="z">' + A.zahl(l.ausruf) + '</td><td class="z">' + ((l.schriftlich || []).length || '') + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<h2 class="abschnitt">Gäste</h2>' +
-      '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th class="z">Lose</th><th class="z">Angaben</th><th>Zuletzt da</th><th>Link</th></tr></thead><tbody>' +
+      '<h2 class="abschnitt">Gäste</h2><p class="klein-i">' + antwortZaehlen() + '</p>' +
+      '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th>Antwort</th><th>Adresse</th><th class="z">Lose</th><th class="z">Angaben</th><th>Zuletzt da</th><th>Link</th></tr></thead><tbody>' +
       S.bieter.map(function (b) {
-        return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
+        return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td>' + esc(ANTWORT_TEXT[b.antwort] || '') + '</td><td>' + (b.adresse ? 'ja' : '') + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
           '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
       }).join('') + '</tbody></table>';
     document.getElementById('belegSchalter').onclick = function () {

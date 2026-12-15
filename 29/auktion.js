@@ -7,7 +7,7 @@
 (function () {
   var URL_API = window.AUKTION_API || '';
   var DEMO = !/^https:\/\//.test(URL_API);
-  var DEMO_SCHLUESSEL = 'simothebys-demo-5';
+  var DEMO_SCHLUESSEL = 'simothebys-demo-6';
   var demoBereit = null;
 
   function demoLaden() {
@@ -38,10 +38,13 @@
     zustand.props.ADMIN_TOKEN = 'DEMOADMIN';
     var namen = ['Gast A', 'Gast B', 'Gast C', 'Gast D', 'Gast E', 'Gast F', 'Gast G', 'Gast H', 'Gast I', 'Gast J', 'Gast K', 'Gast L'];
     namen.forEach(function (n, i) {
-      gas.anhaengen_('Gaeste', { 'Bieternummer': String(i + 1), 'Vorname': 'Gast', 'Name': n.slice(5), 'Code': String(10001 + i), 'Abwesend': i === 8 || i === 10 ? 'ja' : '' });
+      gas.anhaengen_('Gaeste', { 'Bieternummer': String(i + 1), 'Vorname': 'Gast', 'Name': n.slice(5), 'Code': String(10001 + i), 'Abwesend': i === 8 || i === 10 ? 'ja' : '',
+        'Antwort': i < 10 ? (i === 8 || i === 10 ? 'nicht' : 'komme') : '', 'Adresse': i < 10 ? 'Lorem 1, 4000 Basel' : '' });
     });
     gas.tabelleLeeren_();
     gas.kartenErzeugen();
+    // Im Demobetrieb ist der Katalog offen (im Sheet steht anfangs «nein»)
+    gas.verarbeiten_(JSON.stringify({ token: 'DEMOADMIN', aktion: 'admin_einstellung', was: 'katalog', an: true }));
     gas.tabelleLeeren_();
     // Schriftliche Höchstgebote (im Sheet trägt Simo sie ein)
     [['9', 1, 120], ['11', 1, 90], ['4', 3, 70]].forEach(function (g) {

@@ -58,12 +58,18 @@ function aktionStart_(ctx) {
   var zeigen = jaNein_(einstellung_('Ergebnisse zeigen'));
   var zs = zeigen ? zuschlaege_() : null;
   var antwort = {
-    gast: { name: anzeigename_(g), bieternummer: g['Bieternummer'], abwesend: jaNein_(g['Abwesend']) },
+    gast: {
+      name: anzeigename_(g), bieternummer: g['Bieternummer'], abwesend: jaNein_(g['Abwesend']),
+      vorname: g['Vorname'], nachname: g['Name'], antwort: g['Antwort'] || '', adresse: !!g['Adresse']
+    },
+    katalog: { sichtbar: katalogSichtbar_(), ab: einstellung_('Katalog ab'), anzahl: aktiveLose_().length },
+    savethedate: einstellung_('Save the date'),
     vorgebote: jaNein_(g['Abwesend']) ? meineVorgebote_(g) : {},
     beginn: einstellung_('Beginn'),
     offen: { einlieferung: jaNein_(einstellung_('Einlieferung offen')), schaetzung: jaNein_(einstellung_('Schätzung offen')) },
     arten: ARTEN,
-    lose: aktiveLose_().map(function (l) { return losAlsObjekt_(l, angaben, ctx.code, zs); })
+    lose: aktiveLose_().filter(function (l) { return katalogSichtbar_() || l['Code'] === ctx.code; })
+      .map(function (l) { return losAlsObjekt_(l, angaben, ctx.code, zs); })
   };
   if (zeigen) antwort.abrechnung = abrechnungGast_(ctx, g, zs);
   return antwort;
@@ -152,6 +158,30 @@ function aktionZurueckziehen_(ctx, a) {
 }
 
 /** a.betrag leer oder 0: Angabe löschen. */
+function katalogSichtbar_() { return jaNein_(einstellung_('Katalog sichtbar')); }
+function katalogPruefen_() {
+  if (!katalogSichtbar_()) throw fehler_('katalog', 'Der Katalog ist noch nicht offen.');
+}
+
+/** Save the date: Antwort (komme, online, nicht), Name und Adresse für die Einladung per Post. */
+var ANTWORTEN = ['komme', 'online', 'nicht'];
+function aktionAntworten_(ctx, a) {
+  var antwort = ANTWORTEN.indexOf(a.antwort) >= 0 ? a.antwort : '';
+  if (!antwort) throw fehler_('antwort', 'Bitte eine Antwort ankreuzen.');
+  var t = function (x, n) { return String(x || '').replace(/\s+/g, ' ').trim().slice(0, n); };
+  var vorname = t(a.vorname, 60), name = t(a.name, 60), strasse = t(a.strasse, 100), ort = t(a.ort, 100);
+  if (!vorname || !name) throw fehler_('name', 'Bitte Vorname und Name angeben.');
+  var g = ctx.gast;
+  if ((!strasse || !ort) && !g['Adresse']) throw fehler_('adresse', 'Bitte die Adresse für die Einladung angeben.');
+  return gesperrt_(function () {
+    g['Vorname'] = vorname; g['Name'] = name;
+    if (strasse && ort) g['Adresse'] = strasse + ', ' + ort;
+    g['Antwort'] = antwort; g['Geantwortet'] = zeitstempel_();
+    aktualisieren_('Gaeste', g);
+    return { gast: { name: anzeigename_(g), vorname: vorname, nachname: name, antwort: antwort, adresse: true } };
+  });
+}
+
 function aktionSchaetzen_(ctx, a) {
   if (!jaNein_(einstellung_('Schätzung offen'))) throw fehler_('geschlossen', 'Die Schätzung ist abgeschlossen.');
   var betrag = Math.round(zahl_(a.betrag));
@@ -160,6 +190,7 @@ function aktionSchaetzen_(ctx, a) {
   return gesperrt_(function () {
     var l = losFinden_(a.nr);
     if (l['Code'] === ctx.code) throw fehler_('eigen', 'Das eigene Los schätzen die anderen.');
+    katalogPruefen_();
     var nr = l['Nr'];
     var alt = lesen_('Schaetzungen').filter(function (s) { return s['Code'] === ctx.code && s['Nr'] === nr; })[0];
     if (betrag > 0 && alt) { alt['Betrag'] = betrag; alt['Zeit'] = zeitstempel_(); aktualisieren_('Schaetzungen', alt); }
@@ -172,6 +203,7 @@ function aktionSchaetzen_(ctx, a) {
 /** a.gross: grosse Fassung, sonst die Vorschau (falls vorhanden). */
 function aktionBild_(ctx, a) {
   var l = losFinden_(a.nr);
+  if (!ctx.admin && l['Code'] !== ctx.code && !katalogSichtbar_() && !losLaeuft_(l['Nr'])) throw fehler_('katalog', 'Der Katalog ist noch nicht offen.');
   var id = a.gross ? l['Bild'] : (l['Vorschau'] || l['Bild']);
   if (!id) return { bild: '' };
   return { bild: dateiAlsDataUrl_(id) };

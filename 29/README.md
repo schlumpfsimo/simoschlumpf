@@ -13,6 +13,16 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 - `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer» mit TWINT-QR, «Beleg Objekt» mit Kästchen bezahlt/abgeholt.
 - `live.html` leitet auf die Live-Ansicht der Gästeseite (`index.html#live`): Countdown bis zum Beginn, am Abend das laufende Los mit Preis und Geboten. Ist «Online bieten» offen, bieten Gäste dort den nächsten Betrag (mit Bestätigung).
 
+## Ablauf
+
+1. Save the date (digital): Jeder Gast bekommt seinen persönlichen Link. Beim ersten Aufruf füllt er zuerst seine Angaben aus: Antwort («Ich bin im Saal», «Ich biete online mit», «Ich bin verhindert»), Vorname, Name und Adresse für die Einladung. Erst danach sieht er den Rest der Seite. Antwort und Adresse stehen im Blatt «Gaeste», die Übersicht zählt die Antworten.
+2. Einliefern geht ab sofort. Der Katalog bleibt zu («Katalog sichtbar» nein); Gäste sehen nur die eigenen Lose und wie viele es schon gibt.
+3. Erste Januarwoche: Einladung per Post mit Bieterkarte (gleicher Code).
+4. Fr 8.1.2027: Katalog öffnen (Schalter in der Übersicht). Einliefern geht weiter, Schätzen und Vorbieten erst jetzt.
+5. Fr 29.1.2027: Auktion.
+
+«Abwesend» (darf vorbieten) setzt nur Simo, auch wenn ein Gast «Ich bin verhindert» angibt.
+
 ## Gebote
 
 - Im Saal: über Simo, Bieternummer auf dem Nummernblock.
@@ -47,7 +57,7 @@ Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Tex
 ## Demobetrieb
 
 Solange in `config.js` keine Adresse steht, läuft alles im Browser mit Platzhaltern. Daten bleiben im Browser.
-Gäste: Codes `10001` bis `10012` (10009 und 10011 sind abwesend und dürfen vorbieten; Los 1 und 3 haben schriftliche Gebote), als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
+Gäste: Codes `10001` bis `10012` (10011 und 10012 haben noch nicht geantwortet und sehen zuerst das Save the date; im Demobetrieb ist der Katalog offen; 10009 und 10011 sind abwesend und dürfen vorbieten; Los 1 und 3 haben schriftliche Gebote), als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
 
 ## Einrichten
 
@@ -61,12 +71,12 @@ Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten →
 
 ## Blätter
 
-- Gaeste: Bieternummer, Code, Name, Vorname, Adresse, Abwesend, Link, Besuche.
+- Gaeste: Bieternummer, Code, Name, Vorname, Adresse, Antwort, Geantwortet, Abwesend, Link, Besuche.
 - Gebote: schriftliche Höchstgebote (Bieternummer, Los, Höchstgebot, Notiz, Erfasst). Eine Zeile pro Gast und Los. Von der Seite kommen sie mit Notiz «Webseite».
 - Lose: ein Los pro Zeile, mit Bieternummer des Einlieferers. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
 - Schaetzungen: was jeder Gast pro Los zahlen würde.
 - Zuschlaege: Ergebnis am Abend, Spalten «Bezahlt» und «Verlauf».
-- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste und auf dem Beleg. «Abholhinweis»: Text auf dem Beleg. «Beginn»: Zeit für den Countdown (Basel). «Online bieten»: ja/nein.
+- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste und auf dem Beleg. «Abholhinweis»: Text auf dem Beleg. «Beginn»: Zeit für den Countdown (Basel). «Katalog sichtbar» (ja/nein), «Katalog ab» (angezeigtes Datum), «Save the date» (Text über dem Formular). «Online bieten»: ja/nein.
 
 ## Schätzung
 
