@@ -23,7 +23,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 | Esc | Eingabe löschen |
 
 Die Tasten werden über den Tastencode gelesen und gehen auch mit ausgeschaltetem NumLock. Der Stand wird laufend gespeichert; nach dem Neuladen geht es beim gleichen Los weiter.
-Die Abendansicht zeigt keine Bedienelemente. Unten rechts erscheinen nur die getippte Nummer und Fehler. Wird die Maus bewegt, erscheint oben rechts «Verwaltung».
+Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Text), rechts Preis und Gebote, aber keine Bedienelemente. Lange Texte werden nach fünf Zeilen gekürzt. Unten rechts erscheinen nur die getippte Nummer und Fehler. Wird die Maus bewegt, erscheint oben rechts «Verwaltung».
 - `gas/` Server (Google Apps Script), gebaut nach dem Muster von advent/gas.
 - `config.js` Adresse der Web-App.
 - `gasmock.js` lässt die Dateien aus gas/ im Browser laufen (Demobetrieb, Tests).

@@ -19,20 +19,22 @@
 body.projektion{overflow:hidden}
 body.projektion .leiste{display:none}
 body.projektion .seite{max-width:none;padding:0}
-.projektion-flaeche{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);height:100vh;gap:4vw;padding:5vh 5vw}
-.pbild{display:flex;align-items:center;justify-content:center;background:var(--bildgrund);min-height:0;overflow:hidden}
-.pbild img{max-width:100%;max-height:90vh;object-fit:contain}
-.pbild .nr-gross{font-family:var(--serif);font-weight:300;font-size:min(30vw,52vh);line-height:1}
-.ptext{display:flex;flex-direction:column;min-height:0;min-width:0}
-.plos{font-size:clamp(14px,1.5vw,22px);font-weight:400}
+.projektion-flaeche{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:100vh;gap:5vw;padding:5vh 5vw}
+.plinks{display:flex;flex-direction:column;min-height:0;min-width:0}
+.pbild{flex:1 1 0;display:flex;align-items:center;justify-content:center;background:var(--bildgrund);min-height:22vh;overflow:hidden}
+.pbild img{max-width:100%;max-height:100%;object-fit:contain}
+.pbild .nr-gross{font-family:var(--serif);font-weight:300;font-size:min(22vw,40vh);line-height:1}
+.ptext{display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0}
+.plos{font-size:clamp(14px,1.4vw,20px);font-weight:400;margin-top:3vh;flex:none}
 .plos .art{font-size:.8em;margin-left:.8em}
-.ptitel{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(28px,3.6vw,60px);line-height:1.08;margin-top:.4em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pschaetzung{font-size:clamp(15px,1.6vw,24px);margin-top:.6em;color:var(--grau)}
-.ppreis{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,150px);line-height:1.12;margin-top:4vh;padding-top:3vh;border-top:1px solid var(--linie);white-space:nowrap}
-.ppreis small{font-family:var(--sans);font-weight:300;font-size:.26em;margin-right:.4em;vertical-align:.95em}
-.pstatus{font-size:clamp(18px,2.2vw,34px);min-height:1.4em;margin-top:.7em}
+.ptitel{flex:none;font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,3vw,52px);line-height:1.1;margin-top:.3em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ptext-beschreibung{flex:none;white-space:pre-line;font-size:clamp(14px,1.3vw,21px);line-height:1.4;margin-top:.8em;max-width:42em;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pschaetzung{flex:none;font-size:clamp(15px,1.5vw,22px);margin-top:.4em;color:var(--grau)}
+.ppreis{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,160px);line-height:1.12;white-space:nowrap;flex:none}
+.ppreis small{font-family:var(--sans);font-weight:300;font-size:.24em;margin-right:.4em;vertical-align:.95em}
+.pstatus{flex:none;font-size:clamp(18px,2.2vw,34px);min-height:1.4em;margin-top:.7em}
 .pstatus.fertig{font-family:var(--serif);text-transform:uppercase;letter-spacing:.04em}
-.pgebote{list-style:none;margin-top:3vh;font-size:clamp(15px,1.6vw,24px);overflow:hidden;flex:1;min-height:0}
+.pgebote{list-style:none;margin-top:4vh;font-size:clamp(15px,1.6vw,24px);overflow:hidden;flex:0 1 auto;max-height:52vh;min-height:0;border-top:1px solid var(--linie)}
 .pgebote li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1.2em;padding:.35em 0;border-bottom:1px solid var(--linie);color:var(--grau)}
 .pgebote li:first-child{color:var(--tinte);font-weight:400}
 .pgebote .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -71,7 +73,8 @@ h2.abschnitt:first-child{margin-top:28px}
 .druckkatalog .dbild img{max-height:200px;width:auto;margin-left:auto}
 .druckkatalog .beschreibung{margin-top:8px;font-size:15px}
 
-@media (max-width:900px){.projektion-flaeche{grid-template-columns:1fr;grid-template-rows:45vh auto;height:auto;min-height:100vh}body.projektion{overflow:auto}}
+@media (max-height:820px){.ptext-beschreibung{-webkit-line-clamp:4}}
+@media (max-width:900px){.projektion-flaeche{grid-template-columns:1fr;height:auto;min-height:100vh}.pbild{flex:none;height:40vh}body.projektion{overflow:auto}}
 @media print{
   @page{size:A4;margin:10mm}
   .leiste,.nichtdrucken,.status,.menue,.mini{display:none!important}
@@ -84,7 +87,7 @@ h2.abschnitt:first-child{margin-top:28px}
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S<span class="est">EST.<br>1998</span></span></header>
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
@@ -134,7 +137,7 @@ h2.abschnitt:first-child{margin-top:28px}
   // ------------------------------------------------------------------ Gerüst und Ansichten
   function aufbauen() {
     seite.innerHTML =
-      '<div class="leiste"><span class="marke">SIMOTHEBY\'S<span class="est">EST.<br>1998</span></span><nav>' +
+      '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span><nav>' +
       '<a href="#abend" data-v="abend">Abend</a><a href="#uebersicht" data-v="uebersicht">Übersicht</a>' +
       '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bieterkarten</a>' +
       '<a href="#katalog" data-v="katalog">Katalog drucken</a></nav>' +
@@ -170,8 +173,9 @@ h2.abschnitt:first-child{margin-top:28px}
   // ------------------------------------------------------------------ Abend (Projektion)
   function abend(el) {
     document.body.classList.add('projektion');
-    el.innerHTML = '<section class="projektion-flaeche"><div class="pbild" id="pbild"></div><div class="ptext">' +
+    el.innerHTML = '<section class="projektion-flaeche"><div class="plinks"><div class="pbild" id="pbild"></div>' +
       '<div class="plos" id="plos"></div><h1 class="ptitel" id="ptitel"></h1><div class="pschaetzung" id="pschaetzung"></div>' +
+      '<div class="ptext-beschreibung" id="pbeschreibung"></div></div><div class="ptext">' +
       '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
       '<ol class="pgebote" id="pgebote"></ol><div class="mini" id="mini" role="status"></div></div></section>' +
       '<a class="menue" href="#uebersicht">Verwaltung</a>';
@@ -212,6 +216,8 @@ h2.abschnitt:first-child{margin-top:28px}
       $('plos').innerHTML = 'Los ' + l.nr + '<span class="art">' + esc(l.art) + '</span>';
       $('ptitel').textContent = l.titel;
       $('pschaetzung').textContent = A.schaetzungText(l.schaetzung);
+      $('pbeschreibung').textContent = (l.beschreibung || '').replace(/\n\s*\n+/g, '\n');
+      $('pbeschreibung').hidden = !l.beschreibung;
     }
     var e = l.ergebnis, status = '', fertig = false;
     if (e && e.status === 'zugeschlagen') { status = 'Zugeschlagen'; fertig = true; }

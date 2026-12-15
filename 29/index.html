@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S<span class="est">EST.<br>1998</span></span></header>
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
@@ -30,7 +30,7 @@
   window.AUKTION_TOKEN = code;
 
   seite.innerHTML =
-    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S<span class="est">EST.<br>1998</span></a>' +
+    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
     '<span class="paddel" id="paddel" hidden></span></header>' +
     '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
     '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
@@ -46,7 +46,7 @@
     document.getElementById('fussname').textContent = r.gast.name;
     zeigen();
   }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S<span class="est">EST.<br>1998</span></span>' +
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span>' +
       '<p class="meldung">' + esc(f.text || 'Die Seite konnte nicht geladen werden.') + '</p></header>';
   });
 
