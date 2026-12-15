@@ -30,15 +30,16 @@ body.projektion .seite{max-width:none;padding:0}
 .ptitel{flex:none;font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,3vw,52px);line-height:1.1;margin-top:.3em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ptext-beschreibung{flex:none;white-space:pre-line;font-size:clamp(14px,1.3vw,21px);line-height:1.4;margin-top:.8em;max-width:42em;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .pschaetzung{flex:none;font-size:clamp(15px,1.5vw,22px);margin-top:.4em;color:var(--grau)}
-.ppreis{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,160px);line-height:1.12;white-space:nowrap;flex:none}
+.ppreis{font-family:var(--serif);font-weight:300;font-variant-numeric:tabular-nums lining-nums;font-size:clamp(64px,9vw,160px);line-height:1.12;white-space:nowrap;flex:none}
 .ppreis small{font-family:var(--sans);font-weight:300;font-size:.24em;margin-right:.4em;vertical-align:.95em}
 .pstatus{flex:none;font-size:clamp(18px,2.2vw,34px);min-height:1.4em;margin-top:.7em}
 .pstatus.fertig{font-family:var(--serif);text-transform:uppercase;letter-spacing:.04em}
 .pgebote{list-style:none;margin-top:4vh;font-size:clamp(15px,1.6vw,24px);overflow:hidden;flex:0 1 auto;max-height:52vh;min-height:0;border-top:1px solid var(--linie)}
-.pgebote li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1.2em;padding:.35em 0;border-bottom:1px solid var(--linie);color:var(--grau)}
+.pgebote li{display:grid;grid-template-columns:minmax(0,1fr) 3.8em 5em;gap:1.2em;font-variant-numeric:tabular-nums;padding:.35em 0;border-bottom:1px solid var(--linie);color:var(--grau)}
 .pgebote li:first-child{color:var(--tinte);font-weight:400}
 .pgebote .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pgebote .betrag{text-align:right;font-variant-numeric:tabular-nums;min-width:4.5em}
+.pgebote .betrag{text-align:right;white-space:nowrap}
+.pgebote .bnr{display:flex;justify-content:space-between;white-space:nowrap}
 /* Rückmeldung beim Tippen: klein, unten rechts, verschwindet wieder */
 .mini{flex:none;height:2.2em;display:flex;align-items:flex-end;justify-content:flex-end;font-size:15px;color:var(--grau);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden}
 .mini.an{opacity:1}
@@ -229,7 +230,7 @@ h2.abschnitt:first-child{margin-top:28px}
     $('pstatus').textContent = status;
     $('pstatus').classList.toggle('fertig', fertig);
     $('pgebote').innerHTML = S.gebote.slice().reverse().map(function (g) {
-      return '<li><span class="name">' + esc(bietername(g.bieter) || 'Bieter') + '</span><span>Nr. ' + esc(g.bieter) + '</span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
+      return '<li><span class="name">' + esc(bietername(g.bieter) || 'Bieter') + '</span><span class="bnr"><span>Nr.</span><span>' + esc(g.bieter) + '</span></span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
     }).join('');
     // Nur so viele Gebote zeigen, wie ganz Platz haben (die neuesten oben)
     var liste = $('pgebote'), unten = liste.getBoundingClientRect().bottom;
