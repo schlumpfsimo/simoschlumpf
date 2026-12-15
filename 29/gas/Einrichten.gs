@@ -73,7 +73,7 @@ function kartenErzeugen() {
       anhaengen_('Gaeste', { 'Bietnummer': neueNummer(), 'Code': c, 'Link': SEITE + '?g=' + c });
       anzahl++;
     }
-    console.log(anzahl + ' Bietkarten. Codes in Spalte B, Links in Spalte F.');
+    console.log(anzahl + ' Bietkarten. Codes in Spalte B, Links in Spalte J.');
   });
 }
 
