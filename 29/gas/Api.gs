@@ -49,6 +49,7 @@ function verarbeiten_(text) {
     var anfrage;
     try { anfrage = JSON.parse(text || '{}'); }
     catch (x) { throw fehler_('anfrage', 'Die Anfrage war unlesbar.'); }
+    if (anfrage.aktion === 'texte') return Object.assign({ ok: true }, aktionTexte_());
     var ctx = zugang_(anfrage.token);
     var aktion = String(anfrage.aktion || '');
     var f = ctx.admin ? ADMIN_AKTIONEN[aktion] : AKTIONEN[aktion];

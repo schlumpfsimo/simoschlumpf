@@ -15,9 +15,13 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 
 ## Sprache
 
-Die Gästeseite gibt es auf Deutsch und Englisch (`sprache.js`). Die Standardsprache steht pro Gast im Blatt «Gaeste», Spalte «Sprache» (de oder en, leer = de). Oben bei der Anmeldung und unten auf jeder Seite steht «DE · EN»; die Wahl merkt sich das Gerät. Texte aus dem Sheet gibt es zweimal: «Save the date» und «Save the date EN», ebenso Zahlungs- und Abholhinweis. Der Beleg erscheint in der Sprache der kaufenden Person. Abendseite und Beamer bleiben deutsch.
+Die Gästeseite gibt es auf Deutsch und Englisch (`sprache.js`). Die Standardsprache steht pro Gast im Blatt «Gaeste», Spalte «Sprache» (de oder en, leer = de). Oben bei der Anmeldung und unten auf jeder Seite steht «DE EN»; die Wahl merkt sich das Gerät. Alle Texte stehen im Blatt «Texte» (siehe unten). Der Beleg erscheint in der Sprache der kaufenden Person. Abendseite und Beamer bleiben deutsch.
 
 Gegendert wird mit Doppelpunkt oder neutral: Bietnummer, Bietkarte, Käufer:in, Einliefernde.
+
+## Texte
+
+Alle Texte der Seite stehen im Blatt «Texte»: eine Zeile pro Text, Spalten «ID», «Deutsch», «Englisch», «Wo». «ID» nicht ändern, «Deutsch» und «Englisch» frei. Änderungen erscheinen nach spätestens einer Minute. Lange Texte: «Thema» (¡No pasaraños!), «Leittext» (Katalog), «Save the date: Text», «Bedingungen: Text», «Zahlungshinweis», «Abholhinweis». Eine leere Zeile im Text gibt einen neuen Absatz. `einrichten` trägt fehlende Texte nach und lässt Geändertes stehen. Nur Texte mit Zahlen (z. B. «Los 3», «Schätzung CHF 50–80») stehen im Code (`sprache.js`).
 
 ## Ablauf
 
@@ -34,7 +38,7 @@ Gegendert wird mit Doppelpunkt oder neutral: Bietnummer, Bietkarte, Käufer:in, 
 - Im Saal: über Simo, Bietnummer auf dem Nummernblock.
 - Schriftlich (Höchstgebot): Gäste, die sich abgemeldet haben, bekommen im Blatt «Gaeste» in der Spalte «Abwesend» ein «ja». Dann sehen sie bei jedem Los ein Feld «Ich biete höchstens … Franken». Simo kann Höchstgebote auch selbst im Blatt «Gebote» eintragen. Am Abend bietet die Abendseite automatisch für sie, nur so weit wie nötig. Bei gleichem Betrag gilt das schriftliche Gebot vor dem Saal, unter schriftlichen das frühere (obere Zeile). Schriftlich gegen schriftlich erscheint nur das Ergebnis.
 - Online am Abend: alle Gäste auf der Live-Seite, solange «Online bieten» offen ist. Die Abendseite holt die Gebote alle 1,5 Sekunden ab und nimmt nur an, was noch passt.
-- Zurückverfolgen: Jeder Code gehört einer Bietnummer. Beim Zuschlag steht der ganze Verlauf in «Zuschlaege», Spalte «Verlauf» (z. B. «20 Nr. 3 · 25 Nr. 9 s · 30 Nr. 12 online»).
+- Zurückverfolgen: Jeder Code gehört einer Bietnummer. Beim Zuschlag steht der ganze Verlauf in «Zuschlaege», Spalte «Verlauf» (z. B. «20 Nr. 3; 25 Nr. 9 s; 30 Nr. 12 online»).
 
 ## Bondrucker (Mac, USB)
 
@@ -82,7 +86,8 @@ Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten →
 - Lose: ein Los pro Zeile, mit Bietnummer der einliefernden Person. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
 - Schaetzungen: was alle Gäste pro Los zahlen würden.
 - Zuschlaege: Ergebnis am Abend, Spalten «Bezahlt» und «Verlauf».
-- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste und auf dem Beleg. «Abholhinweis»: Text auf dem Beleg. «Beginn»: Zeit für den Countdown (Basel). «Katalog sichtbar» (ja/nein), «Katalog ab» (angezeigtes Datum), «Save the date» (Text über dem Formular). «Online bieten»: ja/nein.
+- Texte: alle Texte der Seite auf Deutsch und Englisch.
+- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Beginn»: Zeit für den Countdown (Basel). «Katalog sichtbar» (ja/nein), «Katalog ab» (angezeigtes Datum). «Online bieten»: ja/nein.
 
 ## Schätzung
 

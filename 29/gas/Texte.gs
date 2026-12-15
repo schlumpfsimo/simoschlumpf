@@ -1,0 +1,221 @@
+/**
+ * Texte.gs – alle Texte der Seite, bearbeitbar im Blatt «Texte».
+ *
+ * Spalte «ID» nicht ändern: Daran erkennt die Seite den Text. «Deutsch» und «Englisch» frei ändern.
+ * einrichten() trägt fehlende Texte ein und lässt Geändertes stehen.
+ * Texte mit Zahlen (z. B. «Los 3», «Schätzung CHF 50–80») stehen in sprache.js.
+ */
+
+/** [ID, Deutsch, Englisch, Wo] */
+var TEXTE_STANDARD = [
+  ['Thema', '¡No pasaraños!', '¡No pasaraños!', 'Überall unter dem Titel (Anmeldung, Katalog, Save the date, Live, Beleg)'],
+  ['Leittext', 'Wir stehen kurz vor den Dreissigern. Die Welt und ich. Wir leisten Widerstand. Mit schönen Objekten und Darbietungen, mit Gemeinschaft und Care.', 'We are about to turn thirty. The world and I. We resist. With beautiful objects and performances, with community and care.', 'Katalog, Save the date und Live-Seite, unter dem Thema. Leere Zeile = neuer Absatz.'],
+  ['Save the date: Text', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Save the date, über dem Formular'],
+  ['Bedingungen: Text', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n\nSed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n\nSed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'Seite Bedingungen. Leere Zeile = neuer Absatz.'],
+  ['Zahlungshinweis', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Meine Lose nach der Auktion und Beleg'],
+  ['Abholhinweis', 'Lorem ipsum dolor sit amet.', 'Lorem ipsum dolor sit amet.', 'Beleg beim Zuschlag'],
+  ['Ihr Code', 'Ihr Code', 'Your code', 'Anmeldung'],
+  ['Fünf Ziffern, auf Ihrer Bietkarte.', 'Fünf Ziffern, auf Ihrer Bietkarte.', 'Five digits, on your bidder card.', 'Anmeldung'],
+  ['Einen Moment.', 'Einen Moment.', 'One moment.', 'Anmeldung'],
+  ['Die Seite konnte nicht geladen werden.', 'Die Seite konnte nicht geladen werden.', 'The page could not be loaded.', 'Anmeldung'],
+  ['Keine Verbindung. Bitte nochmals versuchen.', 'Keine Verbindung. Bitte nochmals versuchen.', 'No connection. Please try again.', 'Anmeldung'],
+  ['Katalog', 'Katalog', 'Catalogue', 'Kopf und Fuss'],
+  ['Einliefern', 'Einliefern', 'Consign', 'Kopf und Fuss'],
+  ['Meine Lose', 'Meine Lose', 'My lots', 'Kopf und Fuss'],
+  ['Live', 'Live', 'Live', 'Kopf und Fuss'],
+  ['Bedingungen', 'Bedingungen', 'Conditions of sale', 'Kopf und Fuss'],
+  ['Antwort', 'Antwort', 'Reply', 'Kopf und Fuss'],
+  ['Abmelden', 'Abmelden', 'Sign out', 'Kopf und Fuss'],
+  ['Ihre Bietnummer', 'Ihre Bietnummer', 'Your bidder number', 'Kopf und Fuss'],
+  ['Platzhalter', 'Platzhalter', 'Placeholder', 'Kopf und Fuss'],
+  ['Save the date', 'Save the date', 'Save the date', 'Save the date'],
+  ['Die Einladung mit Ihrer Bietkarte folgt Anfang Januar per Post.', 'Die Einladung mit Ihrer Bietkarte folgt Anfang Januar per Post.', 'Your invitation with your bidder card follows by post in early January.', 'Save the date'],
+  ['Die Einladung mit Ihrer Bietkarte kommt Anfang Januar per Post.', 'Die Einladung mit Ihrer Bietkarte kommt Anfang Januar per Post.', 'Your invitation with your bidder card arrives by post in early January.', 'Save the date'],
+  ['Am Abend der Auktion', 'Am Abend der Auktion', 'On the night of the auction', 'Save the date'],
+  ['Ich bin im Saal', 'Ich bin im Saal', 'I will be in the room', 'Save the date'],
+  ['Ich biete online mit', 'Ich biete online mit', 'I will bid online', 'Save the date'],
+  ['Ich bin verhindert', 'Ich bin verhindert', 'I cannot attend', 'Save the date'],
+  ['Vorname', 'Vorname', 'First name', 'Save the date'],
+  ['Name', 'Name', 'Last name', 'Save the date'],
+  ['Adresse für die Einladung', 'Adresse für die Einladung', 'Address for the invitation', 'Save the date'],
+  ['Strasse und Nr.', 'Strasse und Nr.', 'Street and number', 'Save the date'],
+  ['PLZ und Ort', 'PLZ und Ort', 'Postcode and town', 'Save the date'],
+  ['Senden', 'Senden', 'Send', 'Save the date'],
+  ['Ist erfasst. Nur ausfüllen, wenn sie sich ändert.', 'Ist erfasst. Nur ausfüllen, wenn sie sich ändert.', 'Already on file. Only fill in if it has changed.', 'Save the date'],
+  ['Bitte unter 1 ankreuzen.', 'Bitte unter 1 ankreuzen.', 'Please tick one option under 1.', 'Save the date'],
+  ['Bitte eine Antwort ankreuzen.', 'Bitte eine Antwort ankreuzen.', 'Please tick one option under 1.', 'Save the date'],
+  ['Bitte Vorname und Name angeben.', 'Bitte Vorname und Name angeben.', 'Please enter your first and last name.', 'Save the date'],
+  ['Bitte die Adresse für die Einladung angeben.', 'Bitte die Adresse für die Einladung angeben.', 'Please enter the address for the invitation.', 'Save the date'],
+  ['Bitte Strasse und Ort angeben.', 'Bitte Strasse und Ort angeben.', 'Please enter street and town.', 'Save the date'],
+  ['Wird gesendet.', 'Wird gesendet.', 'Sending.', 'Save the date'],
+  ['Nicht gesendet.', 'Nicht gesendet.', 'Not sent.', 'Save the date'],
+  ['Danke', 'Danke', 'Thank you', 'Save the date'],
+  ['Wir sehen uns im Saal.', 'Wir sehen uns im Saal.', 'See you in the room.', 'Save the date'],
+  ['Am Abend bieten Sie über die Live-Seite mit.', 'Am Abend bieten Sie über die Live-Seite mit.', 'On the night, you bid on the live page.', 'Save the date'],
+  ['Schade. Einliefern können Sie trotzdem, schriftlich mitbieten nach Rücksprache mit Simo.', 'Schade. Einliefern können Sie trotzdem, schriftlich mitbieten nach Rücksprache mit Simo.', 'A pity. You can still consign, and place written bids after checking with Simo.', 'Save the date'],
+  ['Schon jetzt einliefern', 'Schon jetzt einliefern', 'Consign now', 'Save the date'],
+  ['Zum Katalog', 'Zum Katalog', 'To the catalogue', 'Save the date'],
+  ['Antwort ändern', 'Antwort ändern', 'Change reply', 'Save the date'],
+  ['Auktion 29', 'Auktion 29', 'Auction 29', 'Katalog'],
+  ['Basel, Freitag, 29. Januar 2027', 'Basel, Freitag, 29. Januar 2027', 'Basel, Friday 29 January 2027', 'Katalog'],
+  ['Alle', 'Alle', 'All', 'Katalog'],
+  ['Objekte', 'Objekte', 'Objects', 'Katalog'],
+  ['Dienstleistungen', 'Dienstleistungen', 'Services', 'Katalog'],
+  ['Performances', 'Performances', 'Performances', 'Katalog'],
+  ['Objekt', 'Objekt', 'Object', 'Katalog'],
+  ['Dienstleistung', 'Dienstleistung', 'Service', 'Katalog'],
+  ['Performance', 'Performance', 'Performance', 'Katalog'],
+  ['Jetzt einliefern', 'Jetzt einliefern', 'Consign now', 'Katalog'],
+  ['Objekte, Dienstleistungen und Performances', 'Objekte, Dienstleistungen und Performances', 'Objects, services and performances', 'Katalog'],
+  ['Keine Lose in dieser Abteilung.', 'Keine Lose in dieser Abteilung.', 'No lots in this department.', 'Katalog'],
+  ['Noch keine Einlieferungen.', 'Noch keine Einlieferungen.', 'No consignments yet.', 'Katalog'],
+  ['Lose eingeliefert', 'Lose eingeliefert', 'lots consigned', 'Katalog'],
+  ['Los eingeliefert', 'Los eingeliefert', 'lot consigned', 'Katalog'],
+  ['Ihre Einlieferung', 'Ihre Einlieferung', 'Your consignment', 'Katalog'],
+  ['Schätzung folgt', 'Schätzung folgt', 'Estimate to follow', 'Katalog'],
+  ['Los', 'Los', 'Lot', 'Katalog'],
+  ['Unverkauft', 'Unverkauft', 'Unsold', 'Katalog'],
+  ['Schätzung', 'Schätzung', 'Estimate', 'Los'],
+  ['Für dieses Los würde ich', 'Für dieses Los würde ich', 'For this lot I would pay', 'Los'],
+  ['Franken zahlen.', 'Franken zahlen.', 'francs.', 'Los'],
+  ['Ändern', 'Ändern', 'Change', 'Los'],
+  ['Eintragen', 'Eintragen', 'Enter', 'Los'],
+  ['Angabe löschen', 'Angabe löschen', 'Delete entry', 'Los'],
+  ['Betrag in Franken', 'Betrag in Franken', 'Amount in francs', 'Los'],
+  ['Noch keine Angaben der anderen Gäste.', 'Noch keine Angaben der anderen Gäste.', 'No entries from other guests yet.', 'Los'],
+  ['Eine Angabe der anderen Gäste.', 'Eine Angabe der anderen Gäste.', 'One entry from other guests.', 'Los'],
+  ['Wird eingetragen.', 'Wird eingetragen.', 'Saving.', 'Los'],
+  ['Angabe gelöscht.', 'Angabe gelöscht.', 'Entry deleted.', 'Los'],
+  ['Das hat nicht geklappt.', 'Das hat nicht geklappt.', 'That did not work.', 'Los'],
+  ['Bitte einen Betrag in Franken eintragen.', 'Bitte einen Betrag in Franken eintragen.', 'Please enter an amount in francs.', 'Los'],
+  ['Schriftliches Gebot', 'Schriftliches Gebot', 'Written bid', 'Los'],
+  ['Ich biete höchstens', 'Ich biete höchstens', 'My maximum bid is', 'Los'],
+  ['Franken.', 'Franken.', 'francs.', 'Los'],
+  ['Am Abend bietet das Auktionshaus für Sie, nur so weit wie nötig. Bei gleichem Betrag gilt Ihr Gebot vor dem Saal.', 'Am Abend bietet das Auktionshaus für Sie, nur so weit wie nötig. Bei gleichem Betrag gilt Ihr Gebot vor dem Saal.', 'On the night, the auction house bids for you, only as far as needed. At equal amounts, your bid takes precedence over the room.', 'Los'],
+  ['Bieten', 'Bieten', 'Bid', 'Los'],
+  ['Gebot löschen', 'Gebot löschen', 'Delete bid', 'Los'],
+  ['Höchstgebot in Franken', 'Höchstgebot in Franken', 'Maximum bid in francs', 'Los'],
+  ['Wird gespeichert.', 'Wird gespeichert.', 'Saving.', 'Los'],
+  ['Gebot gelöscht.', 'Gebot gelöscht.', 'Bid deleted.', 'Los'],
+  ['Nicht gespeichert.', 'Nicht gespeichert.', 'Not saved.', 'Los'],
+  ['Objekt, Dienstleistung oder Performance', 'Objekt, Dienstleistung oder Performance', 'Object, service or performance', 'Einliefern'],
+  ['Einlieferung', 'Einlieferung', 'Consignment', 'Einliefern'],
+  ['Art', 'Art', 'Type', 'Einliefern'],
+  ['Titel', 'Titel', 'Title', 'Einliefern'],
+  ['Beschreibung', 'Beschreibung', 'Description', 'Einliefern'],
+  ['Abbildung', 'Abbildung', 'Image', 'Einliefern'],
+  ['Foto wählen', 'Foto wählen', 'Choose photo', 'Einliefern'],
+  ['Anderes Foto', 'Anderes Foto', 'Other photo', 'Einliefern'],
+  ['Freistellen', 'Freistellen', 'Remove background', 'Einliefern'],
+  ['Freigestellt nehmen', 'Freigestellt nehmen', 'Use cut-out', 'Einliefern'],
+  ['Original nehmen', 'Original nehmen', 'Use original', 'Einliefern'],
+  ['Foto entfernen', 'Foto entfernen', 'Remove photo', 'Einliefern'],
+  ['Foto wird gelesen.', 'Foto wird gelesen.', 'Reading photo.', 'Einliefern'],
+  ['Beim ersten Mal lädt der Browser das Werkzeug (rund 44 MB). Das Foto bleibt auf dem Gerät.', 'Beim ersten Mal lädt der Browser das Werkzeug (rund 44 MB). Das Foto bleibt auf dem Gerät.', 'The first time, the browser loads the tool (about 44 MB). The photo stays on your device.', 'Einliefern'],
+  ['Wird freigestellt.', 'Wird freigestellt.', 'Removing background.', 'Einliefern'],
+  ['Freigestellt. Wenn es nicht passt: «Original nehmen».', 'Freigestellt. Wenn es nicht passt: «Original nehmen».', 'Done. If it does not look right: «Use original».', 'Einliefern'],
+  ['Freistellen hat nicht geklappt. Das Original bleibt.', 'Freistellen hat nicht geklappt. Das Original bleibt.', 'Background removal failed. The original stays.', 'Einliefern'],
+  ['Bitte warten, bis das Freistellen fertig ist.', 'Bitte warten, bis das Freistellen fertig ist.', 'Please wait until the background removal is finished.', 'Einliefern'],
+  ['Bitte unter 1 die Art ankreuzen.', 'Bitte unter 1 die Art ankreuzen.', 'Please tick the type under 1.', 'Einliefern'],
+  ['Bitte unter 2 einen Titel eintragen.', 'Bitte unter 2 einen Titel eintragen.', 'Please enter a title under 2.', 'Einliefern'],
+  ['Speichern', 'Speichern', 'Save', 'Einliefern'],
+  ['Abbrechen', 'Abbrechen', 'Cancel', 'Einliefern'],
+  ['Los zurückziehen', 'Los zurückziehen', 'Withdraw lot', 'Einliefern'],
+  ['Bearbeiten', 'Bearbeiten', 'Edit', 'Einliefern'],
+  ['Eingeliefert', 'Eingeliefert', 'Consigned', 'Meine Lose'],
+  ['Los einliefern', 'Los einliefern', 'Consign a lot', 'Meine Lose'],
+  ['Ihre Angaben', 'Ihre Angaben', 'Your entries', 'Meine Lose'],
+  ['Noch nichts eingeliefert.', 'Noch nichts eingeliefert.', 'Nothing consigned yet.', 'Meine Lose'],
+  ['Der Katalog ist geschlossen.', 'Der Katalog ist geschlossen.', 'The catalogue is closed.', 'Meine Lose'],
+  ['Sie haben noch nichts geschätzt.', 'Sie haben noch nichts geschätzt.', 'You have not entered anything yet.', 'Meine Lose'],
+  ['Ersteigert', 'Ersteigert', 'Bought', 'Meine Lose'],
+  ['Verkauft', 'Verkauft', 'Sold', 'Meine Lose'],
+  ['Titel, eingeliefert von', 'Titel, eingeliefert von', 'Title, consigned by', 'Meine Lose'],
+  ['Titel, ersteigert von', 'Titel, ersteigert von', 'Title, bought by', 'Meine Lose'],
+  ['Total', 'Total', 'Total', 'Meine Lose'],
+  ['Nichts ersteigert.', 'Nichts ersteigert.', 'Nothing bought.', 'Meine Lose'],
+  ['Bezahlt. Danke.', 'Bezahlt. Danke.', 'Paid. Thank you.', 'Meine Lose'],
+  ['Gleich geht es los.', 'Gleich geht es los.', 'Starting shortly.', 'Live'],
+  ['Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.', 'Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.', 'On the night, you will see the current lot, the price and the bids here.', 'Live'],
+  ['Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote. Wer nicht im Saal ist, bietet hier mit.', 'Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote. Wer nicht im Saal ist, bietet hier mit.', 'On the night, you will see the current lot, the price and the bids here. If you are not in the room, you can bid here.', 'Live'],
+  ['Ausruf', 'Ausruf', 'Opening bid', 'Live'],
+  ['Gebot', 'Gebot', 'Bid', 'Live'],
+  ['Zum Ersten', 'Zum Ersten', 'Going once', 'Live'],
+  ['Zum Zweiten', 'Zum Zweiten', 'Going twice', 'Live'],
+  ['Zugeschlagen', 'Zugeschlagen', 'Sold', 'Live'],
+  ['schriftlich', 'schriftlich', 'written', 'Live'],
+  ['online', 'online', 'online', 'Live'],
+  ['Sie haben das Höchstgebot.', 'Sie haben das Höchstgebot.', 'You have the highest bid.', 'Live'],
+  ['Gebot gesendet. Es erscheint gleich in der Liste.', 'Gebot gesendet. Es erscheint gleich in der Liste.', 'Bid sent. It will appear in the list shortly.', 'Live'],
+  ['Diesen Code gibt es nicht.', 'Diesen Code gibt es nicht.', 'This code does not exist.', 'Meldungen des Servers'],
+  ['Zu viele falsche Codes. Bitte in einer Stunde nochmals versuchen.', 'Zu viele falsche Codes. Bitte in einer Stunde nochmals versuchen.', 'Too many wrong codes. Please try again in an hour.', 'Meldungen des Servers'],
+  ['Der Server ist gerade beschäftigt. Bitte nochmals versuchen.', 'Der Server ist gerade beschäftigt. Bitte nochmals versuchen.', 'The server is busy. Please try again.', 'Meldungen des Servers'],
+  ['Die Anfrage war unlesbar.', 'Die Anfrage war unlesbar.', 'The request could not be read.', 'Meldungen des Servers'],
+  ['Auf das eigene Los bieten die anderen.', 'Auf das eigene Los bieten die anderen.', 'Other guests bid on your own lot.', 'Meldungen des Servers'],
+  ['Das eigene Los schätzen die anderen.', 'Das eigene Los schätzen die anderen.', 'Other guests estimate your own lot.', 'Meldungen des Servers'],
+  ['Bitte Objekt, Dienstleistung oder Performance wählen.', 'Bitte Objekt, Dienstleistung oder Performance wählen.', 'Please choose object, service or performance.', 'Meldungen des Servers'],
+  ['Bitte einen Titel angeben.', 'Bitte einen Titel angeben.', 'Please enter a title.', 'Meldungen des Servers'],
+  ['Das Bild ist zu gross.', 'Das Bild ist zu gross.', 'The image is too large.', 'Meldungen des Servers'],
+  ['Das Bild konnte nicht gelesen werden.', 'Das Bild konnte nicht gelesen werden.', 'The image could not be read.', 'Meldungen des Servers'],
+  ['Der Katalog ist noch nicht offen.', 'Der Katalog ist noch nicht offen.', 'The catalogue is not open yet.', 'Meldungen des Servers'],
+  ['Die Schätzung ist abgeschlossen.', 'Die Schätzung ist abgeschlossen.', 'Estimates are closed.', 'Meldungen des Servers'],
+  ['Dieses Los hat jemand anderes eingeliefert.', 'Dieses Los hat jemand anderes eingeliefert.', 'Someone else consigned this lot.', 'Meldungen des Servers'],
+  ['Dieses Los ist nicht mehr offen.', 'Dieses Los ist nicht mehr offen.', 'This lot is no longer open.', 'Meldungen des Servers'],
+  ['Ein anderes Gebot war schneller. Der Preis ist jetzt höher.', 'Ein anderes Gebot war schneller. Der Preis ist jetzt höher.', 'Another bid was faster. The price is now higher.', 'Meldungen des Servers'],
+  ['Für diesen Code gibt es keine Bietnummer.', 'Für diesen Code gibt es keine Bietnummer.', 'This code has no bidder number.', 'Meldungen des Servers'],
+  ['Online bieten ist nicht offen.', 'Online bieten ist nicht offen.', 'Online bidding is not open.', 'Meldungen des Servers'],
+  ['Sie haben schon das Höchstgebot.', 'Sie haben schon das Höchstgebot.', 'You already have the highest bid.', 'Meldungen des Servers'],
+  ['Vorbieten ist nur nach Abmeldung bei Simo möglich.', 'Vorbieten ist nur nach Abmeldung bei Simo möglich.', 'Written bids are only possible after letting Simo know you cannot attend.', 'Meldungen des Servers'],
+  ['Auktion 29 in Basel', 'Auktion 29 in Basel', 'Auction 29 in Basel', 'Beleg'],
+  ['Beleg Käufer:in', 'Beleg Käufer:in', 'Buyer receipt', 'Beleg'],
+  ['Beleg Objekt', 'Beleg Objekt', 'Lot receipt', 'Beleg'],
+  ['Zuschlag', 'Zuschlag', 'Hammer price', 'Beleg'],
+  ['Käufer:in', 'Käufer:in', 'Buyer', 'Beleg'],
+  ['Zeit', 'Zeit', 'Time', 'Beleg'],
+  ['Bezahlen mit TWINT', 'Bezahlen mit TWINT', 'Pay with TWINT', 'Beleg'],
+  ['bezahlt', 'bezahlt', 'paid', 'Beleg'],
+  ['abgeholt', 'abgeholt', 'collected', 'Beleg']
+];
+
+/** Alle Texte als [{ id, de, en }], kurz zwischengespeichert. */
+function texte_() {
+  var c = null;
+  try { c = CacheService.getScriptCache().get('texte'); } catch (x) { c = null; }
+  if (c) return JSON.parse(c);
+  var liste;
+  try {
+    liste = lesen_('Texte').filter(function (t) { return t['ID']; }).map(function (t) {
+      return { id: t['ID'], de: t['Deutsch'], en: t['Englisch'] };
+    });
+  } catch (x) { liste = []; }
+  var da = {};
+  liste.forEach(function (t) { da[t.id] = true; });
+  TEXTE_STANDARD.forEach(function (z) { if (!da[z[0]]) liste.push({ id: z[0], de: z[1], en: z[2] }); });
+  try { CacheService.getScriptCache().put('texte', JSON.stringify(liste), 60); } catch (x) { /* zu gross */ }
+  return liste;
+}
+
+/** Ein Text in einer Sprache (fehlt Englisch, dann Deutsch). */
+function text_(id, sprache) {
+  var t = texte_().filter(function (x) { return x.id === id; })[0];
+  if (!t) return '';
+  return (sprache === 'en' && t.en) || t.de || '';
+}
+
+/** Öffentlich (ohne Code): für die Anmeldeseite. */
+function aktionTexte_() { return { texte: texte_() }; }
+
+/** Fehlende Texte ins Blatt schreiben (aus einrichten()). */
+function texteEinrichten_() {
+  tabelleLeeren_();
+  var da = {};
+  lesen_('Texte').forEach(function (t) { da[t['ID']] = true; });
+  var neu = TEXTE_STANDARD.filter(function (z) { return !da[z[0]]; });
+  if (!neu.length) return 0;
+  var sh = blatt_('Texte');
+  var start = sh.getLastRow() + 1;
+  platz_(sh, start + neu.length);
+  sh.getRange(start, 1, neu.length, 4).setValues(neu.map(function (z) { return [z[0], z[1], z[2], z[3]]; }));
+  tabelleLeeren_();
+  return neu.length;
+}

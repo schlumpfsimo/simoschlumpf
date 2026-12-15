@@ -5,6 +5,9 @@
  * im Seiteninhalt durch die englischen: ganze Texte aus WOERTER, Texte mit Zahlen über MUSTER.
  * Was hier nicht steht (Titel, Beschreibungen, Namen), bleibt, wie die Gäste es geschrieben haben.
  *
+ * Texte aus dem Blatt «Texte» (laden) gehen vor: Deutsch ersetzt den eingebauten deutschen Text,
+ * Englisch den eingebauten englischen. Lange Texte (Thema, Leittext, Bedingungen …) holt text(id).
+ *
  * Standardsprache pro Gast: Spalte «Sprache» im Blatt Gaeste (de oder en).
  * Wählt jemand auf der Seite DE oder EN, merkt sich das Gerät diese Wahl.
  */
@@ -24,7 +27,6 @@
     'Ihre Bietnummer': 'Your bidder number', 'Platzhalter': 'Placeholder',
     // Save the date
     'Save the date': 'Save the date',
-    'Auktion 29 · Basel, Freitag, 29. Januar 2027': 'Auction 29 · Basel, Friday 29 January 2027',
     'Die Einladung mit Ihrer Bietkarte folgt Anfang Januar per Post.': 'Your invitation with your bidder card follows by post in early January.',
     'Die Einladung mit Ihrer Bietkarte kommt Anfang Januar per Post.': 'Your invitation with your bidder card arrives by post in early January.',
     'Am Abend der Auktion': 'On the night of the auction',
@@ -118,7 +120,6 @@
 
   var MUSTER = [
     [/^Los (\d+)$/, function (m) { return 'Lot ' + m[1]; }],
-    [/^Los (\d+) · (.+)$/, function (m) { return 'Lot ' + m[1] + ' · ' + (WOERTER[m[2]] || m[2]); }],
     [/^Los (\d+) bearbeiten$/, function (m) { return 'Edit lot ' + m[1]; }],
     [/^(\d+) Lose?$/, function (m) { return m[1] + (m[1] === '1' ? ' lot' : ' lots'); }],
     [/^Nr\. (\d+)$/, function (m) { return 'No. ' + m[1]; }],
@@ -126,7 +127,7 @@
     [/^Schätzung (CHF .+)$/, function (m) { return 'Estimate ' + m[1]; }],
     [/^Ihre Angabe (CHF .+)$/, function (m) { return 'Your entry ' + m[1]; }],
     [/^Ihr Höchstgebot: (CHF .+)$/, function (m) { return 'Your maximum bid: ' + m[1]; }],
-    [/^Zuschlag (CHF [^·]+?)( · Ihre Einlieferung)?$/, function (m) { return 'Hammer price ' + m[1] + (m[2] ? ' · Your consignment' : ''); }],
+    [/^Zuschlag (CHF .+)$/, function (m) { return 'Hammer price ' + m[1]; }],
     [/^(\d+) Angaben der anderen Gäste\.$/, function (m) { return m[1] + ' entries from other guests.'; }],
     [/^(\d+) Zeichen übrig$/, function (m) { return m[1] + ' characters left'; }],
     [/^Werkzeug wird geladen: (.+)$/, function (m) { return 'Loading tool: ' + m[1]; }],
@@ -145,12 +146,34 @@
   var aktiv = 'de', gewaehlt = false;
   try { var g = localStorage.getItem(SCHLUESSEL); if (g === 'de' || g === 'en') { aktiv = g; gewaehlt = true; } } catch (x) {}
 
-  /** Übersetzt einen ganzen Text (für confirm und Meldungen). */
-  function T(s) {
-    if (aktiv !== 'en' || s == null) return s;
+  // Texte aus dem Sheet: { id: { de, en } }
+  var EIGENE = {};
+  var STANDARD = { 'Thema': { de: '¡No pasaraños!', en: '¡No pasaraños!' } };
+  function laden(liste) {
+    EIGENE = {};
+    (liste || []).forEach(function (t) { if (t && t.id) EIGENE[t.id] = { de: t.de || '', en: t.en || '' }; });
+  }
+  /** Langer Text aus dem Sheet in der aktiven (oder angegebenen) Sprache. */
+  function text(id, sp) {
+    sp = sp || aktiv;
+    var e = EIGENE[id] || STANDARD[id];
+    if (e) return (sp === 'en' && e.en) || e.de || '';
+    return sp === 'en' && WOERTER[id] ? WOERTER[id] : (WOERTER[id] ? id : '');
+  }
+
+  /** Ersetzt einen ganzen Text: Deutsch aus dem Sheet, Englisch aus dem Sheet oder eingebaut. */
+  function T(s, sp) {
+    sp = sp || aktiv;
+    if (s == null) return s;
     var roh = String(s), t = roh.trim();
     if (!t) return roh;
-    var neu = WOERTER[t];
+    var e = EIGENE[t], neu = null;
+    if (sp !== 'en') {
+      if (e && e.de && e.de !== t) neu = e.de;
+      if (neu == null) return roh;
+      return roh.match(/^\s*/)[0] + neu + roh.match(/\s*$/)[0];
+    }
+    neu = (e && e.en) || WOERTER[t];
     if (neu == null) {
       for (var i = 0; i < MUSTER.length && neu == null; i++) {
         var m = t.match(MUSTER[i][0]);
@@ -162,10 +185,12 @@
     return roh.match(/^\s*/)[0] + neu + roh.match(/\s*$/)[0];
   }
 
+  var gesetzt = new WeakMap();
   function knoten(n) {
     if (n.nodeType === 3) {
+      if (gesetzt.get(n) === n.nodeValue) return; // selbst gesetzt, nicht nochmals ersetzen
       var t = T(n.nodeValue);
-      if (t !== n.nodeValue) n.nodeValue = t;
+      if (t !== n.nodeValue) { n.nodeValue = t; gesetzt.set(n, t); }
       return;
     }
     if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'TEXTAREA') return;
@@ -180,7 +205,6 @@
   function beobachten(wurzel) {
     if (beobachter) beobachter.disconnect();
     beobachter = new MutationObserver(function (liste) {
-      if (aktiv !== 'en') return;
       liste.forEach(function (m) {
         if (m.type === 'characterData') knoten(m.target);
         else if (m.type === 'attributes') knoten(m.target);
@@ -188,7 +212,7 @@
       });
     });
     beobachter.observe(wurzel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
-    if (aktiv === 'en') knoten(wurzel);
+    knoten(wurzel);
   }
 
   function setzen(s, merken) {
@@ -198,14 +222,18 @@
   }
   setzen(aktiv, false);
 
-  /** Umschalter «DE · EN»: aktive Sprache ohne Link. */
+  /** Umschalter «DE EN»: aktive Sprache ohne Link. */
   function umschalter() {
-    return '<span class="sprachen">' + (aktiv === 'de' ? '<b>DE</b>' : '<a href="#" data-sprache="de">DE</a>') + ' · ' +
+    return '<span class="sprachen">' + (aktiv === 'de' ? '<b>DE</b>' : '<a href="#" data-sprache="de">DE</a>') +
       (aktiv === 'en' ? '<b>EN</b>' : '<a href="#" data-sprache="en" lang="en">EN</a>') + '</span>';
   }
 
   window.Sprache = {
-    T: T, beobachten: beobachten, umschalter: umschalter,
+    T: T, text: text, laden: laden, beobachten: beobachten, umschalter: umschalter,
+    absaetze: function (s) {
+      var esc = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      return String(s || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    },
     get aktiv() { return aktiv; }, get gewaehlt() { return gewaehlt; },
     setzen: setzen
   };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Simotheby's · Abend</title>
+<title>Simotheby's Abend</title>
 <link rel="stylesheet" href="auktion.css">
 <style>
 .seite{max-width:1240px;padding:0 28px 60px}
@@ -99,6 +99,7 @@ h2.abschnitt:first-child{margin-top:28px}
 <script src="gasmock.js"></script>
 <script src="auktion.js"></script>
 <script src="qrcode.js"></script>
+<script src="sprache.js"></script>
 <script src="beleg.js"></script>
 <script>
 (function () {
@@ -130,7 +131,10 @@ h2.abschnitt:first-child{margin-top:28px}
     seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
   });
 
-  function uebernehmen(r) { S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; S.twint = r.twint || null; S.hinweise = r.hinweise || {}; }
+  function uebernehmen(r) {
+    // Abendseite und Beamer sind deutsch; Texte aus dem Blatt «Texte» gelten auch hier
+    if (window.Sprache) { window.Sprache.setzen('de', false); window.Sprache.laden(r.texte); window.Sprache.beobachten(seite); }
+    S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; S.twint = r.twint || null; S.hinweise = r.hinweise || {}; }
   function losJetzt() { return S.lose[S.i]; }
   function bieterInfo(nr) { return S.bieter.filter(function (b) { return b.nr === String(nr); })[0]; }
   function bietername(nr) { var b = bieterInfo(nr); return b ? b.name : ''; }
@@ -568,7 +572,7 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="karten">' + S.bieter.map(function (b) {
         return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname' + (b.benannt ? '' : ' leer') + '">' + (b.benannt ? esc(b.name) : '') + '</div>' +
           '<div class="kunten"><div class="kqr">' + (b.link ? qrSvg(b.link) : '') + '</div>' +
-          (b.code ? '<div class="kcode"><span>Code</span>' + esc(b.code) + '</div>' : '') + '</div><div class="kfuss">Auktion 29 · Basel, 29. Januar 2027</div></div>';
+          (b.code ? '<div class="kcode"><span>Code</span>' + esc(b.code) + '</div>' : '') + '</div><div class="kfuss">Auktion 29 in Basel, 29. Januar 2027</div></div>';
       }).join('') + '</div>';
     document.getElementById('drucken').onclick = function () { window.print(); };
   }

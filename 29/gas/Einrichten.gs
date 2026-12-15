@@ -30,6 +30,9 @@ function einrichten() {
     if (vorhanden.indexOf(e[0]) < 0) anhaengen_('Einstellungen', { 'Schlüssel': e[0], 'Wert': e[1], 'Erklärung': e[2] });
   });
 
+  var neueTexte = texteEinrichten_();
+  if (neueTexte) console.log(neueTexte + ' Texte ins Blatt «Texte» eingetragen.');
+
   if (!p.getProperty('ADMIN_TOKEN')) p.setProperty('ADMIN_TOKEN', zufall_(24));
   if (!p.getProperty('ORDNER_ID')) p.setProperty('ORDNER_ID', DriveApp.createFolder('Auktion Bilder').getId());
 

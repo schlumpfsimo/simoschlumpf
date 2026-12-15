@@ -24,7 +24,9 @@ var BLAETTER = {
   // Schriftliche Höchstgebote von Gästen, die am Abend nicht da sind. Eine Zeile pro Gast und Los.
   // Bei gleichem Höchstgebot gilt die obere Zeile.
   Gebote: ['Bietnummer', 'Los', 'Höchstgebot', 'Notiz', 'Erfasst'],
-  Einstellungen: ['Schlüssel', 'Wert', 'Erklärung']
+  Einstellungen: ['Schlüssel', 'Wert', 'Erklärung'],
+  // Alle Texte der Seite, Deutsch und Englisch. ID nicht ändern (siehe Texte.gs).
+  Texte: ['ID', 'Deutsch', 'Englisch', 'Wo']
 };
 
 /** Standardwerte. einrichten() schreibt sie ins Blatt «Einstellungen». */
@@ -34,16 +36,10 @@ var EINSTELLUNGEN_STANDARD = [
   ['Schätzung ab', '3', 'Ab so vielen Angaben zeigt der Katalog eine Schätzung.'],
   ['Höchstbetrag', '10000', 'Grösster Betrag, den ein Gast angeben kann (CHF).'],
   ['Ergebnisse zeigen', 'nein', 'ja/nein: Sehen die Gäste Zuschläge, ihre Käufe und wer ihre Lose gekauft hat?'],
-  ['Zahlungshinweis', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Text unter der Rechnung der Gäste (Twint, bar).'],
   ['Katalog sichtbar', 'nein', 'ja/nein: Sehen die Gäste alle Lose? Bei nein nur die eigenen (Einliefern geht trotzdem).'],
   ['Katalog ab', '8. Januar 2027', 'Text: ab wann der Katalog sichtbar sein wird (Anzeige, öffnet erst mit «Katalog sichtbar»).'],
-  ['Save the date', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Text auf dem Save the date über dem Formular.'],
-  ['Save the date EN', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Derselbe Text auf Englisch (für Gäste mit Sprache en).'],
-  ['Zahlungshinweis EN', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Zahlungshinweis auf Englisch.'],
-  ['Abholhinweis EN', 'Lorem ipsum dolor sit amet.', 'Abholhinweis auf Englisch (Beleg für Gäste mit Sprache en).'],
   ['Beginn', '2027-01-29 20:00', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
-  ['Abholhinweis', 'Lorem ipsum dolor sit amet.', 'Text auf dem Beleg beim Zuschlag (Bezahlen und Abholen).']
 ];
 /** «Vorname Name», sonst «Nr. 17». */
 function anzeigename_(g) {

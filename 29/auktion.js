@@ -7,7 +7,7 @@
 (function () {
   var URL_API = window.AUKTION_API || '';
   var DEMO = !/^https:\/\//.test(URL_API);
-  var DEMO_SCHLUESSEL = 'simothebys-demo-7';
+  var DEMO_SCHLUESSEL = 'simothebys-demo-8';
   var demoBereit = null;
 
   function demoLaden() {

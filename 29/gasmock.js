@@ -126,7 +126,7 @@
     return f.apply(null, namen.map(function (n) { return g[n]; }).concat([stumm]));
   }
 
-  var api = { erstellen: erstellen, laden: laden, DATEIEN: ['Daten', 'Api', 'Schaetzung', 'Lose', 'Abend', 'Live', 'Einrichten'] };
+  var api = { erstellen: erstellen, laden: laden, DATEIEN: ['Daten', 'Api', 'Schaetzung', 'Lose', 'Abend', 'Live', 'Texte', 'Einrichten'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else wurzel.GasMock = api;
 })(typeof window !== 'undefined' ? window : globalThis);

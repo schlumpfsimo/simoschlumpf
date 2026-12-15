@@ -64,8 +64,7 @@ function aktionStart_(ctx) {
       sprache: /^en/i.test(g['Sprache'] || '') ? 'en' : 'de'
     },
     katalog: { sichtbar: katalogSichtbar_(), ab: einstellung_('Katalog ab'), anzahl: aktiveLose_().length },
-    savethedate: einstellung_('Save the date'),
-    savethedate_en: einstellung_('Save the date EN'),
+    texte: texte_(),
     vorgebote: jaNein_(g['Abwesend']) ? meineVorgebote_(g) : {},
     beginn: einstellung_('Beginn'),
     offen: { einlieferung: jaNein_(einstellung_('Einlieferung offen')), schaetzung: jaNein_(einstellung_('Schätzung offen')) },
@@ -92,7 +91,7 @@ function abrechnungGast_(ctx, g, zs) {
     }
     if (l['Code'] === ctx.code) verkauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), an: nachNr[z['Bietnummer']] || ('Nr. ' + z['Bietnummer']) });
   });
-  return { gekauft: gekauft, verkauft: verkauft, summe: summe, bezahlt: gekauft.length > 0 && bezahlt, hinweis: einstellung_('Zahlungshinweis'), hinweis_en: einstellung_('Zahlungshinweis EN') };
+  return { gekauft: gekauft, verkauft: verkauft, summe: summe, bezahlt: gekauft.length > 0 && bezahlt, hinweis: text_('Zahlungshinweis', 'de'), hinweis_en: text_('Zahlungshinweis', 'en') };
 }
 
 /** Prüft und säubert die Felder eines Loses. */

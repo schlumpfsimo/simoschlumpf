@@ -51,9 +51,10 @@ function adminAbend_() {
   return {
     lose: lose, bieter: bieter, stand: st ? JSON.parse(st) : null, twint: twint,
     hinweise: {
-      abholung: einstellung_('Abholhinweis'), zahlung: einstellung_('Zahlungshinweis'),
-      abholung_en: einstellung_('Abholhinweis EN'), zahlung_en: einstellung_('Zahlungshinweis EN')
+      abholung: text_('Abholhinweis', 'de'), zahlung: text_('Zahlungshinweis', 'de'),
+      abholung_en: text_('Abholhinweis', 'en'), zahlung_en: text_('Zahlungshinweis', 'en')
     },
+    texte: texte_(),
     einstellungen: {
       einlieferung: jaNein_(einstellung_('Einlieferung offen')),
       schaetzung: jaNein_(einstellung_('Schätzung offen')),
@@ -105,11 +106,11 @@ function adminZuschlag_(ctx, a) {
   });
 }
 
-/** «20 Nr. 3 · 25 Nr. 7 s · 30 Nr. 3» für die Spalte Verlauf. */
+/** «20 Nr. 3; 25 Nr. 7 s; 30 Nr. 3» für die Spalte Verlauf. */
 function verlauf_(gebote) {
   return (gebote || []).slice(0, 200).map(function (g) {
     return Math.round(zahl_(g.preis)) + ' Nr. ' + String(g.bieter || '').slice(0, 10) + (g.s ? ' s' : '') + (g.o ? ' online' : '');
-  }).join(' · ');
+  }).join('; ');
 }
 
 /** Schriftliche Höchstgebote pro Los: { '12': [{ bieter, max, reihe }] }, stärkstes zuerst. */

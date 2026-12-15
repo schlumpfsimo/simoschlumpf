@@ -12,10 +12,13 @@
   var EN = {
     'Beleg Käufer:in': 'Buyer receipt', 'Beleg Objekt': 'Lot receipt', 'Los': 'Lot', 'Zuschlag': 'Hammer price',
     'Käufer:in': 'Buyer', 'Eingeliefert': 'Consigned by', 'Zeit': 'Time', 'Bezahlen mit TWINT': 'Pay with TWINT',
-    'eingeben,': 'enter amount,', 'Mitteilung': 'message', 'bezahlt': 'paid', 'abgeholt': 'collected', 'Auktion 29 · Basel': 'Auction 29 · Basel'
+    'eingeben,': 'enter amount,', 'Mitteilung': 'message', 'bezahlt': 'paid', 'abgeholt': 'collected', 'Auktion 29 in Basel': 'Auction 29 in Basel'
   };
   var sp = 'de';
-  function t(s) { return sp === 'en' && EN[s] ? EN[s] : s; }
+  function t(s) {
+    if (window.Sprache) { var x = window.Sprache.T(s, sp); if (x !== s || sp !== 'en') return x; }
+    return sp === 'en' && EN[s] ? EN[s] : s;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -39,7 +42,9 @@
   }
 
   function kopf(art, d) {
-    return '<div class="marke">SIMOTHEBY\'S</div><div class="ort">' + t('Auktion 29 · Basel') + '</div>' +
+    var thema = window.Sprache ? window.Sprache.text('Thema', sp) : '';
+    return '<div class="marke">SIMOTHEBY\'S</div><div class="ort">' + t('Auktion 29 in Basel') + '</div>' +
+      (thema ? '<div class="thema">' + esc(thema) + '</div>' : '') +
       '<div class="art">' + t(art) + '</div>' +
       '<div class="losnr">' + t('Los') + ' ' + esc(d.nr) + '</div><div class="titel">' + esc(d.titel) + '</div>' +
       '<table>' +
@@ -73,6 +78,7 @@
       '.beleg{width:72mm;margin:0 auto;padding:4mm 0 8mm;break-after:page;page-break-after:always}' +
       '.beleg:last-child{break-after:auto;page-break-after:auto}' +
       '.marke{font-family:"Noto Serif Display",Georgia,serif;font-size:24px;letter-spacing:.02em;text-align:center}' +
+      '.thema{text-align:center;font-family:"Noto Serif Display",Georgia,serif;font-size:16px;margin-top:1.5mm}' +
       '.ort{text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:1mm}' +
       '.art{margin:4mm 0 3mm;padding:1.2mm 0;border-top:1px solid #000;border-bottom:1px solid #000;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:11px}' +
       '.losnr{font-size:15px}.titel{font-size:15px;margin-bottom:3mm;overflow-wrap:anywhere}' +
