@@ -288,7 +288,7 @@
     var el = document.getElementById('heldstatus'); if (!el) return;
     if (lv && lv.los && !(lv.anzahl && lv.entschieden >= lv.anzahl)) {
       el.innerHTML = '<p class="heldlabel">Jetzt live</p><p class="heldlos"><span>Los ' + lv.los.nr + '</span>' + esc(lv.los.titel) + '</p>' +
-        (hier('live') ? '' : '<a class="knopf weiss" href="#live">Zur Live-Seite</a>');
+        (hier('live') ? '' : '<a class="knopf" href="#live">Zur Live-Seite</a>');
     } else if (lv && lv.anzahl && lv.entschieden >= lv.anzahl) {
       el.innerHTML = '<p class="heldlabel">Die Auktion ist beendet.</p><p class="heldlabel">Erlös des Abends</p>' +
         '<p class="heldzahl">' + A.chf(lv.erloes) + '</p>';

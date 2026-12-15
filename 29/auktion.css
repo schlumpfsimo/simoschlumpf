@@ -12,17 +12,16 @@
   --tinte:#111;        /* Text */
   --grau:#6e6e6e;      /* Nebentext */
   --linie:#d4d4d4;     /* feine Linien, Rahmen */
-  --akzent:#5B2A86;    /* Morado: Kopf, Knöpfe, Thema, Losnummern, Fuss */
-  --akzent-dunkel:#45206A; /* Knopf beim Darüberfahren */
-  --akzent-hell:#F1EBF6;   /* helle Fläche (Lose ohne Bild, Bilanz) */
-  --akzent-text:#fff;  /* Schrift auf Morado */
+  --akzent:#5B2A86;    /* Morado, sparsam: Thema, «Jetzt live», Fokus in Feldern */
+  --knopf:#111;        /* Hauptknopf */
+  --knopf-text:#fff;
   --bildgrund:#fff;    /* Fläche hinter den Bildern */
   --serif:'Simo Serif',Georgia,'Times New Roman',serif;
   --sans:'Simo Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
-body{background:var(--grund);color:var(--tinte);font:300 17px/1.45 var(--sans);min-height:100vh;overflow-x:hidden;border-top:6px solid var(--akzent)}
+body{background:var(--grund);color:var(--tinte);font:300 17px/1.45 var(--sans);min-height:100vh;overflow-x:hidden}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -34,34 +33,31 @@ b,strong{font-weight:500}
 /* Kopf */
 .kopf{display:flex;align-items:center;gap:16px;padding:26px 0 18px;border-bottom:1px solid var(--linie)}
 .marke{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--serif);font-weight:400;font-size:clamp(28px,8.6vw,46px);line-height:1;letter-spacing:.01em;white-space:nowrap}
-.paddel{margin-left:auto;font-size:14px;font-weight:400;background:var(--akzent);color:var(--akzent-text);padding:6px 11px;white-space:nowrap}
+.paddel{margin-left:auto;font-size:14px;font-weight:400;border:1px solid var(--linie);padding:5px 10px;white-space:nowrap}
 .nurmarke{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0}
 .nurmarke .meldung{margin-top:22px;color:var(--grau);text-align:center}
 
 nav.reiter{display:flex;gap:26px;padding:14px 0 0;flex-wrap:wrap}
 nav.reiter a{text-decoration:none;font-weight:400;font-size:16px;padding:4px 0 6px;border-bottom:1px solid transparent}
-nav.reiter a.an{border-bottom:2px solid var(--akzent);color:var(--akzent)}
-nav.reiter a:hover{color:var(--akzent)}
+nav.reiter a.an{border-bottom-color:var(--tinte)}
 
 /* Überschriften wie bei den Auktionshäusern: Antiqua, Versalien, leicht */
 h1.seitentitel,.titelgross{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(32px,8.5vw,52px);line-height:1.08;margin-top:38px;overflow-wrap:anywhere}
 .unterzeile{font-size:17px;margin-top:10px}
 .unterzeile+.unterzeile{margin-top:0}
-h2.abschnitt{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:28px;line-height:1.15;margin-top:54px;padding-top:16px;border-top:2px solid var(--akzent);color:var(--akzent)}
+h2.abschnitt{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:28px;line-height:1.15;margin-top:54px;padding-top:16px;border-top:1px solid var(--linie)}
 .pfeil{display:inline-block;font-size:26px;line-height:1;text-decoration:none;margin-top:14px}
 .filter{display:flex;flex-wrap:wrap;gap:6px 20px;margin:26px 0 0;font-size:16px}
 .filter button{background:none;border:0;padding:4px 0;cursor:pointer;font-weight:300;border-bottom:1px solid transparent;color:var(--grau)}
-.filter button.an{color:var(--akzent);border-bottom-color:var(--akzent)}
-.filter button:hover{color:var(--akzent)}
+.filter button.an{color:var(--tinte);border-bottom-color:var(--tinte)}
 
 /* Katalog: zwei Spalten, Bild zuerst */
 .liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:30px}
 .los{display:block;text-decoration:none;min-width:0}
 .los .bild{aspect-ratio:1;background:var(--bildgrund);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .los .bild img{max-width:100%;max-height:100%;object-fit:contain}
-.los .bild .nr-gross{font-family:var(--serif);font-weight:300;font-size:clamp(56px,16vw,110px);line-height:1;color:var(--akzent)}
-.los .bild.ohne{background:var(--akzent-hell)}
-.los:hover .titel{color:var(--akzent)}
+.los .bild .nr-gross{font-family:var(--serif);font-weight:300;font-size:clamp(56px,16vw,110px);line-height:1;color:var(--tinte)}
+.los .bild.ohne{border:1px solid var(--linie)}
 .los .losnr{font-size:14px;margin-top:12px;color:var(--grau)}
 .los .titel{font-size:16px;font-weight:400;line-height:1.3;margin-top:2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
 .los .schaetzung{font-size:15px;margin-top:4px}
@@ -86,8 +82,8 @@ h2.abschnitt{font-family:var(--serif);font-weight:300;text-transform:uppercase;l
 .angaben{color:var(--grau);font-size:15px}
 
 /* Formulare */
-.vordruck{margin-top:40px;padding-top:18px;border-top:2px solid var(--akzent)}
-.vordruck .vkopf{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--akzent)}
+.vordruck{margin-top:40px;padding-top:18px;border-top:1px solid var(--linie)}
+.vordruck .vkopf{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--grau)}
 .vordruck .vinhalt{padding-top:10px}
 .satz{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.7}
 .satz input{font-family:var(--sans);font-weight:400;font-size:24px;width:4.6em;border:0;border-bottom:1px solid var(--tinte);border-radius:0;background:transparent;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
@@ -105,22 +101,19 @@ input:focus,textarea:focus,select:focus{outline:none}
 .kreuze{display:flex;flex-wrap:wrap;gap:8px}
 .kreuz{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--linie);padding:9px 14px;cursor:pointer;font-size:16px;font-weight:400;text-align:left;min-height:44px}
 .kreuz .kaestchen{width:14px;height:14px;border:1px solid var(--tinte);border-radius:50%;flex:none;position:relative}
-.kreuz.an{border-color:var(--akzent);color:var(--akzent)}
-.kreuz.an .kaestchen{border-color:var(--akzent)}
-.kreuz.an .kaestchen::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--akzent)}
+.kreuz.an{border-color:var(--tinte)}
+.kreuz.an .kaestchen::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--tinte)}
 .vorschau{margin:0 0 12px;background:var(--bildgrund)}
 .vorschau img{max-height:360px;width:auto;margin:0 auto}
 .fortschritt{height:2px;background:var(--linie);margin:12px 0 4px;position:relative;overflow:hidden}
-.fortschritt i{position:absolute;left:0;top:0;bottom:0;background:var(--akzent);width:0}
+.fortschritt i{position:absolute;left:0;top:0;bottom:0;background:var(--tinte);width:0}
 .datei{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* Knöpfe: umrandet; der Hauptknopf gefüllt */
-.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--akzent);color:var(--akzent-text);border:1px solid var(--akzent);border-radius:0;padding:10px 22px;font-size:17px;font-weight:400;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
-.knopf:hover{background:var(--akzent-dunkel);border-color:var(--akzent-dunkel)}
-.knopf.hell{background:#fff;color:var(--akzent);border-color:var(--akzent)}
-.knopf.hell:hover{background:var(--akzent-hell)}
-.knopf.weiss{background:transparent;color:#fff;border-color:#fff;margin-top:18px}
-.knopf.weiss:hover{background:#fff;color:var(--akzent)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--knopf);color:var(--knopf-text);border:1px solid var(--knopf);border-radius:0;padding:10px 22px;font-size:17px;font-weight:400;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
+.knopf:hover{background:#333;border-color:#333}
+.knopf.hell{background:#fff;color:var(--tinte);border-color:var(--linie)}
+.knopf.hell:hover{border-color:var(--tinte);background:#fff}
 .knopf:disabled{opacity:.4;cursor:default}
 .knopfreihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .textknopf{background:none;border:0;padding:8px 0;cursor:pointer;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -142,7 +135,7 @@ input:focus,textarea:focus,select:focus{outline:none}
 .bedingungen ol{margin:22px 0 0 1.4em}
 .bedingungen li{margin-top:12px}
 
-.fuss{margin:70px -28px 0;padding:22px 28px 26px;background:var(--akzent);color:var(--akzent-text);display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.fuss{margin-top:70px;padding-top:14px;border-top:1px solid var(--linie);display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--grau)}
 .fuss a{text-decoration:underline;text-underline-offset:3px}
 .laden{color:var(--grau);padding:40px 0}
 
@@ -165,14 +158,14 @@ input:focus,textarea:focus,select:focus{outline:none}
 .countdown{font-family:var(--serif);font-weight:300;font-size:clamp(40px,11vw,84px);line-height:1.2;margin:6px 0 0;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
 .countdown div{white-space:nowrap}
 .countdown .tage{font-size:.5em;letter-spacing:.04em;line-height:1.4;margin-bottom:.2em}
-.livebild{display:flex;align-items:center;justify-content:center;background:var(--akzent-hell);aspect-ratio:4/3;max-height:46vh;width:100%;overflow:hidden;margin-top:18px}
+.livebild{display:flex;align-items:center;justify-content:center;background:var(--bildgrund);border:1px solid var(--linie);aspect-ratio:4/3;max-height:46vh;width:100%;overflow:hidden;margin-top:18px}
 .livebild img{max-width:100%;max-height:100%;object-fit:contain}
-.livebild span{font-family:var(--serif);font-weight:300;font-size:96px;line-height:1;color:var(--akzent)}
-.livebild:has(img){background:var(--bildgrund)}
+.livebild span{font-family:var(--serif);font-weight:300;font-size:96px;line-height:1}
+.livebild:has(img){border-color:transparent}
 #livetext{margin-top:16px}
-.livepreis{font-family:var(--serif);font-weight:300;font-size:clamp(52px,14vw,96px);line-height:1.15;margin-top:22px;font-variant-numeric:tabular-nums lining-nums;color:var(--akzent)}
+.livepreis{font-family:var(--serif);font-weight:300;font-size:clamp(52px,14vw,96px);line-height:1.15;margin-top:22px;font-variant-numeric:tabular-nums lining-nums}
 .livepreis small{font-family:var(--sans,inherit);font-size:16px;letter-spacing:.14em;margin-right:.5em;vertical-align:.9em}
-.livestatus{margin-top:14px;color:var(--akzent);letter-spacing:.14em;text-transform:uppercase;font-size:13px;min-height:1.4em}
+.livestatus{margin-top:14px;color:var(--grau);letter-spacing:.14em;text-transform:uppercase;font-size:13px;min-height:1.4em}
 .knopf.breit{display:block;width:100%;margin-top:18px;font-size:18px;padding:16px 10px}
 .livehinweis{margin-top:18px}
 .livegebote{list-style:none;margin:22px 0 0;padding:0}
@@ -201,47 +194,39 @@ input:focus,textarea:focus,select:focus{outline:none}
 .los .losnr span:first-child{white-space:nowrap;margin-right:12px}
 .los .losnr .art{margin-left:0;display:inline-block}
 
-/* Morado: Losnummern, Links */
-.los .losnr span:first-child{color:var(--akzent);font-weight:400}
-.detail .kennung .losnr,#livetext .kennung .losnr{color:var(--akzent)}
-.blaettern a:hover,.textknopf:hover,.tabelle a:hover{color:var(--akzent)}
-.fuss b{color:#fff}
-.fuss .sprachen a{opacity:.75}
-
-/* Kopf der Auktion (Katalog und Live): Fläche in Morado */
-.held{margin:0 -28px;padding:40px 28px 36px;background:var(--akzent);color:var(--akzent-text)}
-.heldkicker{font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
-.heldthema{font-family:var(--serif);font-weight:300;font-size:clamp(40px,11.5vw,76px);line-height:1.05;margin-top:12px;overflow-wrap:anywhere}
+/* Kopf der Auktion (Katalog und Live): weiss, feine Linien, das Thema in Morado */
+.held{padding:34px 0 30px;border-bottom:1px solid var(--linie)}
+.heldkicker{font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--grau)}
+.heldthema{font-family:var(--serif);font-weight:300;font-size:clamp(40px,11.5vw,76px);line-height:1.05;margin-top:12px;overflow-wrap:anywhere;color:var(--akzent)}
 .heldort{font-size:17px;margin-top:12px}
-#heldstatus{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}
-.heldlabel{font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+#heldstatus{margin-top:24px;padding-top:16px;border-top:1px solid var(--linie)}
+.heldlabel{font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--grau)}
 .heldlabel+.heldlabel{margin-top:14px}
 .heldlos{font-family:var(--serif);font-weight:300;font-size:clamp(24px,6vw,36px);line-height:1.2;margin-top:8px;overflow-wrap:anywhere}
 .heldlos span{display:block;font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:.06em;margin-bottom:4px}
 .heldzahl{font-family:var(--serif);font-weight:300;font-size:clamp(40px,11vw,72px);line-height:1.15;margin-top:6px;font-variant-numeric:lining-nums}
-.held .countdown{color:#fff}
+#heldstatus .knopf{margin-top:18px}
 .leittext.gross{font-size:20px;line-height:1.5;margin-top:30px}
 
 /* Programm wie eine Zeitleiste: Uhrzeit gross links */
 .programm{list-style:none;margin:10px 0 0;padding:0}
 .programm li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linie)}
-.programm .pzeit{font-family:var(--serif);font-weight:300;font-size:28px;line-height:1.1;color:var(--akzent);font-variant-numeric:tabular-nums lining-nums}
-.programm .ptext{font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.programm .pzeit{font-family:var(--serif);font-weight:300;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums lining-nums}
+.programm .ptext{font-size:14px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;overflow-wrap:anywhere}
 
 /* Live: Marke über dem laufenden Los, Bilanz und Losliste */
 .livemarke{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--akzent)}
-.livemarke span{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:var(--akzent);color:#fff;padding:4px 9px}
-.bilanz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:16px}
-.bilanz div{background:var(--akzent-hell);padding:14px 16px}
-.bzahl{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(24px,6.5vw,34px);line-height:1.15;color:var(--akzent);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-.blabel{display:block;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
-.loszeilen{list-style:none;margin:12px 0 0;padding:0}
+.livemarke span{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--akzent)}
+.livemarke span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--akzent);margin-right:8px;vertical-align:1px}
+.bilanz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px;padding-bottom:14px;border-bottom:1px solid var(--linie)}
+.bzahl{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,7vw,38px);line-height:1.15;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.blabel{display:block;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;color:var(--grau)}
+.loszeilen{list-style:none;margin:6px 0 0;padding:0}
 .loszeilen li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--linie)}
-.loszeilen .lnr{color:var(--akzent);font-weight:400;font-size:14px;white-space:nowrap}
+.loszeilen .lnr{font-weight:400;font-size:14px;white-space:nowrap}
 .loszeilen .ltitel{overflow-wrap:anywhere}
 .loszeilen .lan{display:block;font-size:14px;color:var(--grau)}
 .loszeilen .lpreis{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .loszeilen .lpreis span,.loszeilen .art{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grau)}
 .loszeilen li.nicht .ltitel{color:var(--grau)}
-@media (max-width:420px){.held,.fuss{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
 body.projektion{border-top:0}
