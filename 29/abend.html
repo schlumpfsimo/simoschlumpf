@@ -7,221 +7,520 @@
 <title>Simotheby's · Abend</title>
 <link rel="stylesheet" href="auktion.css">
 <style>
-.seite{max-width:980px}
-.leiste{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #000}
-.leiste .marke{font-size:16px;letter-spacing:.3em}
-.leiste button{background:none;border:0;cursor:pointer}
-.buehne{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0;border-bottom:1px solid #000}
-.buehne .bild img{max-width:100%;max-height:52vh;display:block;margin:0 auto}
-.buehne .ohnebild{border:1px solid #000;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.buehne .ohnebild span{font-size:64px;font-style:italic}
-.buehne .titel{font-size:34px}
-.position{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;margin-top:6px}
-.preis{font-size:84px;line-height:1;margin:34px 0 6px;letter-spacing:.02em}
-.preis .w{font-family:'Courier New',Courier,monospace;font-size:22px;letter-spacing:.2em;vertical-align:middle;margin-right:14px}
-.ergebnis{font-family:'Courier New',Courier,monospace;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;min-height:1.5em}
-.pult{padding:26px 0;border-bottom:1px solid #000}
-.pult .knopf{margin-top:8px}
-.pult .gross{font-size:15px;padding:1em 1.6em}
-.pult input{border:1px solid #000;border-radius:0;padding:10px;font-family:'Courier New',Courier,monospace;font-size:20px;text-align:center;width:7ch}
-.pult label{font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-right:8px}
-.zeile{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
-.bietername{font-style:italic}
-.zeile .knopf{margin-top:0}
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
-th{font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:normal;text-align:left;padding:8px 6px;border-bottom:1px solid #000}
-td{padding:9px 6px;border-bottom:1px solid #000;text-align:left;vertical-align:top}
-td.z,th.z{text-align:right;font-family:'Courier New',Courier,monospace;white-space:nowrap}
-tr.jetzt td{background:#000;color:#fff}
-tr[data-i]{cursor:pointer}
-tfoot td{border-bottom:0;font-weight:bold}
-h2.abschnitt{font-weight:normal;font-style:italic;font-size:22px;margin-top:46px}
-/* Saalansicht: nur Los und Preis, für Leinwand oder Bildschirm */
-body.saal .pult,body.saal .unten,body.saal .leiste .nurpult{display:none}
-body.saal .buehne{border:0;min-height:calc(100vh - 60px)}
-body.saal .preis{font-size:120px}
-@media (max-width:760px){.buehne{grid-template-columns:1fr;gap:20px}.preis{font-size:64px}}
+.seite{max-width:1240px;padding:0 28px 60px}
+.leiste{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding:18px 0 0;border-bottom:1px solid #000}
+.leiste .marke{font-size:20px;letter-spacing:.05em;text-decoration:none;padding-bottom:10px}
+.leiste nav{display:flex;gap:18px;flex-wrap:wrap}
+.leiste nav a{text-decoration:none;padding:6px 0 9px;border-bottom:2px solid transparent;font-size:16px}
+.leiste nav a.an{border-bottom-color:#000}
+.leiste .rechts{margin-left:auto;display:flex;gap:16px;padding-bottom:6px}
+
+/* Bühne: Los und Preis. Wird auch im Saalfenster benutzt. */
+.buehne{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;padding:32px 0 30px;border-bottom:1px solid #000}
+.buehne .bildfeld{display:flex;align-items:center;justify-content:center;min-height:300px}
+.buehne .bildfeld img{max-width:100%;max-height:56vh;width:auto}
+.buehne .nurnr{font-size:min(26vw,240px);line-height:.8;font-weight:bold}
+.buehne .loskopf{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.buehne .losnr{font-size:46px;font-weight:bold;line-height:1}
+.buehne .pos{font-style:italic;font-size:15px}
+.buehne .titel{font-size:34px;margin-top:10px}
+.buehne .schaetzung{font-size:17px;margin-top:8px}
+.buehne .einl{font-style:italic;font-size:15px}
+.buehne .preisblock{margin-top:26px;padding-top:16px;border-top:3px double #000}
+.buehne .preislabel{font-style:italic;font-size:17px;min-height:1.45em}
+.buehne .preis{font-size:clamp(64px,9vw,120px);line-height:1;margin-top:.14em;white-space:nowrap}
+.buehne .preis small{font-size:.32em;margin-right:.3em;vertical-align:.9em}
+.buehne .hammer{font-size:30px;font-style:italic;margin-top:10px;min-height:1.4em}
+.buehne .hammer.fertig{font-style:normal;text-transform:uppercase;letter-spacing:.08em;font-size:26px}
+
+/* Pult: Eingabe und Tastenhilfe */
+.pult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:24px 0;border-bottom:1px solid #000}
+.pult h3{font-weight:normal;font-size:12px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px}
+.eingabe{font-family:'Courier New',Courier,monospace;font-size:40px;border:1px solid #000;padding:6px 14px;min-height:66px;display:flex;align-items:center;gap:10px}
+.eingabe .cursor{width:.55em;border-bottom:3px solid #000;height:1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pult .meldung{font-style:italic;font-size:15px;margin-top:10px;min-height:1.45em}
+.pult .meldung.fehler::before{content:'\2715\00a0'}
+.tasten{width:100%;border-collapse:collapse;font-size:15px}
+.tasten td{padding:4px 8px 4px 0;vertical-align:top;border-bottom:1px solid #ddd}
+.tasten td:first-child{font-family:'Courier New',Courier,monospace;white-space:nowrap;width:1%;padding-right:14px}
+.verlauf{list-style:none;font-size:16px;max-height:220px;overflow:auto}
+.verlauf li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ddd}
+.verlauf li:first-child{font-weight:bold}
+.verlauf .typ{white-space:nowrap}
+.maus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0}
+.maus .knopf{min-height:40px;padding:7px 13px;font-size:15px}
+.maus label{font-style:italic;font-size:15px;margin-left:8px}
+.maus input,.maus select{font-family:'Courier New',Courier,monospace;font-size:17px;border:1px solid #000;border-radius:0;padding:7px 8px;background:#fff;height:40px}
+.maus input{width:6.5em}
+
+h2.abschnitt:first-child{margin-top:28px}
+.schalter{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:16px}
+.schalter div{display:flex;align-items:center;gap:10px}
+.tabelle td.aktion{white-space:nowrap}
+.klein-i{font-style:italic;font-size:14px}
+.zeile-oben{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+
+/* Bieterkarten: A6 hoch, vier pro A4-Seite */
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
+.karte{border:1px solid #000;aspect-ratio:105/148.5;padding:7% 8%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.karte .km{font-size:14px;letter-spacing:.05em;border-top:1px solid #000;border-bottom:3px double #000;padding:5px 0;width:100%}
+.karte .knr{font-size:96px;font-weight:bold;line-height:1;margin:auto 0 0}
+.karte .kname{font-size:19px;margin-top:6px}
+.karte .kqr{width:34%;margin:auto 0 8px}
+.karte .kqr svg{width:100%;height:auto;display:block}
+.karte .kfuss{font-style:italic;font-size:12px}
+
+/* Druckkatalog */
+.druckkatalog .dlos{display:grid;grid-template-columns:70px minmax(0,1fr) 180px;gap:18px;padding:18px 0;border-bottom:1px solid #000;break-inside:avoid}
+.druckkatalog .dnr{font-size:30px;font-weight:bold;line-height:1}
+.druckkatalog .dbild img{max-height:200px;width:auto;margin-left:auto}
+.druckkatalog .beschreibung{margin-top:8px;font-size:15px}
+
+/* Saal: nur die Bühne, gross */
+body.saal .leiste,body.saal .pult,body.saal .maus,body.saal .einl{display:none}
+body.saal .seite{max-width:none;padding:0 4vw}
+body.saal .buehne{border:0;min-height:100vh;align-items:center;padding:4vh 0}
+body.saal .buehne .titel{font-size:clamp(30px,3.4vw,56px)}
+body.saal .buehne .preis{font-size:clamp(90px,12vw,200px)}
+body.saal .saalzu{position:fixed;right:14px;top:10px;opacity:.15}
+body.saal .saalzu:hover{opacity:1}
+
+@media (max-width:900px){.buehne{grid-template-columns:1fr;gap:18px}.pult{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:10mm}
+  .leiste,.nichtdrucken,.status{display:none!important}
+  .seite{padding:0;max-width:none}
+  .karten{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .karte{height:138mm;aspect-ratio:auto;border:.3mm dashed #000;break-inside:avoid;padding:8mm 7mm}
+  .druckkatalog .dlos{grid-template-columns:18mm minmax(0,1fr) 45mm}
+}
 </style>
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span></header>
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span><div class="regel"></div></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
 <script src="auktion.js"></script>
+<script src="qrcode.js"></script>
 <script>
 (function () {
   var A = window.Auktion, esc = A.esc;
   var seite = document.getElementById('seite');
-  var token = new URLSearchParams(location.search).get('t') || '';
+  var q = new URLSearchParams(location.search);
+  var token = q.get('t') || '';
   if (!token) return;
   window.AUKTION_TOKEN = token;
+  var SAALFENSTER = q.get('saal') === '1';
+  var kanal = 'BroadcastChannel' in window ? new BroadcastChannel('simothebys-abend') : null;
 
-  var S = { lose: [], bieter: [], i: 0, preis: 0 };
+  // ------------------------------------------------------------------ Saalfenster: zeigt nur, was die Abendseite schickt
+  if (SAALFENSTER) {
+    document.body.classList.add('saal');
+    seite.innerHTML = '<section class="buehne" id="buehne"><p class="laden">Warte auf die Abendseite.</p></section>' +
+      '<button class="textknopf saalzu" id="voll">Vollbild</button>';
+    document.getElementById('voll').onclick = function () { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+    if (kanal) {
+      kanal.onmessage = function (e) { if (e.data && e.data.modell) buehneZeigen(document.getElementById('buehne'), e.data.modell); };
+      kanal.postMessage({ hallo: true });
+    }
+    return;
+  }
+
+  var S = { lose: [], bieter: [], einst: {}, i: 0, gebote: [], hammer: 0, schritt: '5', start: null, puffer: '', meldung: '', fehler: false };
+  var SCHRITTE = ['5', '10', '20', '50', 'staffel'];
 
   A.api('admin_abend').then(function (r) {
-    S.lose = r.lose; S.bieter = r.bieter;
-    if (r.stand) {
-      var i = S.lose.findIndex(function (l) { return l.nr === r.stand.nr; });
-      if (i >= 0) { S.i = i; S.preis = r.stand.preis; }
+    uebernehmen(r);
+    var st = r.stand;
+    if (st) {
+      var i = S.lose.findIndex(function (l) { return l.nr === st.nr; });
+      if (i >= 0) {
+        S.i = i; S.gebote = st.gebote || []; S.hammer = st.hammer || 0; S.start = st.start == null ? null : st.start;
+      }
+      if (SCHRITTE.indexOf(st.schritt) >= 0) S.schritt = st.schritt;
     }
-    if (!S.preis && S.lose[S.i]) S.preis = S.lose[S.i].ausruf;
-    aufbauen(); zeigen();
+    if (losJetzt() && losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
+    aufbauen();
+    window.addEventListener('hashchange', ansicht);
+    ansicht();
   }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><p class="klein" style="margin-top:22px">' + esc(f.text || 'Fehler') + '</p></header>';
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><div class="regel"></div><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
   });
 
+  function uebernehmen(r) { S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; }
+  function losJetzt() { return S.lose[S.i]; }
+  function bieterInfo(nr) { return S.bieter.filter(function (b) { return b.nr === String(nr); })[0]; }
+  function bietername(nr) { var b = bieterInfo(nr); return b ? b.name : ''; }
   function stufe(x) { return x < 50 ? 5 : x < 200 ? 10 : x < 500 ? 20 : x < 1000 ? 50 : x < 2000 ? 100 : 200; }
-  function hoch(x) { return x + stufe(x); }
-  function runter(x) { var y = x - 1; return Math.max(0, x - stufe(y)); }
-  function bietername(nr) { var b = S.bieter.filter(function (x) { return x.nr === String(nr); })[0]; return b ? b.name : ''; }
+  function schritt(p) { return S.schritt === 'staffel' ? stufe(p) : +S.schritt; }
+  function hoechst() { return S.gebote[S.gebote.length - 1]; }
+  function startpreis() { var l = losJetzt(); return S.start != null ? S.start : (l ? l.ausruf : 0); }
+  function preis() { return hoechst() ? hoechst().preis : startpreis(); }
+  function naechster() { return hoechst() ? preis() + schritt(preis()) : startpreis(); }
+  function schrittText() { return S.schritt === 'staffel' ? 'gestaffelt' : 'CHF ' + S.schritt; }
 
+  // ------------------------------------------------------------------ Gerüst und Ansichten
   function aufbauen() {
     seite.innerHTML =
-      '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span>' +
-      '<span><button class="textlink nurpult" id="neu" style="margin:0 14px 0 0">neu laden</button>' +
-      '<button class="textlink" id="saal" style="margin:0">Saal</button></span></div>' +
-      '<section class="buehne"><div id="bild"></div><div id="los"></div></section>' +
+      '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span><nav>' +
+      '<a href="#abend" data-v="abend">Abend</a><a href="#uebersicht" data-v="uebersicht">Übersicht</a>' +
+      '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bieterkarten</a>' +
+      '<a href="#katalog" data-v="katalog">Katalog drucken</a></nav>' +
+      '<div class="rechts"><button class="textknopf" id="neuLaden">Daten neu laden</button></div></div>' +
+      '<div id="ansicht"></div>';
+    document.getElementById('neuLaden').onclick = neuLaden;
+  }
+
+  function neuLaden() {
+    var nr = losJetzt() && losJetzt().nr;
+    return A.api('admin_abend').then(function (r) {
+      uebernehmen(r);
+      var i = S.lose.findIndex(function (l) { return l.nr === nr; });
+      if (i >= 0) S.i = i; else { S.i = 0; S.gebote = []; S.hammer = 0; S.start = null; }
+      ansicht();
+    }, function (f) { melde(f.text || 'Laden fehlgeschlagen', true); });
+  }
+
+  function ansicht() {
+    var v = location.hash.replace('#', '') || 'abend';
+    document.querySelectorAll('.leiste nav a').forEach(function (a) { a.classList.toggle('an', a.dataset.v === v); });
+    document.body.classList.remove('saal');
+    var el = document.getElementById('ansicht');
+    if (v === 'uebersicht') uebersicht(el);
+    else if (v === 'abrechnung') abrechnung(el);
+    else if (v === 'karten') karten(el);
+    else if (v === 'katalog') druckkatalog(el);
+    else abend(el);
+  }
+  function istAbend() { return (location.hash.replace('#', '') || 'abend') === 'abend'; }
+
+  // ------------------------------------------------------------------ Abend
+  function abend(el) {
+    el.innerHTML =
+      '<section class="buehne" id="buehne"></section>' +
       '<section class="pult">' +
-      '<div class="zeile"><button class="knopf hell gross" id="runter">−</button>' +
-      '<button class="knopf gross" id="hoch"></button>' +
-      '<label for="preis">Preis</label><input id="preis" type="number" inputmode="numeric">' +
-      '<button class="knopf hell" id="ausruf"></button></div>' +
-      '<div class="zeile"><label for="bieter">Bieternummer</label><input id="bieter" inputmode="numeric" list="bieterliste">' +
-      '<datalist id="bieterliste">' + S.bieter.map(function (b) { return '<option value="' + esc(b.nr) + '">' + esc(b.name) + '</option>'; }).join('') + '</datalist>' +
-      '<span class="bietername" id="bietername"></span></div>' +
-      '<div class="zeile"><button class="knopf gross" id="zuschlag">Zuschlag</button>' +
-      '<button class="knopf hell" id="unverkauft">unverkauft</button>' +
-      '<button class="knopf hell" id="loeschen">Ergebnis löschen</button></div>' +
-      '<div class="zeile"><button class="knopf hell" id="zurueck">vorheriges Los</button><button class="knopf hell" id="weiter">nächstes Los</button></div>' +
+      '<div><h3>Bieternummer</h3><div class="eingabe" id="eingabe"></div><p class="meldung" id="meldung" role="status"></p></div>' +
+      '<div><h3>Gebote</h3><ol class="verlauf" id="verlauf"></ol></div>' +
+      '<div><h3>Nummernblock</h3><table class="tasten">' +
+      '<tr><td>7 Enter</td><td>Gebot von Nr. 7, Preis steigt um den Schritt</td></tr>' +
+      '<tr><td>+</td><td>zum Ersten, zum Zweiten, Zuschlag (ohne Gebot: unverkauft)</td></tr>' +
+      '<tr><td>−</td><td>letzten Schritt zurück (Gebot, Hammer oder Ergebnis)</td></tr>' +
+      '<tr><td>*  /</td><td>nächstes Los, voriges Los</td></tr>' +
+      '<tr><td>,</td><td>Schritt wechseln (5, 10, 20, 50, gestaffelt)</td></tr>' +
+      '<tr><td>Esc</td><td>Eingabe löschen</td></tr></table></div>' +
       '</section>' +
-      '<section class="unten"><h2 class="abschnitt">Lose</h2><table id="tabelle"></table>' +
-      '<h2 class="abschnitt">Abrechnung</h2><table id="abrechnung"></table></section>';
-
+      '<section class="maus nichtdrucken">' +
+      '<button class="knopf hell" id="mVor">Voriges Los</button><button class="knopf hell" id="mNach">Nächstes Los</button>' +
+      '<label for="mStart">Ausruf</label><input id="mStart" type="number" inputmode="numeric" min="0">' +
+      '<label for="mSchritt">Schritt</label><select id="mSchritt">' + SCHRITTE.map(function (s) {
+        return '<option value="' + s + '">' + (s === 'staffel' ? 'gestaffelt' : 'CHF ' + s) + '</option>';
+      }).join('') + '</select>' +
+      '<button class="knopf hell" id="mZurueck">Zurück</button><button class="knopf" id="mHammer">Hammer</button>' +
+      '<button class="knopf hell" id="mSaal">Saalansicht</button><button class="knopf hell" id="mFenster">Saalfenster öffnen</button>' +
+      '</section>';
     var $ = function (id) { return document.getElementById(id); };
-    $('hoch').onclick = function () { preis(hoch(S.preis)); };
-    $('runter').onclick = function () { preis(runter(S.preis)); };
-    $('ausruf').onclick = function () { preis(S.lose[S.i].ausruf); };
-    $('preis').onchange = function () { preis(Math.max(0, Math.round(+$('preis').value || 0))); };
-    $('bieter').oninput = function () { $('bietername').textContent = bietername($('bieter').value.trim()); };
-    $('zuschlag').onclick = zuschlag;
-    $('unverkauft').onclick = function () { ergebnis({ status: 'unverkauft' }); };
-    $('loeschen').onclick = ergebnisLoeschen;
-    $('zurueck').onclick = function () { gehe(S.i - 1); };
-    $('weiter').onclick = function () { gehe(S.i + 1); };
-    $('saal').onclick = function () { document.body.classList.toggle('saal'); window.scrollTo(0, 0); };
-    $('neu').onclick = function () { location.reload(); };
-    $('tabelle').onclick = function (e) { var tr = e.target.closest('tr[data-i]'); if (tr) { gehe(+tr.dataset.i); window.scrollTo(0, 0); } };
-    document.addEventListener('keydown', function (e) {
-      if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-      if (e.key === 'ArrowUp' || e.key === '+') { preis(hoch(S.preis)); e.preventDefault(); }
-      else if (e.key === 'ArrowDown' || e.key === '-') { preis(runter(S.preis)); e.preventDefault(); }
-      else if (e.key === 'ArrowRight') gehe(S.i + 1);
-      else if (e.key === 'ArrowLeft') gehe(S.i - 1);
-      else if (e.key === 's' || e.key === 'S') document.body.classList.toggle('saal');
-    });
+    $('mVor').onclick = function () { gehe(S.i - 1); };
+    $('mNach').onclick = function () { gehe(S.i + 1); };
+    $('mZurueck').onclick = zurueck;
+    $('mHammer').onclick = hammer;
+    $('mSchritt').onchange = function () { S.schritt = $('mSchritt').value; $('mSchritt').blur(); aenderung(); };
+    $('mStart').onchange = function () {
+      var v = Math.max(0, Math.round(+$('mStart').value || 0));
+      S.start = v; if (!S.gebote.length) melde('Ausruf ' + A.chf(v)); else melde('Ausruf gilt für die Wiederholung, Gebote bleiben.');
+      $('mStart').blur(); aenderung();
+    };
+    $('mSaal').onclick = function () { document.body.classList.add('saal'); saalKnopf(); };
+    $('mFenster').onclick = function () {
+      window.open(location.pathname + '?t=' + encodeURIComponent(token) + '&saal=1', 'simothebys-saal', 'width=1280,height=800');
+      setTimeout(senden, 800);
+    };
+    zeichnen();
   }
 
-  var standTimer;
-  function standMerken() {
-    clearTimeout(standTimer);
-    var l = S.lose[S.i]; if (!l) return;
-    standTimer = setTimeout(standSenden, 300);
+  function saalKnopf() {
+    var b = document.createElement('button');
+    b.className = 'textknopf saalzu'; b.textContent = 'Saalansicht verlassen';
+    b.onclick = function () { document.body.classList.remove('saal'); b.remove(); };
+    document.body.appendChild(b);
   }
+
+  function modell() {
+    var l = losJetzt();
+    if (!l) return null;
+    var h = hoechst(), e = l.ergebnis, label, hammerText = '', fertig = false;
+    if (e && e.status === 'zugeschlagen') { label = 'Zuschlag an Nr. ' + e.bieternummer + (bietername(e.bieternummer) ? ', ' + bietername(e.bieternummer) : ''); hammerText = 'Zugeschlagen'; fertig = true; }
+    else if (e) { label = 'Kein Gebot'; hammerText = 'Unverkauft'; fertig = true; }
+    else if (h) { label = 'Gebot von Nr. ' + h.bieter + (bietername(h.bieter) ? ', ' + bietername(h.bieter) : ''); }
+    else label = 'Ausruf';
+    if (!fertig && S.hammer === 1) hammerText = 'Zum Ersten';
+    if (!fertig && S.hammer === 2) hammerText = 'Zum Zweiten';
+    return {
+      nr: l.nr, pos: (S.i + 1) + ' von ' + S.lose.length, art: l.art, titel: l.titel, bild: l.bild,
+      schaetzung: A.schaetzungText(l.schaetzung), einlieferer: l.einlieferer,
+      preis: e && e.status === 'zugeschlagen' ? e.preis : preis(), label: label, hammer: hammerText, fertig: fertig
+    };
+  }
+
+  /** Zeichnet die Bühne. Gleiche Funktion im Saalfenster. */
+  function buehneZeigen(el, m) {
+    if (!el) return;
+    if (!m) { el.innerHTML = '<p class="leer-text">Keine Lose.</p>'; return; }
+    var alt = el.dataset.nr;
+    if (alt !== String(m.nr)) {
+      el.dataset.nr = m.nr;
+      el.innerHTML = '<div class="bildfeld" id="bildfeld"><div class="nurnr">' + m.nr + '</div></div><div>' +
+        '<div class="loskopf"><span class="losnr">' + m.nr + '</span><span class="pos">' + esc(m.pos) + '</span></div>' +
+        '<div class="art" style="margin-top:10px">' + esc(m.art) + '</div><h1 class="titel">' + esc(m.titel) + '</h1>' +
+        '<div class="schaetzung">' + esc(m.schaetzung) + '</div>' +
+        '<div class="einl">Einlieferung: ' + esc(m.einlieferer || 'unbekannt') + '</div>' +
+        '<div class="preisblock"><div class="preislabel" data-f="label"></div><div class="preis"><small>CHF</small><span data-f="preis"></span></div>' +
+        '<div class="hammer" data-f="hammer"></div></div></div>';
+      if (m.bild) A.bild(m.nr, true).then(function (u) {
+        if (u && el.dataset.nr === String(m.nr)) el.querySelector('.bildfeld').innerHTML = '<img alt="" src="' + u + '">';
+      });
+    }
+    el.querySelector('.pos').textContent = m.pos;
+    el.querySelector('[data-f=label]').textContent = m.label;
+    el.querySelector('[data-f=preis]').textContent = A.zahl(m.preis);
+    var hm = el.querySelector('[data-f=hammer]');
+    hm.textContent = m.hammer; hm.classList.toggle('fertig', m.fertig);
+  }
+
+  function zeichnen() {
+    if (!istAbend()) return;
+    var m = modell();
+    buehneZeigen(document.getElementById('buehne'), m);
+    var ein = document.getElementById('eingabe');
+    if (ein) ein.innerHTML = '<span>' + esc(S.puffer) + '</span><span class="cursor"></span>' +
+      (S.puffer && bietername(S.puffer) ? '<span class="klein-i">' + esc(bietername(S.puffer)) + '</span>' : '');
+    var me = document.getElementById('meldung');
+    if (me) { me.textContent = S.meldung; me.classList.toggle('fehler', S.fehler); }
+    var ve = document.getElementById('verlauf');
+    if (ve) ve.innerHTML = S.gebote.length ? S.gebote.slice().reverse().map(function (g) {
+      return '<li><span>Nr. ' + esc(g.bieter) + ' ' + esc(bietername(g.bieter)) + '</span><span class="typ">' + A.zahl(g.preis) + '</span></li>';
+    }).join('') : '<li style="font-weight:normal"><i>Noch kein Gebot. Nächstes: ' + A.chf(naechster()) + '</i></li>';
+    var ms = document.getElementById('mSchritt'); if (ms && document.activeElement !== ms) ms.value = S.schritt;
+    var mst = document.getElementById('mStart'); if (mst && document.activeElement !== mst) mst.value = startpreis();
+    senden();
+  }
+
+  function senden() { if (kanal) kanal.postMessage({ modell: modell() }); }
+  if (kanal) kanal.onmessage = function (e) { if (e.data && e.data.hallo) senden(); };
+
+  function melde(t, fehler) { S.meldung = t || ''; S.fehler = !!fehler; zeichnen(); }
+
+  var standTimer = null;
+  function aenderung() { zeichnen(); clearTimeout(standTimer); standTimer = setTimeout(standSenden, 300); }
   function standSenden() {
     clearTimeout(standTimer); standTimer = null;
-    var l = S.lose[S.i]; if (l) A.api('admin_stand', { nr: l.nr, preis: S.preis }).catch(function () {});
+    var l = losJetzt(); if (!l) return;
+    A.api('admin_stand', { stand: { nr: l.nr, gebote: S.gebote, hammer: S.hammer, schritt: S.schritt, start: S.start } })
+      .catch(function () { melde('Stand nicht gespeichert (keine Verbindung).', true); });
   }
   window.addEventListener('pagehide', function () { if (standTimer) standSenden(); });
 
-  function preis(p) { S.preis = p; preisZeigen(); standMerken(); }
+  function ergebnisAlsStand(l) {
+    var e = l.ergebnis;
+    S.gebote = e && e.status === 'zugeschlagen' ? [{ bieter: e.bieternummer, preis: e.preis }] : [];
+    S.hammer = 3;
+  }
 
   function gehe(i) {
-    if (i < 0 || i >= S.lose.length) return;
-    S.i = i;
-    var l = S.lose[i];
-    S.preis = l.ergebnis && l.ergebnis.preis ? l.ergebnis.preis : l.ausruf;
-    document.getElementById('bieter').value = l.ergebnis && l.ergebnis.bieternummer ? l.ergebnis.bieternummer : '';
-    document.getElementById('bietername').textContent = bietername(document.getElementById('bieter').value);
-    zeigen(); standMerken();
+    if (i < 0 || i >= S.lose.length) { melde(i < 0 ? 'Das ist das erste Los.' : 'Das war das letzte Los.', true); return; }
+    S.i = i; S.puffer = ''; S.start = null; S.gebote = []; S.hammer = 0;
+    if (losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
+    melde('');
+    aenderung();
   }
 
-  function preisZeigen() {
-    var l = S.lose[S.i];
-    document.getElementById('preisZahl').textContent = A.zahl(S.preis);
-    document.getElementById('preis').value = S.preis;
-    document.getElementById('hoch').textContent = '+ ' + A.zahl(hoch(S.preis));
-    document.getElementById('ausruf').textContent = 'Ausruf ' + A.zahl(l.ausruf);
+  function gebot(nr) {
+    var l = losJetzt(); if (!l) return;
+    if (l.ergebnis) { melde('Los ' + l.nr + ' ist entschieden. − nimmt das zurück, * geht weiter.', true); return; }
+    if (!bieterInfo(nr)) { melde('Nr. ' + nr + ' gibt es nicht.', true); return; }
+    var h = hoechst();
+    if (h && h.bieter === nr) { melde('Nr. ' + nr + ' hat schon das Höchstgebot.', true); return; }
+    S.gebote.push({ bieter: nr, preis: naechster() });
+    S.hammer = 0;
+    melde('');
+    aenderung();
   }
 
-  function zeigen() {
-    var l = S.lose[S.i];
-    if (!l) { document.getElementById('los').innerHTML = '<p class="leer">Keine Lose.</p>'; return; }
-    var e = l.ergebnis, text = '';
-    if (e && e.status === 'zugeschlagen') text = 'Zugeschlagen an ' + esc(e.bieternummer) + (bietername(e.bieternummer) ? ' · ' + esc(bietername(e.bieternummer)) : '');
-    else if (e) text = 'Unverkauft';
-    document.getElementById('los').innerHTML =
-      '<div class="losnr">LOS ' + l.nr + '</div><div class="position">' + (S.i + 1) + ' / ' + S.lose.length + '</div>' +
-      '<div class="art" style="margin-top:14px">' + esc(l.art) + '</div>' +
-      '<h1 class="titel">' + esc(l.titel) + '</h1>' +
-      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
-      '<div class="preis"><span class="w">CHF</span><span id="preisZahl"></span></div>' +
-      '<div class="ergebnis">' + text + '</div>';
-    var b = document.getElementById('bild');
-    if (l.bild) { b.innerHTML = '<div class="bild"></div>'; A.bild(l.nr).then(function (u) { if (S.lose[S.i] === l && u) b.innerHTML = '<div class="bild"><img alt="" src="' + u + '"></div>'; }); }
-    else b.innerHTML = '<div class="ohnebild"><span>' + l.nr + '</span></div>';
-    preisZeigen();
-    tabelle();
-  }
-
-  function zuschlag() {
-    var bieter = document.getElementById('bieter').value.trim();
-    if (!bieter) { A.meldung('Bieternummer fehlt'); document.getElementById('bieter').focus(); return; }
-    if (!S.preis) { A.meldung('Preis fehlt'); return; }
-    ergebnis({ status: 'zugeschlagen', preis: S.preis, bieternummer: bieter });
-  }
-
-  function ergebnis(e) {
-    var l = S.lose[S.i];
+  function hammer() {
+    var l = losJetzt(); if (!l) return;
+    if (l.ergebnis) { melde('Schon entschieden. * geht zum nächsten Los.', true); return; }
+    S.hammer = Math.min(3, S.hammer + 1);
+    if (S.hammer < 3) { melde(''); aenderung(); return; }
+    var h = hoechst();
+    var e = h ? { status: 'zugeschlagen', preis: h.preis, bieternummer: h.bieter } : { status: 'unverkauft' };
+    l.ergebnis = { status: e.status, preis: e.preis || 0, bieternummer: e.bieternummer || '', bezahlt: false };
+    melde('Wird gespeichert.');
+    aenderung();
     A.api('admin_zuschlag', Object.assign({ nr: l.nr }, e)).then(function () {
-      l.ergebnis = { status: e.status, preis: e.preis || 0, bieternummer: e.bieternummer || '' };
-      A.meldung(e.status === 'zugeschlagen' ? 'Los ' + l.nr + ': Zuschlag bei ' + A.chf(e.preis) : 'Los ' + l.nr + ': unverkauft');
-      zeigen();
-    }, function (f) { A.meldung(f.text || 'Fehler'); });
-  }
-
-  function ergebnisLoeschen() {
-    var l = S.lose[S.i];
-    if (!l.ergebnis || !confirm('Ergebnis von Los ' + l.nr + ' löschen?')) return;
-    A.api('admin_zuschlag_loeschen', { nr: l.nr }).then(function () { l.ergebnis = null; zeigen(); }, function (f) { A.meldung(f.text || 'Fehler'); });
-  }
-
-  function tabelle() {
-    var summe = 0, verkauft = 0, proBieter = {};
-    var zeilen = S.lose.map(function (l, i) {
-      var e = l.ergebnis, erg = '';
-      if (e && e.status === 'zugeschlagen') {
-        summe += e.preis; verkauft++;
-        var b = proBieter[e.bieternummer] = proBieter[e.bieternummer] || { lose: [], summe: 0 };
-        b.lose.push(l.nr); b.summe += e.preis;
-        erg = A.zahl(e.preis);
-      } else if (e) erg = 'unverkauft';
-      return '<tr data-i="' + i + '"' + (i === S.i ? ' class="jetzt"' : '') + '><td class="z">' + l.nr + '</td><td>' + esc(l.titel) +
-        '</td><td>' + esc(l.einlieferer) + '</td><td class="z">' + (l.schaetzung.von ? A.zahl(l.schaetzung.von) + '–' + A.zahl(l.schaetzung.bis) : '') +
-        '</td><td class="z">' + (e && e.bieternummer ? esc(e.bieternummer) : '') + '</td><td class="z">' + erg + '</td></tr>';
+      if (losJetzt() === l) melde(h ? 'Zuschlag gespeichert. * nächstes Los.' : 'Unverkauft gespeichert. * nächstes Los.');
+    }, function (f) {
+      l.ergebnis = null; if (losJetzt() === l) S.hammer = 2;
+      melde('Nicht gespeichert: ' + (f.text || 'Fehler') + ' Nochmals +.', true);
     });
-    document.getElementById('tabelle').innerHTML =
-      '<thead><tr><th class="z">Los</th><th>Titel</th><th>Einlieferung</th><th class="z">Schätzung</th><th class="z">Bieter</th><th class="z">Zuschlag</th></tr></thead>' +
-      '<tbody>' + zeilen.join('') + '</tbody>' +
-      '<tfoot><tr><td></td><td colspan="4">' + verkauft + ' von ' + S.lose.length + ' Losen zugeschlagen</td><td class="z">' + A.zahl(summe) + '</td></tr></tfoot>';
-    var nrn = Object.keys(proBieter).sort(function (a, b) { return a - b; });
-    document.getElementById('abrechnung').innerHTML =
-      '<thead><tr><th class="z">Bieter</th><th>Name</th><th>Lose</th><th class="z">Betrag</th></tr></thead><tbody>' +
+  }
+
+  function zurueck() {
+    var l = losJetzt(); if (!l) return;
+    if (l.ergebnis) {
+      var alt = l.ergebnis;
+      l.ergebnis = null; S.hammer = 0;
+      if (alt.status === 'unverkauft') S.gebote = [];
+      melde('Ergebnis zurückgenommen.');
+      aenderung();
+      A.api('admin_zuschlag_loeschen', { nr: l.nr }).catch(function (f) { l.ergebnis = alt; S.hammer = 3; melde('Nicht gelöscht: ' + (f.text || 'Fehler'), true); });
+      return;
+    }
+    if (S.hammer) { S.hammer = 0; melde('Hammer zurück.'); }
+    else if (S.gebote.length) { var g = S.gebote.pop(); melde('Gebot von Nr. ' + g.bieter + ' gestrichen.'); }
+    else { melde('Nichts zurückzunehmen.', true); return; }
+    aenderung();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!istAbend() || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = document.activeElement && document.activeElement.tagName;
+    if (/INPUT|SELECT|TEXTAREA/.test(t)) { if (e.key === 'Escape') document.activeElement.blur(); return; }
+    var k = e.key;
+    // Nummernblock über den Tastencode: geht auch mit ausgeschaltetem NumLock und jeder Tastaturbelegung
+    var c = e.code || '';
+    if (/^Numpad[0-9]$/.test(c)) k = c.slice(6);
+    else if (c === 'NumpadEnter') k = 'Enter';
+    else if (c === 'NumpadAdd') k = '+';
+    else if (c === 'NumpadSubtract') k = '-';
+    else if (c === 'NumpadMultiply') k = '*';
+    else if (c === 'NumpadDivide') k = '/';
+    else if (c === 'NumpadDecimal' || c === 'NumpadComma') k = ',';
+    if (/^[0-9]$/.test(k)) { if (S.puffer.length < 4) S.puffer += k; S.meldung = ''; zeichnen(); }
+    else if (k === 'Backspace') { S.puffer = S.puffer.slice(0, -1); zeichnen(); }
+    else if (k === 'Escape') { S.puffer = ''; zeichnen(); }
+    else if (k === 'Enter') {
+      if (S.puffer) { var nr = String(+S.puffer); S.puffer = ''; gebot(nr); }
+      else melde('Zuerst die Bieternummer tippen.', true);
+    }
+    else if (k === '+') hammer();
+    else if (k === '-') { if (S.puffer) { S.puffer = ''; zeichnen(); } else zurueck(); }
+    else if (k === '*') gehe(S.i + 1);
+    else if (k === '/') gehe(S.i - 1);
+    else if (k === ',' || k === '.' || k === 'Decimal') {
+      S.schritt = SCHRITTE[(SCHRITTE.indexOf(S.schritt) + 1) % SCHRITTE.length];
+      melde('Schritt ' + schrittText()); aenderung();
+    }
+    else return;
+    e.preventDefault();
+  });
+
+  // ------------------------------------------------------------------ Übersicht
+  function uebersicht(el) {
+    var gesamtAngaben = 0;
+    S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
+    var schalter = [['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['ergebnisse', 'Ergebnisse für Gäste']];
+    el.innerHTML = '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
+      var an = !!S.einst[s[0]];
+      return '<div><span>' + s[1] + ': <b>' + (s[0] === 'ergebnisse' ? (an ? 'sichtbar' : 'verborgen') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
+        '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
+        (s[0] === 'ergebnisse' ? (an ? 'verbergen' : 'zeigen') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
+    }).join('') + '</div><p class="status" id="einstStatus"></p>' +
+      '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge am Abend: Spalte «Reihenfolge» im Blatt Lose.</p>' +
+      '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th>Art</th><th>Einlieferung</th><th class="z">Angaben</th><th class="z">Schätzung</th><th class="z">Ausruf</th></tr></thead><tbody>' +
+      S.lose.map(function (l) {
+        return '<tr><td>' + l.nr + '</td><td>' + esc(l.titel) + '</td><td>' + esc(l.art) + '</td><td>' + esc(l.einlieferer) +
+          '</td><td class="z">' + (l.schaetzung.anzahl || 0) + '</td><td class="z">' + (l.schaetzung.von ? A.zahl(l.schaetzung.von) + '–' + A.zahl(l.schaetzung.bis) : '') +
+          '</td><td class="z">' + A.zahl(l.ausruf) + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<h2 class="abschnitt">Gäste</h2>' +
+      '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th class="z">Lose</th><th class="z">Angaben</th><th>Zuletzt da</th><th>Link</th></tr></thead><tbody>' +
+      S.bieter.map(function (b) {
+        return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
+          '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
+      }).join('') + '</tbody></table>';
+    el.querySelectorAll('[data-was]').forEach(function (b) {
+      b.onclick = function () {
+        b.disabled = true;
+        A.api('admin_einstellung', { was: b.dataset.was, an: !!b.dataset.an }).then(function () {
+          S.einst[b.dataset.was] = !!b.dataset.an; uebersicht(el);
+        }, function (f) { A.status(document.getElementById('einstStatus'), f.text, true); b.disabled = false; });
+      };
+    });
+    el.querySelectorAll('[data-link]').forEach(function (b) {
+      b.onclick = function () {
+        (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.link) : Promise.reject()).then(function () { b.textContent = 'kopiert'; },
+          function () { prompt('Link', b.dataset.link); });
+      };
+    });
+  }
+
+  // ------------------------------------------------------------------ Abrechnung
+  function abrechnung(el) {
+    var pro = {}, summe = 0, offen = 0;
+    S.lose.forEach(function (l) {
+      var e = l.ergebnis;
+      if (!e || e.status !== 'zugeschlagen') return;
+      var b = pro[e.bieternummer] = pro[e.bieternummer] || { lose: [], summe: 0, bezahlt: true };
+      b.lose.push(l.nr); b.summe += e.preis; summe += e.preis;
+      if (!e.bezahlt) b.bezahlt = false;
+    });
+    var nrn = Object.keys(pro).sort(function (a, b) { return a - b; });
+    nrn.forEach(function (n) { if (!pro[n].bezahlt) offen += pro[n].summe; });
+    var unverkauft = S.lose.filter(function (l) { return l.ergebnis && l.ergebnis.status === 'unverkauft'; }).length;
+    var verkauft = S.lose.filter(function (l) { return l.ergebnis && l.ergebnis.status === 'zugeschlagen'; }).length;
+    el.innerHTML = '<h2 class="abschnitt">Abrechnung</h2><p class="klein-i">' + verkauft + ' zugeschlagen, ' + unverkauft + ' unverkauft, ' +
+      (S.lose.length - verkauft - unverkauft) + ' offen. Noch nicht bezahlt: ' + A.chf(offen) + '.</p>' +
+      '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th>Lose</th><th class="z">CHF</th><th>Bezahlt</th></tr></thead><tbody>' +
       (nrn.length ? nrn.map(function (n) {
-        return '<tr><td class="z">' + esc(n) + '</td><td>' + esc(bietername(n)) + '</td><td>' + proBieter[n].lose.join(', ') + '</td><td class="z">' + A.zahl(proBieter[n].summe) + '</td></tr>';
-      }).join('') : '<tr><td colspan="4"><i>Noch keine Zuschläge.</i></td></tr>') +
-      '</tbody><tfoot><tr><td></td><td colspan="2">Total</td><td class="z">' + A.chf(summe) + '</td></tr></tfoot>';
+        var b = pro[n];
+        return '<tr><td>' + esc(n) + '</td><td>' + esc(bietername(n)) + '</td><td>' + b.lose.join(', ') + '</td><td class="z typ">' + A.zahl(b.summe) +
+          '</td><td class="aktion"><button class="kreuz' + (b.bezahlt ? ' an' : '') + '" data-b="' + esc(n) + '" aria-pressed="' + b.bezahlt + '"><span class="kaestchen"></span>' + (b.bezahlt ? 'bezahlt' : 'offen') + '</button></td></tr>';
+      }).join('') : '<tr><td colspan="5"><i>Noch keine Zuschläge.</i></td></tr>') +
+      '</tbody><tfoot><tr><td></td><td colspan="2">Total</td><td class="z typ">' + A.zahl(summe) + '</td><td></td></tr></tfoot></table>' +
+      '<p class="status" id="abrStatus"></p>';
+    el.querySelectorAll('[data-b]').forEach(function (k) {
+      k.onclick = function () {
+        var n = k.dataset.b, neu = !pro[n].bezahlt;
+        k.disabled = true;
+        A.api('admin_bezahlt', { bieternummer: n, bezahlt: neu }).then(function () {
+          S.lose.forEach(function (l) { if (l.ergebnis && l.ergebnis.bieternummer === n) l.ergebnis.bezahlt = neu; });
+          abrechnung(el);
+        }, function (f) { A.status(document.getElementById('abrStatus'), f.text, true); k.disabled = false; });
+      };
+    });
+  }
+
+  // ------------------------------------------------------------------ Bieterkarten
+  function qrSvg(text) {
+    var qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  function karten(el) {
+    el.innerHTML = '<div class="zeile-oben nichtdrucken"><h2 class="abschnitt">Bieterkarten</h2><button class="knopf nichtdrucken" id="drucken">Drucken</button></div>' +
+      '<p class="klein-i nichtdrucken">A6, vier pro A4-Seite. Der QR-Code führt zur Seite des Gasts.</p>' +
+      '<div class="karten">' + S.bieter.map(function (b) {
+        return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname">' + esc(b.name) + '</div>' +
+          '<div class="kqr">' + (b.link ? qrSvg(b.link) : '') + '</div><div class="kfuss">Auktion 29 · Basel, 29. Januar 2027</div></div>';
+      }).join('') + '</div>';
+    document.getElementById('drucken').onclick = function () { window.print(); };
+  }
+
+  // ------------------------------------------------------------------ Druckkatalog
+  function druckkatalog(el) {
+    el.innerHTML = '<div class="zeile-oben"><h2 class="abschnitt">Katalog</h2><button class="knopf nichtdrucken" id="drucken" disabled>Bilder werden geladen</button></div>' +
+      '<div class="druckkatalog">' + S.lose.map(function (l) {
+        return '<div class="dlos"><div class="dnr">' + l.nr + '</div><div><div class="art">' + esc(l.art) + '</div><div class="titel">' + esc(l.titel) + '</div>' +
+          '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
+          (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') + '</div>' +
+          '<div class="dbild">' + (l.bild ? '<span data-bild="' + l.nr + '"></span>' : '') + '</div></div>';
+      }).join('') + '</div>';
+    var knopf = document.getElementById('drucken');
+    Promise.all(Array.prototype.map.call(el.querySelectorAll('[data-bild]'), function (s) {
+      return A.bild(+s.dataset.bild).then(function (u) { if (u) s.outerHTML = '<img alt="" src="' + u + '">'; });
+    })).then(function () { knopf.disabled = false; knopf.textContent = 'Drucken'; });
+    knopf.onclick = function () { window.print(); };
   }
 })();
 </script>

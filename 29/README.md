@@ -4,8 +4,24 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 
 ## Dateien
 
-- `index.html` Gästeseite. Aufruf mit `?g=CODE` aus dem QR-Code. Katalog, Einliefern, Meine Lose, Angabe «Was würden Sie zahlen?».
-- `abend.html` Abendseite. Aufruf mit `?t=ADMIN-CODE`. Los für Los, Preis, Bieternummer, Zuschlag, Abrechnung. Taste S oder «Saal» zeigt nur Los und Preis.
+- `index.html` Gästeseite. Aufruf mit `?g=CODE` aus dem QR-Code. Katalog mit Abteilungen, Einliefern (mit Freistellen), Meine Lose, Schätzung «Für dieses Los würde ich … Franken zahlen». Nach der Auktion (Einstellung «Ergebnisse zeigen») auch Käufe, Verkäufe und Zahlungshinweis.
+- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Abend, Übersicht (Einstellungen umschalten, Lose, Gäste), Abrechnung (bezahlt abhaken), Bieterkarten (A6 mit QR-Code, drucken), Katalog drucken.
+- `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
+- `qrcode.js` QR-Codes (Kazuhiko Arase, MIT-Lizenz).
+
+## Abend mit dem Nummernblock
+
+| Taste | Wirkung |
+|---|---|
+| Nummer, Enter | Gebot dieser Bieternummer. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher. |
+| + | zum Ersten, zum Zweiten, beim dritten Mal Zuschlag. Ohne Gebot: unverkauft. |
+| − | letzten Schritt zurück: Ergebnis, Hammer oder letztes Gebot. |
+| * / | nächstes Los, voriges Los |
+| , | Schritt wechseln: 5, 10, 20, 50, gestaffelt |
+| Esc | Eingabe löschen |
+
+Die Tasten werden über den Tastencode gelesen und gehen auch mit ausgeschaltetem NumLock. Der Stand wird laufend gespeichert; nach dem Neuladen geht es beim gleichen Los weiter.
+«Saalansicht» zeigt auf dem gleichen Bildschirm nur Los und Preis, die Tasten wirken weiter. «Saalfenster öffnen» öffnet ein zweites Fenster für den Beamer, das sich im gleichen Browser mitbewegt.
 - `gas/` Server (Google Apps Script), gebaut nach dem Muster von advent/gas.
 - `config.js` Adresse der Web-App.
 - `gasmock.js` lässt die Dateien aus gas/ im Browser laufen (Demobetrieb, Tests).
@@ -13,7 +29,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 ## Demobetrieb
 
 Solange in `config.js` keine Adresse steht, läuft alles im Browser mit Platzhaltern. Daten bleiben im Browser.
-Gäste: `?g=DEMO01` bis `?g=DEMO12`. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen.
+Gäste: `?g=DEMO01` bis `?g=DEMO12`. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
 
 ## Einrichten
 
@@ -30,8 +46,8 @@ Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten →
 - Gaeste: Name, Code, Bieternummer, Link, Besuche.
 - Lose: ein Los pro Zeile. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
 - Schaetzungen: was jeder Gast pro Los zahlen würde.
-- Zuschlaege: Ergebnis am Abend.
-- Einstellungen: «Einlieferung offen» und «Schätzung offen» (ja/nein) schliessen Katalog und Schätzung. «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung.
+- Zuschlaege: Ergebnis am Abend, Spalte «Bezahlt».
+- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste.
 
 ## Schätzung
 

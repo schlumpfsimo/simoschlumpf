@@ -7,7 +7,7 @@
 (function () {
   var URL_API = window.AUKTION_API || '';
   var DEMO = !/^https:\/\//.test(URL_API);
-  var DEMO_SCHLUESSEL = 'simothebys-demo-1';
+  var DEMO_SCHLUESSEL = 'simothebys-demo-2';
   var demoBereit = null;
 
   function demoLaden() {
@@ -23,15 +23,17 @@
         try { localStorage.setItem(DEMO_SCHLUESSEL, JSON.stringify(zustand)); } catch (x) { /* voll */ }
       };
       var gas = GasMock.laden(quellen, zustand, speichern);
-      if (!zustand.props || !zustand.props.ADMIN_TOKEN) demoBefuellen(gas, zustand);
-      speichern();
-      return gas;
+      if (zustand.props && zustand.props.ADMIN_TOKEN) return gas;
+      // Beispielbild für Los 1 (freigestellter Hocker)
+      return fetch('demo/hocker.jpg').then(function (r) { return r.blob(); }).then(lesen).then(fassungen)
+        .catch(function () { return null; })
+        .then(function (b) { demoBefuellen(gas, zustand, b); speichern(); return gas; });
     });
     return demoBereit;
   }
 
   /** Platzhalter: zwölf Gäste, neun Lose, zufällige Angaben. */
-  function demoBefuellen(gas, zustand) {
+  function demoBefuellen(gas, zustand, bild) {
     gas.einrichten();
     zustand.props.ADMIN_TOKEN = 'DEMOADMIN';
     var namen = ['Gast A', 'Gast B', 'Gast C', 'Gast D', 'Gast E', 'Gast F', 'Gast G', 'Gast H', 'Gast I', 'Gast J', 'Gast K', 'Gast L'];
@@ -54,7 +56,9 @@
     var text = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation.';
     lose.forEach(function (l, i) {
       var code = 'DEMO' + ('0' + ((i % 11) + 2)).slice(-2);
-      gas.verarbeiten_(JSON.stringify({ token: code, aktion: 'einliefern', art: l[0], titel: l[1], beschreibung: text }));
+      var los = { token: code, aktion: 'einliefern', art: l[0], titel: l[1], beschreibung: text };
+      if (i === 0 && bild) { los.bild = bild.bild; los.vorschau = bild.vorschau; }
+      gas.verarbeiten_(JSON.stringify(los));
       namen.forEach(function (n, j) {
         if (Math.random() < 0.35) return;
         var b = Math.round(l[2] * Math.exp((Math.random() - 0.5) * 1.2) / 5) * 5;
@@ -100,46 +104,66 @@
     });
   }
 
-  /** Bilder einzeln nachladen, im Speicher behalten. */
-  var bilder = {}, warten = {};
-  function bild(nr) {
-    if (bilder[nr]) return Promise.resolve(bilder[nr]);
-    if (!warten[nr]) warten[nr] = api('bild', { nr: nr }).then(function (r) { bilder[nr] = r.bild; delete warten[nr]; return r.bild; },
-      function () { delete warten[nr]; return ''; });
-    return warten[nr];
+  /** Bilder nachladen, höchstens drei Anfragen gleichzeitig, im Speicher behalten. gross: volle Fassung. */
+  var bilder = {}, warten = {}, schlange = [], laufend = 0;
+  function bild(nr, gross) {
+    var k = nr + (gross ? 'g' : 'k');
+    if (bilder[k] != null) return Promise.resolve(bilder[k]);
+    if (!warten[k]) warten[k] = new Promise(function (ok) { schlange.push({ nr: nr, gross: !!gross, k: k, ok: ok }); weiter(); });
+    return warten[k];
   }
-  function bildVergessen(nr) { delete bilder[nr]; }
+  function weiter() {
+    while (laufend < 3 && schlange.length) {
+      var a = schlange.shift();
+      laufend++;
+      (function (a) {
+        api('bild', { nr: a.nr, gross: a.gross }).then(function (r) { bilder[a.k] = r.bild || ''; return bilder[a.k]; }, function () { return ''; })
+          .then(function (u) { delete warten[a.k]; laufend--; a.ok(u); weiter(); });
+      })(a);
+    }
+  }
+  function bildVergessen(nr) { delete bilder[nr + 'g']; delete bilder[nr + 'k']; }
+  function bildMerken(nr, gross, klein) { if (gross) bilder[nr + 'g'] = gross; if (klein) bilder[nr + 'k'] = klein; }
 
-  /** Datei → JPEG-Data-URL, längste Seite höchstens 1200 px. */
-  function verkleinern(datei) {
+  /** Datei → Data-URL (JPEG, ungefähr 1600 px), Grundlage für Freistellen und Hochladen. */
+  function lesen(datei) {
     return new Promise(function (ok, nein) {
       var url = URL.createObjectURL(datei), img = new Image();
-      img.onload = function () {
-        var max = 1200, w = img.naturalWidth, h = img.naturalHeight, f = Math.min(1, max / Math.max(w, h));
-        var c = document.createElement('canvas');
-        c.width = Math.round(w * f); c.height = Math.round(h * f);
-        var g = c.getContext('2d');
-        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-        g.drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        var q = 0.85, d = c.toDataURL('image/jpeg', q);
-        while (d.length > 1400000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
-        ok(d);
-      };
+      img.onload = function () { URL.revokeObjectURL(url); ok(aufWeiss(img, 1600, 0.9)); };
       img.onerror = function () { URL.revokeObjectURL(url); nein({ text: 'Dieses Bild kann der Browser nicht lesen.' }); };
       img.src = url;
     });
   }
 
-  var meldungTimer;
-  function meldung(text) {
-    var m = document.querySelector('.meldung');
-    if (!m) { m = document.createElement('div'); m.className = 'meldung'; document.body.appendChild(m); }
-    m.textContent = text; m.classList.add('an');
-    clearTimeout(meldungTimer);
-    meldungTimer = setTimeout(function () { m.classList.remove('an'); }, 3200);
+  function aufWeiss(img, max, q) {
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, f = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.round(w * f); c.height = Math.round(h * f);
+    var g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    var d = c.toDataURL('image/jpeg', q);
+    while (d.length > 1800000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+    return d;
+  }
+
+  /** Data-URL → { bild: 1200 px, vorschau: 480 px } zum Hochladen. */
+  function fassungen(dataUrl) {
+    return new Promise(function (ok, nein) {
+      var img = new Image();
+      img.onload = function () { ok({ bild: aufWeiss(img, 1200, 0.85), vorschau: aufWeiss(img, 480, 0.8) }); };
+      img.onerror = function () { nein({ text: 'Bild unlesbar.' }); };
+      img.src = dataUrl;
+    });
+  }
+
+  /** Statuszeile unter einer Aktion (statt einer Einblendung, die etwas überdeckt). */
+  function status(el, text, fehler) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('fehler', !!fehler);
   }
 
   window.Auktion = { api: api, chf: chf, zahl: zahl, schaetzungText: schaetzungText, esc: esc, bild: bild,
-    bildVergessen: bildVergessen, verkleinern: verkleinern, meldung: meldung, demo: DEMO };
+    bildVergessen: bildVergessen, bildMerken: bildMerken, lesen: lesen, fassungen: fassungen, status: status, demo: DEMO };
 })();

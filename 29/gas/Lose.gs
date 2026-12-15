@@ -25,10 +25,19 @@ function angaben_() {
   return m;
 }
 
-function losAlsObjekt_(l, angaben, code) {
+/** Zuschläge nach Losnummer, nur wenn die Ergebnisse freigegeben sind (oder für den Admin). */
+function zuschlaege_() {
+  var m = {};
+  lesen_('Zuschlaege').forEach(function (z) { m[z['Nr']] = z; });
+  return m;
+}
+
+function losAlsObjekt_(l, angaben, code, zuschlaege) {
   var liste = angaben[l['Nr']] || [];
   var meine = liste.filter(function (a) { return a.code === code; })[0];
+  var z = zuschlaege && zuschlaege[l['Nr']];
   return {
+    ergebnis: z ? { status: z['Status'], preis: zahl_(z['Preis']) } : null,
     nr: zahl_(l['Nr']),
     art: l['Art'],
     titel: l['Titel'],
@@ -46,12 +55,34 @@ function aktionStart_(ctx) {
   g['Letzter Besuch'] = jetzt;
   try { aktualisieren_('Gaeste', g); } catch (x) { /* Besuch ist nicht wichtig */ }
   var angaben = angaben_();
-  return {
+  var zeigen = jaNein_(einstellung_('Ergebnisse zeigen'));
+  var zs = zeigen ? zuschlaege_() : null;
+  var antwort = {
     gast: { name: g['Name'], bieternummer: g['Bieternummer'] },
     offen: { einlieferung: jaNein_(einstellung_('Einlieferung offen')), schaetzung: jaNein_(einstellung_('Schätzung offen')) },
     arten: ARTEN,
-    lose: aktiveLose_().map(function (l) { return losAlsObjekt_(l, angaben, ctx.code); })
+    lose: aktiveLose_().map(function (l) { return losAlsObjekt_(l, angaben, ctx.code, zs); })
   };
+  if (zeigen) antwort.abrechnung = abrechnungGast_(ctx, g, zs);
+  return antwort;
+}
+
+/** Nach der Auktion: was der Gast gekauft hat (mit Einlieferer) und wer seine Lose gekauft hat. */
+function abrechnungGast_(ctx, g, zs) {
+  var gaeste = lesen_('Gaeste'), nachCode = {}, nachNr = {};
+  gaeste.forEach(function (x) { nachCode[x['Code']] = x['Name']; nachNr[x['Bieternummer']] = x['Name']; });
+  var gekauft = [], verkauft = [], summe = 0, bezahlt = true;
+  aktiveLose_().forEach(function (l) {
+    var z = zs[l['Nr']];
+    if (!z || z['Status'] !== 'zugeschlagen') return;
+    if (z['Bieternummer'] === g['Bieternummer']) {
+      gekauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), von: nachCode[l['Code']] || '' });
+      summe += zahl_(z['Preis']);
+      if (!jaNein_(z['Bezahlt'])) bezahlt = false;
+    }
+    if (l['Code'] === ctx.code) verkauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), an: nachNr[z['Bieternummer']] || ('Bieter ' + z['Bieternummer']) });
+  });
+  return { gekauft: gekauft, verkauft: verkauft, summe: summe, bezahlt: gekauft.length > 0 && bezahlt, hinweis: einstellung_('Zahlungshinweis') };
 }
 
 /** Prüft und säubert die Felder eines Loses. */
@@ -75,10 +106,11 @@ function aktionEinliefern_(ctx, a) {
     var nr = 1;
     lesen_('Lose').forEach(function (l) { nr = Math.max(nr, zahl_(l['Nr']) + 1); });
     var bild = a.bild ? bildSpeichern_(a.bild, 'Los ' + nr + '.jpg') : '';
+    var vorschau = a.bild && a.vorschau ? bildSpeichern_(a.vorschau, 'Los ' + nr + ' klein.jpg') : '';
     var jetzt = zeitstempel_();
     var l = anhaengen_('Lose', {
       'Nr': nr, 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Beschreibung': f.beschreibung,
-      'Bild': bild, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
+      'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
     });
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };
   });
@@ -96,8 +128,9 @@ function aktionBearbeiten_(ctx, a) {
   var f = felder_(a);
   return gesperrt_(function () {
     var l = eigenesLos_(ctx, a.nr);
-    if (a.bild || a.bildEntfernen) { bildLoeschen_(l['Bild']); l['Bild'] = ''; }
+    if (a.bild || a.bildEntfernen) { bildLoeschen_(l['Bild']); bildLoeschen_(l['Vorschau']); l['Bild'] = ''; l['Vorschau'] = ''; }
     if (a.bild) l['Bild'] = bildSpeichern_(a.bild, 'Los ' + l['Nr'] + '.jpg');
+    if (a.bild && a.vorschau) l['Vorschau'] = bildSpeichern_(a.vorschau, 'Los ' + l['Nr'] + ' klein.jpg');
     l['Art'] = f.art; l['Titel'] = f.titel; l['Beschreibung'] = f.beschreibung;
     l['Geändert'] = zeitstempel_();
     aktualisieren_('Lose', l);
@@ -134,8 +167,10 @@ function aktionSchaetzen_(ctx, a) {
   });
 }
 
+/** a.gross: grosse Fassung, sonst die Vorschau (falls vorhanden). */
 function aktionBild_(ctx, a) {
   var l = losFinden_(a.nr);
-  if (!l['Bild']) return { bild: '' };
-  return { bild: dateiAlsDataUrl_(l['Bild']) };
+  var id = a.gross ? l['Bild'] : (l['Vorschau'] || l['Bild']);
+  if (!id) return { bild: '' };
+  return { bild: dateiAlsDataUrl_(id) };
 }

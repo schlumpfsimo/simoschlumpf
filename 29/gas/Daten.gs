@@ -10,11 +10,12 @@ var BLAETTER = {
   // Name trägst du ein, codesErzeugen() füllt Code, Bieternummer und Link.
   Gaeste: ['Name', 'Code', 'Bieternummer', 'Link', 'Erster Besuch', 'Letzter Besuch'],
   // Status: eingeliefert, zurückgezogen. Reihenfolge: leer = nach Losnummer; sonst Zahl für den Abend.
-  Lose: ['Nr', 'Code', 'Art', 'Titel', 'Beschreibung', 'Bild', 'Eingeliefert', 'Geändert', 'Status', 'Reihenfolge'],
+  // Bild: grosse Fassung, Vorschau: kleine für den Katalog (beides Drive-IDs).
+  Lose: ['Nr', 'Code', 'Art', 'Titel', 'Beschreibung', 'Bild', 'Eingeliefert', 'Geändert', 'Status', 'Reihenfolge', 'Vorschau'],
   // Was ein Gast für ein Los zahlen würde. Eine Zeile pro Gast und Los.
   Schaetzungen: ['Code', 'Nr', 'Betrag', 'Zeit'],
-  // Ergebnis am Abend. Status: zugeschlagen, unverkauft.
-  Zuschlaege: ['Nr', 'Status', 'Preis', 'Bieternummer', 'Zeit'],
+  // Ergebnis am Abend. Status: zugeschlagen, unverkauft. Bezahlt: ja oder leer.
+  Zuschlaege: ['Nr', 'Status', 'Preis', 'Bieternummer', 'Zeit', 'Bezahlt'],
   Einstellungen: ['Schlüssel', 'Wert', 'Erklärung']
 };
 
@@ -23,7 +24,9 @@ var EINSTELLUNGEN_STANDARD = [
   ['Einlieferung offen', 'ja', 'ja/nein: Dürfen Gäste Lose einliefern und ihre Lose ändern?'],
   ['Schätzung offen', 'ja', 'ja/nein: Dürfen Gäste angeben, was sie zahlen würden?'],
   ['Schätzung ab', '3', 'Ab so vielen Angaben zeigt der Katalog eine Schätzung.'],
-  ['Höchstbetrag', '10000', 'Grösster Betrag, den ein Gast angeben kann (CHF).']
+  ['Höchstbetrag', '10000', 'Grösster Betrag, den ein Gast angeben kann (CHF).'],
+  ['Ergebnisse zeigen', 'nein', 'ja/nein: Sehen die Gäste Zuschläge, ihre Käufe und wer ihre Lose gekauft hat?'],
+  ['Zahlungshinweis', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Text unter der Rechnung der Gäste (Twint, bar).']
 ];
 /** Zwischenspeicher pro Anfrage, damit ein Blatt nur einmal gelesen wird. */
 var _cache = {};
@@ -187,7 +190,7 @@ function bildSpeichern_(dataUrl, name) {
   var m = String(dataUrl || '').match(/^data:(image\/(?:jpeg|png));base64,(.+)$/);
   if (!m) throw fehler_('bild', 'Das Bild konnte nicht gelesen werden.');
   var bytes = Utilities.base64Decode(m[2]);
-  if (bytes.length > 1500000) throw fehler_('bild', 'Das Bild ist zu gross.');
+  if (bytes.length > 2000000) throw fehler_('bild', 'Das Bild ist zu gross.');
   return ordner_().createFile(Utilities.newBlob(bytes, m[1], name)).getId();
 }
 

@@ -9,18 +9,17 @@
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke" id="kopf">
-    <a class="marke" href="#katalog">SIMOTHEBY'S</a>
-  </header>
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span><div class="regel"></div></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
 <script src="auktion.js"></script>
+<script src="freistellen.js"></script>
 <script>
 (function () {
   var A = window.Auktion, esc = A.esc;
   var seite = document.getElementById('seite');
-  var S = { daten: null, entwurf: null };
+  var S = { daten: null, filter: '' };
 
   // Code aus dem QR-Link, sonst der zuletzt benutzte
   var q = new URLSearchParams(location.search);
@@ -31,203 +30,325 @@
   window.AUKTION_TOKEN = code;
 
   seite.innerHTML =
-    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
-    '<div class="unter klein">Auktion · Basel · Fr 29.1.2027</div></header>' +
+    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a><div class="regel"></div>' +
+    '<div class="zeile"><span>Auktion 29</span><span>Basel, Freitag, 29. Januar 2027</span></div></header>' +
     '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
-    '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
-    '<main id="inhalt"><div class="laden">Katalog wird geladen</div></main>' +
-    '<footer class="fuss klein" id="fuss"></footer>';
+    '<a href="#meine" data-r="meine">Meine Lose</a><span class="paddel" id="paddel" hidden></span></nav>' +
+    '<main id="inhalt"><p class="laden">Der Katalog wird geladen.</p></main>' +
+    '<footer class="fuss"><a href="#bedingungen">Bedingungen</a><span id="fussname"></span></footer>';
   var inhalt = document.getElementById('inhalt');
 
   A.api('start').then(function (r) {
     S.daten = r;
-    document.getElementById('fuss').textContent = 'Bieternummer ' + r.gast.bieternummer + ' · ' + r.gast.name;
+    var p = document.getElementById('paddel');
+    p.textContent = 'Nr. ' + r.gast.bieternummer; p.hidden = !r.gast.bieternummer;
+    p.title = 'Ihre Bieternummer';
+    document.getElementById('fussname').textContent = r.gast.name;
     zeigen();
   }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span>' +
-      '<p class="klein" style="margin-top:22px">' + esc(f.text || 'Fehler') + '</p></header>';
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><div class="regel"></div>' +
+      '<p class="meldung">' + esc(f.text || 'Die Seite konnte nicht geladen werden.') + '</p></header>';
   });
 
   window.addEventListener('hashchange', zeigen);
 
   function los(nr) { return S.daten.lose.filter(function (l) { return l.nr === nr; })[0]; }
   function ersetzen(neu) {
-    var i = S.daten.lose.findIndex(function (l) { return l.nr === neu.nr; });
+    var alt = los(neu.nr);
+    if (alt && alt.ergebnis && !neu.ergebnis) neu.ergebnis = alt.ergebnis;
+    var i = S.daten.lose.indexOf(alt);
     if (i >= 0) S.daten.lose[i] = neu; else S.daten.lose.push(neu);
     S.daten.lose.sort(function (a, b) { return a.nr - b.nr; });
   }
+  function hier(h) { return location.hash === '#' + h || (!location.hash && h === 'katalog'); }
 
   function zeigen() {
     if (!S.daten) return;
     var h = location.hash.replace('#', '') || 'katalog';
-    var teil = h.split('-'), reiter = teil[0] === 'los' ? 'katalog' : teil[0] === 'bearbeiten' ? 'meine' : teil[0];
+    var teil = h.split('-'), n = +teil[1];
+    var reiter = { los: 'katalog', bearbeiten: 'meine' }[teil[0]] || teil[0];
     document.querySelectorAll('nav.reiter a').forEach(function (a) { a.classList.toggle('an', a.dataset.r === reiter); });
-    if (teil[0] === 'los' && los(+teil[1])) detail(los(+teil[1]));
+    if (teil[0] === 'los' && los(n)) detail(los(n));
     else if (teil[0] === 'einliefern') formular(null);
-    else if (teil[0] === 'bearbeiten' && los(+teil[1]) && los(+teil[1]).eigen) formular(los(+teil[1]));
+    else if (teil[0] === 'bearbeiten' && los(n) && los(n).eigen) formular(los(n));
     else if (teil[0] === 'meine') meine();
+    else if (teil[0] === 'bedingungen') bedingungen();
     else katalog();
+    window.scrollTo(0, 0);
   }
 
-  function bildEinsetzen(wurzel) {
+  function bilderLaden(wurzel) {
     wurzel.querySelectorAll('[data-bild]').forEach(function (el) {
-      A.bild(+el.dataset.bild).then(function (url) { if (url) el.innerHTML = '<img alt="" src="' + url + '">'; });
+      A.bild(+el.dataset.bild, el.dataset.gross === '1').then(function (url) {
+        if (url) { el.classList.remove('leer'); el.innerHTML = '<img alt="" src="' + url + '">'; }
+        else el.remove();
+      });
     });
+  }
+
+  function ergebnisText(l) {
+    if (!l.ergebnis) return '';
+    return l.ergebnis.status === 'zugeschlagen' ? 'Zuschlag ' + A.chf(l.ergebnis.preis) : 'Unverkauft';
   }
 
   function vermerk(l) {
-    if (l.eigen) return '<div class="vermerk">Eigene Einlieferung</div>';
-    if (l.meine) return '<div class="vermerk">Ihre Angabe ' + A.chf(l.meine) + '</div>';
-    return '';
+    var t = [];
+    if (l.ergebnis) t.push(ergebnisText(l));
+    if (l.eigen) t.push('Ihre Einlieferung');
+    else if (l.meine) t.push('Ihre Angabe ' + A.chf(l.meine));
+    return t.length ? '<div class="vermerk">' + t.join(' · ') + '</div>' : '';
   }
 
   function eintrag(l) {
-    return '<a class="los" href="#los-' + l.nr + '">' +
-      (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '') +
-      '<div class="losnr">LOS ' + l.nr + '</div><div class="art">' + esc(l.art) + '</div>' +
-      '<h2 class="titel">' + esc(l.titel) + '</h2>' +
-      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' + vermerk(l) + '</a>';
+    return '<a class="los" href="#los-' + l.nr + '"><div class="nr">' + l.nr + '</div><div>' +
+      (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '"></div>' : '') +
+      '<div class="art">' + esc(l.art) + '</div><h2 class="titel">' + esc(l.titel) + '</h2>' +
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' + vermerk(l) + '</div></a>';
   }
+
+  var MEHRZAHL = { Objekt: 'Objekte', Dienstleistung: 'Dienstleistungen', Performance: 'Performances' };
 
   function katalog() {
-    var lose = S.daten.lose;
-    inhalt.innerHTML = '<div class="titelzeile"><h1>Katalog</h1><p class="klein">' + lose.length + (lose.length === 1 ? ' Los' : ' Lose') + '</p></div>' +
+    var alle = S.daten.lose;
+    var lose = alle.filter(function (l) { return !S.filter || l.art === S.filter; });
+    inhalt.innerHTML = '<h1 class="seitentitel">Katalog</h1>' +
+      '<p class="unterzeile">' + alle.length + (alle.length === 1 ? ' Los' : ' Lose') + '</p>' +
+      (alle.length ? '<div class="filter"><button type="button" data-f="">Alle</button>' + S.daten.arten.map(function (a) {
+        return '<button type="button" data-f="' + esc(a) + '">' + esc(MEHRZAHL[a] || a) + '</button>';
+      }).join('') + '</div>' : '') +
       (lose.length ? '<div class="liste">' + lose.map(eintrag).join('') + '</div>'
-        : '<p class="leer">Noch keine Einlieferungen.</p>');
-    bildEinsetzen(inhalt);
-  }
-
-  function meine() {
-    var lose = S.daten.lose.filter(function (l) { return l.eigen; });
-    var offen = S.daten.offen.einlieferung;
-    inhalt.innerHTML = '<div class="titelzeile"><h1>Meine Lose</h1></div>' +
-      (lose.length ? '<div class="liste">' + lose.map(function (l) {
-        return eintrag(l).replace('</a>', '') + '</a>' +
-          (offen ? '<div style="margin:-18px 0 30px"><a class="textlink" href="#bearbeiten-' + l.nr + '">bearbeiten</a></div>' : '');
-      }).join('') + '</div>' : '<p class="leer">Noch nichts eingeliefert.</p>') +
-      (offen ? '<a class="knopf" href="#einliefern">Los einliefern</a>' : '<p class="klein" style="margin-top:30px">Der Katalog ist geschlossen.</p>');
-    bildEinsetzen(inhalt);
+        : '<p class="leer-text">' + (alle.length ? 'Keine Lose in dieser Abteilung.' : 'Noch keine Einlieferungen.') + '</p>');
+    inhalt.querySelectorAll('[data-f]').forEach(function (b) {
+      b.classList.toggle('an', b.dataset.f === S.filter);
+      b.addEventListener('click', function () { S.filter = b.dataset.f; katalog(); });
+    });
+    bilderLaden(inhalt);
   }
 
   function detail(l) {
-    var lose = S.daten.lose, i = lose.indexOf(l);
-    var vor = lose[i - 1], nach = lose[i + 1];
-    var kasten;
+    var lose = S.daten.lose, i = lose.indexOf(l), vor = lose[i - 1], nach = lose[i + 1];
+    var form = '';
     if (l.eigen) {
-      kasten = '<div class="kasten"><div class="frage">Eigene Einlieferung</div>' +
-        '<p class="vermerk" style="margin-top:12px">' + (l.schaetzung.anzahl || 0) + ' Angaben</p>' +
-        (S.daten.offen.einlieferung ? '<a class="knopf hell" href="#bearbeiten-' + l.nr + '">bearbeiten</a>' : '') + '</div>';
-    } else if (S.daten.offen.schaetzung) {
-      kasten = '<form class="kasten" id="angabe"><div class="frage">Was würden Sie zahlen?</div>' +
-        '<div class="betrag">CHF <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (l.meine || '') + '" aria-label="Betrag in Franken"></div>' +
-        '<div class="knopfreihe"><button class="knopf" type="submit">' + (l.meine ? 'ändern' : 'eintragen') + '</button>' +
-        (l.meine ? '<button class="knopf hell" type="button" id="angabeWeg">löschen</button>' : '') + '</div></form>';
-    } else {
-      kasten = l.meine ? '<div class="kasten"><div class="frage">Ihre Angabe ' + A.chf(l.meine) + '</div></div>' : '';
+      form = '<div class="vordruck"><div class="vkopf"><span>Ihre Einlieferung</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
+        '<p class="angaben">' + angabenText(l) + '</p>' +
+        (S.daten.offen.einlieferung ? '<div class="knopfreihe"><a class="knopf hell" href="#bearbeiten-' + l.nr + '">Bearbeiten</a></div>' : '') +
+        '</div></div>';
+    } else if (S.daten.offen.schaetzung && !l.ergebnis) {
+      form = '<form class="vordruck" id="angabe" novalidate><div class="vkopf"><span>Schätzung</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
+        '<p class="satz">Für dieses Los würde ich <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (l.meine || '') +
+        '" aria-label="Betrag in Franken"> Franken zahlen.</p>' +
+        '<div class="knopfreihe"><button class="knopf" type="submit">' + (l.meine ? 'Ändern' : 'Eintragen') + '</button>' +
+        (l.meine ? '<button class="knopf hell" type="button" id="angabeWeg">Angabe löschen</button>' : '') + '</div>' +
+        '<p class="status" id="angabeStatus" role="status"></p></div></form>';
+    } else if (l.meine) {
+      form = '<p class="vermerk" style="margin-top:20px">Ihre Angabe ' + A.chf(l.meine) + '</p>';
     }
     inhalt.innerHTML =
-      '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">Los ' + vor.nr + '</a>' : '<span>Los</span>') +
-      '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span>Los</span>') + '</div>' +
-      '<article class="detail">' + (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '') +
-      '<div class="losnr">LOS ' + l.nr + '</div><div class="art">' + esc(l.art) + '</div>' +
+      '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">Los ' + vor.nr + '</a>' : '<span class="aus">Los</span>') +
+      '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span class="aus">Los</span>') + '</div>' +
+      '<article class="detail"><div class="kopfzeile"><div class="grossnr">' + l.nr + '</div><div class="art">' + esc(l.art) + '</div></div>' +
       '<h1 class="titel">' + esc(l.titel) + '</h1>' +
-      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
+      (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '" data-gross="1"></div>' : '') +
       (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') +
-      kasten + '</article>';
-    window.scrollTo(0, 0);
-    bildEinsetzen(inhalt);
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + (l.ergebnis ? '<br>' + ergebnisText(l) : '') + '</div>' +
+      form + '</article>';
+    bilderLaden(inhalt);
     var f = document.getElementById('angabe');
-    if (f) {
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var b = Math.round(Number(f.betrag.value));
-        if (!(b > 0)) { A.meldung('Bitte einen Betrag eintragen.'); return; }
-        schaetzen(l, b, f);
-      });
-      var weg = document.getElementById('angabeWeg');
-      if (weg) weg.addEventListener('click', function () { schaetzen(l, 0, f); });
-    }
+    if (!f) return;
+    var st = document.getElementById('angabeStatus');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = Math.round(Number(f.betrag.value));
+      if (!(b > 0)) { A.status(st, 'Bitte einen Betrag in Franken eintragen.', true); f.betrag.focus(); return; }
+      schaetzen(l, b, f, st);
+    });
+    var weg = document.getElementById('angabeWeg');
+    if (weg) weg.addEventListener('click', function () { schaetzen(l, 0, f, st); });
   }
 
-  function schaetzen(l, betrag, f) {
-    f.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+  function angabenText(l) {
+    var n = l.schaetzung.anzahl || 0;
+    return n === 0 ? 'Noch keine Angaben der anderen Gäste.' : n === 1 ? 'Eine Angabe der anderen Gäste.' : n + ' Angaben der anderen Gäste.';
+  }
+
+  function schaetzen(l, betrag, f, st) {
+    var knoepfe = f.querySelectorAll('button');
+    knoepfe.forEach(function (b) { b.disabled = true; });
+    A.status(st, 'Wird eingetragen.');
     A.api('schaetzen', { nr: l.nr, betrag: betrag }).then(function (r) {
       ersetzen(r.los);
-      A.meldung(betrag ? 'Eingetragen: ' + A.chf(betrag) : 'Angabe gelöscht');
-      if (location.hash === '#los-' + l.nr) detail(los(l.nr));
+      if (!hier('los-' + l.nr)) return;
+      detail(los(l.nr));
+      A.status(document.getElementById('angabeStatus'), betrag ? 'Eingetragen: ' + A.chf(betrag) : 'Angabe gelöscht.');
     }, function (e) {
-      A.meldung(e.text || 'Fehler');
-      f.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+      A.status(st, e.text || 'Das hat nicht geklappt.', true);
+      knoepfe.forEach(function (b) { b.disabled = false; });
     });
+  }
+
+  function meine() {
+    var d = S.daten, eigene = d.lose.filter(function (l) { return l.eigen; });
+    var angaben = d.lose.filter(function (l) { return l.meine; });
+    var h = '<h1 class="seitentitel">Meine Lose</h1><p class="unterzeile">Bieternummer ' + esc(d.gast.bieternummer) + '</p>';
+    if (d.abrechnung) h += abrechnung(d.abrechnung);
+    h += '<h2 class="abschnitt">Eingeliefert</h2>' +
+      (eigene.length ? '<div class="liste">' + eigene.map(eintrag).join('') + '</div>' : '<p class="leer-text">Noch nichts eingeliefert.</p>') +
+      (d.offen.einlieferung ? '<div class="knopfreihe"><a class="knopf" href="#einliefern">Los einliefern</a></div>' : '<p class="hinweis">Der Katalog ist geschlossen.</p>');
+    h += '<h2 class="abschnitt">Ihre Angaben</h2>' + (angaben.length
+      ? '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th class="z">CHF</th></tr></thead><tbody>' + angaben.map(function (l) {
+        return '<tr><td><a href="#los-' + l.nr + '">' + l.nr + '</a></td><td><a href="#los-' + l.nr + '">' + esc(l.titel) + '</a></td><td class="z typ">' + A.zahl(l.meine) + '</td></tr>';
+      }).join('') + '</tbody></table>'
+      : '<p class="leer-text">Sie haben noch nichts geschätzt.</p>');
+    inhalt.innerHTML = h;
+    bilderLaden(inhalt);
+  }
+
+  function abrechnung(a) {
+    var h = '<h2 class="abschnitt">Ersteigert</h2>';
+    if (a.gekauft.length) {
+      h += '<table class="tabelle"><thead><tr><th>Los</th><th>Titel, eingeliefert von</th><th class="z">CHF</th></tr></thead><tbody>' +
+        a.gekauft.map(function (k) {
+          return '<tr><td>' + k.nr + '</td><td>' + esc(k.titel) + '<br><i>' + esc(k.von) + '</i></td><td class="z typ">' + A.zahl(k.preis) + '</td></tr>';
+        }).join('') + '</tbody><tfoot><tr><td></td><td>Total</td><td class="z typ">' + A.zahl(a.summe) + '</td></tr></tfoot></table>' +
+        '<p class="hinweis">' + (a.bezahlt ? 'Bezahlt. Danke.' : esc(a.hinweis)) + '</p>';
+    } else h += '<p class="leer-text">Nichts ersteigert.</p>';
+    if (a.verkauft.length) {
+      h += '<h2 class="abschnitt">Verkauft</h2><table class="tabelle"><thead><tr><th>Los</th><th>Titel, ersteigert von</th><th class="z">CHF</th></tr></thead><tbody>' +
+        a.verkauft.map(function (k) {
+          return '<tr><td>' + k.nr + '</td><td>' + esc(k.titel) + '<br><i>' + esc(k.an) + '</i></td><td class="z typ">' + A.zahl(k.preis) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    return h;
+  }
+
+  function bedingungen() {
+    var lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+    inhalt.innerHTML = '<div class="bedingungen"><h1 class="seitentitel">Bedingungen</h1><p class="unterzeile">Platzhalter</p><ol>' +
+      [1, 2, 3, 4, 5].map(function () { return '<li>' + lorem + '</li>'; }).join('') + '</ol></div>';
   }
 
   function formular(l) {
     if (!S.daten.offen.einlieferung) {
-      inhalt.innerHTML = '<div class="titelzeile"><h1>Einliefern</h1></div><p class="leer">Der Katalog ist geschlossen.</p>';
+      inhalt.innerHTML = '<h1 class="seitentitel">Einliefern</h1><p class="leer-text">Der Katalog ist geschlossen.</p>';
       return;
     }
-    var e = { art: l ? l.art : '', titel: l ? l.titel : '', beschreibung: l ? l.beschreibung : '', bild: null, bildAlt: l && l.bild, bildWeg: false };
-    inhalt.innerHTML = '<div class="titelzeile"><h1>' + (l ? 'Los ' + l.nr + ' bearbeiten' : 'Einliefern') + '</h1></div>' +
-      '<form class="einlieferung" id="form">' +
-      '<div class="feld"><span class="label">Art</span><div class="wahl">' + S.daten.arten.map(function (a) {
-        return '<button type="button" data-art="' + esc(a) + '">' + esc(a) + '</button>';
-      }).join('') + '</div></div>' +
-      '<div class="feld"><label for="titel">Titel</label><input type="text" id="titel" maxlength="120" autocomplete="off"></div>' +
-      '<div class="feld"><label for="beschreibung">Beschreibung</label><textarea id="beschreibung" maxlength="1500"></textarea></div>' +
-      '<div class="feld foto"><span class="label">Bild</span><div id="vorschau"></div>' +
-      '<input type="file" id="datei" accept="image/*"><div class="knopfreihe">' +
-      '<button type="button" class="knopf hell" id="waehlen">Bild wählen</button>' +
-      '<button type="button" class="knopf hell" id="bildWeg" hidden>Bild entfernen</button></div></div>' +
-      '<div class="zentriert" style="margin-top:34px"><button class="knopf" type="submit" id="senden">' + (l ? 'speichern' : 'einliefern') + '</button></div>' +
-      (l ? '<div class="zentriert"><button type="button" class="textlink" id="zurueck">Los zurückziehen</button></div>' : '') +
-      '</form>';
+    var e = { art: l ? l.art : '', original: null, frei: null, nimm: 'original', bildAlt: !!(l && l.bild), bildWeg: false, laeuft: false };
+    inhalt.innerHTML = '<h1 class="seitentitel">' + (l ? 'Los ' + l.nr + ' bearbeiten' : 'Einliefern') + '</h1>' +
+      '<p class="unterzeile">Objekt, Dienstleistung oder Performance</p>' +
+      '<form class="vordruck" id="form" novalidate><div class="vkopf"><span>Einlieferung</span><span class="typ">' + (l ? 'Los ' + l.nr : 'Nr. ' + esc(S.daten.gast.bieternummer)) + '</span></div>' +
+      '<div class="vinhalt">' +
+      '<div class="feld"><span class="fnr">1</span><div><span class="flabel">Art</span><div class="kreuze">' + S.daten.arten.map(function (a) {
+        return '<button type="button" class="kreuz" data-art="' + esc(a) + '" aria-pressed="false"><span class="kaestchen"></span>' + esc(a) + '</button>';
+      }).join('') + '</div></div></div>' +
+      '<div class="feld"><span class="fnr">2</span><div><label class="flabel" for="titel">Titel</label><input type="text" id="titel" maxlength="120" autocomplete="off" enterkeyhint="next"></div></div>' +
+      '<div class="feld"><span class="fnr">3</span><div><label class="flabel" for="beschreibung">Beschreibung</label><textarea id="beschreibung" maxlength="1500"></textarea>' +
+      '<div class="zaehler" id="zaehler"></div></div></div>' +
+      '<div class="feld"><span class="fnr">4</span><div><span class="flabel">Abbildung</span>' +
+      '<div class="vorschau" id="vorschau"></div>' +
+      '<input type="file" class="datei" id="datei" accept="image/*" tabindex="-1">' +
+      '<div class="knopfreihe" style="margin-top:0"><button type="button" class="knopf hell" id="waehlen">Foto wählen</button>' +
+      '<button type="button" class="knopf hell" id="freistellen" hidden>Freistellen</button>' +
+      '<button type="button" class="knopf hell" id="umschalten" hidden></button>' +
+      '<button type="button" class="textknopf" id="bildWeg" hidden>Foto entfernen</button></div>' +
+      '<div class="fortschritt" id="fortschritt" hidden><i></i></div>' +
+      '<p class="status" id="bildStatus" role="status"></p></div></div>' +
+      '</div></form>' +
+      '<div class="knopfreihe" style="margin-top:22px"><button class="knopf" type="submit" form="form" id="senden">' + (l ? 'Speichern' : 'Einliefern') + '</button>' +
+      (l ? '<a class="knopf hell" href="#los-' + l.nr + '">Abbrechen</a>' : '') + '</div>' +
+      '<p class="status" id="sendStatus" role="status"></p>' +
+      (l ? '<div class="knopfreihe" style="margin-top:30px"><button type="button" class="textknopf" id="zurueck">Los zurückziehen</button></div>' : '');
+
     var form = document.getElementById('form');
-    var titel = document.getElementById('titel'), besch = document.getElementById('beschreibung');
-    titel.value = e.titel; besch.value = e.beschreibung;
-    function artZeigen() { form.querySelectorAll('[data-art]').forEach(function (b) { b.classList.toggle('an', b.dataset.art === e.art); }); }
+    var $ = function (id) { return document.getElementById(id); };
+    var titel = $('titel'), besch = $('beschreibung');
+    titel.value = l ? l.titel : ''; besch.value = l ? l.beschreibung : '';
+    function zaehlen() { $('zaehler').textContent = besch.value.length > 1200 ? (1500 - besch.value.length) + ' Zeichen übrig' : ''; }
+    besch.addEventListener('input', zaehlen); zaehlen();
+    titel.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); besch.focus(); } });
+
+    function artZeigen() {
+      form.querySelectorAll('[data-art]').forEach(function (b) { var an = b.dataset.art === e.art; b.classList.toggle('an', an); b.setAttribute('aria-pressed', an); });
+    }
     form.querySelectorAll('[data-art]').forEach(function (b) { b.addEventListener('click', function () { e.art = b.dataset.art; artZeigen(); }); });
     artZeigen();
 
-    var vorschau = document.getElementById('vorschau'), datei = document.getElementById('datei');
-    var bildWeg = document.getElementById('bildWeg');
+    var vorschau = $('vorschau'), datei = $('datei'), bst = $('bildStatus');
+    function aktuell() { return e.nimm === 'frei' && e.frei ? e.frei : e.original; }
     function bildZeigen() {
-      var hat = e.bild || (e.bildAlt && !e.bildWeg);
-      bildWeg.hidden = !hat;
-      if (e.bild) vorschau.innerHTML = '<img alt="" src="' + e.bild + '">';
-      else if (e.bildAlt && !e.bildWeg) { vorschau.innerHTML = ''; A.bild(l.nr).then(function (u) { if (u && !e.bild && !e.bildWeg) vorschau.innerHTML = '<img alt="" src="' + u + '">'; }); }
+      var neu = aktuell(), alt = e.bildAlt && !e.bildWeg && !neu;
+      $('bildWeg').hidden = !(neu || alt);
+      $('freistellen').hidden = !e.original || !!e.frei || e.laeuft;
+      $('umschalten').hidden = !e.frei || e.laeuft;
+      $('umschalten').textContent = e.nimm === 'frei' ? 'Original nehmen' : 'Freigestellt nehmen';
+      $('waehlen').textContent = (neu || alt) ? 'Anderes Foto' : 'Foto wählen';
+      vorschau.classList.toggle('frei', e.nimm === 'frei' && !!e.frei);
+      if (neu) vorschau.innerHTML = '<img alt="" src="' + neu + '">';
+      else if (alt) { vorschau.innerHTML = ''; A.bild(l.nr, true).then(function (u) { if (u && !aktuell() && !e.bildWeg) vorschau.innerHTML = '<img alt="" src="' + u + '">'; }); }
       else vorschau.innerHTML = '';
     }
     bildZeigen();
-    document.getElementById('waehlen').addEventListener('click', function () { datei.click(); });
+    $('waehlen').addEventListener('click', function () { datei.click(); });
     datei.addEventListener('change', function () {
-      if (!datei.files[0]) return;
-      A.verkleinern(datei.files[0]).then(function (d) { e.bild = d; e.bildWeg = false; bildZeigen(); }, function (f) { A.meldung(f.text); });
-      datei.value = '';
+      var d = datei.files[0]; datei.value = '';
+      if (!d) return;
+      A.status(bst, 'Foto wird gelesen.');
+      A.lesen(d).then(function (url) {
+        e.original = url; e.frei = null; e.nimm = 'original'; e.bildWeg = false;
+        A.status(bst, ''); bildZeigen();
+      }, function (f) { A.status(bst, f.text, true); });
     });
-    bildWeg.addEventListener('click', function () { e.bild = null; e.bildWeg = true; bildZeigen(); });
+    $('freistellen').addEventListener('click', function () {
+      var balken = $('fortschritt');
+      e.laeuft = true; bildZeigen();
+      balken.hidden = false; balken.firstChild.style.width = '0';
+      A.status(bst, 'Beim ersten Mal lädt der Browser das Werkzeug (rund 44 MB). Das Foto bleibt auf dem Gerät.');
+      window.Freistellen.freistellen(e.original, function (anteil, phase) {
+        balken.firstChild.style.width = Math.round(anteil * 100) + '%';
+        if (phase === 'rechnet') A.status(bst, 'Wird freigestellt.');
+        else A.status(bst, 'Werkzeug wird geladen: ' + Math.round(anteil * 100) + ' %');
+      }).then(function (url) {
+        e.frei = url; e.nimm = 'frei'; e.laeuft = false; balken.hidden = true;
+        A.status(bst, 'Freigestellt. Wenn es nicht passt: «Original nehmen».');
+        bildZeigen();
+      }, function (f) {
+        e.laeuft = false; balken.hidden = true;
+        A.status(bst, (f && f.text) || 'Freistellen hat nicht geklappt. Das Original bleibt.', true);
+        bildZeigen();
+      });
+    });
+    $('umschalten').addEventListener('click', function () { e.nimm = e.nimm === 'frei' ? 'original' : 'frei'; bildZeigen(); });
+    $('bildWeg').addEventListener('click', function () { e.original = null; e.frei = null; e.bildWeg = true; A.status(bst, ''); bildZeigen(); });
 
+    var sst = $('sendStatus');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var senden = document.getElementById('senden');
+      if (e.laeuft) { A.status(sst, 'Bitte warten, bis das Freistellen fertig ist.', true); return; }
+      if (!e.art) { A.status(sst, 'Bitte unter 1 die Art ankreuzen.', true); return; }
+      if (!titel.value.trim()) { A.status(sst, 'Bitte unter 2 einen Titel eintragen.', true); titel.focus(); return; }
+      var senden = $('senden');
       var daten = { art: e.art, titel: titel.value, beschreibung: besch.value };
-      if (e.bild) daten.bild = e.bild;
-      if (l) { daten.nr = l.nr; if (e.bildWeg && !e.bild) daten.bildEntfernen = true; }
+      if (l) { daten.nr = l.nr; if (e.bildWeg && !aktuell()) daten.bildEntfernen = true; }
       senden.disabled = true;
-      A.api(l ? 'bearbeiten' : 'einliefern', daten).then(function (r) {
-        ersetzen(r.los);
-        A.bildVergessen(r.los.nr);
-        A.meldung(l ? 'Gespeichert' : 'Eingeliefert als Los ' + r.los.nr);
-        location.hash = 'los-' + r.los.nr;
-      }, function (f) { A.meldung(f.text || 'Fehler'); senden.disabled = false; });
+      A.status(sst, 'Wird gesendet.');
+      var bild = aktuell();
+      (bild ? A.fassungen(bild) : Promise.resolve(null)).then(function (fs) {
+        if (fs) { daten.bild = fs.bild; daten.vorschau = fs.vorschau; }
+        return A.api(l ? 'bearbeiten' : 'einliefern', daten).then(function (r) {
+          ersetzen(r.los);
+          A.bildVergessen(r.los.nr);
+          if (fs) A.bildMerken(r.los.nr, fs.bild, fs.vorschau);
+          location.hash = 'los-' + r.los.nr;
+        });
+      }).catch(function (f) { A.status(sst, (f && f.text) || 'Das hat nicht geklappt.', true); senden.disabled = false; });
     });
-    var zurueck = document.getElementById('zurueck');
+    var zurueck = $('zurueck');
     if (zurueck) zurueck.addEventListener('click', function () {
       if (!confirm('Los ' + l.nr + ' zurückziehen? Es verschwindet aus dem Katalog.')) return;
+      zurueck.disabled = true;
       A.api('zurueckziehen', { nr: l.nr }).then(function () {
         S.daten.lose = S.daten.lose.filter(function (x) { return x.nr !== l.nr; });
-        A.meldung('Los ' + l.nr + ' zurückgezogen');
         location.hash = 'meine';
-      }, function (f) { A.meldung(f.text || 'Fehler'); });
+      }, function (f) { A.status(sst, f.text || 'Das hat nicht geklappt.', true); zurueck.disabled = false; });
     });
   }
 })();

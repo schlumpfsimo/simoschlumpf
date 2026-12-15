@@ -24,6 +24,8 @@ var ADMIN_AKTIONEN = {
   admin_stand: adminStand_,
   admin_zuschlag: adminZuschlag_,
   admin_zuschlag_loeschen: adminZuschlagLoeschen_,
+  admin_bezahlt: adminBezahlt_,
+  admin_einstellung: adminEinstellung_,
   bild: aktionBild_
 };
 

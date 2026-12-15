@@ -1,80 +1,130 @@
-/* Simotheby's. Schwarz auf Weiss, Georgia und Courier, feine Linien, zentriert. */
+/* Simotheby's. Wie ein gedruckter Auktionskatalog: Georgia für den Satz,
+   Courier für alles, was ein Gast einträgt. Schwarz auf Weiss, Linien statt Flächen. */
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:#fff;color:#000;font:17px/1.5 Georgia,'Times New Roman',serif;text-align:center;min-height:100vh}
-a{color:inherit;text-decoration:none}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{background:#fff;color:#000;font:17px/1.45 Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
-.mono{font-family:'Courier New',Courier,monospace}
-.klein{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.seite{max-width:600px;margin:0 auto;padding:0 22px 80px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.seite{max-width:660px;margin:0 auto;padding:0 20px 60px}
+.typ{font-family:'Courier New',Courier,monospace}
+.kap{text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+.kursiv{font-style:italic}
 
-.kopf{padding:46px 0 26px}
-.marke{display:inline-block;font-size:30px;letter-spacing:.32em;margin-right:-.32em;font-weight:normal}
-.kopf .unter{margin-top:12px}
-.nurmarke{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.linie{border:0;border-top:1px solid #000;margin:0}
-.doppel{border:0;border-top:1px solid #000;border-bottom:1px solid #000;height:4px;margin:0}
+/* Kopf wie eine Katalogseite */
+.kopf{padding-top:28px}
+.kopf .marke{display:block;text-decoration:none;font-size:clamp(27px,8.4vw,40px);letter-spacing:.05em;line-height:1;text-align:center;padding:16px 0 14px;border-top:1px solid #000}
+.kopf .regel{border-top:3px solid #000;border-bottom:1px solid #000;height:6px}
+.kopf .zeile{display:flex;justify-content:space-between;gap:12px;font-style:italic;font-size:14px;padding:7px 0 0}
+.nurmarke{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:12vh}
+.nurmarke .meldung{text-align:center;font-style:italic;margin-top:22px}
 
-nav.reiter{display:flex;justify-content:center;gap:0;border-top:1px solid #000;border-bottom:1px solid #000}
-nav.reiter a{flex:1;padding:12px 4px;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-nav.reiter a+a{border-left:1px solid #000}
-nav.reiter a.an{background:#000;color:#fff}
-.gast{padding:12px 0 0}
+nav.reiter{display:flex;align-items:center;gap:22px;margin-top:26px;padding-bottom:10px;border-bottom:1px solid #000;flex-wrap:wrap}
+nav.reiter a{text-decoration:none;font-size:17px;padding:6px 0;border-bottom:2px solid transparent}
+nav.reiter a.an{border-bottom-color:#000}
+nav.reiter .paddel{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:14px;border:1px solid #000;padding:3px 8px;white-space:nowrap}
 
-.titelzeile{padding:40px 0 10px}
-.titelzeile h1{font-weight:normal;font-size:24px;font-style:italic}
-.titelzeile p{margin-top:8px}
+h1.seitentitel{font-weight:normal;font-size:38px;line-height:1.1;margin:34px 0 4px}
+.unterzeile{font-style:italic;font-size:15px}
+.filter{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 6px;font-size:15px}
+.filter button{background:none;border:0;padding:4px 0;cursor:pointer;font-style:italic;border-bottom:1px solid transparent}
+.filter button.an{font-style:normal;border-bottom-color:#000}
 
-.liste{margin-top:24px}
-.los{display:block;padding:34px 0;border-top:1px solid #000}
-.los:last-child{border-bottom:1px solid #000}
-.los .bild,.detail .bild{margin:0 auto 22px;max-width:100%}
-.los .bild img{max-width:100%;max-height:300px;display:block;margin:0 auto}
-.detail .bild img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
-.losnr{font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.2em}
-.art{font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
-.titel{font-weight:normal;font-size:23px;line-height:1.25;margin:14px auto 0;max-width:30ch}
-.schaetzung{font-family:'Courier New',Courier,monospace;font-size:14px;margin-top:14px}
-.vermerk{font-family:'Courier New',Courier,monospace;font-size:12px;margin-top:6px}
-.leer{padding:60px 0;font-style:italic}
+/* Katalogeinträge */
+.liste{margin-top:18px;border-top:1px solid #000}
+.los{display:grid;grid-template-columns:58px 1fr;gap:0 14px;padding:22px 0 24px;border-bottom:1px solid #000;text-decoration:none}
+.los .nr{font-size:30px;line-height:1;font-weight:bold}
+.los .bild{margin:0 0 14px}
+.los .bild img{max-height:300px;width:auto}
+.los .bild.leer{height:180px}
+.art{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px}
+.titel{font-weight:normal;font-size:21px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere}
+.schaetzung{font-size:15px;margin-top:8px}
+.vermerk{font-style:italic;font-size:15px;margin-top:2px}
+.leer-text{font-style:italic;padding:40px 0}
 
-.detail{padding-top:30px}
-.detail .titel{font-size:28px}
-.beschreibung{white-space:pre-wrap;text-align:left;margin:26px auto 0;max-width:34em}
-.blaettern{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #000}
-.blaettern a,.blaettern span{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.blaettern span{visibility:hidden}
+/* Einzelnes Los */
+.blaettern{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0 10px;border-bottom:1px solid #000;font-size:15px}
+.blaettern a{text-decoration:none;padding:6px 0}
+.blaettern .aus{visibility:hidden}
+.detail .kopfzeile{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:end;margin-top:26px}
+.detail .grossnr{font-size:64px;line-height:.8;font-weight:bold}
+.detail .titel{font-size:29px;margin-top:16px}
+.detail .bild{margin:24px 0 0}
+.detail .bild img{max-height:75vh;width:auto;margin:0 auto}
+.detail .bild.leer{min-height:280px}
+.beschreibung{white-space:pre-wrap;text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin-top:18px}
+.detail .schaetzung{font-size:17px;margin-top:20px;padding-top:12px;border-top:1px solid #000}
+.angaben{font-style:italic;font-size:15px}
 
-.kasten{border:1px solid #000;padding:26px 20px;margin:34px auto 0;max-width:420px}
-.kasten .frage{font-style:italic;font-size:19px}
-.betrag{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:18px 0 4px;font-family:'Courier New',Courier,monospace}
-.betrag input{width:7.5ch;border:0;border-bottom:1px solid #000;font-family:'Courier New',Courier,monospace;font-size:26px;text-align:center;padding:2px 0;border-radius:0;background:transparent;-moz-appearance:textfield}
-.betrag input::-webkit-outer-spin-button,.betrag input::-webkit-inner-spin-button{-webkit-appearance:none}
-.betrag input:focus{outline:none;border-bottom-width:2px}
+/* Formulare: wie ein Vordruck, Einträge in Courier */
+.vordruck{border:1px solid #000;margin-top:30px}
+.vordruck .vkopf{border-bottom:1px solid #000;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;font-size:13px;text-transform:uppercase;letter-spacing:.09em}
+.vordruck .vinhalt{padding:18px 14px 20px}
+.satz{font-size:19px;line-height:2}
+.satz input{font-family:'Courier New',Courier,monospace;font-size:22px;width:5.5em;border:0;border-bottom:1px dotted #000;border-radius:0;background:transparent;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
+.satz input::-webkit-outer-spin-button,.satz input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input:focus,textarea:focus{outline:none}
+.satz input:focus{border-bottom:1px solid #000;background:#f2f2f2}
 
-.knopf{display:inline-block;background:#000;color:#fff;border:1px solid #000;border-radius:0;padding:.85em 1.5em;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:16px}
+.feld{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:16px 0;border-bottom:1px solid #000}
+.feld:last-of-type{border-bottom:0}
+.feld .fnr{font-size:15px;padding-top:2px}
+.feld .flabel{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}
+.feld input[type=text]{width:100%;font-family:'Courier New',Courier,monospace;font-size:19px;border:0;border-bottom:1px dotted #000;border-radius:0;padding:6px 0;background:transparent}
+.feld input[type=text]:focus{border-bottom-style:solid;background:#f2f2f2}
+.feld textarea{width:100%;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:28px;min-height:174px;border:0;border-radius:0;padding:0 2px;resize:vertical;
+  background:repeating-linear-gradient(#fff 0 27px,#000 27px 28px);background-attachment:local}
+.feld textarea:focus{background:repeating-linear-gradient(#f2f2f2 0 27px,#000 27px 28px);background-attachment:local}
+.zaehler{font-style:italic;font-size:13px;text-align:right;margin-top:4px}
+.kreuze{display:flex;flex-wrap:wrap;gap:6px 22px}
+.kreuz{display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 0;cursor:pointer;font-size:17px;text-align:left}
+.kreuz .kaestchen{width:19px;height:19px;border:1px solid #000;flex:none;position:relative}
+.kreuz.an .kaestchen::before,.kreuz.an .kaestchen::after{content:'';position:absolute;left:50%;top:1px;bottom:1px;width:1.6px;margin-left:-.8px;background:#000}
+.kreuz.an .kaestchen::before{transform:rotate(45deg)}
+.kreuz.an .kaestchen::after{transform:rotate(-45deg)}
+.vorschau{margin:4px 0 12px}
+.vorschau img{max-height:340px;width:auto;border:1px solid #000}
+.vorschau.frei img{border-color:transparent}
+.fortschritt{height:2px;background:#ddd;margin:10px 0 4px;position:relative;overflow:hidden}
+.fortschritt i{position:absolute;left:0;top:0;bottom:0;background:#000;width:0}
+.datei{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Knöpfe */
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#000;color:#fff;border:1px solid #000;border-radius:0;padding:9px 18px;font-size:16px;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
 .knopf.hell{background:#fff;color:#000}
-.knopf:disabled{opacity:.35;cursor:default}
-.knopfreihe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.textlink{background:none;border:0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid #000;padding:0 0 2px;margin-top:16px}
+.knopf:disabled{opacity:.4;cursor:default}
+.knopf:not(:disabled):active{transform:translateY(1px)}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.textknopf{background:none;border:0;padding:8px 0;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.status{font-style:italic;font-size:15px;min-height:1.45em;margin-top:10px}
+.status.fehler::before{content:'\2715\00a0'}
+.status:empty{min-height:0;margin:0}
 
-form.einlieferung{text-align:left;margin-top:26px}
-.feld{margin-top:26px}
-.feld>label,.feld>.label{display:block;font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;text-align:center}
-.feld input[type=text],.feld textarea{width:100%;border:1px solid #000;border-radius:0;padding:12px;background:#fff;font-size:17px}
-.feld input[type=text]{font-size:20px;text-align:center}
-.feld textarea{min-height:150px;resize:vertical}
-.feld input:focus,.feld textarea:focus{outline:none;box-shadow:inset 0 0 0 1px #000}
-.wahl{display:flex;border:1px solid #000}
-.wahl button{flex:1;background:#fff;border:0;padding:12px 4px;font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.wahl button+button{border-left:1px solid #000}
-.wahl button.an{background:#000;color:#fff}
-.foto{text-align:center}
-.foto img{max-width:100%;max-height:260px;display:block;margin:0 auto 10px}
-.foto input{display:none}
-.zentriert{text-align:center}
+/* Tabellen (Meine Lose, Abrechnung) */
+.tabelle{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.tabelle th{font-weight:normal;font-size:12px;text-transform:uppercase;letter-spacing:.09em;text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid #000}
+.tabelle td{padding:9px 14px 9px 0;border-bottom:1px solid #000;vertical-align:top}
+.tabelle th:last-child,.tabelle td:last-child{padding-right:0}
+.tabelle .z{text-align:right;white-space:nowrap}
+.tabelle tfoot td{border-bottom:0;border-top:3px double #000;font-weight:bold}
+.tabelle a{text-decoration:none}
+h2.abschnitt{font-weight:normal;font-size:24px;margin-top:40px}
+.hinweis{margin-top:14px;font-style:italic}
 
-.meldung{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;font-family:'Courier New',Courier,monospace;font-size:13px;max-width:90vw;z-index:9;display:none}
-.meldung.an{display:block}
-.laden{padding:60px 0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.2em}
-.fuss{margin-top:60px}
+.bedingungen ol{margin:18px 0 0 1.4em}
+.bedingungen li{margin-top:10px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+
+.fuss{margin-top:50px;padding-top:10px;border-top:1px solid #000;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-style:italic}
+.fuss a{text-decoration:none;border-bottom:1px solid #000}
+.laden{font-style:italic;padding:40px 0}
+
+@media (max-width:520px){.beschreibung,.bedingungen li{text-align:left}}
+@media (max-width:360px){nav.reiter{gap:14px}}
+@media (max-width:420px){
+  .los{grid-template-columns:44px 1fr;gap:0 10px}
+  .los .nr{font-size:25px}
+  nav.reiter{gap:16px}
+  .detail .grossnr{font-size:52px}
+}
