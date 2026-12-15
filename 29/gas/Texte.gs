@@ -166,6 +166,7 @@ var TEXTE_STANDARD = [
   ['Sie haben das Höchstgebot.', 'Sie haben das Höchstgebot.', 'You have the highest bid.', 'Live'],
   ['Gebot gesendet. Es erscheint gleich in der Liste.', 'Gebot gesendet. Es erscheint gleich in der Liste.', 'Bid sent. It will appear in the list shortly.', 'Live'],
   ['Programm', 'Programm', 'Programme', 'Katalog und Live'],
+  ['Beginn', 'Beginn', 'Starts', 'Katalog und Live'],
   ['Bis zur Auktion', 'Bis zur Auktion', 'Until the auction', 'Katalog und Live'],
   ['Jetzt live', 'Jetzt live', 'Live now', 'Katalog und Live'],
   ['Zur Live-Seite', 'Zur Live-Seite', 'Go to the live page', 'Katalog und Live'],

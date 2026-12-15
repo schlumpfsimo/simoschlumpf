@@ -160,7 +160,7 @@ function twintLink_() {
 function zeilenHtml_(zeilen) {
   var sans = "'Helvetica Neue',Helvetica,Arial,sans-serif";
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + zeilen.map(function (z) {
-    return '<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #e2e2e2;font-family:' + sans + ';font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#6e6e6e;vertical-align:top;width:38%">' +
+    return '<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #e2e2e2;font-family:' + sans + ';font-size:13px;color:#6e6e6e;vertical-align:top;width:38%">' +
       htmlEsc_(z[0]) + '</td><td style="padding:7px 0;border-bottom:1px solid #e2e2e2;font-family:' + sans + ';font-size:15px;color:#111111;vertical-align:top' +
       (z[2] ? ';font-weight:bold' : '') + '">' + htmlEsc_(z[1]).replace(/\n/g, '<br>') + '</td></tr>';
   }).join('') + '</table>';
@@ -171,7 +171,7 @@ function twintHtml_(sp, betrag, mitteilung) {
   var sans = "'Helvetica Neue',Helvetica,Arial,sans-serif", en = sp === 'en';
   var link = twintLink_();
   return '<div style="margin-top:18px;padding-top:16px;border-top:1px dashed #111111;text-align:center;font-family:' + sans + '">' +
-    '<div style="font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#111111">' + htmlEsc_(text_('Bezahlen mit TWINT', sp) || 'Bezahlen mit TWINT') + '</div>' +
+    '<div style="font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:16px;color:#111111">' + htmlEsc_(text_('Bezahlen mit TWINT', sp) || 'Bezahlen mit TWINT') + '</div>' +
     '<img src="cid:twintqr" width="170" height="170" alt="TWINT QR" style="display:block;margin:12px auto;width:170px;height:170px">' +
     '<div style="font-size:14px;color:#111111">' + htmlEsc_((en ? 'Enter ' : 'Betrag ') + chf_(betrag) + (en ? ', message «' : ' eingeben, Mitteilung «') + mitteilung + '».') + '</div>' +
     (link ? '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto 0"><tr><td style="background:#111111"><a href="' + htmlEsc_(link) +
@@ -194,7 +194,7 @@ function belegBlock_(sp, d) {
   var bild = twintBild_();
   var html = '<div style="border:1px solid #111111;padding:18px 20px 20px;margin:6px 0 20px">' +
     '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:20px;text-align:center;letter-spacing:1px">SIMOTHEBY\'S</div>' +
-    '<div style="margin:10px 0 6px;padding:5px 0;border-top:1px solid #111111;border-bottom:1px solid #111111;text-align:center;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.8px;text-transform:uppercase">' +
+    '<div style="margin:10px 0 6px;padding:5px 0;border-top:1px solid #111111;border-bottom:1px solid #111111;text-align:center;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase">' +
     htmlEsc_(t('Beleg Käufer:in')) + '</div>' + zeilenHtml_(zeilen) +
     (bild ? twintHtml_(sp, d.preis, (en ? 'Lot ' : 'Los ') + d.nr) : '') + '</div>';
   return { text: text, html: html, bilder: bild ? { twintqr: bild } : null };
@@ -220,7 +220,7 @@ function abrechnungBloecke_(g) {
     }
   });
   var titel = function (s) {
-    return '<div style="margin:6px 0 8px;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#111111">' + htmlEsc_(s) + '</div>';
+    return '<div style="margin:6px 0 6px;font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:18px;color:#111111">' + htmlEsc_(s) + '</div>';
   };
   var aus = {};
   if (gekauft.length) {
@@ -299,7 +299,7 @@ function htmlMail_(text, sp, o) {
   var sig = String(o.signatur || '').split('\n').map(function (z) { return z.trim(); }).filter(Boolean);
   var sigHtml = sig.length ? '<div style="margin-top:8px;padding-top:18px;border-top:1px solid #e2e2e2">' +
     '<div style="font-family:' + serif + ';font-size:19px;color:#111111">' + htmlEsc_(sig[0]) + '</div>' +
-    sig.slice(1).map(function (z) { return '<div style="font-family:' + sans + ';font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#6e6e6e;margin-top:4px">' + htmlEsc_(z) + '</div>'; }).join('') +
+    sig.slice(1).map(function (z) { return '<div style="font-family:' + serif + ';font-style:italic;font-size:15px;color:#6e6e6e;margin-top:2px">' + htmlEsc_(z) + '</div>'; }).join('') +
     '</div>' : '';
   var fuss = htmlEsc_((text_('Auktion 29', sp) || 'Auktion 29') + ', ' + (text_('Basel, Freitag, 29. Januar 2027', sp) || 'Basel, Freitag, 29. Januar 2027'));
   var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
@@ -307,12 +307,12 @@ function htmlMail_(text, sp, o) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f2f0"><tr><td align="center" style="padding:28px 12px">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-top:3px solid #111111">' +
     '<tr><td align="center" style="padding:30px 36px 0;font-family:' + serif + ';font-size:34px;letter-spacing:3px;color:#111111">SIMOTHEBY\'S</td></tr>' +
-    '<tr><td align="center" style="padding:8px 36px 0;font-family:' + sans + ';font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#6e6e6e">' + htmlEsc_(en ? 'Auction 29, Basel' : 'Auktion 29, Basel') + '</td></tr>' +
+    '<tr><td align="center" style="padding:8px 36px 0;font-family:' + serif + ';font-style:italic;font-size:15px;color:#6e6e6e">' + htmlEsc_(en ? 'Auction 29, Basel' : 'Auktion 29, Basel') + '</td></tr>' +
     '<tr><td style="padding:22px 36px 0"><div style="border-top:1px solid #111111;height:1px;line-height:1px;font-size:1px">&nbsp;</div></td></tr>' +
-    '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:17px;color:#5B2A86">' + htmlEsc_(thema) + '</td></tr>' +
+    '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:17px;color:#4A2342">' + htmlEsc_(thema) + '</td></tr>' +
     '<tr><td style="padding:6px 36px 0;font-family:' + serif + ';font-size:27px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:#111111">' + htmlEsc_(titel) + '</td></tr>' +
-    '<tr><td style="padding:24px 36px 14px;font-family:' + sans + ';font-size:16px;line-height:1.55;color:#111111">' + inhalt + sigHtml + '</td></tr>' +
-    '<tr><td style="padding:20px 36px 28px;background:#fafaf8;border-top:1px solid #e2e2e2;font-family:' + sans + ';font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#6e6e6e">' + fuss + '</td></tr>' +
+    '<tr><td style="padding:24px 36px 14px;font-family:' + serif + ';font-size:17px;line-height:1.55;color:#111111">' + inhalt + sigHtml + '</td></tr>' +
+    '<tr><td style="padding:20px 36px 28px;background:#fafaf8;border-top:1px solid #e2e2e2;font-family:' + sans + ';font-size:12px;color:#6e6e6e">' + fuss + '</td></tr>' +
     '</table></td></tr></table></body></html>';
   return { html: html, bilder: bilder };
 }

@@ -97,6 +97,7 @@
     // Die Geschichte des Abends
     'Programm': 'Programme',
     'Bis zur Auktion': 'Until the auction',
+    'Beginn': 'Starts',
     'Jetzt live': 'Live now',
     'Zur Live-Seite': 'Go to the live page',
     'Die Auktion ist beendet.': 'The auction has ended.',
@@ -148,6 +149,8 @@
     [/^(Bestätigen: )?(CHF .+) bieten$/, function (m) { return (m[1] ? 'Confirm: ' : '') + 'Bid ' + m[2]; }],
     [/^Der Katalog erscheint am (.+)\. Einliefern geht schon jetzt und auch danach\.$/, function (m) { return 'The catalogue will be published on ' + datum(m[1]) + '. You can consign now and afterwards.'; }],
     [/^Der Katalog erscheint bald\. Einliefern geht schon jetzt und auch danach\.$/, function () { return 'The catalogue will be published soon. You can consign now and afterwards.'; }],
+    [/^Erlös bisher (CHF .+), (\d+) von (\d+) Losen aufgerufen\.$/, function (m) { return 'Proceeds so far ' + m[1] + ', ' + m[2] + ' of ' + m[3] + ' lots called.'; }],
+    [/^(\w+), (\d+)\. (\w+) (\d{4}), (\d+)\.(\d+) Uhr$/, function (m) { return (TAGE[m[1]] || m[1]) + ' ' + m[2] + ' ' + (MONATE[m[3]] || m[3]) + ' ' + m[4] + ', ' + m[5] + ':' + m[6]; }],
     [/^Bitte einen Betrag bis (CHF .+) angeben\.$/, function (m) { return 'Please enter an amount up to ' + m[1] + '.'; }],
     [/^Los (\d+) ist schon versteigert\.$/, function (m) { return 'Lot ' + m[1] + ' has already been sold.'; }],
     [/^Los (\d+) wird gerade versteigert\.$/, function (m) { return 'Lot ' + m[1] + ' is being auctioned right now.'; }],

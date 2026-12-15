@@ -283,7 +283,7 @@
   function held() {
     return '<section class="held"><p class="heldkicker">Auktion 29</p>' +
       '<p class="heldthema">' + esc(SP.text('Thema')) + '</p>' +
-      '<p class="heldort">Basel, Freitag, 29. Januar 2027</p><div id="heldstatus"></div></section>';
+      '<p class="heldort">Basel</p><div id="heldstatus"></div></section>';
   }
   function heldStatus(lv) {
     var el = document.getElementById('heldstatus'); if (!el) return;
@@ -293,10 +293,19 @@
     } else if (lv && lv.anzahl && lv.entschieden >= lv.anzahl) {
       el.innerHTML = '<p class="heldlabel">Die Auktion ist beendet.</p><p class="heldlabel">Erlös des Abends</p>' +
         '<p class="heldzahl">' + A.chf(lv.erloes) + '</p>';
-    } else {
+    } else if (hier('live')) {
       el.innerHTML = '<p class="heldlabel">Bis zur Auktion</p><div class="countdown" id="countdown" aria-live="off"></div>';
       uhr();
+    } else {
+      // Im Katalog das Datum statt eines Countdowns
+      var b = beginnDatum((lv && lv.beginn) || S.daten.beginn);
+      el.innerHTML = '<p class="heldlabel">Beginn</p><p class="heldlos">' + (b ? beginnText(b) : 'Freitag, 29. Januar 2027') + '</p>';
     }
+  }
+  function beginnText(b) {
+    var tage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+    var monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    return tage[b.getDay()] + ', ' + b.getDate() + '. ' + monate[b.getMonth()] + ' ' + b.getFullYear() + ', ' + b.getHours() + '.' + String(b.getMinutes()).padStart(2, '0') + ' Uhr';
   }
   /** «19.00 Türöffnung» pro Zeile im Text «Programm: Ablauf». */
   function programm() {
@@ -318,8 +327,7 @@
     }
     if (lv.bisher && lv.bisher.length) {
       h += '<h2 class="abschnitt">Bisher</h2>' +
-        '<div class="bilanz"><div><span class="bzahl">' + A.chf(lv.erloes) + '</span><span class="blabel">Erlös bisher</span></div>' +
-        '<div><span class="bzahl">' + lv.entschieden + ' / ' + lv.anzahl + '</span><span class="blabel">Lose aufgerufen</span></div></div>' +
+        '<p class="bilanzsatz">Erlös bisher ' + A.chf(lv.erloes) + ', ' + lv.entschieden + ' von ' + lv.anzahl + ' Losen aufgerufen.</p>' +
         '<ol class="loszeilen">' + lv.bisher.map(function (n) {
           return '<li class="' + (n.zugeschlagen ? 'zu' : 'nicht') + '"><span class="lnr">Los ' + n.nr + '</span><span class="ltitel">' + esc(n.titel) +
             (n.zugeschlagen ? '<span class="lan">' + esc(n.name || 'Nr. ' + n.bieter) + '</span>' : '') + '</span>' +
