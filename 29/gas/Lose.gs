@@ -154,7 +154,7 @@ function aktionSchaetzen_(ctx, a) {
   if (!jaNein_(einstellung_('Schätzung offen'))) throw fehler_('geschlossen', 'Die Schätzung ist abgeschlossen.');
   var betrag = Math.round(zahl_(a.betrag));
   var max = zahl_(einstellung_('Höchstbetrag')) || 10000;
-  if (betrag < 0 || betrag > max) throw fehler_('betrag', 'Bitte einen Betrag zwischen 1 und ' + max + ' angeben.');
+  if (betrag < 0 || betrag > max) throw fehler_('betrag', 'Bitte einen Betrag bis CHF ' + String(max).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2019') + ' angeben.');
   return gesperrt_(function () {
     var l = losFinden_(a.nr);
     if (l['Code'] === ctx.code) throw fehler_('eigen', 'Das eigene Los schätzen die anderen.');
