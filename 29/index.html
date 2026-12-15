@@ -245,7 +245,8 @@
       }).join('') + '</div></div></div>' +
       '<div class="feld"><span class="fnr">2</span><div><label class="flabel" for="vorname">Vorname</label><input type="text" id="vorname" maxlength="60" autocomplete="given-name" value="' + esc(g.vorname || '') + '"></div></div>' +
       '<div class="feld"><span class="fnr">3</span><div><label class="flabel" for="nachname">Name</label><input type="text" id="nachname" maxlength="60" autocomplete="family-name" value="' + esc(g.nachname || '') + '"></div></div>' +
-      '<div class="feld"><span class="fnr">4</span><div><span class="flabel">Adresse für die Einladung</span>' +
+      '<div class="feld"><span class="fnr">4</span><div><label class="flabel" for="email">E-Mail</label><input type="email" id="email" maxlength="120" autocomplete="email" inputmode="email" spellcheck="false" value="' + esc(g.email || '') + '"></div></div>' +
+      '<div class="feld"><span class="fnr">5</span><div><span class="flabel">Adresse für die Einladung</span>' +
       (g.adresse ? '<p class="klein" style="margin:0 0 8px">Ist erfasst. Nur ausfüllen, wenn sie sich ändert.</p>' : '') +
       '<label class="flabel klein-label" for="strasse">Strasse und Nr.</label><input type="text" id="strasse" maxlength="100" autocomplete="street-address">' +
       '<label class="flabel klein-label" for="ort">PLZ und Ort</label><input type="text" id="ort" maxlength="100" autocomplete="postal-code address-level2"></div></div>' +
@@ -260,11 +261,12 @@
       var w = function (id) { return document.getElementById(id).value.trim(); };
       if (!wahl) { A.status(st, 'Bitte unter 1 ankreuzen.', true); return; }
       if (!w('vorname') || !w('nachname')) { A.status(st, 'Bitte Vorname und Name angeben.', true); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(w('email'))) { A.status(st, 'Bitte eine gültige E-Mail-Adresse angeben.', true); return; }
       if (!g.adresse && (!w('strasse') || !w('ort'))) { A.status(st, 'Bitte die Adresse für die Einladung angeben.', true); return; }
       if ((w('strasse') && !w('ort')) || (!w('strasse') && w('ort'))) { A.status(st, 'Bitte Strasse und Ort angeben.', true); return; }
       var k = document.getElementById('antwortSenden'); k.disabled = true;
       A.status(st, 'Wird gesendet.');
-      A.api('antworten', { antwort: wahl, vorname: w('vorname'), name: w('nachname'), strasse: w('strasse'), ort: w('ort') }).then(function (r) {
+      A.api('antworten', { antwort: wahl, vorname: w('vorname'), name: w('nachname'), email: w('email'), strasse: w('strasse'), ort: w('ort') }).then(function (r) {
         Object.assign(S.daten.gast, r.gast);
         document.getElementById('fussname').textContent = r.gast.name;
         document.querySelector('nav.reiter').hidden = false;

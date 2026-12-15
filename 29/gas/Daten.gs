@@ -9,9 +9,10 @@
 var BLAETTER = {
   // kartenErzeugen() legt 100 Bietnummern mit Code und Link an. Name, Vorname und Adresse trägst du ein.
   // Die Adresse bleibt im Blatt: Keine Seite liest sie. Antwort (komme, online, nicht) und Adresse kommen vom Save the date.
+  // E-Mail kommt vom Save the date (Spalte ganz rechts, damit bestehende Spalten nicht verrutschen).
   // Sprache: de oder en (leer = de), Standardsprache der Seite für diesen Gast.
   // Abwesend «ja» setzt nur Simo: Gast hat sich definitiv abgemeldet und darf vorbieten.
-  Gaeste: ['Bietnummer', 'Code', 'Name', 'Vorname', 'Adresse', 'Sprache', 'Antwort', 'Geantwortet', 'Abwesend', 'Link', 'Erster Besuch', 'Letzter Besuch'],
+  Gaeste: ['Bietnummer', 'Code', 'Name', 'Vorname', 'Adresse', 'Sprache', 'Antwort', 'Geantwortet', 'Abwesend', 'Link', 'Erster Besuch', 'Letzter Besuch', 'E-Mail'],
   // Status: eingeliefert, zurückgezogen. Reihenfolge: leer = nach Losnummer; sonst Zahl für den Abend.
   // Bild: grosse Fassung, Vorschau: kleine für den Katalog (beides Drive-IDs).
   // Einliefernde: Bietnummer der Person, die das Los eingeliefert hat (zum Lesen; massgebend ist Code).

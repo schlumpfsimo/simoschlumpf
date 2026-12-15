@@ -37,6 +37,8 @@ var TEXTE_STANDARD = [
   ['Ich bin verhindert', 'Ich bin verhindert', 'I cannot attend', 'Save the date'],
   ['Vorname', 'Vorname', 'First name', 'Save the date'],
   ['Name', 'Name', 'Last name', 'Save the date'],
+  ['E-Mail', 'E-Mail', 'Email', 'Save the date'],
+  ['Bitte eine gültige E-Mail-Adresse angeben.', 'Bitte eine gültige E-Mail-Adresse angeben.', 'Please enter a valid email address.', 'Save the date'],
   ['Adresse für die Einladung', 'Adresse für die Einladung', 'Address for the invitation', 'Save the date'],
   ['Strasse und Nr.', 'Strasse und Nr.', 'Street and number', 'Save the date'],
   ['PLZ und Ort', 'PLZ und Ort', 'Postcode and town', 'Save the date'],

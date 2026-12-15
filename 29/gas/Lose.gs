@@ -60,7 +60,7 @@ function aktionStart_(ctx) {
   var antwort = {
     gast: {
       name: anzeigename_(g), bieternummer: g['Bietnummer'], abwesend: jaNein_(g['Abwesend']),
-      vorname: g['Vorname'], nachname: g['Name'], antwort: g['Antwort'] || '', adresse: !!g['Adresse'],
+      vorname: g['Vorname'], nachname: g['Name'], antwort: g['Antwort'] || '', adresse: !!g['Adresse'], email: g['E-Mail'] || '',
       sprache: /^en/i.test(g['Sprache'] || '') ? 'en' : 'de'
     },
     katalog: { sichtbar: katalogSichtbar_(), ab: einstellung_('Katalog ab'), anzahl: aktiveLose_().length },
@@ -171,15 +171,17 @@ function aktionAntworten_(ctx, a) {
   if (!antwort) throw fehler_('antwort', 'Bitte eine Antwort ankreuzen.');
   var t = function (x, n) { return String(x || '').replace(/\s+/g, ' ').trim().slice(0, n); };
   var vorname = t(a.vorname, 60), name = t(a.name, 60), strasse = t(a.strasse, 100), ort = t(a.ort, 100);
+  var email = t(a.email, 120).replace(/\s/g, '');
   if (!vorname || !name) throw fehler_('name', 'Bitte Vorname und Name angeben.');
+  if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) throw fehler_('email', 'Bitte eine gültige E-Mail-Adresse angeben.');
   var g = ctx.gast;
   if ((!strasse || !ort) && !g['Adresse']) throw fehler_('adresse', 'Bitte die Adresse für die Einladung angeben.');
   return gesperrt_(function () {
-    g['Vorname'] = vorname; g['Name'] = name;
+    g['Vorname'] = vorname; g['Name'] = name; g['E-Mail'] = email;
     if (strasse && ort) g['Adresse'] = strasse + ', ' + ort;
     g['Antwort'] = antwort; g['Geantwortet'] = zeitstempel_();
     aktualisieren_('Gaeste', g);
-    return { gast: { name: anzeigename_(g), vorname: vorname, nachname: name, antwort: antwort, adresse: true } };
+    return { gast: { name: anzeigename_(g), vorname: vorname, nachname: name, email: email, antwort: antwort, adresse: true } };
   });
 }
 
