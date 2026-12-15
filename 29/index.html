@@ -323,7 +323,7 @@ function render(items) {
 $('begin').onclick = () => {
   const im = new Image();
   im.onload = () => { photo = im; work = [{strokes: [], fills: []}, {strokes: [], fills: []}]; go(0); };
-  im.src = 'portrait.jpg';
+  im.src = 'vorlage.jpg';
 };
 $('undo').onclick = () => { (filling() ? W().fills : W().strokes).pop(); paintScreen(); buttons(); };
 $('clear').onclick = () => { if (filling()) W().fills = []; else W().strokes = []; paintScreen(); buttons(); };

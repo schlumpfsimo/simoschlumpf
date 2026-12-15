@@ -1,6 +1,6 @@
 # 29
 
-Auf /29/ liegt der Zeichentest (Porträt nachzeichnen, färben, aus dem Kopf, Galerie, Einladung). Der frühere Plakat-Editor liegt unter /29/plakat/, sein Server unter gas/.
+Auf /29/ liegt der Zeichentest (Vorlage nachzeichnen, färben, aus dem Kopf, Galerie, Einladung). Der frühere Plakat-Editor liegt unter /29/plakat/, sein Server unter gas/.
 
 Plakat-Editor fürs Handy. Foto, eine Zeile, daraus ein Plakat. Jeder Link hat einen eigenen Code (`?g=…`),
 ab dem ersten Öffnen läuft die Zeit.
