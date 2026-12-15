@@ -165,7 +165,7 @@
   var EIGENE = {};
   var STANDARD = {
     'Thema': { de: '¡No pasaraños!', en: '¡No pasaraños!' },
-    'Programm: Ablauf': { de: '19.00 Türöffnung\n19.30 Begrüssung\n20.00 Auktion, erster Teil\n21.15 Pause\n21.45 Auktion, zweiter Teil\n23.00 Bezahlen und Abholen', en: '19.00 Doors open\n19.30 Welcome\n20.00 Auction, part one\n21.15 Interval\n21.45 Auction, part two\n23.00 Payment and collection' }
+    'Programm: Ablauf': { de: '19.30 Türöffnung\n20.00 Begrüssung\n20.30 Auktion, erster Teil\n21.45 Pause\n22.15 Auktion, zweiter Teil\n23.30 Bezahlen und Abholen', en: '19.30 Doors open\n20.00 Welcome\n20.30 Auction, part one\n21.45 Interval\n22.15 Auction, part two\n23.30 Payment and collection' }
   };
   function laden(liste) {
     EIGENE = {};

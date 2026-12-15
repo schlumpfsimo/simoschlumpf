@@ -41,7 +41,7 @@ var EINSTELLUNGEN_STANDARD = [
   ['Ergebnisse zeigen', 'nein', 'ja/nein: Sehen die Gäste Zuschläge, ihre Käufe und wer ihre Lose gekauft hat?'],
   ['Katalog sichtbar', 'nein', 'ja/nein: Sehen die Gäste alle Lose? Bei nein nur die eigenen (Einliefern geht trotzdem).'],
   ['Katalog ab', '8. Januar 2027', 'Text: ab wann der Katalog sichtbar sein wird (Anzeige, öffnet erst mit «Katalog sichtbar»).'],
-  ['Beginn', '2027-01-29 20:00', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
+  ['Beginn', '2027-01-29 20:30', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
   ['Mail nach Antwort', 'ja', 'ja/nein: Bestätigung per Mail, sobald ein Gast das Save the date ausfüllt.'],
   ['Mail beim Zuschlag', 'ja', 'ja/nein: Mail an die kaufende Person bei jedem Zuschlag.'],
