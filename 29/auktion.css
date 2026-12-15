@@ -1,0 +1,80 @@
+/* Simotheby's. Schwarz auf Weiss, Georgia und Courier, feine Linien, zentriert. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#000;font:17px/1.5 Georgia,'Times New Roman',serif;text-align:center;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+.mono{font-family:'Courier New',Courier,monospace}
+.klein{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.seite{max-width:600px;margin:0 auto;padding:0 22px 80px}
+
+.kopf{padding:46px 0 26px}
+.marke{display:inline-block;font-size:30px;letter-spacing:.32em;margin-right:-.32em;font-weight:normal}
+.kopf .unter{margin-top:12px}
+.nurmarke{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.linie{border:0;border-top:1px solid #000;margin:0}
+.doppel{border:0;border-top:1px solid #000;border-bottom:1px solid #000;height:4px;margin:0}
+
+nav.reiter{display:flex;justify-content:center;gap:0;border-top:1px solid #000;border-bottom:1px solid #000}
+nav.reiter a{flex:1;padding:12px 4px;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav.reiter a+a{border-left:1px solid #000}
+nav.reiter a.an{background:#000;color:#fff}
+.gast{padding:12px 0 0}
+
+.titelzeile{padding:40px 0 10px}
+.titelzeile h1{font-weight:normal;font-size:24px;font-style:italic}
+.titelzeile p{margin-top:8px}
+
+.liste{margin-top:24px}
+.los{display:block;padding:34px 0;border-top:1px solid #000}
+.los:last-child{border-bottom:1px solid #000}
+.los .bild,.detail .bild{margin:0 auto 22px;max-width:100%}
+.los .bild img{max-width:100%;max-height:300px;display:block;margin:0 auto}
+.detail .bild img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
+.losnr{font-family:'Courier New',Courier,monospace;font-size:13px;letter-spacing:.2em}
+.art{font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
+.titel{font-weight:normal;font-size:23px;line-height:1.25;margin:14px auto 0;max-width:30ch}
+.schaetzung{font-family:'Courier New',Courier,monospace;font-size:14px;margin-top:14px}
+.vermerk{font-family:'Courier New',Courier,monospace;font-size:12px;margin-top:6px}
+.leer{padding:60px 0;font-style:italic}
+
+.detail{padding-top:30px}
+.detail .titel{font-size:28px}
+.beschreibung{white-space:pre-wrap;text-align:left;margin:26px auto 0;max-width:34em}
+.blaettern{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #000}
+.blaettern a,.blaettern span{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.blaettern span{visibility:hidden}
+
+.kasten{border:1px solid #000;padding:26px 20px;margin:34px auto 0;max-width:420px}
+.kasten .frage{font-style:italic;font-size:19px}
+.betrag{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:18px 0 4px;font-family:'Courier New',Courier,monospace}
+.betrag input{width:7.5ch;border:0;border-bottom:1px solid #000;font-family:'Courier New',Courier,monospace;font-size:26px;text-align:center;padding:2px 0;border-radius:0;background:transparent;-moz-appearance:textfield}
+.betrag input::-webkit-outer-spin-button,.betrag input::-webkit-inner-spin-button{-webkit-appearance:none}
+.betrag input:focus{outline:none;border-bottom-width:2px}
+
+.knopf{display:inline-block;background:#000;color:#fff;border:1px solid #000;border-radius:0;padding:.85em 1.5em;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:16px}
+.knopf.hell{background:#fff;color:#000}
+.knopf:disabled{opacity:.35;cursor:default}
+.knopfreihe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.textlink{background:none;border:0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid #000;padding:0 0 2px;margin-top:16px}
+
+form.einlieferung{text-align:left;margin-top:26px}
+.feld{margin-top:26px}
+.feld>label,.feld>.label{display:block;font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;text-align:center}
+.feld input[type=text],.feld textarea{width:100%;border:1px solid #000;border-radius:0;padding:12px;background:#fff;font-size:17px}
+.feld input[type=text]{font-size:20px;text-align:center}
+.feld textarea{min-height:150px;resize:vertical}
+.feld input:focus,.feld textarea:focus{outline:none;box-shadow:inset 0 0 0 1px #000}
+.wahl{display:flex;border:1px solid #000}
+.wahl button{flex:1;background:#fff;border:0;padding:12px 4px;font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.wahl button+button{border-left:1px solid #000}
+.wahl button.an{background:#000;color:#fff}
+.foto{text-align:center}
+.foto img{max-width:100%;max-height:260px;display:block;margin:0 auto 10px}
+.foto input{display:none}
+.zentriert{text-align:center}
+
+.meldung{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;font-family:'Courier New',Courier,monospace;font-size:13px;max-width:90vw;z-index:9;display:none}
+.meldung.an{display:block}
+.laden{padding:60px 0;font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.2em}
+.fuss{margin-top:60px}

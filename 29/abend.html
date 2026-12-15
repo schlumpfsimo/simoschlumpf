@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simotheby's · Abend</title>
+<link rel="stylesheet" href="auktion.css">
+<style>
+.seite{max-width:980px}
+.leiste{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #000}
+.leiste .marke{font-size:16px;letter-spacing:.3em}
+.leiste button{background:none;border:0;cursor:pointer}
+.buehne{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0;border-bottom:1px solid #000}
+.buehne .bild img{max-width:100%;max-height:52vh;display:block;margin:0 auto}
+.buehne .ohnebild{border:1px solid #000;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.buehne .ohnebild span{font-size:64px;font-style:italic}
+.buehne .titel{font-size:34px}
+.position{font-family:'Courier New',Courier,monospace;font-size:12px;letter-spacing:.14em;margin-top:6px}
+.preis{font-size:84px;line-height:1;margin:34px 0 6px;letter-spacing:.02em}
+.preis .w{font-family:'Courier New',Courier,monospace;font-size:22px;letter-spacing:.2em;vertical-align:middle;margin-right:14px}
+.ergebnis{font-family:'Courier New',Courier,monospace;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;min-height:1.5em}
+.pult{padding:26px 0;border-bottom:1px solid #000}
+.pult .knopf{margin-top:8px}
+.pult .gross{font-size:15px;padding:1em 1.6em}
+.pult input{border:1px solid #000;border-radius:0;padding:10px;font-family:'Courier New',Courier,monospace;font-size:20px;text-align:center;width:7ch}
+.pult label{font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-right:8px}
+.zeile{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bietername{font-style:italic}
+.zeile .knopf{margin-top:0}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th{font-family:'Courier New',Courier,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:normal;text-align:left;padding:8px 6px;border-bottom:1px solid #000}
+td{padding:9px 6px;border-bottom:1px solid #000;text-align:left;vertical-align:top}
+td.z,th.z{text-align:right;font-family:'Courier New',Courier,monospace;white-space:nowrap}
+tr.jetzt td{background:#000;color:#fff}
+tr[data-i]{cursor:pointer}
+tfoot td{border-bottom:0;font-weight:bold}
+h2.abschnitt{font-weight:normal;font-style:italic;font-size:22px;margin-top:46px}
+/* Saalansicht: nur Los und Preis, für Leinwand oder Bildschirm */
+body.saal .pult,body.saal .unten,body.saal .leiste .nurpult{display:none}
+body.saal .buehne{border:0;min-height:calc(100vh - 60px)}
+body.saal .preis{font-size:120px}
+@media (max-width:760px){.buehne{grid-template-columns:1fr;gap:20px}.preis{font-size:64px}}
+</style>
+</head>
+<body>
+<div class="seite" id="seite">
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span></header>
+</div>
+<script src="config.js"></script>
+<script src="gasmock.js"></script>
+<script src="auktion.js"></script>
+<script>
+(function () {
+  var A = window.Auktion, esc = A.esc;
+  var seite = document.getElementById('seite');
+  var token = new URLSearchParams(location.search).get('t') || '';
+  if (!token) return;
+  window.AUKTION_TOKEN = token;
+
+  var S = { lose: [], bieter: [], i: 0, preis: 0 };
+
+  A.api('admin_abend').then(function (r) {
+    S.lose = r.lose; S.bieter = r.bieter;
+    if (r.stand) {
+      var i = S.lose.findIndex(function (l) { return l.nr === r.stand.nr; });
+      if (i >= 0) { S.i = i; S.preis = r.stand.preis; }
+    }
+    if (!S.preis && S.lose[S.i]) S.preis = S.lose[S.i].ausruf;
+    aufbauen(); zeigen();
+  }, function (f) {
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><p class="klein" style="margin-top:22px">' + esc(f.text || 'Fehler') + '</p></header>';
+  });
+
+  function stufe(x) { return x < 50 ? 5 : x < 200 ? 10 : x < 500 ? 20 : x < 1000 ? 50 : x < 2000 ? 100 : 200; }
+  function hoch(x) { return x + stufe(x); }
+  function runter(x) { var y = x - 1; return Math.max(0, x - stufe(y)); }
+  function bietername(nr) { var b = S.bieter.filter(function (x) { return x.nr === String(nr); })[0]; return b ? b.name : ''; }
+
+  function aufbauen() {
+    seite.innerHTML =
+      '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span>' +
+      '<span><button class="textlink nurpult" id="neu" style="margin:0 14px 0 0">neu laden</button>' +
+      '<button class="textlink" id="saal" style="margin:0">Saal</button></span></div>' +
+      '<section class="buehne"><div id="bild"></div><div id="los"></div></section>' +
+      '<section class="pult">' +
+      '<div class="zeile"><button class="knopf hell gross" id="runter">−</button>' +
+      '<button class="knopf gross" id="hoch"></button>' +
+      '<label for="preis">Preis</label><input id="preis" type="number" inputmode="numeric">' +
+      '<button class="knopf hell" id="ausruf"></button></div>' +
+      '<div class="zeile"><label for="bieter">Bieternummer</label><input id="bieter" inputmode="numeric" list="bieterliste">' +
+      '<datalist id="bieterliste">' + S.bieter.map(function (b) { return '<option value="' + esc(b.nr) + '">' + esc(b.name) + '</option>'; }).join('') + '</datalist>' +
+      '<span class="bietername" id="bietername"></span></div>' +
+      '<div class="zeile"><button class="knopf gross" id="zuschlag">Zuschlag</button>' +
+      '<button class="knopf hell" id="unverkauft">unverkauft</button>' +
+      '<button class="knopf hell" id="loeschen">Ergebnis löschen</button></div>' +
+      '<div class="zeile"><button class="knopf hell" id="zurueck">vorheriges Los</button><button class="knopf hell" id="weiter">nächstes Los</button></div>' +
+      '</section>' +
+      '<section class="unten"><h2 class="abschnitt">Lose</h2><table id="tabelle"></table>' +
+      '<h2 class="abschnitt">Abrechnung</h2><table id="abrechnung"></table></section>';
+
+    var $ = function (id) { return document.getElementById(id); };
+    $('hoch').onclick = function () { preis(hoch(S.preis)); };
+    $('runter').onclick = function () { preis(runter(S.preis)); };
+    $('ausruf').onclick = function () { preis(S.lose[S.i].ausruf); };
+    $('preis').onchange = function () { preis(Math.max(0, Math.round(+$('preis').value || 0))); };
+    $('bieter').oninput = function () { $('bietername').textContent = bietername($('bieter').value.trim()); };
+    $('zuschlag').onclick = zuschlag;
+    $('unverkauft').onclick = function () { ergebnis({ status: 'unverkauft' }); };
+    $('loeschen').onclick = ergebnisLoeschen;
+    $('zurueck').onclick = function () { gehe(S.i - 1); };
+    $('weiter').onclick = function () { gehe(S.i + 1); };
+    $('saal').onclick = function () { document.body.classList.toggle('saal'); window.scrollTo(0, 0); };
+    $('neu').onclick = function () { location.reload(); };
+    $('tabelle').onclick = function (e) { var tr = e.target.closest('tr[data-i]'); if (tr) { gehe(+tr.dataset.i); window.scrollTo(0, 0); } };
+    document.addEventListener('keydown', function (e) {
+      if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowUp' || e.key === '+') { preis(hoch(S.preis)); e.preventDefault(); }
+      else if (e.key === 'ArrowDown' || e.key === '-') { preis(runter(S.preis)); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') gehe(S.i + 1);
+      else if (e.key === 'ArrowLeft') gehe(S.i - 1);
+      else if (e.key === 's' || e.key === 'S') document.body.classList.toggle('saal');
+    });
+  }
+
+  var standTimer;
+  function standMerken() {
+    clearTimeout(standTimer);
+    var l = S.lose[S.i]; if (!l) return;
+    standTimer = setTimeout(standSenden, 300);
+  }
+  function standSenden() {
+    clearTimeout(standTimer); standTimer = null;
+    var l = S.lose[S.i]; if (l) A.api('admin_stand', { nr: l.nr, preis: S.preis }).catch(function () {});
+  }
+  window.addEventListener('pagehide', function () { if (standTimer) standSenden(); });
+
+  function preis(p) { S.preis = p; preisZeigen(); standMerken(); }
+
+  function gehe(i) {
+    if (i < 0 || i >= S.lose.length) return;
+    S.i = i;
+    var l = S.lose[i];
+    S.preis = l.ergebnis && l.ergebnis.preis ? l.ergebnis.preis : l.ausruf;
+    document.getElementById('bieter').value = l.ergebnis && l.ergebnis.bieternummer ? l.ergebnis.bieternummer : '';
+    document.getElementById('bietername').textContent = bietername(document.getElementById('bieter').value);
+    zeigen(); standMerken();
+  }
+
+  function preisZeigen() {
+    var l = S.lose[S.i];
+    document.getElementById('preisZahl').textContent = A.zahl(S.preis);
+    document.getElementById('preis').value = S.preis;
+    document.getElementById('hoch').textContent = '+ ' + A.zahl(hoch(S.preis));
+    document.getElementById('ausruf').textContent = 'Ausruf ' + A.zahl(l.ausruf);
+  }
+
+  function zeigen() {
+    var l = S.lose[S.i];
+    if (!l) { document.getElementById('los').innerHTML = '<p class="leer">Keine Lose.</p>'; return; }
+    var e = l.ergebnis, text = '';
+    if (e && e.status === 'zugeschlagen') text = 'Zugeschlagen an ' + esc(e.bieternummer) + (bietername(e.bieternummer) ? ' · ' + esc(bietername(e.bieternummer)) : '');
+    else if (e) text = 'Unverkauft';
+    document.getElementById('los').innerHTML =
+      '<div class="losnr">LOS ' + l.nr + '</div><div class="position">' + (S.i + 1) + ' / ' + S.lose.length + '</div>' +
+      '<div class="art" style="margin-top:14px">' + esc(l.art) + '</div>' +
+      '<h1 class="titel">' + esc(l.titel) + '</h1>' +
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
+      '<div class="preis"><span class="w">CHF</span><span id="preisZahl"></span></div>' +
+      '<div class="ergebnis">' + text + '</div>';
+    var b = document.getElementById('bild');
+    if (l.bild) { b.innerHTML = '<div class="bild"></div>'; A.bild(l.nr).then(function (u) { if (S.lose[S.i] === l && u) b.innerHTML = '<div class="bild"><img alt="" src="' + u + '"></div>'; }); }
+    else b.innerHTML = '<div class="ohnebild"><span>' + l.nr + '</span></div>';
+    preisZeigen();
+    tabelle();
+  }
+
+  function zuschlag() {
+    var bieter = document.getElementById('bieter').value.trim();
+    if (!bieter) { A.meldung('Bieternummer fehlt'); document.getElementById('bieter').focus(); return; }
+    if (!S.preis) { A.meldung('Preis fehlt'); return; }
+    ergebnis({ status: 'zugeschlagen', preis: S.preis, bieternummer: bieter });
+  }
+
+  function ergebnis(e) {
+    var l = S.lose[S.i];
+    A.api('admin_zuschlag', Object.assign({ nr: l.nr }, e)).then(function () {
+      l.ergebnis = { status: e.status, preis: e.preis || 0, bieternummer: e.bieternummer || '' };
+      A.meldung(e.status === 'zugeschlagen' ? 'Los ' + l.nr + ': Zuschlag bei ' + A.chf(e.preis) : 'Los ' + l.nr + ': unverkauft');
+      zeigen();
+    }, function (f) { A.meldung(f.text || 'Fehler'); });
+  }
+
+  function ergebnisLoeschen() {
+    var l = S.lose[S.i];
+    if (!l.ergebnis || !confirm('Ergebnis von Los ' + l.nr + ' löschen?')) return;
+    A.api('admin_zuschlag_loeschen', { nr: l.nr }).then(function () { l.ergebnis = null; zeigen(); }, function (f) { A.meldung(f.text || 'Fehler'); });
+  }
+
+  function tabelle() {
+    var summe = 0, verkauft = 0, proBieter = {};
+    var zeilen = S.lose.map(function (l, i) {
+      var e = l.ergebnis, erg = '';
+      if (e && e.status === 'zugeschlagen') {
+        summe += e.preis; verkauft++;
+        var b = proBieter[e.bieternummer] = proBieter[e.bieternummer] || { lose: [], summe: 0 };
+        b.lose.push(l.nr); b.summe += e.preis;
+        erg = A.zahl(e.preis);
+      } else if (e) erg = 'unverkauft';
+      return '<tr data-i="' + i + '"' + (i === S.i ? ' class="jetzt"' : '') + '><td class="z">' + l.nr + '</td><td>' + esc(l.titel) +
+        '</td><td>' + esc(l.einlieferer) + '</td><td class="z">' + (l.schaetzung.von ? A.zahl(l.schaetzung.von) + '–' + A.zahl(l.schaetzung.bis) : '') +
+        '</td><td class="z">' + (e && e.bieternummer ? esc(e.bieternummer) : '') + '</td><td class="z">' + erg + '</td></tr>';
+    });
+    document.getElementById('tabelle').innerHTML =
+      '<thead><tr><th class="z">Los</th><th>Titel</th><th>Einlieferung</th><th class="z">Schätzung</th><th class="z">Bieter</th><th class="z">Zuschlag</th></tr></thead>' +
+      '<tbody>' + zeilen.join('') + '</tbody>' +
+      '<tfoot><tr><td></td><td colspan="4">' + verkauft + ' von ' + S.lose.length + ' Losen zugeschlagen</td><td class="z">' + A.zahl(summe) + '</td></tr></tfoot>';
+    var nrn = Object.keys(proBieter).sort(function (a, b) { return a - b; });
+    document.getElementById('abrechnung').innerHTML =
+      '<thead><tr><th class="z">Bieter</th><th>Name</th><th>Lose</th><th class="z">Betrag</th></tr></thead><tbody>' +
+      (nrn.length ? nrn.map(function (n) {
+        return '<tr><td class="z">' + esc(n) + '</td><td>' + esc(bietername(n)) + '</td><td>' + proBieter[n].lose.join(', ') + '</td><td class="z">' + A.zahl(proBieter[n].summe) + '</td></tr>';
+      }).join('') : '<tr><td colspan="4"><i>Noch keine Zuschläge.</i></td></tr>') +
+      '</tbody><tfoot><tr><td></td><td colspan="2">Total</td><td class="z">' + A.chf(summe) + '</td></tr></tfoot>';
+  }
+})();
+</script>
+</body>
+</html>

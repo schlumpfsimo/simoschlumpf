@@ -2,526 +2,235 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>¡No pasaraños!</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<style>
-/* Test: Simo nachzeichnen, dann aus dem Kopf. Stil wie /29/ */
-*{box-sizing:border-box;min-width:0}
-html{color-scheme:light}
-body{margin:0;background:#fff;color:#000;font:400 17px/1.55 Georgia,"Times New Roman",serif;text-align:center;overflow-x:clip}
-main{max-width:520px;margin:0 auto;padding:28px 16px 40px}
-button,.step{font-family:"Courier New",Courier,monospace}
-.step{font-size:14px;margin:0 0 14px;min-height:1.5em}
-.stage{position:relative;width:100%;aspect-ratio:1/1.4142;border:1px solid #000;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#bg{opacity:.38}
-.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-button{appearance:none;border:1px solid #000;border-radius:0;background:#fff;color:#000;font-size:15px;line-height:1;padding:13px 14px;min-height:44px;cursor:pointer}
-button:hover:not(:disabled){background:#000;color:#fff}
-button:disabled{color:#999;border-color:#999;cursor:default}
-.hide{display:none!important}
-#start{padding-top:30vh}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid img,#over{width:100%;display:block;border:1px solid #000}
-#over{margin-top:10px}
-.grid img,#over{cursor:pointer}
-img.sel{outline:3px solid #000;outline-offset:3px}
-#room{width:100%;height:auto;display:block;touch-action:manipulation}
-#room .slot{cursor:pointer}
-#room text{font-family:"Courier New",Courier,monospace}
-.card{border:1px solid #000;padding:28px 22px 30px;margin:0 auto;max-width:420px}
-.card h2{font-weight:400;font-size:30px;line-height:1.15;margin:0}
-.card .sub,.card .cap,.card .facts{font-family:"Courier New",Courier,monospace}
-.card .sub{font-size:13px;margin:6px 0 18px}
-.card img{width:62%;display:block;margin:0 auto;border:1px solid #000}
-.card .cap{font-size:11px;margin:8px 0 18px}
-.card .body{font-size:15px;line-height:1.5;margin:0 0 16px}
-.card .facts{font-size:13px;line-height:1.6;margin:0 0 16px}
-.card .motto{font-weight:700;font-style:italic;font-size:14px;margin:0}
-.pal{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.pal button{width:44px;height:44px;padding:0;border:1px solid #000}
-.pal button.on{outline:3px solid #000;outline-offset:3px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simotheby's</title>
+<link rel="stylesheet" href="auktion.css">
 </head>
 <body>
-<main>
-  <section id="start">
-    <button id="begin" type="button">beginnen</button>
-  </section>
-
-  <section id="draw" class="hide">
-    <p class="step" id="step">1 / 3</p>
-    <div class="stage" id="stage"><canvas id="bg"></canvas><canvas id="ink"></canvas></div>
-    <div class="pal hide" id="pal"></div>
-    <div class="row">
-      <button id="undo" type="button" disabled>zurück</button>
-      <button id="clear" type="button" disabled>neu</button>
-      <button id="next" type="button" disabled>weiter</button>
-    </div>
-  </section>
-
-  <section id="result" class="hide">
-    <div class="grid"><img id="r1" alt="Nachgezeichnet"><img id="r2" alt="Aus dem Kopf"></div>
-    <img id="over" alt="Beide übereinander">
-    <div class="row"><button id="hang" type="button">aufhängen</button><button id="again" type="button">von vorn</button></div>
-  </section>
-
-  <section id="gallery" class="hide">
-    <svg id="room" viewBox="40 30 920 790" aria-label="Galerieraum"></svg>
-    <div class="row"><button id="backres" type="button">zurück</button><button id="toinv" type="button" disabled>einladung</button></div>
-  </section>
-
-  <section id="invite" class="hide">
-    <div class="card" id="card">
-      <h2 id="i-title"></h2>
-      <p class="sub" id="i-sub"></p>
-      <img id="i-img" alt="Dein Werk">
-      <p class="cap" id="i-cap"></p>
-      <p class="body" id="i-body"></p>
-      <p class="facts" id="i-facts"></p>
-      <p class="motto" id="i-motto"></p>
-    </div>
-    <div class="row"><button id="backgal" type="button">zurück</button><button id="pdf" type="button">pdf</button></div>
-  </section>
-</main>
-
+<div class="seite" id="seite">
+  <header class="kopf nurmarke" id="kopf">
+    <a class="marke" href="#katalog">SIMOTHEBY'S</a>
+  </header>
+</div>
+<script src="config.js"></script>
+<script src="gasmock.js"></script>
+<script src="auktion.js"></script>
 <script>
-{
-const $ = id => document.getElementById(id);
-const RATIO = Math.SQRT2;          // A-Format hochkant
-const LINE = 0.0055;               // Strichstärke relativ zur Breite
-const COLORS = ['#000000', '#e30613', '#0047bb', '#ffd200', '#00965e', '#ffffff'];
-// Schritte: 0 nachzeichnen, 1 färben, 2 aus dem Kopf (ohne Färben)
-let photo = null, step = 0, cur = null, color = COLORS[1];
-let work = [{strokes: [], fills: []}, {strokes: [], fills: []}];
-const W = () => work[step < 2 ? 0 : 1];
-const filling = () => step === 1;
+(function () {
+  var A = window.Auktion, esc = A.esc;
+  var seite = document.getElementById('seite');
+  var S = { daten: null, entwurf: null };
 
-function show(id) { for (const s of ['start', 'draw', 'result', 'gallery', 'invite']) $(s).classList.toggle('hide', s !== id); }
+  // Code aus dem QR-Link, sonst der zuletzt benutzte
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('g') || '').trim().toUpperCase();
+  if (code) { try { localStorage.setItem('simothebys-code', code); } catch (x) {} }
+  else { try { code = localStorage.getItem('simothebys-code') || ''; } catch (x) {} }
+  if (!code) return;
+  window.AUKTION_TOKEN = code;
 
-function size() {
-  const r = $('stage').getBoundingClientRect(), d = window.devicePixelRatio || 1;
-  for (const c of [$('bg'), $('ink')]) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
-  paintBg(); paintScreen();
-}
+  seite.innerHTML =
+    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
+    '<div class="unter klein">Auktion · Basel · Fr 29.1.2027</div></header>' +
+    '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
+    '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
+    '<main id="inhalt"><div class="laden">Katalog wird geladen</div></main>' +
+    '<footer class="fuss klein" id="fuss"></footer>';
+  var inhalt = document.getElementById('inhalt');
 
-function paintBg() {
-  const c = $('bg'), x = c.getContext('2d');
-  x.clearRect(0, 0, c.width, c.height);
-  if (!photo || step !== 0) return;  // Vorlage nur beim Nachzeichnen
-  let sw = photo.naturalWidth, sh = photo.naturalHeight;
-  if (sw / sh > 1 / RATIO) sw = sh / RATIO; else sh = sw * RATIO;
-  x.filter = 'grayscale(1) contrast(1.2)';
-  x.drawImage(photo, (photo.naturalWidth - sw) / 2, 0, sw, sh, 0, 0, c.width, c.height);
-  x.filter = 'none';
-}
+  A.api('start').then(function (r) {
+    S.daten = r;
+    document.getElementById('fuss').textContent = 'Bieternummer ' + r.gast.bieternummer + ' · ' + r.gast.name;
+    zeigen();
+  }, function (f) {
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span>' +
+      '<p class="klein" style="margin-top:22px">' + esc(f.text || 'Fehler') + '</p></header>';
+  });
 
-function path(x, pts, w, h) {
-  x.beginPath();
-  x.moveTo(pts[0][0] * w, pts[0][1] * h);
-  if (pts.length === 1) x.lineTo(pts[0][0] * w + .01, pts[0][1] * h);
-  for (let i = 1; i < pts.length - 1; i++) {
-    const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
-    x.quadraticCurveTo(pts[i][0] * w, pts[i][1] * h, mx * w, my * h);
+  window.addEventListener('hashchange', zeigen);
+
+  function los(nr) { return S.daten.lose.filter(function (l) { return l.nr === nr; })[0]; }
+  function ersetzen(neu) {
+    var i = S.daten.lose.findIndex(function (l) { return l.nr === neu.nr; });
+    if (i >= 0) S.daten.lose[i] = neu; else S.daten.lose.push(neu);
+    S.daten.lose.sort(function (a, b) { return a.nr - b.nr; });
   }
-  if (pts.length > 1) { const l = pts[pts.length - 1]; x.lineTo(l[0] * w, l[1] * h); }
-  x.stroke();
-}
 
-function lines(x, strokes, w, h, lw) {
-  x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = lw;
-  for (const s of strokes) path(x, s, w, h);
-}
+  function zeigen() {
+    if (!S.daten) return;
+    var h = location.hash.replace('#', '') || 'katalog';
+    var teil = h.split('-'), reiter = teil[0] === 'los' ? 'katalog' : teil[0] === 'bearbeiten' ? 'meine' : teil[0];
+    document.querySelectorAll('nav.reiter a').forEach(function (a) { a.classList.toggle('an', a.dataset.r === reiter); });
+    if (teil[0] === 'los' && los(+teil[1])) detail(los(+teil[1]));
+    else if (teil[0] === 'einliefern') formular(null);
+    else if (teil[0] === 'bearbeiten' && los(+teil[1]) && los(+teil[1]).eigen) formular(los(+teil[1]));
+    else if (teil[0] === 'meine') meine();
+    else katalog();
+  }
 
-function bridges(strokes) {
-  // Offene Strichenden mit der nächsten Linie verbinden (Lücken bis 8 % der Breite)
-  const T = 0.08, out = [];
-  const dist = (p, q) => Math.hypot(p[0] - q[0], (p[1] - q[1]) * RATIO);
-  strokes.forEach((s, si) => {
-    if (s.length < 2) return;
-    // Fast geschlossene Form: Anfang und Ende verbinden, wenn die Lücke klein ist im Verhältnis zur Länge
-    let len = 0;
-    for (let k = 0; k < s.length - 1; k++) len += dist(s[k], s[k + 1]);
-    const gap = dist(s[0], s[s.length - 1]);
-    if (gap > 0 && gap < 0.25 * len && gap < 0.2) out.push([s[0], s[s.length - 1]]);
-    for (const ie of [0, s.length - 1]) {
-      const e = s[ie];
-      let best = null, bd = T;
-      strokes.forEach((t, ti) => {
-        for (let j = 0; j < t.length; j++) {
-          if (ti === si) {
-            // eigene Nachbarpunkte überspringen: nur Punkte, die entlang des Strichs weit weg liegen
-            let along = 0;
-            const lo = Math.min(j, ie), hi = Math.max(j, ie);
-            for (let k = lo; k < hi && along <= 2.5 * T; k++) along += dist(s[k], s[k + 1]);
-            if (along <= 2.5 * T) continue;
-          }
-          const d = dist(e, t[j]);
-          if (d < bd) { bd = d; best = t[j]; }
-        }
+  function bildEinsetzen(wurzel) {
+    wurzel.querySelectorAll('[data-bild]').forEach(function (el) {
+      A.bild(+el.dataset.bild).then(function (url) { if (url) el.innerHTML = '<img alt="" src="' + url + '">'; });
+    });
+  }
+
+  function vermerk(l) {
+    if (l.eigen) return '<div class="vermerk">Eigene Einlieferung</div>';
+    if (l.meine) return '<div class="vermerk">Ihre Angabe ' + A.chf(l.meine) + '</div>';
+    return '';
+  }
+
+  function eintrag(l) {
+    return '<a class="los" href="#los-' + l.nr + '">' +
+      (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '') +
+      '<div class="losnr">LOS ' + l.nr + '</div><div class="art">' + esc(l.art) + '</div>' +
+      '<h2 class="titel">' + esc(l.titel) + '</h2>' +
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' + vermerk(l) + '</a>';
+  }
+
+  function katalog() {
+    var lose = S.daten.lose;
+    inhalt.innerHTML = '<div class="titelzeile"><h1>Katalog</h1><p class="klein">' + lose.length + (lose.length === 1 ? ' Los' : ' Lose') + '</p></div>' +
+      (lose.length ? '<div class="liste">' + lose.map(eintrag).join('') + '</div>'
+        : '<p class="leer">Noch keine Einlieferungen.</p>');
+    bildEinsetzen(inhalt);
+  }
+
+  function meine() {
+    var lose = S.daten.lose.filter(function (l) { return l.eigen; });
+    var offen = S.daten.offen.einlieferung;
+    inhalt.innerHTML = '<div class="titelzeile"><h1>Meine Lose</h1></div>' +
+      (lose.length ? '<div class="liste">' + lose.map(function (l) {
+        return eintrag(l).replace('</a>', '') + '</a>' +
+          (offen ? '<div style="margin:-18px 0 30px"><a class="textlink" href="#bearbeiten-' + l.nr + '">bearbeiten</a></div>' : '');
+      }).join('') + '</div>' : '<p class="leer">Noch nichts eingeliefert.</p>') +
+      (offen ? '<a class="knopf" href="#einliefern">Los einliefern</a>' : '<p class="klein" style="margin-top:30px">Der Katalog ist geschlossen.</p>');
+    bildEinsetzen(inhalt);
+  }
+
+  function detail(l) {
+    var lose = S.daten.lose, i = lose.indexOf(l);
+    var vor = lose[i - 1], nach = lose[i + 1];
+    var kasten;
+    if (l.eigen) {
+      kasten = '<div class="kasten"><div class="frage">Eigene Einlieferung</div>' +
+        '<p class="vermerk" style="margin-top:12px">' + (l.schaetzung.anzahl || 0) + ' Angaben</p>' +
+        (S.daten.offen.einlieferung ? '<a class="knopf hell" href="#bearbeiten-' + l.nr + '">bearbeiten</a>' : '') + '</div>';
+    } else if (S.daten.offen.schaetzung) {
+      kasten = '<form class="kasten" id="angabe"><div class="frage">Was würden Sie zahlen?</div>' +
+        '<div class="betrag">CHF <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (l.meine || '') + '" aria-label="Betrag in Franken"></div>' +
+        '<div class="knopfreihe"><button class="knopf" type="submit">' + (l.meine ? 'ändern' : 'eintragen') + '</button>' +
+        (l.meine ? '<button class="knopf hell" type="button" id="angabeWeg">löschen</button>' : '') + '</div></form>';
+    } else {
+      kasten = l.meine ? '<div class="kasten"><div class="frage">Ihre Angabe ' + A.chf(l.meine) + '</div></div>' : '';
+    }
+    inhalt.innerHTML =
+      '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">Los ' + vor.nr + '</a>' : '<span>Los</span>') +
+      '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span>Los</span>') + '</div>' +
+      '<article class="detail">' + (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '') +
+      '<div class="losnr">LOS ' + l.nr + '</div><div class="art">' + esc(l.art) + '</div>' +
+      '<h1 class="titel">' + esc(l.titel) + '</h1>' +
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
+      (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') +
+      kasten + '</article>';
+    window.scrollTo(0, 0);
+    bildEinsetzen(inhalt);
+    var f = document.getElementById('angabe');
+    if (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = Math.round(Number(f.betrag.value));
+        if (!(b > 0)) { A.meldung('Bitte einen Betrag eintragen.'); return; }
+        schaetzen(l, b, f);
       });
-      if (best) out.push([e, best]);
+      var weg = document.getElementById('angabeWeg');
+      if (weg) weg.addEventListener('click', function () { schaetzen(l, 0, f); });
     }
-  });
-  return out;
-}
+  }
 
-function mask(w, h, strokes, lw) {
-  const m = document.createElement('canvas'); m.width = w; m.height = h;
-  lines(m.getContext('2d'), strokes, w, h, lw);
-  const a = m.getContext('2d').getImageData(0, 0, w, h).data, n = w * h, r = new Uint8Array(n);
-  for (let i = 0; i < n; i++) r[i] = a[i * 4 + 3] > 60 ? 1 : 0;
-  return r;
-}
+  function schaetzen(l, betrag, f) {
+    f.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    A.api('schaetzen', { nr: l.nr, betrag: betrag }).then(function (r) {
+      ersetzen(r.los);
+      A.meldung(betrag ? 'Eingetragen: ' + A.chf(betrag) : 'Angabe gelöscht');
+      if (location.hash === '#los-' + l.nr) detail(los(l.nr));
+    }, function (e) {
+      A.meldung(e.text || 'Fehler');
+      f.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+    });
+  }
 
-function fillLayer(w, h, item) {
-  // Flächen füllen. Erst logisch schliessen: offene Enden verbinden, kleine Lücken zumachen.
-  // Dann von jedem Tippunkt aus fluten und die Farbe bis an die echte Linie nachwachsen lassen.
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  if (!item.fills.length) return c;
-  const n = w * h, g = Math.round(0.008 * w), lw = LINE * w;
-  const walls = item.strokes.concat(bridges(item.strokes));
-  const thick = mask(w, h, walls, lw * 1.5 + 2 * g);   // geschlossene Wände
-  const thin = mask(w, h, walls, lw);                   // sichtbare Linie plus Brücken
-  const owner = new Int16Array(n).fill(-1);
-  const stack = new Int32Array(n);
-  item.fills.forEach((f, k) => {
-    const sx = Math.min(w - 1, Math.max(0, Math.round(f.p[0] * w))), sy = Math.min(h - 1, Math.max(0, Math.round(f.p[1] * h)));
-    let s0 = sy * w + sx;
-    if (thick[s0]) {
-      // Tippen nahe an der Linie: nächsten freien Punkt suchen
-      let found = -1;
-      for (let r = 1; r <= 3 * g && found < 0; r++)
-        for (const [dx, dy] of [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, -r], [r, -r], [-r, r]]) {
-          const X = sx + dx, Y = sy + dy;
-          if (X >= 0 && Y >= 0 && X < w && Y < h && !thick[Y * w + X]) { found = Y * w + X; break; }
-        }
-      if (found < 0) return;
-      s0 = found;
+  function formular(l) {
+    if (!S.daten.offen.einlieferung) {
+      inhalt.innerHTML = '<div class="titelzeile"><h1>Einliefern</h1></div><p class="leer">Der Katalog ist geschlossen.</p>';
+      return;
     }
-    const seen = new Uint8Array(n); let top = 0;
-    stack[top++] = s0; seen[s0] = 1;
-    while (top) {
-      const i = stack[--top]; owner[i] = k;
-      const x = i % w;
-      if (x > 0 && !thick[i - 1] && !seen[i - 1]) { seen[i - 1] = 1; stack[top++] = i - 1; }
-      if (x < w - 1 && !thick[i + 1] && !seen[i + 1]) { seen[i + 1] = 1; stack[top++] = i + 1; }
-      if (i >= w && !thick[i - w] && !seen[i - w]) { seen[i - w] = 1; stack[top++] = i - w; }
-      if (i < n - w && !thick[i + w] && !seen[i + w]) { seen[i + w] = 1; stack[top++] = i + w; }
+    var e = { art: l ? l.art : '', titel: l ? l.titel : '', beschreibung: l ? l.beschreibung : '', bild: null, bildAlt: l && l.bild, bildWeg: false };
+    inhalt.innerHTML = '<div class="titelzeile"><h1>' + (l ? 'Los ' + l.nr + ' bearbeiten' : 'Einliefern') + '</h1></div>' +
+      '<form class="einlieferung" id="form">' +
+      '<div class="feld"><span class="label">Art</span><div class="wahl">' + S.daten.arten.map(function (a) {
+        return '<button type="button" data-art="' + esc(a) + '">' + esc(a) + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="feld"><label for="titel">Titel</label><input type="text" id="titel" maxlength="120" autocomplete="off"></div>' +
+      '<div class="feld"><label for="beschreibung">Beschreibung</label><textarea id="beschreibung" maxlength="1500"></textarea></div>' +
+      '<div class="feld foto"><span class="label">Bild</span><div id="vorschau"></div>' +
+      '<input type="file" id="datei" accept="image/*"><div class="knopfreihe">' +
+      '<button type="button" class="knopf hell" id="waehlen">Bild wählen</button>' +
+      '<button type="button" class="knopf hell" id="bildWeg" hidden>Bild entfernen</button></div></div>' +
+      '<div class="zentriert" style="margin-top:34px"><button class="knopf" type="submit" id="senden">' + (l ? 'speichern' : 'einliefern') + '</button></div>' +
+      (l ? '<div class="zentriert"><button type="button" class="textlink" id="zurueck">Los zurückziehen</button></div>' : '') +
+      '</form>';
+    var form = document.getElementById('form');
+    var titel = document.getElementById('titel'), besch = document.getElementById('beschreibung');
+    titel.value = e.titel; besch.value = e.beschreibung;
+    function artZeigen() { form.querySelectorAll('[data-art]').forEach(function (b) { b.classList.toggle('an', b.dataset.art === e.art); }); }
+    form.querySelectorAll('[data-art]').forEach(function (b) { b.addEventListener('click', function () { e.art = b.dataset.art; artZeigen(); }); });
+    artZeigen();
+
+    var vorschau = document.getElementById('vorschau'), datei = document.getElementById('datei');
+    var bildWeg = document.getElementById('bildWeg');
+    function bildZeigen() {
+      var hat = e.bild || (e.bildAlt && !e.bildWeg);
+      bildWeg.hidden = !hat;
+      if (e.bild) vorschau.innerHTML = '<img alt="" src="' + e.bild + '">';
+      else if (e.bildAlt && !e.bildWeg) { vorschau.innerHTML = ''; A.bild(l.nr).then(function (u) { if (u && !e.bild && !e.bildWeg) vorschau.innerHTML = '<img alt="" src="' + u + '">'; }); }
+      else vorschau.innerHTML = '';
     }
-  });
-  // Nachwachsen bis an die sichtbare Linie (nicht über sie hinweg)
-  let front = [];
-  for (let i = 0; i < n; i++) if (owner[i] >= 0) front.push(i);
-  const grow = g + Math.ceil(lw);
-  for (let step = 0; step < grow && front.length; step++) {
-    const next = [];
-    for (const i of front) {
-      const x = i % w, k = owner[i];
-      for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) {
-        if (j < 0 || j >= n || owner[j] >= 0 || thin[j]) continue;
-        owner[j] = k; next.push(j);
-      }
-    }
-    front = next;
+    bildZeigen();
+    document.getElementById('waehlen').addEventListener('click', function () { datei.click(); });
+    datei.addEventListener('change', function () {
+      if (!datei.files[0]) return;
+      A.verkleinern(datei.files[0]).then(function (d) { e.bild = d; e.bildWeg = false; bildZeigen(); }, function (f) { A.meldung(f.text); });
+      datei.value = '';
+    });
+    bildWeg.addEventListener('click', function () { e.bild = null; e.bildWeg = true; bildZeigen(); });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var senden = document.getElementById('senden');
+      var daten = { art: e.art, titel: titel.value, beschreibung: besch.value };
+      if (e.bild) daten.bild = e.bild;
+      if (l) { daten.nr = l.nr; if (e.bildWeg && !e.bild) daten.bildEntfernen = true; }
+      senden.disabled = true;
+      A.api(l ? 'bearbeiten' : 'einliefern', daten).then(function (r) {
+        ersetzen(r.los);
+        A.bildVergessen(r.los.nr);
+        A.meldung(l ? 'Gespeichert' : 'Eingeliefert als Los ' + r.los.nr);
+        location.hash = 'los-' + r.los.nr;
+      }, function (f) { A.meldung(f.text || 'Fehler'); senden.disabled = false; });
+    });
+    var zurueck = document.getElementById('zurueck');
+    if (zurueck) zurueck.addEventListener('click', function () {
+      if (!confirm('Los ' + l.nr + ' zurückziehen? Es verschwindet aus dem Katalog.')) return;
+      A.api('zurueckziehen', { nr: l.nr }).then(function () {
+        S.daten.lose = S.daten.lose.filter(function (x) { return x.nr !== l.nr; });
+        A.meldung('Los ' + l.nr + ' zurückgezogen');
+        location.hash = 'meine';
+      }, function (f) { A.meldung(f.text || 'Fehler'); });
+    });
   }
-  const x = c.getContext('2d'), id = x.createImageData(w, h), d = id.data;
-  const rgb = item.fills.map(f => [1, 3, 5].map(j => parseInt(f.c.slice(j, j + 2), 16)));
-  const o = Math.ceil(lw);
-  for (let i = 0; i < n; i++) {
-    let k = owner[i];
-    if (k < 0 && thin[i]) {
-      // Unter der Linie die Farbe eines Nachbarn, damit keine weissen Ränder bleiben
-      for (const j of [i - o, i + o, i - o * w, i + o * w]) if (j >= 0 && j < n && owner[j] >= 0) { k = owner[j]; break; }
-    }
-    if (k < 0) continue;
-    d[i * 4] = rgb[k][0]; d[i * 4 + 1] = rgb[k][1]; d[i * 4 + 2] = rgb[k][2]; d[i * 4 + 3] = 255;
-  }
-  x.putImageData(id, 0, 0);
-  return c;
-}
-
-function compose(c, items, live) {
-  const x = c.getContext('2d'), w = c.width, h = c.height;
-  x.globalCompositeOperation = 'source-over';
-  if (live) x.clearRect(0, 0, w, h); else { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
-  x.globalCompositeOperation = 'multiply';
-  for (const it of items) x.drawImage(fillLayer(w, h, it), 0, 0);
-  x.globalCompositeOperation = 'source-over';
-  for (const it of items) lines(x, it.strokes, w, h, LINE * w);
-  if (cur && live) lines(x, [cur], w, h, LINE * w);
-}
-
-function paintScreen() { compose($('ink'), [W()], true); }
-
-function pos(e) {
-  const r = $('ink').getBoundingClientRect();
-  return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
-}
-
-function buttons() {
-  const it = W(), list = filling() ? it.fills : it.strokes;
-  $('undo').disabled = $('clear').disabled = list.length === 0;
-  $('next').disabled = !filling() && it.strokes.length === 0;
-}
-
-const ink = $('ink');
-ink.addEventListener('pointerdown', e => {
-  e.preventDefault();
-  if (filling()) { W().fills.push({p: pos(e), c: color}); paintScreen(); buttons(); return; }
-  ink.setPointerCapture(e.pointerId); cur = [pos(e)]; paintScreen();
-});
-ink.addEventListener('pointermove', e => {
-  if (!cur) return;
-  for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) {
-    const p = pos(ev), l = cur[cur.length - 1];
-    if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 0.002) cur.push(p);
-  }
-  paintScreen();
-});
-const end = () => { if (!cur) return; W().strokes.push(cur); cur = null; paintScreen(); buttons(); };
-ink.addEventListener('pointerup', end);
-ink.addEventListener('pointercancel', end);
-
-// Farbwahl
-for (const c of COLORS) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', 'Farbe ' + c);
-  if (c === color) b.classList.add('on');
-  b.onclick = () => { color = c; for (const o of $('pal').children) o.classList.toggle('on', o === b); };
-  $('pal').appendChild(b);
-}
-
-const SECONDS = 29;               // Zeit je Zeichnung
-let timer = null;
-
-function go(n) {
-  step = n; cur = null;
-  clearInterval(timer);
-  $('step').textContent = (n + 1) + ' / 3';
-  if (!filling()) {
-    const until = Date.now() + SECONDS * 1000;
-    const tick = () => {
-      const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
-      $('step').textContent = (n + 1) + ' / 3 · ' + left;
-      if (left === 0) { clearInterval(timer); end(); if (n < 2) go(n + 1); else finish(); }
-    };
-    tick(); timer = setInterval(tick, 250);
-  }
-  $('pal').classList.toggle('hide', !filling());
-  show('draw'); size(); buttons();
-}
-
-function render(items) {
-  const c = document.createElement('canvas'); c.width = 1200; c.height = Math.round(1200 * RATIO);
-  compose(c, items, false);
-  return c.toDataURL('image/png');
-}
-
-$('begin').onclick = () => {
-  const im = new Image();
-  im.onload = () => { photo = im; work = [{strokes: [], fills: []}, {strokes: [], fills: []}]; go(0); };
-  im.src = 'vorlage.jpg';
-};
-$('undo').onclick = () => { (filling() ? W().fills : W().strokes).pop(); paintScreen(); buttons(); };
-$('clear').onclick = () => { if (filling()) W().fills = []; else W().strokes = []; paintScreen(); buttons(); };
-$('next').onclick = () => {
-  clearInterval(timer);
-  if (step < 2) { go(step + 1); return; }
-  finish();
-};
-function finish() {
-  $('r1').src = render([work[0]]);
-  $('r2').src = render([work[1]]);
-  $('over').src = render(work);
-  show('result');
-}
-$('again').onclick = () => { clearInterval(timer); show('start'); };
-
-/* ---------- Galerie: Raum von schräg oben, Strichzeichnung ---------- */
-
-let chosen = 'over', hungAt = -1;
-for (const id of ['r1', 'r2', 'over']) $(id).onclick = () => {
-  chosen = id; for (const o of ['r1', 'r2', 'over']) $(o).classList.toggle('sel', o === id);
-};
-
-const S = 55, B = [500, 365];                       // Massstab, hintere Bodenecke
-const Lv = [-0.866, 0.5], Rv = [0.866, 0.5];        // Richtungen der beiden Wände
-const P = (l, r, u) => [B[0] + (l * Lv[0] + r * Rv[0]) * S, B[1] + (l * Lv[1] + r * Rv[1] - u) * S];
-const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
-const WALL = 8, HIGH = 5.6, FW = 1.7, FH = 1.7 * RATIO, FB = 1.5;
-const SLOTS = [];
-for (const a of [0.9, 3.15, 5.4]) SLOTS.push({wall: 'l', a});
-for (const a of [0.9, 3.15, 5.4]) SLOTS.push({wall: 'r', a});
-
-function frameMatrix(sl) {
-  // Abbildung Bild (Einheiten) auf die Wand: x entlang der Wand, y senkrecht nach unten
-  if (sl.wall === 'l') {
-    const o = P(sl.a + FW, 0, FB + FH);
-    return [-Lv[0] * S, -Lv[1] * S, 0, S, o[0], o[1]];
-  }
-  const o = P(0, sl.a, FB + FH);
-  return [Rv[0] * S, Rv[1] * S, 0, S, o[0], o[1]];
-}
-
-function box(l0, r0, dl, dr, h) {
-  // Quader (Bank, Sockel): sichtbar sind Deckel und die beiden vorderen Seiten
-  const top = [P(l0, r0, h), P(l0 + dl, r0, h), P(l0 + dl, r0 + dr, h), P(l0, r0 + dr, h)];
-  const fl = [P(l0 + dl, r0, h), P(l0 + dl, r0 + dr, h), P(l0 + dl, r0 + dr, 0), P(l0 + dl, r0, 0)];
-  const fr = [P(l0, r0 + dr, h), P(l0 + dl, r0 + dr, h), P(l0 + dl, r0 + dr, 0), P(l0, r0 + dr, 0)];
-  let hatch = '';
-  for (let t = 0.12; t < dl; t += 0.12) hatch += `<line x1="${P(l0 + t, r0 + dr, h)[0]}" y1="${P(l0 + t, r0 + dr, h)[1]}" x2="${P(l0 + t, r0 + dr, 0)[0]}" y2="${P(l0 + t, r0 + dr, 0)[1]}"/>`;
-  return `<polygon points="${pts(fl)}" fill="#fff"/><polygon points="${pts(fr)}" fill="#fff"/>` +
-    `<g stroke-width=".6">${hatch}</g><polygon points="${pts(top)}" fill="#fff"/>` +
-    `<g fill="none" stroke-width="1.6"><polygon points="${pts(fl)}"/><polygon points="${pts(fr)}"/><polygon points="${pts(top)}"/></g>`;
-}
-
-function drawRoom() {
-  let g = '';
-  // Boden mit Fugen
-  g += `<polygon points="${pts([P(0, 0, 0), P(WALL, 0, 0), P(WALL, WALL, 0), P(0, WALL, 0)])}" fill="#fff"/>`;
-  g += '<g stroke-width=".5">';
-  for (let i = 1; i < WALL; i++) {
-    g += `<line x1="${P(i, 0, 0)[0]}" y1="${P(i, 0, 0)[1]}" x2="${P(i, WALL, 0)[0]}" y2="${P(i, WALL, 0)[1]}"/>`;
-    g += `<line x1="${P(0, i, 0)[0]}" y1="${P(0, i, 0)[1]}" x2="${P(WALL, i, 0)[0]}" y2="${P(WALL, i, 0)[1]}"/>`;
-  }
-  g += '</g>';
-  // Wände: weiss mit feiner senkrechter Schraffur, oben die Mauerkrone
-  for (const wall of ['l', 'r']) {
-    const Q = (t, u) => wall === 'l' ? P(t, 0, u) : P(0, t, u);
-    g += `<polygon points="${pts([Q(0, 0), Q(WALL, 0), Q(WALL, HIGH), Q(0, HIGH)])}" fill="#fff"/>`;
-    g += '<g stroke-width=".45">';
-    for (let t = 0.16; t < WALL; t += 0.16) g += `<line x1="${Q(t, 0)[0]}" y1="${Q(t, 0)[1]}" x2="${Q(t, HIGH)[0]}" y2="${Q(t, HIGH)[1]}"/>`;
-    g += '</g>';
-    const out = (t, u) => wall === 'l' ? P(t, -0.35, u) : P(-0.35, t, u);
-    g += `<polygon points="${pts([Q(0, HIGH), Q(WALL, HIGH), out(WALL, HIGH), out(-0.35, HIGH)])}" fill="#fff" stroke-width="1.6"/>`;
-    g += `<polyline points="${pts([Q(WALL, 0), Q(WALL, HIGH), out(WALL, HIGH), out(WALL, 0)])}" fill="#fff" stroke-width="1.6"/>`;
-    g += `<polyline points="${pts([Q(0, 0), Q(WALL, 0)])}" fill="none" stroke-width="2"/>`;
-  }
-  g += `<line x1="${P(0, 0, 0)[0]}" y1="${P(0, 0, 0)[1]}" x2="${P(0, 0, HIGH)[0]}" y2="${P(0, 0, HIGH)[1]}" stroke-width="1.6"/>`;
-  // Rahmen
-  const img = hungAt >= 0 ? $(chosen).src : '';
-  SLOTS.forEach((sl, i) => {
-    const m = frameMatrix(sl).map(v => v.toFixed(3)).join(' ');
-    const mine = i === hungAt;
-    g += `<g class="slot" data-i="${i}" transform="matrix(${m})">` +
-      `<rect x="-.08" y="-.08" width="${FW + .16}" height="${FH + .16}" fill="#fff" stroke="#000" stroke-width="${mine ? .07 : .04}"/>` +
-      (mine ? `<image href="${img}" x="0" y="0" width="${FW}" height="${FH}" preserveAspectRatio="none"/>` : '') +
-      `<rect x="0" y="0" width="${FW}" height="${FH}" fill="none" stroke="#000" stroke-width=".02"/>` +
-      `<text x="${FW / 2}" y="${FH + .55}" font-size=".3" text-anchor="middle" fill="#000" stroke="none">Nº ${String(i + 1).padStart(2, '0')}</text></g>`;
-  });
-  // Bank in der Mitte
-  g += box(4.2, 4.6, 2.2, 0.8, 0.8);
-  $('room').innerHTML = `<g stroke="#000" stroke-linecap="square">${g}</g>`;
-  for (const el of $('room').querySelectorAll('.slot')) el.onclick = () => { hungAt = +el.dataset.i; drawRoom(); };
-  $('toinv').disabled = hungAt < 0;
-}
-
-$('hang').onclick = () => { if (!$('r1').classList.contains('sel') && !$('r2').classList.contains('sel')) $('over').classList.add('sel'); show('gallery'); drawRoom(); };
-$('backres').onclick = () => show('result');
-
-/* ---------- Einladung zur Vernissage: Text auf der Seite und PDF ---------- */
-
-// Platzhalter. Die richtigen Texte kommen später.
-const INV = {
-  title: '¡No pasaraños!',
-  sub: 'Lorem ipsum dolor sit amet',
-  artist: 'Vorname Name',
-  work: 'Ohne Titel',
-  medium: 'Linie auf Papier',
-  body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.',
-  facts: ['Vernissage Fr 29.1.2027, 00.00 Uhr', 'Lorem ipsum 00, 0000 Basel', 'Anmeldung bis lorem ipsum'],
-  motto: 'Lorem ipsum dolor sit amet'
-};
-
-function caption() { return `${INV.artist}, ${INV.work}, 2027, ${INV.medium}`; }
-
-function fillCard() {
-  $('i-title').textContent = INV.title;
-  $('i-sub').textContent = INV.sub;
-  $('i-img').src = $(chosen).src;
-  $('i-cap').textContent = caption();
-  $('i-body').textContent = INV.body;
-  $('i-facts').innerHTML = INV.facts.map(f => f.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>');
-  $('i-motto').textContent = INV.motto;
-}
-
-$('toinv').onclick = () => { fillCard(); show('invite'); };
-$('backgal').onclick = () => show('gallery');
-
-// Kleines PDF ohne Bibliothek: A5, Schriften Times und Courier (eingebaut), Bild als JPEG
-function pdfBlob(jpegBytes, iw, ih) {
-  const PW = 419.53, PH = 595.28;
-  const meas = document.createElement('canvas').getContext('2d');
-  const width = (t, css, size) => {
-    if (css === 'Courier') return 0.6 * size * t.length;      // Courier: feste Breite
-    meas.font = `${css === 'normal' ? '' : css} ${size}px "Times New Roman",Times,serif`;
-    return meas.measureText(t).width;
-  };
-  const esc = t => t.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-  let c = '';
-  const text = (t, f, size, y, css) => {
-    const x = (PW - width(t, css, size)) / 2;
-    c += `BT /${f} ${size} Tf ${x.toFixed(2)} ${(PH - y).toFixed(2)} Td (${esc(t)}) Tj ET\n`;
-  };
-  const wrapText = (t, f, size, css, maxW) => {
-    const out = []; let line = '';
-    for (const w of t.split(' ')) { const tt = line ? line + ' ' + w : w; if (width(tt, css, size) > maxW && line) { out.push(line); line = w; } else line = tt; }
-    if (line) out.push(line); return out;
-  };
-  text(INV.title, 'F1', 26, 70, 'normal');
-  text(INV.sub, 'F3', 9, 88, 'Courier');
-  // Bild mit Rahmen
-  const bw = 196, bh = bw * ih / iw, bx = (PW - bw) / 2, by = 104;
-  c += `q ${bw.toFixed(2)} 0 0 ${bh.toFixed(2)} ${bx.toFixed(2)} ${(PH - by - bh).toFixed(2)} cm /Im1 Do Q\n`;
-  c += `0.7 w ${bx.toFixed(2)} ${(PH - by - bh).toFixed(2)} ${bw.toFixed(2)} ${bh.toFixed(2)} re S\n`;
-  let y = by + bh + 14;
-  for (const l of wrapText(caption(), 'F3', 7, 'Courier', PW - 120)) { text(l, 'F3', 7, y, 'Courier'); y += 9; }
-  y += 13;
-  for (const l of wrapText(INV.body, 'F1', 10, 'normal', PW - 110)) { text(l, 'F1', 10, y, 'normal'); y += 13.5; }
-  y += 8;
-  for (const f of INV.facts) { text(f, 'F3', 8.5, y, 'Courier'); y += 12; }
-  text(INV.motto, 'F2', 9.5, PH - 34, 'bold italic');
-
-  // Zusammensetzen (WinAnsi: Text als Latin-1)
-  const enc = str => Uint8Array.from(str, ch => { const k = ch.charCodeAt(0); return k < 256 ? k : 63; });
-  const parts = [], offs = [];
-  let len = 0;
-  const push = b => { const u = typeof b === 'string' ? enc(b) : b; parts.push(u); len += u.length; };
-  const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); for (const b of [].concat(body)) push(b); push('\nendobj\n'); };
-  push('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');
-  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> /XObject << /Im1 7 0 R >> >> /Contents 8 0 R >>`);
-  obj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>');
-  obj(5, '<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>');
-  obj(6, '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>');
-  obj(7, [`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`, jpegBytes, '\nendstream']);
-  const cb = enc(c);
-  obj(8, [`<< /Length ${cb.length} >>\nstream\n`, cb, '\nendstream']);
-  const xref = len;
-  let x = 'xref\n0 9\n0000000000 65535 f \n';
-  for (let n = 1; n <= 8; n++) x += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
-  push(x + `trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
-  return new Blob(parts, {type: 'application/pdf'});
-}
-
-$('pdf').onclick = async () => {
-  const im = $('i-img');
-  const c = document.createElement('canvas'); c.width = 1000; c.height = Math.round(1000 * RATIO);
-  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-  x.drawImage(im, 0, 0, c.width, c.height);
-  const b64 = c.toDataURL('image/jpeg', .9).split(',')[1];
-  const bytes = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
-  const url = URL.createObjectURL(pdfBlob(bytes, c.width, c.height));
-  const a = document.createElement('a'); a.href = url; a.download = 'einladung.pdf';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-};
-window.addEventListener('resize', () => { if (!$('draw').classList.contains('hide')) size(); });
-}
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+/**
+ * Api.gs – Eingang der Web-App (Muster aus advent/gas).
+ *
+ * Frontend: fetch(URL, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON})
+ * Body: { aktion: 'start', token: '…', … }
+ * Antwort: { ok: true, … }  oder  { ok: false, fehler: 'code', text: 'Meldung' }
+ *
+ * Zugänge:
+ *   Gastcode     Spalte «Code» im Blatt Gaeste (ein Code pro Gast, steckt im QR-Code)
+ *   ADMIN_TOKEN  Skripteigenschaft, für die Abendseite
+ */
+
+var AKTIONEN = {
+  start: aktionStart_,
+  einliefern: aktionEinliefern_,
+  bearbeiten: aktionBearbeiten_,
+  zurueckziehen: aktionZurueckziehen_,
+  schaetzen: aktionSchaetzen_,
+  bild: aktionBild_
+};
+
+var ADMIN_AKTIONEN = {
+  admin_abend: adminAbend_,
+  admin_stand: adminStand_,
+  admin_zuschlag: adminZuschlag_,
+  admin_zuschlag_loeschen: adminZuschlagLoeschen_,
+  bild: aktionBild_
+};
+
+function doGet() {
+  return json_({ ok: true, dienst: 'auktion', hinweis: 'Diese Adresse wird von der Webseite per POST genutzt.' });
+}
+
+function doPost(e) {
+  return json_(verarbeiten_(e && e.postData ? e.postData.contents : ''));
+}
+
+function verarbeiten_(text) {
+  tabelleLeeren_();
+  try {
+    var anfrage;
+    try { anfrage = JSON.parse(text || '{}'); }
+    catch (x) { throw fehler_('anfrage', 'Die Anfrage war unlesbar.'); }
+    var ctx = zugang_(anfrage.token);
+    var aktion = String(anfrage.aktion || '');
+    var f = ctx.admin ? ADMIN_AKTIONEN[aktion] : AKTIONEN[aktion];
+    if (!f) throw fehler_('aktion', 'Unbekannte Aktion «' + aktion + '».');
+    var antwort = f(ctx, anfrage) || {};
+    antwort.ok = true;
+    return antwort;
+  } catch (err) {
+    if (err && err.istFehler) return { ok: false, fehler: err.code, text: err.message };
+    console.error(err && err.stack ? err.stack : err);
+    return { ok: false, fehler: 'server', text: 'Auf dem Server ist etwas schiefgegangen: ' + (err && err.message ? err.message : err) };
+  }
+}
+
+/** Prüft den Code. Gäste: Blatt Gaeste. Admin: Skripteigenschaft. */
+function zugang_(token) {
+  token = String(token || '').trim().toUpperCase();
+  var admin = PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN');
+  if (admin && token === admin.toUpperCase()) return { admin: true };
+  if (token.length >= 5) {
+    var g = lesen_('Gaeste').filter(function (o) { return o['Code'].toUpperCase() === token; })[0];
+    if (g) return { admin: false, gast: g, code: g['Code'] };
+  }
+  throw fehler_('token', 'Dieser Code ist unbekannt. Bitte den QR-Code nochmals scannen.');
+}
+
+function fehler_(code, text) {
+  var e = new Error(text);
+  e.istFehler = true;
+  e.code = code;
+  return e;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function gesperrt_(fn) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) throw fehler_('besetzt', 'Der Server ist gerade beschäftigt. Bitte nochmals versuchen.');
+  try { tabelleLeeren_(); return fn(); }
+  finally { lock.releaseLock(); }
+}
