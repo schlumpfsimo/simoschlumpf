@@ -2,12 +2,12 @@
  * auktion.js – gemeinsam für Gästeseite und Abendseite.
  * api(aktion, daten) spricht mit der Web-App. Ohne eingetragene Adresse läuft alles im
  * Demobetrieb: die echten Dateien aus gas/ laufen im Browser, Daten bleiben in localStorage.
- * Demo: ?g=DEMO01 bis DEMO12 (Gäste), abend.html?t=DEMOADMIN, ?demo=neu setzt zurück.
+ * Demo: Codes 10001 bis 10012 (Gäste), abend.html?t=DEMOADMIN, ?demo=neu setzt zurück.
  */
 (function () {
   var URL_API = window.AUKTION_API || '';
   var DEMO = !/^https:\/\//.test(URL_API);
-  var DEMO_SCHLUESSEL = 'simothebys-demo-2';
+  var DEMO_SCHLUESSEL = 'simothebys-demo-3';
   var demoBereit = null;
 
   function demoLaden() {
@@ -38,7 +38,7 @@
     zustand.props.ADMIN_TOKEN = 'DEMOADMIN';
     var namen = ['Gast A', 'Gast B', 'Gast C', 'Gast D', 'Gast E', 'Gast F', 'Gast G', 'Gast H', 'Gast I', 'Gast J', 'Gast K', 'Gast L'];
     namen.forEach(function (n, i) {
-      gas.anhaengen_('Gaeste', { 'Name': n, 'Code': 'DEMO' + (i < 9 ? '0' : '') + (i + 1) });
+      gas.anhaengen_('Gaeste', { 'Name': n, 'Code': String(10001 + i) });
     });
     gas.tabelleLeeren_();
     gas.codesErzeugen();
@@ -55,14 +55,14 @@
     ];
     var text = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation.';
     lose.forEach(function (l, i) {
-      var code = 'DEMO' + ('0' + ((i % 11) + 2)).slice(-2);
+      var code = String(10001 + (i % 11) + 1);
       var los = { token: code, aktion: 'einliefern', art: l[0], titel: l[1], beschreibung: text };
       if (i === 0 && bild) { los.bild = bild.bild; los.vorschau = bild.vorschau; }
       gas.verarbeiten_(JSON.stringify(los));
       namen.forEach(function (n, j) {
         if (Math.random() < 0.35) return;
         var b = Math.round(l[2] * Math.exp((Math.random() - 0.5) * 1.2) / 5) * 5;
-        gas.verarbeiten_(JSON.stringify({ token: 'DEMO' + (j < 9 ? '0' : '') + (j + 1), aktion: 'schaetzen', nr: i + 1, betrag: Math.max(5, b) }));
+        gas.verarbeiten_(JSON.stringify({ token: String(10001 + j), aktion: 'schaetzen', nr: i + 1, betrag: Math.max(5, b) }));
       });
     });
   }

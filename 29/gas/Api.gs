@@ -58,15 +58,23 @@ function verarbeiten_(text) {
 }
 
 /** Prüft den Code. Gäste: Blatt Gaeste. Admin: Skripteigenschaft. */
+/** Höchstens so viele falsche Codes pro Stunde, danach Pause für alle Anmeldungen (gegen Durchprobieren). */
+var FEHLVERSUCHE_PRO_STUNDE = 200;
+
 function zugang_(token) {
-  token = String(token || '').trim().toUpperCase();
+  token = String(token || '').replace(/\s+/g, '').toUpperCase();
   var admin = PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN');
   if (admin && token === admin.toUpperCase()) return { admin: true };
+  var cache = CacheService.getScriptCache();
+  var fehl = Number(cache.get('fehlversuche') || 0);
+  if (fehl >= FEHLVERSUCHE_PRO_STUNDE) throw fehler_('pause', 'Zu viele falsche Codes. Bitte in einer Stunde nochmals versuchen.');
   if (token.length >= 5) {
     var g = lesen_('Gaeste').filter(function (o) { return o['Code'].toUpperCase() === token; })[0];
     if (g) return { admin: false, gast: g, code: g['Code'] };
   }
-  throw fehler_('token', 'Dieser Code ist unbekannt. Bitte den QR-Code nochmals scannen.');
+  cache.put('fehlversuche', String(fehl + 1), 3600);
+  Utilities.sleep(2000);
+  throw fehler_('token', 'Diesen Code gibt es nicht.');
 }
 
 function fehler_(code, text) {

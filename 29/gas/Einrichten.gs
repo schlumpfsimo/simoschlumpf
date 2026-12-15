@@ -39,7 +39,7 @@ function einrichten() {
 
 /**
  * Nach dem Eintragen der Namen (Blatt Gaeste, Spalte A) ausführen.
- * Füllt fehlende Codes, Bieternummern (1, 2, 3 …) und Links. Bestehende bleiben.
+ * Füllt fehlende Codes (fünf Ziffern), Bieternummern (1, 2, 3 …) und Links. Bestehende bleiben.
  */
 function codesErzeugen() {
   return gesperrt_(function () {
@@ -52,7 +52,7 @@ function codesErzeugen() {
       var neu = false;
       if (!g['Code']) {
         var c;
-        do { c = zufall_(6); } while (codes.indexOf(c) >= 0);
+        do { c = zifferncode_(); } while (codes.indexOf(c) >= 0);
         codes.push(c); g['Code'] = c; neu = true;
       }
       if (!g['Bieternummer']) { g['Bieternummer'] = String(naechste++); neu = true; }
@@ -62,6 +62,12 @@ function codesErzeugen() {
     });
     console.log(gaeste.length + ' Gäste. Links stehen in Spalte D.');
   });
+}
+
+/** Fünfstelliger Code aus Ziffern, 10000 bis 99999. */
+function zifferncode_() {
+  var hex = Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+  return String(10000 + parseInt(hex, 16) % 90000);
 }
 
 /** Neuer Admin-Code, falls der Link in falsche Hände geraten ist. */

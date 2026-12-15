@@ -143,3 +143,11 @@ input:focus,textarea:focus,select:focus{outline:none}
   nav.reiter{gap:18px}
 }
 @media (min-width:900px){.liste{grid-template-columns:repeat(3,minmax(0,1fr))}.seite{max-width:1040px}}
+
+/* Anmeldung mit fünfstelligem Code */
+.anmelden{margin-top:34px;display:flex;flex-direction:column;align-items:center}
+.anmelden label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grau);margin-bottom:10px}
+.anmelden input{width:6.2em;font:inherit;font-size:30px;letter-spacing:.28em;text-align:center;padding:8px 0 8px .28em;border:0;border-bottom:1px solid var(--tinte);background:transparent;color:var(--tinte);font-variant-numeric:tabular-nums;border-radius:0}
+.anmelden input:focus{outline:none;border-bottom-width:2px;padding-bottom:7px}
+.anmelden input:disabled{color:var(--grau)}
+.anmelden .meldung{margin-top:16px;min-height:1.4em}

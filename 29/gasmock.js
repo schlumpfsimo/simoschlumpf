@@ -84,10 +84,15 @@
         setProperty: function (k, v) { zustand.props[k] = String(v); merke(); },
         deleteProperty: function (k) { delete zustand.props[k]; merke(); }
       }; } },
+      CacheService: { getScriptCache: function () { return {
+        get: function (k) { return (zustand.cache || {})[k] || null; },
+        put: function (k, v) { zustand.cache = zustand.cache || {}; zustand.cache[k] = String(v); }
+      }; } },
       LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; } },
       // Bytes bleiben im Demobetrieb Base64-Text: base64Decode/Encode reichen ihn nur durch.
       Utilities: {
         getUuid: uuid,
+        sleep: function () {},
         base64Decode: function (s) { return s; },
         base64Encode: function (s) { return s; },
         newBlob: function (bytes, typ, name) { return { bytes: bytes, typ: typ, name: name }; },

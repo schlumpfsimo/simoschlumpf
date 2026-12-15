@@ -31,7 +31,7 @@ Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Tex
 ## Demobetrieb
 
 Solange in `config.js` keine Adresse steht, läuft alles im Browser mit Platzhaltern. Daten bleiben im Browser.
-Gäste: `?g=DEMO01` bis `?g=DEMO12`. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
+Gäste: Codes `10001` bis `10012`, als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
 
 ## Einrichten
 

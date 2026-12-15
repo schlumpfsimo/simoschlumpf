@@ -63,7 +63,10 @@ h2.abschnitt:first-child{margin-top:28px}
 .karte .km{font-family:var(--serif);font-size:20px;width:100%;padding-bottom:8px;border-bottom:1px solid var(--linie)}
 .karte .knr{font-family:var(--serif);font-weight:300;font-size:110px;line-height:1.2;margin:auto 0 0}
 .karte .kname{font-size:18px;margin-top:10px}
-.karte .kqr{width:34%;margin:auto 0 8px}
+.karte .kunten{margin:auto 0 8px;display:flex;align-items:flex-end;justify-content:center;gap:16px;width:100%}
+.karte .kqr{width:27%}
+.karte .kcode{font-size:22px;letter-spacing:.12em;font-variant-numeric:tabular-nums;line-height:1.2}
+.karte .kcode span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grau)}
 .karte .kqr svg{width:100%;height:auto;display:block}
 .karte .kfuss{color:var(--grau);font-size:12px}
 
@@ -440,10 +443,11 @@ h2.abschnitt:first-child{margin-top:28px}
   }
   function karten(el) {
     el.innerHTML = '<div class="zeile-oben nichtdrucken"><h2 class="abschnitt">Bieterkarten</h2><button class="knopf nichtdrucken" id="drucken">Drucken</button></div>' +
-      '<p class="klein-i nichtdrucken">A6, vier pro A4-Seite. Der QR-Code führt zur Seite des Gasts.</p>' +
+      '<p class="klein-i nichtdrucken">A6, vier pro A4-Seite. Der QR-Code führt zur Seite des Gasts. Wer nicht scannen kann, tippt den Code auf simoschlumpf.ch/29 ein.</p>' +
       '<div class="karten">' + S.bieter.map(function (b) {
         return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname">' + esc(b.name) + '</div>' +
-          '<div class="kqr">' + (b.link ? qrSvg(b.link) : '') + '</div><div class="kfuss">Auktion 29 · Basel, 29. Januar 2027</div></div>';
+          '<div class="kunten"><div class="kqr">' + (b.link ? qrSvg(b.link) : '') + '</div>' +
+          (b.code ? '<div class="kcode"><span>Code</span>' + esc(b.code) + '</div>' : '') + '</div><div class="kfuss">Auktion 29 · Basel, 29. Januar 2027</div></div>';
       }).join('') + '</div>';
     document.getElementById('drucken').onclick = function () { window.print(); };
   }

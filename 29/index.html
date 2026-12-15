@@ -21,36 +21,86 @@
   var seite = document.getElementById('seite');
   var S = { daten: null, filter: '' };
 
-  // Code aus dem QR-Link, sonst der zuletzt benutzte
+  // Code aus dem QR-Link (?g=48213 oder ?48213), sonst der auf diesem Gerät gemerkte
+  var SCHLUESSEL = 'simothebys-code';
   var q = new URLSearchParams(location.search);
-  var code = (q.get('g') || '').trim().toUpperCase();
-  if (code) { try { localStorage.setItem('simothebys-code', code); } catch (x) {} }
-  else { try { code = localStorage.getItem('simothebys-code') || ''; } catch (x) {} }
-  if (!code) return;
-  window.AUKTION_TOKEN = code;
+  var ausLink = (q.get('g') || (/^\?\d{5}$/.test(location.search) ? location.search.slice(1) : '')).replace(/\s+/g, '');
+  var gemerkt = '';
+  try { gemerkt = localStorage.getItem(SCHLUESSEL) || ''; } catch (x) {}
+  if (ausLink && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+  var inhalt;
 
-  seite.innerHTML =
-    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
-    '<span class="paddel" id="paddel" hidden></span></header>' +
-    '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
-    '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
-    '<main id="inhalt"><p class="laden">Der Katalog wird geladen.</p></main>' +
-    '<footer class="fuss"><a href="#bedingungen">Bedingungen</a><span id="fussname"></span></footer>';
-  var inhalt = document.getElementById('inhalt');
+  if (ausLink || gemerkt) anmelden(ausLink || gemerkt, null);
+  else eingabe('');
 
-  A.api('start').then(function (r) {
+  // Anmeldemaske: ein Feld für fünf Ziffern, meldet sich bei der fünften Ziffer selbst an
+  function eingabe(meldung) {
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span>' +
+      '<form class="anmelden" id="anmelden" autocomplete="off">' +
+      '<label for="codefeld">Ihr Code</label>' +
+      '<input id="codefeld" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="one-time-code" spellcheck="false">' +
+      '<p class="meldung" id="anmeldemeldung" role="status">' + esc(meldung || 'Fünf Ziffern, auf Ihrer Bieterkarte.') + '</p>' +
+      '</form></header>';
+    var feld = document.getElementById('codefeld');
+    var form = document.getElementById('anmelden');
+    var laeuft = false;
+    function pruefen() {
+      var w = feld.value.replace(/\D/g, '').slice(0, 5);
+      if (w !== feld.value) feld.value = w;
+      if (w.length === 5 && !laeuft) {
+        laeuft = true; feld.disabled = true;
+        document.getElementById('anmeldemeldung').textContent = 'Einen Moment.';
+        anmelden(w, function (text) {
+          laeuft = false; feld.disabled = false; feld.value = ''; feld.focus();
+          document.getElementById('anmeldemeldung').textContent = text;
+        });
+      }
+    }
+    feld.addEventListener('input', pruefen);
+    form.addEventListener('submit', function (e) { e.preventDefault(); pruefen(); });
+    feld.focus();
+  }
+
+  function anmelden(code, fehlerAnzeigen) {
+    window.AUKTION_TOKEN = code;
+    A.api('start').then(function (r) {
+      try { localStorage.setItem(SCHLUESSEL, code); } catch (x) {}
+      aufbauen(r);
+    }, function (f) {
+      var text = f.text || 'Die Seite konnte nicht geladen werden.';
+      if (f.fehler === 'token') { try { localStorage.removeItem(SCHLUESSEL); } catch (x) {} }
+      if (fehlerAnzeigen) fehlerAnzeigen(text);
+      else eingabe(text);
+    });
+  }
+
+  function abmelden() {
+    try { localStorage.removeItem(SCHLUESSEL); } catch (x) {}
+    window.AUKTION_TOKEN = ''; S.daten = null;
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    eingabe('');
+  }
+
+  function aufbauen(r) {
     S.daten = r;
+    seite.innerHTML =
+      '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
+      '<span class="paddel" id="paddel" hidden></span></header>' +
+      '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
+      '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
+      '<main id="inhalt"></main>' +
+      '<footer class="fuss"><a href="#bedingungen">Bedingungen</a>' +
+      '<span><span id="fussname"></span> · <a href="#" id="abmelden">Abmelden</a></span></footer>';
+    inhalt = document.getElementById('inhalt');
     var p = document.getElementById('paddel');
     p.textContent = 'Nr. ' + r.gast.bieternummer; p.hidden = !r.gast.bieternummer;
     p.title = 'Ihre Bieternummer';
     document.getElementById('fussname').textContent = r.gast.name;
+    document.getElementById('abmelden').addEventListener('click', function (e) { e.preventDefault(); abmelden(); });
     zeigen();
-  }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span>' +
-      '<p class="meldung">' + esc(f.text || 'Die Seite konnte nicht geladen werden.') + '</p></header>';
-  });
+  }
 
-  window.addEventListener('hashchange', zeigen);
+  window.addEventListener('hashchange', function () { if (S.daten) zeigen(); });
 
   function los(nr) { return S.daten.lose.filter(function (l) { return l.nr === nr; })[0]; }
   function ersetzen(neu) {
