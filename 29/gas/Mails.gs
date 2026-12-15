@@ -7,6 +7,7 @@
  * Platzhalter in geschweiften Klammern, z. B. {Vorname}, {Link}, {Code}, {Nr}.
  * Jede Mail steht im Blatt «Mails». Eine Sammelmail geht pro Gast nur einmal raus.
  * Gestaltet wie die Seite (htmlMail_), mit reinem Text als Ersatz für Mailprogramme ohne Gestaltung.
+ * Unterschrift aus dem Text «Mail: Signatur». Beim Zuschlag und in der Abrechnung ein Beleg mit TWINT-QR.
  */
 
 var MAIL_ABSENDER = "Simotheby's";
@@ -29,20 +30,25 @@ function grundwerte_(g, sp) {
   };
 }
 
-/** Schickt eine Mail mit den Texten «Mail <art>: Betreff» und «Mail <art>: Text». */
-function mailAn_(g, art, werte) {
+/** Schickt eine Mail mit den Texten «Mail <art>: Betreff» und «Mail <art>: Text».
+ *  bloecke: { Beleg: {text, html}, Ersteigert: {...}, Eingeliefert: {...} } für Platzhalter, die im HTML gestaltet erscheinen. */
+function mailAn_(g, art, werte, bloecke) {
   var an = String(g['E-Mail'] || '').trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(an)) return false;
   var sp = sprache_(g);
+  bloecke = bloecke || {};
   var w = Object.assign(grundwerte_(g, sp), werte || {});
+  var wText = Object.assign({}, w), wHtml = Object.assign({}, w);
+  Object.keys(bloecke).forEach(function (k) { wText[k] = bloecke[k].text || ''; wHtml[k] = bloecke[k].html ? '[[' + k + ']]' : ''; });
+  var vorlage = text_('Mail ' + art + ': Text', sp);
+  var signatur = text_('Mail: Signatur', sp);
   var betreff = fuellen_(text_('Mail ' + art + ': Betreff', sp), w);
-  var text = fuellen_(text_('Mail ' + art + ': Text', sp), w);
+  var text = fuellen_(vorlage, wText) + (signatur ? '\n\n' + signatur : '');
+  var html = htmlMail_(fuellen_(vorlage, wHtml), sp, { betreff: betreff, signatur: signatur, bloecke: bloecke });
+  var post = { to: an, subject: betreff, body: text, htmlBody: html.html, name: MAIL_ABSENDER };
+  if (html.bilder) post.inlineImages = html.bilder;
   var status = 'gesendet';
-  try {
-    MailApp.sendEmail({ to: an, subject: betreff, body: text, htmlBody: htmlMail_(text, sp, w.Link), name: MAIL_ABSENDER });
-  } catch (x) {
-    status = 'Fehler: ' + (x && x.message ? x.message : x);
-  }
+  try { MailApp.sendEmail(post); } catch (x) { status = 'Fehler: ' + (x && x.message ? x.message : x); }
   try {
     anhaengen_('Mails', { 'Zeit': zeitstempel_(), 'Art': art, 'Bietnummer': g['Bietnummer'], 'An': an, 'Betreff': betreff, 'Status': status });
   } catch (x) { /* Protokoll ist nicht wichtig */ }
@@ -59,12 +65,20 @@ function mailBestaetigung_(g) {
   mailAn_(g, 'Bestätigung', { Antwort: text_(antworten[g['Antwort']] || '', sp) || antworten[g['Antwort']] || '' });
 }
 
-/** Beim Zuschlag an die kaufende Person. */
+/** Beim Zuschlag an die kaufende Person, mit Beleg wie auf dem Bondrucker. */
 function mailZuschlag_(los, preis, bietnummer) {
   if (!jaNein_(einstellung_('Mail beim Zuschlag'))) return;
-  var g = lesen_('Gaeste').filter(function (x) { return x['Bietnummer'] === String(bietnummer); })[0];
+  var gaeste = lesen_('Gaeste');
+  var g = gaeste.filter(function (x) { return x['Bietnummer'] === String(bietnummer); })[0];
   if (!g) return;
-  mailAn_(g, 'Zuschlag', { Los: los['Nr'], Titel: los['Titel'], Preis: chf_(preis) });
+  var einl = gaeste.filter(function (x) { return x['Code'] === los['Code']; })[0];
+  var sp = sprache_(g);
+  var beleg = belegBlock_(sp, {
+    nr: los['Nr'], titel: los['Titel'], preis: preis, bieter: g['Bietnummer'], name: anzeigename_(g),
+    einlieferer: einl ? anzeigename_(einl) : '',
+    zeit: Utilities.formatDate(new Date(), 'Europe/Zurich', 'd.M.yyyy, H.mm') + (sp === 'en' ? '' : ' Uhr')
+  });
+  mailAn_(g, 'Zuschlag', { Los: los['Nr'], Titel: los['Titel'], Preis: chf_(preis) }, { Beleg: beleg });
 }
 
 // ------------------------------------------------------------------ per Knopf
@@ -110,19 +124,84 @@ function adminMailsSenden_(ctx, a) {
     try { rest = MailApp.getRemainingDailyQuota(); } catch (x) { rest = 100; }
     var liste = e.liste.slice(0, Math.max(0, rest));
     liste.forEach(function (g) {
-      var werte = {};
-      if (a.art === 'katalog') {
-        werte.Abwesend = jaNein_(g['Abwesend']) ? text_('Mail Katalog: Zusatz abwesend', sprache_(g)) : '';
-      }
-      if (a.art === 'abrechnung') werte = abrechnungTexte_(g);
-      if (mailAn_(g, e.name, werte)) ok++; else fehler++;
+      var werte = {}, bloecke = null;
+      if (a.art === 'katalog') werte.Abwesend = jaNein_(g['Abwesend']) ? text_('Mail Katalog: Zusatz abwesend', sprache_(g)) : '';
+      if (a.art === 'abrechnung') bloecke = abrechnungBloecke_(g);
+      if (mailAn_(g, e.name, werte, bloecke)) ok++; else fehler++;
     });
     return { gesendet: ok, fehler: fehler, uebrig: e.liste.length - liste.length };
   });
 }
 
-/** Bausteine der Abrechnung: was gekauft, was von den eigenen Losen verkauft wurde. */
-function abrechnungTexte_(g) {
+// ------------------------------------------------------------------ Beleg und Abrechnung
+
+/** TWINT-QR als Bild für die Mail (aus dem gelesenen Code oder dem hochgeladenen Bild). */
+function twintBild_() {
+  var p = PropertiesService.getScriptProperties();
+  try {
+    var t = p.getProperty('TWINT_TEXT');
+    if (t) {
+      var qr = qrcode(0, 'M'); qr.addData(t); qr.make();
+      var url = qr.createDataURL(6, 2);
+      return Utilities.newBlob(Utilities.base64Decode(url.split(',')[1]), 'image/gif', 'twint.gif');
+    }
+    var id = p.getProperty('TWINT_BILD');
+    if (id) return DriveApp.getFileById(id).getBlob().setName('twint.png');
+  } catch (x) { console.error(x); }
+  return null;
+}
+
+function twintLink_() {
+  var t = PropertiesService.getScriptProperties().getProperty('TWINT_TEXT') || '';
+  return /^https?:\/\//.test(t) ? t : '';
+}
+
+/** Zeilen [Bezeichnung, Wert] als Tabelle wie auf dem Beleg. */
+function zeilenHtml_(zeilen) {
+  var sans = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + zeilen.map(function (z) {
+    return '<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #e2e2e2;font-family:' + sans + ';font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#6e6e6e;vertical-align:top;width:38%">' +
+      htmlEsc_(z[0]) + '</td><td style="padding:7px 0;border-bottom:1px solid #e2e2e2;font-family:' + sans + ';font-size:15px;color:#111111;vertical-align:top' +
+      (z[2] ? ';font-weight:bold' : '') + '">' + htmlEsc_(z[1]).replace(/\n/g, '<br>') + '</td></tr>';
+  }).join('') + '</table>';
+}
+
+/** Kasten «Bezahlen mit TWINT»: QR, Betrag, Mitteilung, Link falls vorhanden. */
+function twintHtml_(sp, betrag, mitteilung) {
+  var sans = "'Helvetica Neue',Helvetica,Arial,sans-serif", en = sp === 'en';
+  var link = twintLink_();
+  return '<div style="margin-top:18px;padding-top:16px;border-top:1px dashed #111111;text-align:center;font-family:' + sans + '">' +
+    '<div style="font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#111111">' + htmlEsc_(text_('Bezahlen mit TWINT', sp) || 'Bezahlen mit TWINT') + '</div>' +
+    '<img src="cid:twintqr" width="170" height="170" alt="TWINT QR" style="display:block;margin:12px auto;width:170px;height:170px">' +
+    '<div style="font-size:14px;color:#111111">' + htmlEsc_((en ? 'Enter ' : 'Betrag ') + chf_(betrag) + (en ? ', message «' : ' eingeben, Mitteilung «') + mitteilung + '».') + '</div>' +
+    (link ? '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto 0"><tr><td style="background:#111111"><a href="' + htmlEsc_(link) +
+      '" style="display:inline-block;padding:11px 20px;font-size:15px;color:#ffffff;text-decoration:none">' + (en ? 'Pay with TWINT' : 'Mit TWINT bezahlen') + '</a></td></tr></table>' : '') +
+    '</div>';
+}
+
+/** Beleg wie auf dem Bondrucker (Kopie für die kaufende Person). */
+function belegBlock_(sp, d) {
+  var en = sp === 'en', t = function (s) { return text_(s, sp) || s; };
+  var zeilen = [
+    [t('Los'), d.nr + ', ' + d.titel],
+    [t('Zuschlag'), chf_(d.preis), true],
+    [t('Käufer:in'), (en ? 'No. ' : 'Nr. ') + d.bieter + (d.name ? '\n' + d.name : '')]
+  ];
+  if (d.einlieferer) zeilen.push([en ? 'Consigned by' : 'Eingeliefert von', d.einlieferer]);
+  zeilen.push([t('Zeit'), d.zeit]);
+  var text = t('Beleg Käufer:in').toUpperCase() + '\n' + zeilen.map(function (z) { return z[0] + ': ' + z[1].replace(/\n/g, ', '); }).join('\n') +
+    '\n' + t('Bezahlen mit TWINT') + ': ' + (en ? 'enter ' : 'Betrag ') + chf_(d.preis) + (en ? ', message «Lot ' : ' eingeben, Mitteilung «Los ') + d.nr + '»' + (twintLink_() ? '\n' + twintLink_() : '');
+  var bild = twintBild_();
+  var html = '<div style="border:1px solid #111111;padding:18px 20px 20px;margin:6px 0 20px">' +
+    '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:20px;text-align:center;letter-spacing:1px">SIMOTHEBY\'S</div>' +
+    '<div style="margin:10px 0 6px;padding:5px 0;border-top:1px solid #111111;border-bottom:1px solid #111111;text-align:center;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.8px;text-transform:uppercase">' +
+    htmlEsc_(t('Beleg Käufer:in')) + '</div>' + zeilenHtml_(zeilen) +
+    (bild ? twintHtml_(sp, d.preis, (en ? 'Lot ' : 'Los ') + d.nr) : '') + '</div>';
+  return { text: text, html: html, bilder: bild ? { twintqr: bild } : null };
+}
+
+/** Abrechnung: was gekauft (mit Total und TWINT, falls offen), was von den eigenen Losen verkauft wurde. */
+function abrechnungBloecke_(g) {
   var sp = sprache_(g), en = sp === 'en';
   var zs = zuschlaege_(), namen = {};
   lesen_('Gaeste').forEach(function (x) { namen[x['Bietnummer']] = anzeigename_(x); });
@@ -130,20 +209,41 @@ function abrechnungTexte_(g) {
   aktiveLose_().forEach(function (l) {
     var z = zs[l['Nr']];
     if (z && z['Status'] === 'zugeschlagen' && z['Bietnummer'] === g['Bietnummer']) {
-      gekauft.push((en ? 'Lot ' : 'Los ') + l['Nr'] + ', ' + l['Titel'] + ': ' + chf_(zahl_(z['Preis'])));
+      gekauft.push([(en ? 'Lot ' : 'Los ') + l['Nr'], l['Titel'] + '\n' + chf_(zahl_(z['Preis']))]);
       summe += zahl_(z['Preis']);
       if (!jaNein_(z['Bezahlt'])) offen = true;
     }
     if (l['Code'] === g['Code'] && z) {
-      verkauft.push((en ? 'Lot ' : 'Los ') + l['Nr'] + ', ' + l['Titel'] + ': ' + (z['Status'] === 'zugeschlagen'
-        ? (en ? 'sold for ' : 'zugeschlagen für ') + chf_(zahl_(z['Preis'])) + (en ? ' to ' : ' an ') + (namen[z['Bietnummer']] || 'Nr. ' + z['Bietnummer'])
-        : (en ? 'unsold' : 'unverkauft')));
+      verkauft.push([(en ? 'Lot ' : 'Los ') + l['Nr'], l['Titel'] + '\n' + (z['Status'] === 'zugeschlagen'
+        ? chf_(zahl_(z['Preis'])) + (en ? ', to ' : ', an ') + (namen[z['Bietnummer']] || 'Nr. ' + z['Bietnummer'])
+        : (en ? 'unsold' : 'unverkauft'))]);
     }
   });
-  var teil1 = gekauft.length ? text_('Mail Abrechnung: Ersteigert', sp) + '\n' + gekauft.join('\n') + '\n' +
-    (en ? 'Total: ' : 'Total: ') + chf_(summe) + '\n' + (offen ? text_('Zahlungshinweis', sp) : text_('Bezahlt. Danke.', sp)) : '';
-  var teil2 = verkauft.length ? text_('Mail Abrechnung: Eingeliefert', sp) + '\n' + verkauft.join('\n') : '';
-  return { Ersteigert: teil1, Eingeliefert: teil2 };
+  var titel = function (s) {
+    return '<div style="margin:6px 0 8px;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#111111">' + htmlEsc_(s) + '</div>';
+  };
+  var aus = {};
+  if (gekauft.length) {
+    var kopf = text_('Mail Abrechnung: Ersteigert', sp);
+    var mitTotal = gekauft.concat([[en ? 'Total' : 'Total', chf_(summe), true]]);
+    var bild = offen ? twintBild_() : null;
+    var hinweis = offen ? text_('Zahlungshinweis', sp) : text_('Bezahlt. Danke.', sp);
+    aus.Ersteigert = {
+      text: kopf + '\n' + gekauft.map(function (z) { return z[0] + ', ' + z[1].replace('\n', ': '); }).join('\n') + '\nTotal: ' + chf_(summe) + '\n' + hinweis,
+      html: '<div style="margin:6px 0 22px">' + titel(kopf.replace(/:$/, '')) + zeilenHtml_(mitTotal) +
+        (bild ? twintHtml_(sp, summe, en ? 'Statement No. ' + g['Bietnummer'] : 'Abrechnung Nr. ' + g['Bietnummer']) : '') +
+        '<p style="margin:14px 0 0;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:14px;color:#6e6e6e">' + htmlEsc_(hinweis) + '</p></div>',
+      bilder: bild ? { twintqr: bild } : null
+    };
+  }
+  if (verkauft.length) {
+    var kopf2 = text_('Mail Abrechnung: Eingeliefert', sp);
+    aus.Eingeliefert = {
+      text: kopf2 + '\n' + verkauft.map(function (z) { return z[0] + ', ' + z[1].replace('\n', ': '); }).join('\n'),
+      html: '<div style="margin:6px 0 22px">' + titel(kopf2.replace(/:$/, '')) + zeilenHtml_(verkauft) + '</div>'
+    };
+  }
+  return aus;
 }
 
 // ------------------------------------------------------------------ Gestaltung
@@ -153,53 +253,66 @@ function htmlEsc_(s) {
 }
 
 /**
- * Rahmen im Stil der Seite: Schriftzug, Thema in Morado, feine Linien, schwarzer Knopf zur Seite.
+ * Rahmen im Stil der Seite und der Auktionshäuser: Schriftzug, Thema in Morado, Betreff als Titel,
+ * feine Linien, Knopf zur Seite, Unterschrift, Fuss.
  * Mailprogramme laden keine eigenen Schriften: Georgia statt Noto Serif, Helvetica/Arial statt Inter.
- * Aus dem Text: Absätze an Leerzeilen; eine Zeile, die nur aus dem persönlichen Link besteht, wird zum Knopf
- * (eine kurze Zeile mit Doppelpunkt direkt davor, etwa «Ihre Seite:», fällt weg); der Gruss «Simotheby's …» am Schluss fällt weg,
- * weil der Kopf ihn schon zeigt.
+ * Aus dem Text: Absätze an Leerzeilen. Eine Zeile, die nur aus einem Link besteht, wird zum Knopf.
+ * Ein Absatz aus lauter Zeilen «Bezeichnung: Wert» wird zur Tabelle. [[Beleg]] usw. werden zu den Blöcken.
  */
-function htmlMail_(text, sp, link) {
+function htmlMail_(text, sp, o) {
   var serif = "Georgia,'Times New Roman',serif", sans = "'Helvetica Neue',Helvetica,Arial,sans-serif";
-  var knopfText = text_('Zu Ihrer Seite', sp) || (sp === 'en' ? 'Your page' : 'Zu Ihrer Seite');
+  var en = sp === 'en';
+  var knopfText = text_('Zu Ihrer Seite', sp) || (en ? 'Your page' : 'Zu Ihrer Seite');
   var thema = text_('Thema', sp) || '¡No pasaraños!';
-  var absaetze = String(text || '').split(/\n\s*\n/).map(function (a) { return a.trim(); }).filter(Boolean);
-  if (absaetze.length && /^Simotheby's/.test(absaetze[absaetze.length - 1])) absaetze.pop();
+  var bilder = null;
   var knopf = function (url) {
-    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px"><tr><td style="background:#111111">' +
-      '<a href="' + htmlEsc_(url) + '" style="display:inline-block;padding:13px 24px;font-family:' + sans + ';font-size:16px;color:#ffffff;text-decoration:none">' +
+    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td style="background:#111111">' +
+      '<a href="' + htmlEsc_(url) + '" style="display:inline-block;padding:14px 28px;font-family:' + sans + ';font-size:15px;letter-spacing:.5px;color:#ffffff;text-decoration:none">' +
       htmlEsc_(knopfText) + '</a></td></tr></table>';
   };
+  var absaetze = String(text || '').split(/\n\s*\n/).map(function (a) { return a.trim(); }).filter(Boolean);
   var inhalt = absaetze.map(function (a) {
-    var zeilen = a.split('\n'), teile = [];
-    zeilen.forEach(function (z, i) {
-      var zt = z.trim();
-      if (/^https?:\/\/\S+$/.test(zt)) {
-        // «Ihre Seite:» direkt davor fällt weg, längere Sätze bleiben stehen
-        if (teile.length && /:\s*$/.test(zeilen[i - 1] || '') && (zeilen[i - 1] || '').trim().length <= 25) teile.pop();
-        teile.push({ knopf: zt });
-      } else teile.push({ text: z });
-    });
-    var html = '', text = [];
-    function textAus() {
-      if (!text.length) return;
-      html += '<p style="margin:0 0 16px">' + text.map(htmlEsc_).join('<br>') + '</p>';
-      text = [];
+    var block = a.match(/^\[\[(\w+)\]\]$/);
+    if (block) {
+      var b = o.bloecke[block[1]];
+      if (!b || !b.html) return '';
+      if (b.bilder) bilder = Object.assign(bilder || {}, b.bilder);
+      return b.html;
     }
-    teile.forEach(function (t) { if (t.knopf) { textAus(); html += knopf(t.knopf); } else text.push(t.text); });
-    textAus();
+    var zeilen = a.split('\n').map(function (z) { return z.trim(); });
+    if (zeilen.length === 1 && /^https?:\/\/\S+$/.test(zeilen[0])) return knopf(zeilen[0]);
+    if (zeilen.length > 1 && zeilen.every(function (z) { return /^[^:]{1,28}:\s+\S/.test(z) && !/^https?:/.test(z); })) {
+      return '<div style="margin:0 0 20px">' + zeilenHtml_(zeilen.map(function (z) { var i = z.indexOf(':'); return [z.slice(0, i), z.slice(i + 1).trim()]; })) + '</div>';
+    }
+    var html = '', text = [];
+    var aus = function () { if (text.length) { html += '<p style="margin:0 0 16px">' + text.map(htmlEsc_).join('<br>') + '</p>'; text = []; } };
+    zeilen.forEach(function (z, i) {
+      if (/^https?:\/\/\S+$/.test(z)) {
+        if (text.length && /:\s*$/.test(text[text.length - 1]) && text[text.length - 1].length <= 25) text.pop();
+        aus(); html += knopf(z);
+      } else text.push(z);
+    });
+    aus();
     return html;
   }).join('');
+  var titel = String(o.betreff || '').replace(/^Simotheby's:\s*/, '');
+  var sig = String(o.signatur || '').split('\n').map(function (z) { return z.trim(); }).filter(Boolean);
+  var sigHtml = sig.length ? '<div style="margin-top:8px;padding-top:18px;border-top:1px solid #e2e2e2">' +
+    '<div style="font-family:' + serif + ';font-size:19px;color:#111111">' + htmlEsc_(sig[0]) + '</div>' +
+    sig.slice(1).map(function (z) { return '<div style="font-family:' + sans + ';font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#6e6e6e;margin-top:4px">' + htmlEsc_(z) + '</div>'; }).join('') +
+    '</div>' : '';
   var fuss = htmlEsc_((text_('Auktion 29', sp) || 'Auktion 29') + ', ' + (text_('Basel, Freitag, 29. Januar 2027', sp) || 'Basel, Freitag, 29. Januar 2027'));
-  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
-    '<body style="margin:0;padding:0;background:#f4f4f4">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f4"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff">' +
-    '<tr><td style="padding:34px 36px 6px;font-family:' + serif + ';font-size:30px;letter-spacing:1px;color:#111111">SIMOTHEBY\'S</td></tr>' +
-    '<tr><td style="padding:0 36px 22px;font-family:' + serif + ';font-size:20px;color:#5B2A86">' + htmlEsc_(thema) + '</td></tr>' +
-    '<tr><td style="padding:0 36px"><div style="border-top:1px solid #d4d4d4;height:1px;line-height:1px;font-size:1px">&nbsp;</div></td></tr>' +
-    '<tr><td style="padding:26px 36px 12px;font-family:' + sans + ';font-size:16px;line-height:1.5;color:#111111">' + inhalt + '</td></tr>' +
-    '<tr><td style="padding:0 36px"><div style="border-top:1px solid #d4d4d4;height:1px;line-height:1px;font-size:1px">&nbsp;</div></td></tr>' +
-    '<tr><td style="padding:16px 36px 30px;font-family:' + sans + ';font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#6e6e6e">' + fuss + '</td></tr>' +
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f2f2f0">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f2f0"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-top:3px solid #111111">' +
+    '<tr><td align="center" style="padding:30px 36px 0;font-family:' + serif + ';font-size:34px;letter-spacing:3px;color:#111111">SIMOTHEBY\'S</td></tr>' +
+    '<tr><td align="center" style="padding:8px 36px 0;font-family:' + sans + ';font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#6e6e6e">' + htmlEsc_(en ? 'Auction 29, Basel' : 'Auktion 29, Basel') + '</td></tr>' +
+    '<tr><td style="padding:22px 36px 0"><div style="border-top:1px solid #111111;height:1px;line-height:1px;font-size:1px">&nbsp;</div></td></tr>' +
+    '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:17px;color:#5B2A86">' + htmlEsc_(thema) + '</td></tr>' +
+    '<tr><td style="padding:6px 36px 0;font-family:' + serif + ';font-size:27px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:#111111">' + htmlEsc_(titel) + '</td></tr>' +
+    '<tr><td style="padding:24px 36px 14px;font-family:' + sans + ';font-size:16px;line-height:1.55;color:#111111">' + inhalt + sigHtml + '</td></tr>' +
+    '<tr><td style="padding:20px 36px 28px;background:#fafaf8;border-top:1px solid #e2e2e2;font-family:' + sans + ';font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#6e6e6e">' + fuss + '</td></tr>' +
     '</table></td></tr></table></body></html>';
+  return { html: html, bilder: bilder };
 }
