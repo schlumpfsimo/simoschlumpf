@@ -22,6 +22,7 @@
     'Die Seite konnte nicht geladen werden.': 'The page could not be loaded.',
     'Keine Verbindung. Bitte nochmals versuchen.': 'No connection. Please try again.',
     // Kopf und Fuss
+    'Simotheby\'s, Basel, seit 1998': 'Simotheby\'s, Basel, since 1998',
     'Katalog': 'Catalogue', 'Einliefern': 'Consign', 'Meine Lose': 'My lots', 'Live': 'Live',
     'Bedingungen': 'Conditions of sale', 'Antwort': 'Reply', 'Abmelden': 'Sign out',
     'Ihre Bietnummer': 'Your bidder number', 'Platzhalter': 'Placeholder',
