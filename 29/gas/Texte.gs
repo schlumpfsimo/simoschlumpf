@@ -36,6 +36,7 @@ var TEXTE_STANDARD = [
   ['Die Seite konnte nicht geladen werden.', 'Die Seite konnte nicht geladen werden.', 'The page could not be loaded.', 'Anmeldung'],
   ['Keine Verbindung. Bitte nochmals versuchen.', 'Keine Verbindung. Bitte nochmals versuchen.', 'No connection. Please try again.', 'Anmeldung'],
   ['Katalog', 'Katalog', 'Catalogue', 'Kopf und Fuss'],
+  ['Simotheby\'s, Basel, seit 1998', 'Simotheby\'s, Basel, seit 1998', 'Simotheby\'s, Basel, since 1998', 'Kopf und Fuss'],
   ['Einliefern', 'Einliefern', 'Consign', 'Kopf und Fuss'],
   ['Meine Lose', 'Meine Lose', 'My lots', 'Kopf und Fuss'],
   ['Live', 'Live', 'Live', 'Kopf und Fuss'],
