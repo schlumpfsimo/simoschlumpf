@@ -22,11 +22,11 @@ function aktionVorbieten_(ctx, a) {
     if (zuschlaege_()[nr]) throw fehler_('vorbei', 'Los ' + nr + ' ist schon versteigert.');
     var st = standLesen_();
     if (st && String(st.nr) === nr) throw fehler_('vorbei', 'Los ' + nr + ' wird gerade versteigert.');
-    var bieter = ctx.gast['Bieternummer'];
-    var gleich = function (z) { return String(zahl_(z['Bieternummer'])) === bieter && String(zahl_(z['Los'])) === nr; };
+    var bieter = ctx.gast['Bietnummer'];
+    var gleich = function (z) { return String(zahl_(z['Bietnummer'])) === bieter && String(zahl_(z['Los'])) === nr; };
     var alt = lesen_('Gebote').filter(gleich)[0];
     if (betrag > 0 && alt) { alt['Höchstgebot'] = betrag; alt['Erfasst'] = zeitstempel_(); alt['Notiz'] = 'Webseite'; aktualisieren_('Gebote', alt); }
-    else if (betrag > 0) anhaengen_('Gebote', { 'Bieternummer': bieter, 'Los': nr, 'Höchstgebot': betrag, 'Notiz': 'Webseite', 'Erfasst': zeitstempel_() });
+    else if (betrag > 0) anhaengen_('Gebote', { 'Bietnummer': bieter, 'Los': nr, 'Höchstgebot': betrag, 'Notiz': 'Webseite', 'Erfasst': zeitstempel_() });
     else if (alt) loeschenWo_('Gebote', gleich);
     return { nr: zahl_(nr), vorgebot: betrag || null };
   });
@@ -35,9 +35,9 @@ function aktionVorbieten_(ctx, a) {
 /** Höchstgebote des Gasts: { '12': 150 } */
 function meineVorgebote_(g) {
   var m = {};
-  if (!g || !g['Bieternummer']) return m;
+  if (!g || !g['Bietnummer']) return m;
   lesen_('Gebote').forEach(function (z) {
-    if (String(zahl_(z['Bieternummer'])) === g['Bieternummer']) m[String(zahl_(z['Los']))] = Math.round(zahl_(z['Höchstgebot']));
+    if (String(zahl_(z['Bietnummer'])) === g['Bietnummer']) m[String(zahl_(z['Los']))] = Math.round(zahl_(z['Höchstgebot']));
   });
   return m;
 }
@@ -58,7 +58,7 @@ function liveBauen_(st) {
     try { l = losFinden_(st.nr); } catch (x) { l = null; }
     if (l) {
       var namen = {};
-      lesen_('Gaeste').forEach(function (g) { namen[g['Bieternummer']] = anzeigename_(g); });
+      lesen_('Gaeste').forEach(function (g) { namen[g['Bietnummer']] = anzeigename_(g); });
       aus.los = {
         nr: zahl_(l['Nr']), art: l['Art'], titel: l['Titel'], bild: !!l['Bild'],
         preis: st.preis || 0, naechster: st.naechster || 0, status: st.status || '', hammer: st.hammer || 0,
@@ -81,14 +81,14 @@ function liveSpeichern_(st) {
 function aktionLive_(ctx) {
   var c = CacheService.getScriptCache().get('live');
   var live = c ? JSON.parse(c) : liveSpeichern_(standLesen_());
-  return { live: live, ich: ctx.gast['Bieternummer'] };
+  return { live: live, ich: ctx.gast['Bietnummer'] };
 }
 
 /** Online-Gebot: den angezeigten nächsten Betrag für das laufende Los. */
 function aktionBieten_(ctx, a) {
   if (!jaNein_(einstellung_('Online bieten'))) throw fehler_('online', 'Online bieten ist nicht offen.');
-  var bieter = ctx.gast['Bieternummer'];
-  if (!bieter) throw fehler_('online', 'Für diesen Code gibt es keine Bieternummer.');
+  var bieter = ctx.gast['Bietnummer'];
+  if (!bieter) throw fehler_('online', 'Für diesen Code gibt es keine Bietnummer.');
   var st = standLesen_();
   var nr = zahl_(a.nr), preis = Math.round(zahl_(a.preis));
   if (!st || st.nr !== nr || st.hammer >= 3 || st.status === 'Zugeschlagen' || st.status === 'Unverkauft') throw fehler_('vorbei', 'Dieses Los ist nicht mehr offen.');

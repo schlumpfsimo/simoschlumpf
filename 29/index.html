@@ -15,10 +15,20 @@
 <script src="gasmock.js"></script>
 <script src="auktion.js"></script>
 <script src="freistellen.js"></script>
+<script src="sprache.js"></script>
 <script>
 (function () {
-  var A = window.Auktion, esc = A.esc;
+  var A = window.Auktion, esc = A.esc, SP = window.Sprache;
   var seite = document.getElementById('seite');
+  SP.beobachten(seite);
+  // DE · EN: neu aufbauen, damit alles in der gewählten Sprache steht
+  seite.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-sprache]');
+    if (!a) return;
+    e.preventDefault();
+    SP.setzen(a.dataset.sprache, true);
+    if (S.daten) { aufbauen(S.daten); } else eingabe('');
+  });
   var S = { daten: null, filter: '' };
 
   // Code aus dem QR-Link (?g=48213 oder ?48213), sonst der auf diesem Gerät gemerkte
@@ -39,8 +49,8 @@
       '<form class="anmelden" id="anmelden" autocomplete="off">' +
       '<label for="codefeld">Ihr Code</label>' +
       '<input id="codefeld" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="one-time-code" spellcheck="false">' +
-      '<p class="meldung" id="anmeldemeldung" role="status">' + esc(meldung || 'Fünf Ziffern, auf Ihrer Bieterkarte.') + '</p>' +
-      '</form></header>';
+      '<p class="meldung" id="anmeldemeldung" role="status">' + esc(meldung || 'Fünf Ziffern, auf Ihrer Bietkarte.') + '</p>' +
+      '</form><p class="anmeldesprache">' + SP.umschalter() + '</p></header>';
     var feld = document.getElementById('codefeld');
     var form = document.getElementById('anmelden');
     var laeuft = false;
@@ -65,6 +75,7 @@
     window.AUKTION_TOKEN = code;
     A.api('start').then(function (r) {
       try { localStorage.setItem(SCHLUESSEL, code); } catch (x) {}
+      if (!SP.gewaehlt && r.gast.sprache) SP.setzen(r.gast.sprache, false);
       aufbauen(r);
     }, function (f) {
       var text = f.text || 'Die Seite konnte nicht geladen werden.';
@@ -90,11 +101,11 @@
       '<a href="#meine" data-r="meine">Meine Lose</a><a href="#live" data-r="live">Live</a></nav>' +
       '<main id="inhalt"></main>' +
       '<footer class="fuss"><span><a href="#bedingungen">Bedingungen</a> · <a href="#antwort">Antwort</a></span>' +
-      '<span><span id="fussname"></span> · <a href="#" id="abmelden">Abmelden</a></span></footer>';
+      '<span>' + SP.umschalter() + ' · <span id="fussname"></span> · <a href="#" id="abmelden">Abmelden</a></span></footer>';
     inhalt = document.getElementById('inhalt');
     var p = document.getElementById('paddel');
     p.textContent = 'Nr. ' + r.gast.bieternummer; p.hidden = !r.gast.bieternummer;
-    p.title = 'Ihre Bieternummer';
+    p.title = 'Ihre Bietnummer';
     document.getElementById('fussname').textContent = r.gast.name;
     document.getElementById('abmelden').addEventListener('click', function (e) { e.preventDefault(); abmelden(); });
     // Wer noch nicht auf das Save the date geantwortet hat, landet zuerst dort
@@ -168,7 +179,7 @@
       '<div class="livepreis"><small>CHF</small>' + A.zahl(l.preis) + '</div>' +
       '<div class="livestatus">' + esc(l.status || (l.gebote.length ? 'Gebot' : 'Ausruf')) + '</div>' + knopf +
       '<ol class="livegebote">' + l.gebote.map(function (g) {
-        return '<li' + (g.bieter === ich ? ' class="ich"' : '') + '><span class="name">' + esc(g.name || 'Bieter') +
+        return '<li' + (g.bieter === ich ? ' class="ich"' : '') + '><span class="name">' + esc(g.name || 'Nr. ' + g.bieter) +
           (g.s ? ' <i>schriftlich</i>' : g.o ? ' <i>online</i>' : '') + '</span><span class="bnr">Nr. ' + esc(g.bieter) + '</span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
       }).join('') + '</ol>';
     var neu = document.getElementById('bietenStatus');
@@ -194,7 +205,7 @@
     if (danke) {
       inhalt.innerHTML = '<h1 class="seitentitel">Danke</h1>' +
         '<p class="unterzeile">' + esc({ komme: 'Wir sehen uns im Saal.', online: 'Am Abend bieten Sie über die Live-Seite mit.', nicht: 'Schade. Einliefern können Sie trotzdem, schriftlich mitbieten nach Rücksprache mit Simo.' }[wahl] || '') + '</p>' +
-        '<p class="unterzeile">Die Einladung mit Ihrer Bieterkarte kommt Anfang Januar per Post.</p>' +
+        '<p class="unterzeile">Die Einladung mit Ihrer Bietkarte kommt Anfang Januar per Post.</p>' +
         (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Schon jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
           '<div class="knopfreihe"><a class="knopf" href="#einliefern">Einliefern</a><a class="knopf hell" href="#katalog">Zum Katalog</a></div>' : '') +
         '<p class="klein"><a href="#antwort">Antwort ändern</a></p>';
@@ -202,8 +213,8 @@
     }
     inhalt.innerHTML = '<h1 class="seitentitel">Save the date</h1>' +
       '<p class="unterzeile">Auktion 29 · Basel, Freitag, 29. Januar 2027</p>' +
-      (S.daten.savethedate ? '<div class="beschreibung">' + esc(S.daten.savethedate) + '</div>' : '') +
-      '<p class="unterzeile">Die Einladung mit Ihrer Bieterkarte folgt Anfang Januar per Post.</p>' +
+      (S.daten.savethedate ? '<div class="beschreibung">' + esc(SP.aktiv === 'en' && S.daten.savethedate_en ? S.daten.savethedate_en : S.daten.savethedate) + '</div>' : '') +
+      '<p class="unterzeile">Die Einladung mit Ihrer Bietkarte folgt Anfang Januar per Post.</p>' +
       '<form class="vordruck" id="antwortform" novalidate><div class="vkopf"><span>Antwort</span><span class="typ">Nr. ' + esc(g.bieternummer) + '</span></div><div class="vinhalt">' +
       '<div class="feld"><span class="fnr">1</span><div><span class="flabel">Am Abend der Auktion</span><div class="kreuze">' + ANTWORTEN.map(function (a) {
         return '<button type="button" class="kreuz" data-antwort="' + a[0] + '" aria-pressed="false"><span class="kaestchen"></span>' + a[1] + '</button>';
@@ -431,7 +442,7 @@
   function meine() {
     var d = S.daten, eigene = d.lose.filter(function (l) { return l.eigen; });
     var angaben = d.lose.filter(function (l) { return l.meine; });
-    var h = '<h1 class="seitentitel">Meine Lose</h1><p class="unterzeile">Bieternummer ' + esc(d.gast.bieternummer) + '</p>';
+    var h = '<h1 class="seitentitel">Meine Lose</h1><p class="unterzeile">Bietnummer ' + esc(d.gast.bieternummer) + '</p>';
     if (d.abrechnung) h += abrechnung(d.abrechnung);
     h += '<h2 class="abschnitt">Eingeliefert</h2>' +
       (eigene.length ? '<div class="liste">' + eigene.map(eintrag).join('') + '</div>' : '<p class="leer-text">Noch nichts eingeliefert.</p>') +
@@ -452,7 +463,7 @@
         a.gekauft.map(function (k) {
           return '<tr><td>' + k.nr + '</td><td>' + esc(k.titel) + '<br><i>' + esc(k.von) + '</i></td><td class="z typ">' + A.zahl(k.preis) + '</td></tr>';
         }).join('') + '</tbody><tfoot><tr><td></td><td>Total</td><td class="z typ">' + A.zahl(a.summe) + '</td></tr></tfoot></table>' +
-        '<p class="hinweis">' + (a.bezahlt ? 'Bezahlt. Danke.' : esc(a.hinweis)) + '</p>';
+        '<p class="hinweis">' + (a.bezahlt ? 'Bezahlt. Danke.' : esc(SP.aktiv === 'en' && a.hinweis_en ? a.hinweis_en : a.hinweis)) + '</p>';
     } else h += '<p class="leer-text">Nichts ersteigert.</p>';
     if (a.verkauft.length) {
       h += '<h2 class="abschnitt">Verkauft</h2><table class="tabelle"><thead><tr><th>Los</th><th>Titel, ersteigert von</th><th class="z">CHF</th></tr></thead><tbody>' +
@@ -585,7 +596,7 @@
     });
     var zurueck = $('zurueck');
     if (zurueck) zurueck.addEventListener('click', function () {
-      if (!confirm('Los ' + l.nr + ' zurückziehen? Es verschwindet aus dem Katalog.')) return;
+      if (!confirm(SP.T('Los ' + l.nr + ' zurückziehen? Es verschwindet aus dem Katalog.'))) return;
       zurueck.disabled = true;
       A.api('zurueckziehen', { nr: l.nr }).then(function () {
         S.daten.lose = S.daten.lose.filter(function (x) { return x.nr !== l.nr; });

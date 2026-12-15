@@ -58,7 +58,7 @@ h2.abschnitt:first-child{margin-top:28px}
 .tasten td{padding:6px 18px 6px 0;border-bottom:1px solid var(--linie);vertical-align:top}
 .tasten td:first-child{font-weight:500;white-space:nowrap}
 
-/* Bieterkarten: A6 hoch, vier pro A4-Seite */
+/* Bietkarten: A6 hoch, vier pro A4-Seite */
 .karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
 .karte{border:1px solid var(--linie);aspect-ratio:105/148.5;padding:7% 8%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
 .karte .km{font-family:var(--serif);font-size:20px;width:100%;padding-bottom:8px;border-bottom:1px solid var(--linie)}
@@ -147,7 +147,7 @@ h2.abschnitt:first-child{margin-top:28px}
     seite.innerHTML =
       '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span><nav>' +
       '<a href="#abend" data-v="abend">Abend</a><a href="#uebersicht" data-v="uebersicht">Übersicht</a>' +
-      '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bieterkarten</a>' +
+      '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bietkarten</a>' +
       '<a href="#katalog" data-v="katalog">Katalog drucken</a></nav>' +
       '<div class="rechts"><button class="textknopf" id="neuLaden">Daten neu laden</button></div></div>' +
       '<div id="ansicht"></div>';
@@ -232,7 +232,7 @@ h2.abschnitt:first-child{margin-top:28px}
     $('pstatus').textContent = status;
     $('pstatus').classList.toggle('fertig', fertig);
     $('pgebote').innerHTML = S.gebote.slice().reverse().map(function (g) {
-      return '<li><span class="name">' + esc(bietername(g.bieter) || 'Bieter') + (g.s ? '<span class="weg">schriftlich</span>' : g.o ? '<span class="weg">online</span>' : '') + '</span><span class="bnr"><span>Nr.</span><span>' + esc(g.bieter) + '</span></span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
+      return '<li><span class="name">' + esc(bietername(g.bieter) || '') + (g.s ? '<span class="weg">schriftlich</span>' : g.o ? '<span class="weg">online</span>' : '') + '</span><span class="bnr"><span>Nr.</span><span>' + esc(g.bieter) + '</span></span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
     }).join('');
     // Nur so viele Gebote zeigen, wie ganz Platz haben (die neuesten oben)
     var liste = $('pgebote'), unten = liste.getBoundingClientRect().bottom;
@@ -402,7 +402,7 @@ h2.abschnitt:first-child{margin-top:28px}
     else if (k === 'Escape') { S.puffer = ''; zeichnen(); }
     else if (k === 'Enter') {
       if (S.puffer) { var nr = String(+S.puffer); S.puffer = ''; gebot(nr); }
-      else melde('Zuerst die Bieternummer tippen.', true);
+      else melde('Zuerst die Bietnummer tippen.', true);
     }
     else if (k === '+') hammer();
     else if (k === '-') { if (S.puffer) { S.puffer = ''; zeichnen(); } else zurueck(); }
@@ -421,8 +421,9 @@ h2.abschnitt:first-child{margin-top:28px}
     var e = l.ergebnis, b = bieterInfo(e.bieternummer) || {};
     return {
       nr: l.nr, titel: l.titel, art: l.art, einlieferer: l.einlieferer, preis: e.preis,
-      bieter: e.bieternummer, name: b.benannt ? b.name : '', twint: S.twint,
-      abholung: S.hinweise.abholung || '', zahlung: S.hinweise.zahlung || ''
+      bieter: e.bieternummer, name: b.benannt ? b.name : '', twint: S.twint, sprache: b.sprache || 'de',
+      abholung: (b.sprache === 'en' && S.hinweise.abholung_en) || S.hinweise.abholung || '',
+      zahlung: (b.sprache === 'en' && S.hinweise.zahlung_en) || S.hinweise.zahlung || ''
     };
   }
   function belegAn() { try { return localStorage.getItem('simothebys-beleg') !== 'aus'; } catch (x) { return true; } }
@@ -460,7 +461,7 @@ h2.abschnitt:first-child{margin-top:28px}
         (s[0] === 'ergebnisse' || s[0] === 'katalog' ? (an ? 'verbergen' : 'zeigen') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
     }).join('') + '</div><p class="status" id="einstStatus"></p>' +
       '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
-      '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die Käuferin mit TWINT-QR, einen fürs Objekt. ' +
+      '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die kaufende Person mit TWINT-QR, einen fürs Objekt. ' +
       'Ohne Druckdialog nur in Chrome mit «--kiosk-printing» und dem Bondrucker als Standarddrucker (siehe README).</p>' +
       '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
       '<div><span>TWINT-QR: <b>' + (S.twint ? 'hinterlegt' : 'fehlt') + '</b></span><label class="knopf hell">Bild wählen<input type="file" accept="image/*" id="twintDatei" hidden></label></div>' +
@@ -556,13 +557,13 @@ h2.abschnitt:first-child{margin-top:28px}
     });
   }
 
-  // ------------------------------------------------------------------ Bieterkarten
+  // ------------------------------------------------------------------ Bietkarten
   function qrSvg(text) {
     var qr = qrcode(0, 'M'); qr.addData(text); qr.make();
     return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   }
   function karten(el) {
-    el.innerHTML = '<div class="zeile-oben nichtdrucken"><h2 class="abschnitt">Bieterkarten</h2><button class="knopf nichtdrucken" id="drucken">Drucken</button></div>' +
+    el.innerHTML = '<div class="zeile-oben nichtdrucken"><h2 class="abschnitt">Bietkarten</h2><button class="knopf nichtdrucken" id="drucken">Drucken</button></div>' +
       '<p class="klein-i nichtdrucken">A6, vier pro A4-Seite. Der QR-Code führt zur Seite des Gasts. Wer nicht scannen kann, tippt den Code auf simoschlumpf.ch/29 ein.</p>' +
       '<div class="karten">' + S.bieter.map(function (b) {
         return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname' + (b.benannt ? '' : ' leer') + '">' + (b.benannt ? esc(b.name) : '') + '</div>' +

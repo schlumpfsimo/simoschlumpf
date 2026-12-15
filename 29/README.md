@@ -5,19 +5,25 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 ## Dateien
 
 - `index.html` Gästeseite. Aufruf mit `?g=CODE` aus dem QR-Code. Katalog mit Abteilungen, Einliefern (mit Freistellen), Meine Lose, Schätzung «Für dieses Los würde ich … Franken zahlen». Nach der Auktion (Einstellung «Ergebnisse zeigen») auch Käufe, Verkäufe und Zahlungshinweis.
-- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Abend (für den Beamer: nur Objekt, Preis und Gebote), Übersicht (Tastenhilfe, Einstellungen, Lose, Gäste), Abrechnung (bezahlt abhaken), Bieterkarten (A6 mit QR-Code, drucken), Katalog drucken.
+- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Abend (für den Beamer: nur Objekt, Preis und Gebote), Übersicht (Tastenhilfe, Einstellungen, Lose, Gäste), Abrechnung (bezahlt abhaken), Bietkarten (A6 mit QR-Code, drucken), Katalog drucken.
 - `auktion.css` Gestaltung. Farben stehen oben als Variablen (`--akzent`, `--tinte`, `--linie`, `--bildgrund`).
 - `schrift/` Noto Serif Display und Inter (SIL Open Font License), auf der eigenen Seite, ohne Google.
 - `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
 - `qrcode.js` QR-Codes (Kazuhiko Arase, MIT-Lizenz).
-- `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer» mit TWINT-QR, «Beleg Objekt» mit Kästchen bezahlt/abgeholt.
+- `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer:in» mit TWINT-QR, «Beleg Objekt» mit Kästchen bezahlt/abgeholt.
 - `live.html` leitet auf die Live-Ansicht der Gästeseite (`index.html#live`): Countdown bis zum Beginn, am Abend das laufende Los mit Preis und Geboten. Ist «Online bieten» offen, bieten Gäste dort den nächsten Betrag (mit Bestätigung).
+
+## Sprache
+
+Die Gästeseite gibt es auf Deutsch und Englisch (`sprache.js`). Die Standardsprache steht pro Gast im Blatt «Gaeste», Spalte «Sprache» (de oder en, leer = de). Oben bei der Anmeldung und unten auf jeder Seite steht «DE · EN»; die Wahl merkt sich das Gerät. Texte aus dem Sheet gibt es zweimal: «Save the date» und «Save the date EN», ebenso Zahlungs- und Abholhinweis. Der Beleg erscheint in der Sprache der kaufenden Person. Abendseite und Beamer bleiben deutsch.
+
+Gegendert wird mit Doppelpunkt oder neutral: Bietnummer, Bietkarte, Käufer:in, Einliefernde.
 
 ## Ablauf
 
-1. Save the date (digital): Jeder Gast bekommt seinen persönlichen Link. Beim ersten Aufruf füllt er zuerst seine Angaben aus: Antwort («Ich bin im Saal», «Ich biete online mit», «Ich bin verhindert»), Vorname, Name und Adresse für die Einladung. Erst danach sieht er den Rest der Seite. Antwort und Adresse stehen im Blatt «Gaeste», die Übersicht zählt die Antworten.
+1. Save the date (digital): Alle Gäste bekommen ihren persönlichen Link. Beim ersten Aufruf füllen sie zuerst ihre Angaben aus: Antwort («Ich bin im Saal», «Ich biete online mit», «Ich bin verhindert»), Vorname, Name und Adresse für die Einladung. Erst danach sehen sie den Rest der Seite. Antwort und Adresse stehen im Blatt «Gaeste», die Übersicht zählt die Antworten.
 2. Einliefern geht ab sofort. Der Katalog bleibt zu («Katalog sichtbar» nein); Gäste sehen nur die eigenen Lose und wie viele es schon gibt.
-3. Erste Januarwoche: Einladung per Post mit Bieterkarte (gleicher Code).
+3. Erste Januarwoche: Einladung per Post mit Bietkarte (gleicher Code).
 4. Fr 8.1.2027: Katalog öffnen (Schalter in der Übersicht). Einliefern geht weiter, Schätzen und Vorbieten erst jetzt.
 5. Fr 29.1.2027: Auktion.
 
@@ -25,10 +31,10 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 
 ## Gebote
 
-- Im Saal: über Simo, Bieternummer auf dem Nummernblock.
+- Im Saal: über Simo, Bietnummer auf dem Nummernblock.
 - Schriftlich (Höchstgebot): Gäste, die sich abgemeldet haben, bekommen im Blatt «Gaeste» in der Spalte «Abwesend» ein «ja». Dann sehen sie bei jedem Los ein Feld «Ich biete höchstens … Franken». Simo kann Höchstgebote auch selbst im Blatt «Gebote» eintragen. Am Abend bietet die Abendseite automatisch für sie, nur so weit wie nötig. Bei gleichem Betrag gilt das schriftliche Gebot vor dem Saal, unter schriftlichen das frühere (obere Zeile). Schriftlich gegen schriftlich erscheint nur das Ergebnis.
 - Online am Abend: alle Gäste auf der Live-Seite, solange «Online bieten» offen ist. Die Abendseite holt die Gebote alle 1,5 Sekunden ab und nimmt nur an, was noch passt.
-- Zurückverfolgen: Jeder Code gehört einer Bieternummer. Beim Zuschlag steht der ganze Verlauf in «Zuschlaege», Spalte «Verlauf» (z. B. «20 Nr. 3 · 25 Nr. 9 s · 30 Nr. 12 online»).
+- Zurückverfolgen: Jeder Code gehört einer Bietnummer. Beim Zuschlag steht der ganze Verlauf in «Zuschlaege», Spalte «Verlauf» (z. B. «20 Nr. 3 · 25 Nr. 9 s · 30 Nr. 12 online»).
 
 ## Bondrucker (Mac, USB)
 
@@ -41,7 +47,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 
 | Taste | Wirkung |
 |---|---|
-| Nummer, Enter | Gebot dieser Bieternummer. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher. |
+| Nummer, Enter | Gebot dieser Bietnummer. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher. |
 | + | zum Ersten, zum Zweiten, beim dritten Mal Zuschlag. Ohne Gebot: unverkauft. |
 | − | letzten Schritt zurück: Ergebnis, Hammer oder letztes Gebot. |
 | * / | nächstes Los, voriges Los |
@@ -57,7 +63,7 @@ Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Tex
 ## Demobetrieb
 
 Solange in `config.js` keine Adresse steht, läuft alles im Browser mit Platzhaltern. Daten bleiben im Browser.
-Gäste: Codes `10001` bis `10012` (10011 und 10012 haben noch nicht geantwortet und sehen zuerst das Save the date; im Demobetrieb ist der Katalog offen; 10009 und 10011 sind abwesend und dürfen vorbieten; Los 1 und 3 haben schriftliche Gebote), als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
+Gäste: Codes `10001` bis `10012` (10005 hat Englisch; 10011 und 10012 haben noch nicht geantwortet und sehen zuerst das Save the date; im Demobetrieb ist der Katalog offen; 10009 und 10011 sind abwesend und dürfen vorbieten; Los 1 und 3 haben schriftliche Gebote), als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
 
 ## Einrichten
 
@@ -65,16 +71,16 @@ Gäste: Codes `10001` bis `10012` (10011 und 10012 haben noch nicht geantwortet 
 2. Die Dateien aus `gas/` als gleichnamige Skriptdateien anlegen. Unter Projekteinstellungen «appsscript.json im Editor anzeigen» einschalten und `gas/appsscript.json` einfügen.
 3. Funktion `einrichten` ausführen und Zugriff erlauben. Das legt die Blätter, den Admin-Code und den Bilderordner an. Der Link zur Abendseite steht im Ausführungsprotokoll.
 4. Bereitstellen → Neue Bereitstellung → Web-App. Ausführen als «Ich», Zugriff «Jeder». URL in `config.js` eintragen.
-5. Funktion `kartenErzeugen` ausführen. Sie legt die Bieternummern 1 bis 50 mit fünfstelligem Code und Link an. Name, Vorname, Adresse und «Abwesend» trägst du danach im Blatt «Gaeste» ein. Die Adresse liest keine Seite. Bieterkarten ohne Namen haben eine leere Linie zum Beschriften.
+5. Funktion `kartenErzeugen` ausführen. Sie legt die Bietnummern 1 bis 50 mit fünfstelligem Code und Link an. Name, Vorname, Adresse und «Abwesend» trägst du danach im Blatt «Gaeste» ein. Die Adresse liest keine Seite. Bietkarten ohne Namen haben eine leere Linie zum Beschriften.
 
 Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten → Stift → Version «Neue Version».
 
 ## Blätter
 
-- Gaeste: Bieternummer, Code, Name, Vorname, Adresse, Antwort, Geantwortet, Abwesend, Link, Besuche.
-- Gebote: schriftliche Höchstgebote (Bieternummer, Los, Höchstgebot, Notiz, Erfasst). Eine Zeile pro Gast und Los. Von der Seite kommen sie mit Notiz «Webseite».
-- Lose: ein Los pro Zeile, mit Bieternummer des Einlieferers. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
-- Schaetzungen: was jeder Gast pro Los zahlen würde.
+- Gaeste: Bietnummer, Code, Name, Vorname, Adresse, Sprache, Antwort, Geantwortet, Abwesend, Link, Besuche.
+- Gebote: schriftliche Höchstgebote (Bietnummer, Los, Höchstgebot, Notiz, Erfasst). Eine Zeile pro Gast und Los. Von der Seite kommen sie mit Notiz «Webseite».
+- Lose: ein Los pro Zeile, mit Bietnummer der einliefernden Person. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
+- Schaetzungen: was alle Gäste pro Los zahlen würden.
 - Zuschlaege: Ergebnis am Abend, Spalten «Bezahlt» und «Verlauf».
 - Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste und auf dem Beleg. «Abholhinweis»: Text auf dem Beleg. «Beginn»: Zeit für den Countdown (Basel). «Katalog sichtbar» (ja/nein), «Katalog ab» (angezeigtes Datum), «Save the date» (Text über dem Formular). «Online bieten»: ja/nein.
 

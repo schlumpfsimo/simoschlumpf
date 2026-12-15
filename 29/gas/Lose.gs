@@ -59,11 +59,13 @@ function aktionStart_(ctx) {
   var zs = zeigen ? zuschlaege_() : null;
   var antwort = {
     gast: {
-      name: anzeigename_(g), bieternummer: g['Bieternummer'], abwesend: jaNein_(g['Abwesend']),
-      vorname: g['Vorname'], nachname: g['Name'], antwort: g['Antwort'] || '', adresse: !!g['Adresse']
+      name: anzeigename_(g), bieternummer: g['Bietnummer'], abwesend: jaNein_(g['Abwesend']),
+      vorname: g['Vorname'], nachname: g['Name'], antwort: g['Antwort'] || '', adresse: !!g['Adresse'],
+      sprache: /^en/i.test(g['Sprache'] || '') ? 'en' : 'de'
     },
     katalog: { sichtbar: katalogSichtbar_(), ab: einstellung_('Katalog ab'), anzahl: aktiveLose_().length },
     savethedate: einstellung_('Save the date'),
+    savethedate_en: einstellung_('Save the date EN'),
     vorgebote: jaNein_(g['Abwesend']) ? meineVorgebote_(g) : {},
     beginn: einstellung_('Beginn'),
     offen: { einlieferung: jaNein_(einstellung_('Einlieferung offen')), schaetzung: jaNein_(einstellung_('Schätzung offen')) },
@@ -75,22 +77,22 @@ function aktionStart_(ctx) {
   return antwort;
 }
 
-/** Nach der Auktion: was der Gast gekauft hat (mit Einlieferer) und wer seine Lose gekauft hat. */
+/** Nach der Auktion: was der Gast gekauft hat (mit einliefernder Person) und wer die eigenen Lose gekauft hat. */
 function abrechnungGast_(ctx, g, zs) {
   var gaeste = lesen_('Gaeste'), nachCode = {}, nachNr = {};
-  gaeste.forEach(function (x) { nachCode[x['Code']] = anzeigename_(x); nachNr[x['Bieternummer']] = anzeigename_(x); });
+  gaeste.forEach(function (x) { nachCode[x['Code']] = anzeigename_(x); nachNr[x['Bietnummer']] = anzeigename_(x); });
   var gekauft = [], verkauft = [], summe = 0, bezahlt = true;
   aktiveLose_().forEach(function (l) {
     var z = zs[l['Nr']];
     if (!z || z['Status'] !== 'zugeschlagen') return;
-    if (z['Bieternummer'] === g['Bieternummer']) {
+    if (z['Bietnummer'] === g['Bietnummer']) {
       gekauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), von: nachCode[l['Code']] || '' });
       summe += zahl_(z['Preis']);
       if (!jaNein_(z['Bezahlt'])) bezahlt = false;
     }
-    if (l['Code'] === ctx.code) verkauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), an: nachNr[z['Bieternummer']] || ('Bieter ' + z['Bieternummer']) });
+    if (l['Code'] === ctx.code) verkauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), an: nachNr[z['Bietnummer']] || ('Nr. ' + z['Bietnummer']) });
   });
-  return { gekauft: gekauft, verkauft: verkauft, summe: summe, bezahlt: gekauft.length > 0 && bezahlt, hinweis: einstellung_('Zahlungshinweis') };
+  return { gekauft: gekauft, verkauft: verkauft, summe: summe, bezahlt: gekauft.length > 0 && bezahlt, hinweis: einstellung_('Zahlungshinweis'), hinweis_en: einstellung_('Zahlungshinweis EN') };
 }
 
 /** Prüft und säubert die Felder eines Loses. */
@@ -117,7 +119,7 @@ function aktionEinliefern_(ctx, a) {
     var vorschau = a.bild && a.vorschau ? bildSpeichern_(a.vorschau, 'Los ' + nr + ' klein.jpg') : '';
     var jetzt = zeitstempel_();
     var l = anhaengen_('Lose', {
-      'Nr': nr, 'Einlieferer': ctx.gast['Bieternummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Beschreibung': f.beschreibung,
+      'Nr': nr, 'Einliefernde': ctx.gast['Bietnummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Beschreibung': f.beschreibung,
       'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
     });
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };

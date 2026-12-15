@@ -1,13 +1,21 @@
 /**
  * beleg.js – Doppelbeleg beim Zuschlag für den Bondrucker (80 mm).
  *
- * Beleg 1 «Käufer»: mit TWINT-QR, zum Bezahlen. Beleg 2 «Objekt»: bleibt beim Los, zum Abholen.
+ * Beleg 1 «Käufer:in»: mit TWINT-QR, zum Bezahlen. Beleg 2 «Objekt»: bleibt beim Los, zum Abholen.
  * Jeder Beleg ist eine eigene Druckseite, damit der Drucker dazwischen schneidet.
  * Gedruckt wird über einen unsichtbaren Rahmen. Ohne Dialog nur, wenn Chrome mit
  * --kiosk-printing läuft und der Bondrucker Standarddrucker ist.
  */
 (function () {
   var TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  // Beleg in der Sprache der kaufenden Person
+  var EN = {
+    'Beleg Käufer:in': 'Buyer receipt', 'Beleg Objekt': 'Lot receipt', 'Los': 'Lot', 'Zuschlag': 'Hammer price',
+    'Käufer:in': 'Buyer', 'Eingeliefert': 'Consigned by', 'Zeit': 'Time', 'Bezahlen mit TWINT': 'Pay with TWINT',
+    'eingeben,': 'enter amount,', 'Mitteilung': 'message', 'bezahlt': 'paid', 'abgeholt': 'collected', 'Auktion 29 · Basel': 'Auction 29 · Basel'
+  };
+  var sp = 'de';
+  function t(s) { return sp === 'en' && EN[s] ? EN[s] : s; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -16,6 +24,7 @@
   }
   function zahl(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '’'); }
   function zeit(d) {
+    if (sp === 'en') return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
     return TAGE[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + ', ' +
       d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0') + ' Uhr';
   }
@@ -30,27 +39,29 @@
   }
 
   function kopf(art, d) {
-    return '<div class="marke">SIMOTHEBY\'S</div><div class="ort">Auktion 29 · Basel</div>' +
-      '<div class="art">' + art + '</div>' +
-      '<div class="losnr">Los ' + esc(d.nr) + '</div><div class="titel">' + esc(d.titel) + '</div>' +
+    return '<div class="marke">SIMOTHEBY\'S</div><div class="ort">' + t('Auktion 29 · Basel') + '</div>' +
+      '<div class="art">' + t(art) + '</div>' +
+      '<div class="losnr">' + t('Los') + ' ' + esc(d.nr) + '</div><div class="titel">' + esc(d.titel) + '</div>' +
       '<table>' +
-      '<tr><td>Zuschlag</td><td class="b">CHF ' + zahl(d.preis) + '.–</td></tr>' +
-      '<tr><td>Käufer</td><td>Nr. ' + esc(d.bieter) + (d.name ? '<br>' + esc(d.name) : '') + '</td></tr>' +
-      (d.einlieferer ? '<tr><td>Eingeliefert</td><td>' + esc(d.einlieferer) + '</td></tr>' : '') +
-      '<tr><td>Zeit</td><td>' + esc(d.zeit) + '</td></tr></table>';
+      '<tr><td>' + t('Zuschlag') + '</td><td class="b">CHF ' + zahl(d.preis) + '.–</td></tr>' +
+      '<tr><td>' + t('Käufer:in') + '</td><td>' + (sp === 'en' ? 'No. ' : 'Nr. ') + esc(d.bieter) + (d.name ? '<br>' + esc(d.name) : '') + '</td></tr>' +
+      (d.einlieferer ? '<tr><td>' + t('Eingeliefert') + '</td><td>' + esc(d.einlieferer) + '</td></tr>' : '') +
+      '<tr><td>' + t('Zeit') + '</td><td>' + esc(d.zeit) + '</td></tr></table>';
   }
 
   /** Das HTML beider Belege. d: { nr, titel, preis, bieter, name, einlieferer, twint, abholung, zahlung } */
   function html(d) {
+    sp = d.sprache === 'en' ? 'en' : 'de';
     d = Object.assign({}, d, { zeit: d.zeit || zeit(new Date()) });
     var basis = location.href.replace(/[^/]*([?#].*)?$/, '');
-    var kaeufer = '<section class="beleg">' + kopf('Beleg Käufer', d) +
-      '<div class="zahlen"><div class="zt">Bezahlen mit TWINT</div><div class="qr">' + qrBlock(d.twint) + '</div>' +
-      '<div>Betrag CHF ' + zahl(d.preis) + '.– eingeben,<br>Mitteilung «Los ' + esc(d.nr) + '».</div></div>' +
+    var kaeufer = '<section class="beleg">' + kopf('Beleg Käufer:in', d) +
+      '<div class="zahlen"><div class="zt">' + t('Bezahlen mit TWINT') + '</div><div class="qr">' + qrBlock(d.twint) + '</div>' +
+      (sp === 'en' ? '<div>Enter CHF ' + zahl(d.preis) + '.–,<br>message «Lot ' + esc(d.nr) + '».</div></div>'
+        : '<div>Betrag CHF ' + zahl(d.preis) + '.– eingeben,<br>Mitteilung «Los ' + esc(d.nr) + '».</div></div>') +
       (d.zahlung ? '<p>' + esc(d.zahlung) + '</p>' : '') +
       (d.abholung ? '<p>' + esc(d.abholung) + '</p>' : '') + '</section>';
     var objekt = '<section class="beleg">' + kopf('Beleg Objekt', d) +
-      '<div class="haken"><span><i></i>bezahlt</span><span><i></i>abgeholt</span></div>' +
+      '<div class="haken"><span><i></i>' + t('bezahlt') + '</span><span><i></i>' + t('abgeholt') + '</span></div>' +
       '<div class="gross">' + esc(d.nr) + '</div></section>';
     return '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><base href="' + esc(basis) + '">' +
       '<style>' +

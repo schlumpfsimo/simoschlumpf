@@ -37,11 +37,11 @@ function einrichten() {
   console.log('Bilder: https://drive.google.com/drive/folders/' + p.getProperty('ORDNER_ID'));
 }
 
-/** So viele Bieterkarten legt kartenErzeugen() an. */
+/** So viele Bietkarten legt kartenErzeugen() an. */
 var KARTEN = 50;
 
 /**
- * Legt die Bieternummern 1 bis 50 im Blatt «Gaeste» an, je mit Code (fünf Ziffern) und Link.
+ * Legt die Bietnummern 1 bis 50 im Blatt «Gaeste» an, je mit Code (fünf Ziffern) und Link.
  * Kann mehrmals laufen: Bestehende Nummern und Codes bleiben, nur Fehlendes kommt dazu.
  * Name, Vorname und Adresse trägst du danach ein, wann du willst.
  */
@@ -50,14 +50,14 @@ function kartenErzeugen() {
     var gaeste = lesen_('Gaeste');
     var codes = gaeste.map(function (g) { return g['Code']; });
     var vergeben = {};
-    gaeste.forEach(function (g) { if (g['Bieternummer']) vergeben[zahl_(g['Bieternummer'])] = true; });
+    gaeste.forEach(function (g) { if (g['Bietnummer']) vergeben[zahl_(g['Bietnummer'])] = true; });
     function neueNummer() { var n = 1; while (vergeben[n]) n++; vergeben[n] = true; return String(n); }
     function neuerCode() { var c; do { c = zifferncode_(); } while (codes.indexOf(c) >= 0); codes.push(c); return c; }
 
     // Zeilen, die schon da sind (z. B. mit Namen, aber ohne Nummer)
     gaeste.forEach(function (g) {
       var neu = false;
-      if (!g['Bieternummer']) { g['Bieternummer'] = neueNummer(); neu = true; }
+      if (!g['Bietnummer']) { g['Bietnummer'] = neueNummer(); neu = true; }
       if (!g['Code']) { g['Code'] = neuerCode(); neu = true; }
       var link = SEITE + '?g=' + g['Code'];
       if (g['Link'] !== link) { g['Link'] = link; neu = true; }
@@ -67,10 +67,10 @@ function kartenErzeugen() {
     var anzahl = gaeste.length;
     while (anzahl < KARTEN) {
       var c = neuerCode();
-      anhaengen_('Gaeste', { 'Bieternummer': neueNummer(), 'Code': c, 'Link': SEITE + '?g=' + c });
+      anhaengen_('Gaeste', { 'Bietnummer': neueNummer(), 'Code': c, 'Link': SEITE + '?g=' + c });
       anzahl++;
     }
-    console.log(anzahl + ' Bieterkarten. Codes in Spalte B, Links in Spalte F.');
+    console.log(anzahl + ' Bietkarten. Codes in Spalte B, Links in Spalte F.');
   });
 }
 

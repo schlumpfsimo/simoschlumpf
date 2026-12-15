@@ -21,7 +21,7 @@ function adminAbend_() {
     o.reihenfolge = l['Reihenfolge'] ? zahl_(l['Reihenfolge']) : null;
     o.schriftlich = schriftlich[String(o.nr)] || [];
     var z = zs[l['Nr']];
-    o.ergebnis = z ? { status: z['Status'], preis: zahl_(z['Preis']), bieternummer: z['Bieternummer'], bezahlt: jaNein_(z['Bezahlt']) } : null;
+    o.ergebnis = z ? { status: z['Status'], preis: zahl_(z['Preis']), bieternummer: z['Bietnummer'], bezahlt: jaNein_(z['Bezahlt']) } : null;
     return o;
   });
   // Reihenfolge am Abend: Spalte «Reihenfolge», sonst Losnummer
@@ -36,9 +36,9 @@ function adminAbend_() {
   var loseProGast = {};
   alleLose.forEach(function (l) { loseProGast[l['Code']] = (loseProGast[l['Code']] || 0) + 1; });
 
-  var bieter = gaeste.filter(function (g) { return g['Bieternummer']; }).map(function (g) {
+  var bieter = gaeste.filter(function (g) { return g['Bietnummer']; }).map(function (g) {
     return {
-      nr: g['Bieternummer'], name: anzeigename_(g), antwort: g['Antwort'] || '', adresse: !!g['Adresse'], benannt: !!(g['Name'] || g['Vorname']), code: g['Code'], link: g['Link'],
+      nr: g['Bietnummer'], name: anzeigename_(g), sprache: /^en/i.test(g['Sprache'] || '') ? 'en' : 'de', antwort: g['Antwort'] || '', adresse: !!g['Adresse'], benannt: !!(g['Name'] || g['Vorname']), code: g['Code'], link: g['Link'],
       lose: loseProGast[g['Code']] || 0, angaben: angabenProGast[g['Code']] || 0,
       besuch: g['Letzter Besuch'] || ''
     };
@@ -50,7 +50,10 @@ function adminAbend_() {
   else if (p.getProperty('TWINT_BILD')) { try { twint = { bild: dateiAlsDataUrl_(p.getProperty('TWINT_BILD')) }; } catch (x) { twint = null; } }
   return {
     lose: lose, bieter: bieter, stand: st ? JSON.parse(st) : null, twint: twint,
-    hinweise: { abholung: einstellung_('Abholhinweis'), zahlung: einstellung_('Zahlungshinweis') },
+    hinweise: {
+      abholung: einstellung_('Abholhinweis'), zahlung: einstellung_('Zahlungshinweis'),
+      abholung_en: einstellung_('Abholhinweis EN'), zahlung_en: einstellung_('Zahlungshinweis EN')
+    },
     einstellungen: {
       einlieferung: jaNein_(einstellung_('Einlieferung offen')),
       schaetzung: jaNein_(einstellung_('Schätzung offen')),
@@ -89,13 +92,13 @@ function adminZuschlag_(ctx, a) {
   var status = a.status === 'unverkauft' ? 'unverkauft' : 'zugeschlagen';
   var preis = Math.round(zahl_(a.preis));
   var bieter = String(a.bieternummer || '').trim();
-  if (status === 'zugeschlagen' && (!preis || !bieter)) throw fehler_('zuschlag', 'Für den Zuschlag braucht es Preis und Bieternummer.');
+  if (status === 'zugeschlagen' && (!preis || !bieter)) throw fehler_('zuschlag', 'Für den Zuschlag braucht es Preis und Bietnummer.');
   return gesperrt_(function () {
     var nr = String(losFinden_(a.nr)['Nr']);
     loeschenWo_('Zuschlaege', function (z) { return z['Nr'] === nr; });
     anhaengen_('Zuschlaege', {
       'Nr': nr, 'Status': status, 'Preis': status === 'zugeschlagen' ? preis : '',
-      'Bieternummer': status === 'zugeschlagen' ? bieter : '', 'Zeit': zeitstempel_(), 'Bezahlt': '',
+      'Bietnummer': status === 'zugeschlagen' ? bieter : '', 'Zeit': zeitstempel_(), 'Bezahlt': '',
       'Verlauf': verlauf_(a.gebote)
     });
     return {};
@@ -112,15 +115,15 @@ function verlauf_(gebote) {
 /** Schriftliche Höchstgebote pro Los: { '12': [{ bieter, max, reihe }] }, stärkstes zuerst. */
 function schriftlicheGebote_(gaeste) {
   var nummern = {};
-  gaeste.forEach(function (g) { if (g['Bieternummer']) nummern[g['Bieternummer']] = true; });
+  gaeste.forEach(function (g) { if (g['Bietnummer']) nummern[g['Bietnummer']] = true; });
   var pro = {};
   lesen_('Gebote').forEach(function (z, i) {
-    var nr = String(zahl_(z['Los'])), bieter = String(zahl_(z['Bieternummer'])), max = Math.round(zahl_(z['Höchstgebot']));
+    var nr = String(zahl_(z['Los'])), bieter = String(zahl_(z['Bietnummer'])), max = Math.round(zahl_(z['Höchstgebot']));
     if (!zahl_(nr) || !nummern[bieter] || !(max > 0)) return;
     (pro[nr] = pro[nr] || []).push({ bieter: bieter, max: max, reihe: i });
   });
   Object.keys(pro).forEach(function (nr) {
-    // pro Bieter nur das höchste
+    // pro Bietnummer nur das höchste
     var beste = {};
     pro[nr].forEach(function (g) { if (!beste[g.bieter] || g.max > beste[g.bieter].max) beste[g.bieter] = g; });
     pro[nr] = Object.keys(beste).map(function (b) { return beste[b]; })
@@ -160,12 +163,12 @@ function adminZuschlagLoeschen_(ctx, a) {
   });
 }
 
-/** Markiert alle Zuschläge einer Bieternummer als bezahlt (oder wieder offen). */
+/** Markiert alle Zuschläge einer Bietnummer als bezahlt (oder wieder offen). */
 function adminBezahlt_(ctx, a) {
   var bieter = String(a.bieternummer || '');
   return gesperrt_(function () {
     lesen_('Zuschlaege').forEach(function (z) {
-      if (z['Bieternummer'] !== bieter || z['Status'] !== 'zugeschlagen') return;
+      if (z['Bietnummer'] !== bieter || z['Status'] !== 'zugeschlagen') return;
       z['Bezahlt'] = a.bezahlt ? 'ja' : '';
       aktualisieren_('Zuschlaege', z);
     });

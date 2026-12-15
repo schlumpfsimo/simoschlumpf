@@ -7,22 +7,23 @@
 
 /** Spalten jedes Tabellenblatts. */
 var BLAETTER = {
-  // kartenErzeugen() legt 50 Bieternummern mit Code und Link an. Name, Vorname und Adresse trägst du ein.
+  // kartenErzeugen() legt 50 Bietnummern mit Code und Link an. Name, Vorname und Adresse trägst du ein.
   // Die Adresse bleibt im Blatt: Keine Seite liest sie. Antwort (komme, online, nicht) und Adresse kommen vom Save the date.
+  // Sprache: de oder en (leer = de), Standardsprache der Seite für diesen Gast.
   // Abwesend «ja» setzt nur Simo: Gast hat sich definitiv abgemeldet und darf vorbieten.
-  Gaeste: ['Bieternummer', 'Code', 'Name', 'Vorname', 'Adresse', 'Antwort', 'Geantwortet', 'Abwesend', 'Link', 'Erster Besuch', 'Letzter Besuch'],
+  Gaeste: ['Bietnummer', 'Code', 'Name', 'Vorname', 'Adresse', 'Sprache', 'Antwort', 'Geantwortet', 'Abwesend', 'Link', 'Erster Besuch', 'Letzter Besuch'],
   // Status: eingeliefert, zurückgezogen. Reihenfolge: leer = nach Losnummer; sonst Zahl für den Abend.
   // Bild: grosse Fassung, Vorschau: kleine für den Katalog (beides Drive-IDs).
-  // Einlieferer: Bieternummer der Person, die das Los eingeliefert hat (zum Lesen; massgebend ist Code).
-  Lose: ['Nr', 'Einlieferer', 'Code', 'Art', 'Titel', 'Beschreibung', 'Bild', 'Eingeliefert', 'Geändert', 'Status', 'Reihenfolge', 'Vorschau'],
+  // Einliefernde: Bietnummer der Person, die das Los eingeliefert hat (zum Lesen; massgebend ist Code).
+  Lose: ['Nr', 'Einliefernde', 'Code', 'Art', 'Titel', 'Beschreibung', 'Bild', 'Eingeliefert', 'Geändert', 'Status', 'Reihenfolge', 'Vorschau'],
   // Was ein Gast für ein Los zahlen würde. Eine Zeile pro Gast und Los.
   Schaetzungen: ['Code', 'Nr', 'Betrag', 'Zeit'],
   // Ergebnis am Abend. Status: zugeschlagen, unverkauft. Bezahlt: ja oder leer.
   // Verlauf: alle Gebote des Loses in der Reihenfolge, «s» = schriftlich, «online» = über die Live-Seite.
-  Zuschlaege: ['Nr', 'Status', 'Preis', 'Bieternummer', 'Zeit', 'Bezahlt', 'Verlauf'],
+  Zuschlaege: ['Nr', 'Status', 'Preis', 'Bietnummer', 'Zeit', 'Bezahlt', 'Verlauf'],
   // Schriftliche Höchstgebote von Gästen, die am Abend nicht da sind. Eine Zeile pro Gast und Los.
   // Bei gleichem Höchstgebot gilt die obere Zeile.
-  Gebote: ['Bieternummer', 'Los', 'Höchstgebot', 'Notiz', 'Erfasst'],
+  Gebote: ['Bietnummer', 'Los', 'Höchstgebot', 'Notiz', 'Erfasst'],
   Einstellungen: ['Schlüssel', 'Wert', 'Erklärung']
 };
 
@@ -37,6 +38,9 @@ var EINSTELLUNGEN_STANDARD = [
   ['Katalog sichtbar', 'nein', 'ja/nein: Sehen die Gäste alle Lose? Bei nein nur die eigenen (Einliefern geht trotzdem).'],
   ['Katalog ab', '8. Januar 2027', 'Text: ab wann der Katalog sichtbar sein wird (Anzeige, öffnet erst mit «Katalog sichtbar»).'],
   ['Save the date', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Text auf dem Save the date über dem Formular.'],
+  ['Save the date EN', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.', 'Derselbe Text auf Englisch (für Gäste mit Sprache en).'],
+  ['Zahlungshinweis EN', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Zahlungshinweis auf Englisch.'],
+  ['Abholhinweis EN', 'Lorem ipsum dolor sit amet.', 'Abholhinweis auf Englisch (Beleg für Gäste mit Sprache en).'],
   ['Beginn', '2027-01-29 20:00', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
   ['Abholhinweis', 'Lorem ipsum dolor sit amet.', 'Text auf dem Beleg beim Zuschlag (Bezahlen und Abholen).']
@@ -45,7 +49,7 @@ var EINSTELLUNGEN_STANDARD = [
 function anzeigename_(g) {
   if (!g) return '';
   var n = [g['Vorname'], g['Name']].filter(function (x) { return x; }).join(' ');
-  return n || (g['Bieternummer'] ? 'Nr. ' + g['Bieternummer'] : '');
+  return n || (g['Bietnummer'] ? 'Nr. ' + g['Bietnummer'] : '');
 }
 
 /** Zwischenspeicher pro Anfrage, damit ein Blatt nur einmal gelesen wird. */

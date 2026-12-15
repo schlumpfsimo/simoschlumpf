@@ -1,7 +1,7 @@
 /**
  * Schaetzung.gs – aus den Angaben der Gäste wird die Schätzung.
  *
- * Jeder Gast kann pro Los angeben, was er zahlen würde (nicht für eigene Lose).
+ * Alle Gäste können pro Los angeben, was sie zahlen würden (nicht für eigene Lose).
  * Schätzung = mittlere Hälfte der Angaben (25. bis 75. Perzentil), auf runde Beträge gebracht.
  * Unter «Schätzung ab» Angaben gibt es keine Schätzung.
  * Die gleiche Rechnung steht für den Demobetrieb in ../auktion.js. Bei Änderungen beide anpassen.
