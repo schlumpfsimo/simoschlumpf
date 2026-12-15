@@ -9,6 +9,8 @@
 @font-face{font-family:'Simo Sans';font-weight:300;font-display:swap;src:url(schrift/inter-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Simo Sans';font-weight:400;font-display:swap;src:url(schrift/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Simo Sans';font-weight:500;font-display:swap;src:url(schrift/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Simo Typ';font-weight:400;font-display:swap;src:url(schrift/courier-prime-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Simo Typ';font-weight:700;font-display:swap;src:url(schrift/courier-prime-latin-700-normal.woff2) format('woff2')}
 
 :root{
   --grund:#fff;        /* Seitenhintergrund */
@@ -21,6 +23,7 @@
   --bildgrund:#fff;    /* Fläche hinter den Bildern */
   --serif:'Simo Serif',Georgia,'Times New Roman',serif;
   --sans:'Simo Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --typ:'Simo Typ','Courier New',Courier,monospace; /* Schreibmaschine: Vordrucke, Nummern, Hauszeile */
   --text:'Simo Text',Georgia,'Times New Roman',serif; /* Fliesstext wie im gedruckten Katalog */
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -194,7 +197,7 @@ input:focus,textarea:focus,select:focus{outline:none}
 .los .losnr .art{margin-left:12px}
 .fuss{flex-wrap:wrap}
 .fussteil{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
-.haus{flex-basis:100%;margin-top:6px;font-style:italic}
+.haus{flex-basis:100%;margin-top:6px}
 .sprachen{display:inline-flex;gap:10px}
 .los .losnr span:first-child{white-space:nowrap;margin-right:12px}
 .los .losnr .art{margin-left:0;display:inline-block}
@@ -244,3 +247,6 @@ body.projektion{border-top:0}
 /* Logo: Wortmarke als Datei (logo/), die Buchstaben sind Pfade */
 .marke .logo{display:block;height:clamp(19px,5.6vw,30px);width:auto;max-width:100%}
 .nurmarke .marke .logo{height:clamp(24px,7.4vw,40px)}
+/* Schreibmaschine: was ein Haus tippt (Vordrucke, Nummern, Kennungen, Hauszeile) */
+.haus,.vordruck .vkopf,.feld .flabel,.klein-label,.vordruck input,.vordruck textarea,.satz input,.los .losnr,.kennung,.heldlos span,.paddel,.zaehler,.tabelle{font-family:var(--typ);letter-spacing:0}
+.los .losnr .art,.kennung .art{font-style:normal}
