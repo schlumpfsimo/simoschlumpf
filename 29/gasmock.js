@@ -119,14 +119,14 @@
     var g = erstellen(zustand, speichern);
     var namen = Object.keys(g);
     var code = quellen.join('\n;\n') +
-      '\nreturn { verarbeiten_: verarbeiten_, einrichten: einrichten, codesErzeugen: codesErzeugen, ' +
+      '\nreturn { verarbeiten_: verarbeiten_, einrichten: einrichten, codesErzeugen: codesErzeugen, kartenErzeugen: kartenErzeugen, ' +
       'anhaengen_: anhaengen_, tabelleLeeren_: tabelleLeeren_, lesen_: lesen_, aktualisieren_: aktualisieren_ };';
     var stumm = { log: function () {}, error: function (x) { (wurzel.console || {}).error && wurzel.console.error(x); } };
     var f = new Function(namen.concat('console').join(','), code);
     return f.apply(null, namen.map(function (n) { return g[n]; }).concat([stumm]));
   }
 
-  var api = { erstellen: erstellen, laden: laden, DATEIEN: ['Daten', 'Api', 'Schaetzung', 'Lose', 'Abend', 'Einrichten'] };
+  var api = { erstellen: erstellen, laden: laden, DATEIEN: ['Daten', 'Api', 'Schaetzung', 'Lose', 'Abend', 'Live', 'Einrichten'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else wurzel.GasMock = api;
 })(typeof window !== 'undefined' ? window : globalThis);

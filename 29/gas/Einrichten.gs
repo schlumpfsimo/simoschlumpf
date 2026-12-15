@@ -37,32 +37,45 @@ function einrichten() {
   console.log('Bilder: https://drive.google.com/drive/folders/' + p.getProperty('ORDNER_ID'));
 }
 
+/** So viele Bieterkarten legt kartenErzeugen() an. */
+var KARTEN = 50;
+
 /**
- * Nach dem Eintragen der Namen (Blatt Gaeste, Spalte A) ausführen.
- * Füllt fehlende Codes (fünf Ziffern), Bieternummern (1, 2, 3 …) und Links. Bestehende bleiben.
+ * Legt die Bieternummern 1 bis 50 im Blatt «Gaeste» an, je mit Code (fünf Ziffern) und Link.
+ * Kann mehrmals laufen: Bestehende Nummern und Codes bleiben, nur Fehlendes kommt dazu.
+ * Name, Vorname und Adresse trägst du danach ein, wann du willst.
  */
-function codesErzeugen() {
+function kartenErzeugen() {
   return gesperrt_(function () {
     var gaeste = lesen_('Gaeste');
     var codes = gaeste.map(function (g) { return g['Code']; });
-    var naechste = 1;
-    gaeste.forEach(function (g) { naechste = Math.max(naechste, zahl_(g['Bieternummer']) + 1); });
+    var vergeben = {};
+    gaeste.forEach(function (g) { if (g['Bieternummer']) vergeben[zahl_(g['Bieternummer'])] = true; });
+    function neueNummer() { var n = 1; while (vergeben[n]) n++; vergeben[n] = true; return String(n); }
+    function neuerCode() { var c; do { c = zifferncode_(); } while (codes.indexOf(c) >= 0); codes.push(c); return c; }
+
+    // Zeilen, die schon da sind (z. B. mit Namen, aber ohne Nummer)
     gaeste.forEach(function (g) {
-      if (!g['Name']) return;
       var neu = false;
-      if (!g['Code']) {
-        var c;
-        do { c = zifferncode_(); } while (codes.indexOf(c) >= 0);
-        codes.push(c); g['Code'] = c; neu = true;
-      }
-      if (!g['Bieternummer']) { g['Bieternummer'] = String(naechste++); neu = true; }
+      if (!g['Bieternummer']) { g['Bieternummer'] = neueNummer(); neu = true; }
+      if (!g['Code']) { g['Code'] = neuerCode(); neu = true; }
       var link = SEITE + '?g=' + g['Code'];
       if (g['Link'] !== link) { g['Link'] = link; neu = true; }
       if (neu) aktualisieren_('Gaeste', g);
     });
-    console.log(gaeste.length + ' Gäste. Links stehen in Spalte D.');
+    // Auffüllen bis 50
+    var anzahl = gaeste.length;
+    while (anzahl < KARTEN) {
+      var c = neuerCode();
+      anhaengen_('Gaeste', { 'Bieternummer': neueNummer(), 'Code': c, 'Link': SEITE + '?g=' + c });
+      anzahl++;
+    }
+    console.log(anzahl + ' Bieterkarten. Codes in Spalte B, Links in Spalte F.');
   });
 }
+
+/** Alter Name, macht dasselbe. */
+function codesErzeugen() { return kartenErzeugen(); }
 
 /** Fünfstelliger Code aus Ziffern, 10000 bis 99999. */
 function zifferncode_() {

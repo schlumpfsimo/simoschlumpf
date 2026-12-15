@@ -58,7 +58,9 @@ function aktionStart_(ctx) {
   var zeigen = jaNein_(einstellung_('Ergebnisse zeigen'));
   var zs = zeigen ? zuschlaege_() : null;
   var antwort = {
-    gast: { name: g['Name'], bieternummer: g['Bieternummer'] },
+    gast: { name: anzeigename_(g), bieternummer: g['Bieternummer'], abwesend: jaNein_(g['Abwesend']) },
+    vorgebote: jaNein_(g['Abwesend']) ? meineVorgebote_(g) : {},
+    beginn: einstellung_('Beginn'),
     offen: { einlieferung: jaNein_(einstellung_('Einlieferung offen')), schaetzung: jaNein_(einstellung_('Schätzung offen')) },
     arten: ARTEN,
     lose: aktiveLose_().map(function (l) { return losAlsObjekt_(l, angaben, ctx.code, zs); })
@@ -70,7 +72,7 @@ function aktionStart_(ctx) {
 /** Nach der Auktion: was der Gast gekauft hat (mit Einlieferer) und wer seine Lose gekauft hat. */
 function abrechnungGast_(ctx, g, zs) {
   var gaeste = lesen_('Gaeste'), nachCode = {}, nachNr = {};
-  gaeste.forEach(function (x) { nachCode[x['Code']] = x['Name']; nachNr[x['Bieternummer']] = x['Name']; });
+  gaeste.forEach(function (x) { nachCode[x['Code']] = anzeigename_(x); nachNr[x['Bieternummer']] = anzeigename_(x); });
   var gekauft = [], verkauft = [], summe = 0, bezahlt = true;
   aktiveLose_().forEach(function (l) {
     var z = zs[l['Nr']];
@@ -109,7 +111,7 @@ function aktionEinliefern_(ctx, a) {
     var vorschau = a.bild && a.vorschau ? bildSpeichern_(a.vorschau, 'Los ' + nr + ' klein.jpg') : '';
     var jetzt = zeitstempel_();
     var l = anhaengen_('Lose', {
-      'Nr': nr, 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Beschreibung': f.beschreibung,
+      'Nr': nr, 'Einlieferer': ctx.gast['Bieternummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Beschreibung': f.beschreibung,
       'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
     });
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };

@@ -76,7 +76,7 @@
 
   function abmelden() {
     try { localStorage.removeItem(SCHLUESSEL); } catch (x) {}
-    window.AUKTION_TOKEN = ''; S.daten = null;
+    window.AUKTION_TOKEN = ''; S.daten = null; liveStopp();
     if (location.hash) history.replaceState(null, '', location.pathname);
     eingabe('');
   }
@@ -87,7 +87,7 @@
       '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
       '<span class="paddel" id="paddel" hidden></span></header>' +
       '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
-      '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
+      '<a href="#meine" data-r="meine">Meine Lose</a><a href="#live" data-r="live">Live</a></nav>' +
       '<main id="inhalt"></main>' +
       '<footer class="fuss"><a href="#bedingungen">Bedingungen</a>' +
       '<span><span id="fussname"></span> · <a href="#" id="abmelden">Abmelden</a></span></footer>';
@@ -101,6 +101,89 @@
   }
 
   window.addEventListener('hashchange', function () { if (S.daten) zeigen(); });
+
+  // ------------------------------------------------------------------ Live: Countdown, dann das laufende Los
+  var liveTimer = null, uhrTimer = null, liveDaten = null, liveBild = null, bestaetigen = 0;
+  function liveStopp() { clearInterval(liveTimer); clearInterval(uhrTimer); liveTimer = uhrTimer = null; }
+  function beginnDatum(s) {
+    var m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2})[:.](\d{2})/);
+    return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null;
+  }
+  function live() {
+    liveStopp();
+    inhalt.innerHTML = '<section class="live" id="live"><p class="laden">Einen Moment.</p></section>';
+    liveDaten = null; liveBild = null;
+    liveHolen();
+    liveTimer = setInterval(function () { if (!document.hidden) liveHolen(); }, 3000);
+    uhrTimer = setInterval(uhr, 1000);
+  }
+  function liveHolen() {
+    A.api('live').then(function (r) {
+      if (!hier('live')) return;
+      liveDaten = r; liveZeichnen();
+    }, function () { /* nächster Versuch in drei Sekunden */ });
+  }
+  function uhr() {
+    var u = document.getElementById('countdown'); if (!u || !liveDaten) return;
+    var b = beginnDatum(liveDaten.live.beginn), ms = b ? b - new Date() : 0;
+    if (ms <= 0) { u.textContent = 'Gleich geht es los.'; return; }
+    var s = Math.floor(ms / 1000), t = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sek = s % 60;
+    var zw = function (x) { return String(x).padStart(2, '0'); };
+    u.innerHTML = (t ? '<div class="tage">' + t + ' ' + (t === 1 ? 'Tag' : 'Tage') + '</div>' : '') +
+      '<div>' + zw(h) + ':' + zw(m) + ':' + zw(sek) + '</div>';
+  }
+  function liveZeichnen() {
+    var el = document.getElementById('live'); if (!el) return;
+    var lv = liveDaten.live, l = lv.los, ich = liveDaten.ich;
+    if (!l) {
+      var b = beginnDatum(lv.beginn);
+      el.innerHTML = '<h1 class="seitentitel">Auktion 29</h1>' +
+        '<p class="unterzeile">' + (b ? 'Beginn ' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][b.getDay()] + ', ' +
+          b.getDate() + '.' + (b.getMonth() + 1) + '.' + b.getFullYear() + ', ' + b.getHours() + '.' + String(b.getMinutes()).padStart(2, '0') + ' Uhr' : '') + '</p>' +
+        '<div class="countdown" id="countdown" aria-live="off"></div>' +
+        '<p class="klein">Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.' + (lv.online ? ' Wer nicht im Saal ist, bietet hier mit.' : '') + '</p>';
+      uhr();
+      return;
+    }
+    var fertig = l.status === 'Zugeschlagen' || l.status === 'Unverkauft';
+    var fuehrt = l.gebote[0] && l.gebote[0].bieter === ich;
+    var knopf = '';
+    if (lv.online && !fertig && ich) {
+      if (fuehrt) knopf = '<p class="livehinweis">Sie haben das Höchstgebot.</p>';
+      else knopf = '<button class="knopf breit" id="bieten" data-preis="' + l.naechster + '">' +
+        (Date.now() < bestaetigen ? 'Bestätigen: ' : '') + A.chf(l.naechster) + ' bieten</button><p class="status" id="bietenStatus" role="status"></p>';
+    }
+    if (liveBild !== l.nr) {
+      liveBild = l.nr;
+      el.innerHTML = '<div class="livebild" id="livebild">' + (l.bild ? '' : '<span>' + l.nr + '</span>') + '</div><div id="livetext"></div>';
+      if (l.bild) A.bild(l.nr, true).then(function (u) { var b = document.getElementById('livebild'); if (u && b && liveBild === l.nr) b.innerHTML = '<img alt="" src="' + u + '">'; });
+    }
+    var alt = document.getElementById('bietenStatus');
+    var altText = alt ? alt.outerHTML : '';
+    document.getElementById('livetext').innerHTML =
+      '<div class="kennung"><span class="losnr">Los ' + l.nr + '</span><span class="art">' + esc(l.art) + '</span></div>' +
+      '<h1 class="titelgross">' + esc(l.titel) + '</h1>' +
+      '<div class="livepreis"><small>CHF</small>' + A.zahl(l.preis) + '</div>' +
+      '<div class="livestatus">' + esc(l.status || (l.gebote.length ? 'Gebot' : 'Ausruf')) + '</div>' + knopf +
+      '<ol class="livegebote">' + l.gebote.map(function (g) {
+        return '<li' + (g.bieter === ich ? ' class="ich"' : '') + '><span class="name">' + esc(g.name || 'Bieter') +
+          (g.s ? ' <i>schriftlich</i>' : g.o ? ' <i>online</i>' : '') + '</span><span class="bnr">Nr. ' + esc(g.bieter) + '</span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
+      }).join('') + '</ol>';
+    var neu = document.getElementById('bietenStatus');
+    if (neu && altText) neu.outerHTML = altText;
+    var k = document.getElementById('bieten');
+    if (k) k.onclick = function () {
+      if (Date.now() >= bestaetigen) { bestaetigen = Date.now() + 4000; liveZeichnen(); setTimeout(function () { if (hier('live')) liveZeichnen(); }, 4100); return; }
+      bestaetigen = 0; k.disabled = true;
+      A.api('bieten', { nr: l.nr, preis: +k.dataset.preis }).then(function () {
+        A.status(document.getElementById('bietenStatus'), 'Gebot gesendet. Es erscheint gleich in der Liste.');
+        setTimeout(liveHolen, 1200);
+      }, function (f) {
+        A.status(document.getElementById('bietenStatus'), f.text || 'Nicht gesendet.', true);
+        liveHolen();
+      });
+    };
+  }
 
   function los(nr) { return S.daten.lose.filter(function (l) { return l.nr === nr; })[0]; }
   function ersetzen(neu) {
@@ -123,7 +206,9 @@
     else if (teil[0] === 'bearbeiten' && los(n) && los(n).eigen) formular(los(n));
     else if (teil[0] === 'meine') meine();
     else if (teil[0] === 'bedingungen') bedingungen();
+    else if (teil[0] === 'live') live();
     else katalog();
+    if (teil[0] !== 'live') liveStopp();
     window.scrollTo(0, 0);
   }
 
@@ -195,6 +280,17 @@
     } else if (l.meine) {
       form = '<p class="angaben" style="margin-top:20px">Ihre Angabe ' + A.chf(l.meine) + '</p>';
     }
+    // Vorbieten: nur wer sich bei Simo abgemeldet hat (Spalte «Abwesend» im Sheet)
+    var vg = (S.daten.vorgebote || {})[l.nr];
+    if (S.daten.gast.abwesend && !l.eigen && !l.ergebnis) {
+      form += '<form class="vordruck" id="vorgebot" novalidate><div class="vkopf"><span>Schriftliches Gebot</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
+        '<p class="satz">Ich biete höchstens <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (vg || '') +
+        '" aria-label="Höchstgebot in Franken"> Franken.</p>' +
+        '<p class="klein">Am Abend bietet das Auktionshaus für Sie, nur so weit wie nötig. Bei gleichem Betrag gilt Ihr Gebot vor dem Saal.</p>' +
+        '<div class="knopfreihe"><button class="knopf" type="submit">' + (vg ? 'Ändern' : 'Bieten') + '</button>' +
+        (vg ? '<button class="knopf hell" type="button" id="vorgebotWeg">Gebot löschen</button>' : '') + '</div>' +
+        '<p class="status" id="vorgebotStatus" role="status"></p></div></form>';
+    }
     inhalt.innerHTML =
       '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">Los ' + vor.nr + '</a>' : '<span class="aus">Los</span>') +
       '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span class="aus">Los</span>') + '</div>' +
@@ -207,6 +303,29 @@
       (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') +
       form + '</article>';
     bilderLaden(inhalt);
+    var vf = document.getElementById('vorgebot');
+    if (vf) {
+      var vst = document.getElementById('vorgebotStatus');
+      var vorbieten = function (b) {
+        var knoepfe = vf.querySelectorAll('button'); knoepfe.forEach(function (k) { k.disabled = true; });
+        A.status(vst, 'Wird gespeichert.');
+        A.api('vorbieten', { nr: l.nr, betrag: b }).then(function (r) {
+          S.daten.vorgebote = S.daten.vorgebote || {};
+          if (r.vorgebot) S.daten.vorgebote[l.nr] = r.vorgebot; else delete S.daten.vorgebote[l.nr];
+          if (!hier('los-' + l.nr)) return;
+          detail(l);
+          A.status(document.getElementById('vorgebotStatus'), r.vorgebot ? 'Ihr Höchstgebot: ' + A.chf(r.vorgebot) : 'Gebot gelöscht.');
+        }, function (f2) { knoepfe.forEach(function (k) { k.disabled = false; }); A.status(vst, f2.text || 'Nicht gespeichert.', true); });
+      };
+      vf.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = Math.round(Number(vf.betrag.value));
+        if (!(b > 0)) { A.status(vst, 'Bitte einen Betrag in Franken eintragen.', true); vf.betrag.focus(); return; }
+        vorbieten(b);
+      });
+      var vw = document.getElementById('vorgebotWeg');
+      if (vw) vw.addEventListener('click', function () { vorbieten(0); });
+    }
     var f = document.getElementById('angabe');
     if (!f) return;
     var st = document.getElementById('angabeStatus');

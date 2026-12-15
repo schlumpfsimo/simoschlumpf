@@ -16,6 +16,9 @@ var AKTIONEN = {
   bearbeiten: aktionBearbeiten_,
   zurueckziehen: aktionZurueckziehen_,
   schaetzen: aktionSchaetzen_,
+  vorbieten: aktionVorbieten_,
+  live: aktionLive_,
+  bieten: aktionBieten_,
   bild: aktionBild_
 };
 
@@ -26,6 +29,8 @@ var ADMIN_AKTIONEN = {
   admin_zuschlag_loeschen: adminZuschlagLoeschen_,
   admin_bezahlt: adminBezahlt_,
   admin_einstellung: adminEinstellung_,
+  admin_twint: adminTwint_,
+  admin_online: adminOnline_,
   bild: aktionBild_
 };
 

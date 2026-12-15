@@ -10,14 +10,16 @@ function adminAbend_() {
   var zs = zuschlaege_();
   var gaeste = lesen_('Gaeste');
   var namen = {};
-  gaeste.forEach(function (g) { namen[g['Code']] = g['Name']; });
+  gaeste.forEach(function (g) { namen[g['Code']] = anzeigename_(g); });
   var alleLose = aktiveLose_();
+  var schriftlich = schriftlicheGebote_(gaeste);
 
   var lose = alleLose.map(function (l) {
     var o = losAlsObjekt_(l, angaben, '', null);
     o.ausruf = ausruf_(o.schaetzung);
     o.einlieferer = namen[l['Code']] || '';
     o.reihenfolge = l['Reihenfolge'] ? zahl_(l['Reihenfolge']) : null;
+    o.schriftlich = schriftlich[String(o.nr)] || [];
     var z = zs[l['Nr']];
     o.ergebnis = z ? { status: z['Status'], preis: zahl_(z['Preis']), bieternummer: z['Bieternummer'], bezahlt: jaNein_(z['Bezahlt']) } : null;
     return o;
@@ -36,18 +38,24 @@ function adminAbend_() {
 
   var bieter = gaeste.filter(function (g) { return g['Bieternummer']; }).map(function (g) {
     return {
-      nr: g['Bieternummer'], name: g['Name'], code: g['Code'], link: g['Link'],
+      nr: g['Bieternummer'], name: anzeigename_(g), benannt: !!(g['Name'] || g['Vorname']), code: g['Code'], link: g['Link'],
       lose: loseProGast[g['Code']] || 0, angaben: angabenProGast[g['Code']] || 0,
       besuch: g['Letzter Besuch'] || ''
     };
   });
-  var st = PropertiesService.getScriptProperties().getProperty('ABEND_STAND');
+  var p = PropertiesService.getScriptProperties();
+  var st = p.getProperty('ABEND_STAND');
+  var twint = null;
+  if (p.getProperty('TWINT_TEXT')) twint = { text: p.getProperty('TWINT_TEXT') };
+  else if (p.getProperty('TWINT_BILD')) { try { twint = { bild: dateiAlsDataUrl_(p.getProperty('TWINT_BILD')) }; } catch (x) { twint = null; } }
   return {
-    lose: lose, bieter: bieter, stand: st ? JSON.parse(st) : null,
+    lose: lose, bieter: bieter, stand: st ? JSON.parse(st) : null, twint: twint,
+    hinweise: { abholung: einstellung_('Abholhinweis'), zahlung: einstellung_('Zahlungshinweis') },
     einstellungen: {
       einlieferung: jaNein_(einstellung_('Einlieferung offen')),
       schaetzung: jaNein_(einstellung_('Schätzung offen')),
-      ergebnisse: jaNein_(einstellung_('Ergebnisse zeigen'))
+      ergebnisse: jaNein_(einstellung_('Ergebnisse zeigen')),
+      online: jaNein_(einstellung_('Online bieten'))
     }
   };
 }
@@ -57,13 +65,21 @@ function adminStand_(ctx, a) {
   var s = a.stand || {};
   var st = {
     nr: zahl_(s.nr),
-    gebote: (s.gebote || []).slice(-200).map(function (g) { return { bieter: String(g.bieter || '').slice(0, 10), preis: Math.round(zahl_(g.preis)) }; }),
+    gebote: (s.gebote || []).slice(-200).map(function (g) {
+      var o = { bieter: String(g.bieter || '').slice(0, 10), preis: Math.round(zahl_(g.preis)) };
+      if (g.s) o.s = 1;
+      if (g.auto) o.auto = 1;
+      if (g.o) o.o = 1;
+      return o;
+    }),
     hammer: Math.max(0, Math.min(3, Math.round(zahl_(s.hammer)))),
     schritt: String(s.schritt || '5').slice(0, 10),
     start: s.start == null || s.start === '' ? null : Math.round(zahl_(s.start)),
+    preis: Math.round(zahl_(s.preis)), naechster: Math.round(zahl_(s.naechster)), status: String(s.status || '').slice(0, 20),
     zeit: zeitstempel_()
   };
   PropertiesService.getScriptProperties().setProperty('ABEND_STAND', JSON.stringify(st));
+  liveSpeichern_(st);
   return { stand: st };
 }
 
@@ -78,9 +94,60 @@ function adminZuschlag_(ctx, a) {
     loeschenWo_('Zuschlaege', function (z) { return z['Nr'] === nr; });
     anhaengen_('Zuschlaege', {
       'Nr': nr, 'Status': status, 'Preis': status === 'zugeschlagen' ? preis : '',
-      'Bieternummer': status === 'zugeschlagen' ? bieter : '', 'Zeit': zeitstempel_(), 'Bezahlt': ''
+      'Bieternummer': status === 'zugeschlagen' ? bieter : '', 'Zeit': zeitstempel_(), 'Bezahlt': '',
+      'Verlauf': verlauf_(a.gebote)
     });
     return {};
+  });
+}
+
+/** «20 Nr. 3 · 25 Nr. 7 s · 30 Nr. 3» für die Spalte Verlauf. */
+function verlauf_(gebote) {
+  return (gebote || []).slice(0, 200).map(function (g) {
+    return Math.round(zahl_(g.preis)) + ' Nr. ' + String(g.bieter || '').slice(0, 10) + (g.s ? ' s' : '') + (g.o ? ' online' : '');
+  }).join(' · ');
+}
+
+/** Schriftliche Höchstgebote pro Los: { '12': [{ bieter, max, reihe }] }, stärkstes zuerst. */
+function schriftlicheGebote_(gaeste) {
+  var nummern = {};
+  gaeste.forEach(function (g) { if (g['Bieternummer']) nummern[g['Bieternummer']] = true; });
+  var pro = {};
+  lesen_('Gebote').forEach(function (z, i) {
+    var nr = String(zahl_(z['Los'])), bieter = String(zahl_(z['Bieternummer'])), max = Math.round(zahl_(z['Höchstgebot']));
+    if (!zahl_(nr) || !nummern[bieter] || !(max > 0)) return;
+    (pro[nr] = pro[nr] || []).push({ bieter: bieter, max: max, reihe: i });
+  });
+  Object.keys(pro).forEach(function (nr) {
+    // pro Bieter nur das höchste
+    var beste = {};
+    pro[nr].forEach(function (g) { if (!beste[g.bieter] || g.max > beste[g.bieter].max) beste[g.bieter] = g; });
+    pro[nr] = Object.keys(beste).map(function (b) { return beste[b]; })
+      .sort(function (a, b) { return b.max - a.max || a.reihe - b.reihe; });
+  });
+  return pro;
+}
+
+/** Speichert den TWINT-QR: als Text (aus dem Bild gelesen) oder als Bild. */
+function adminTwint_(ctx, a) {
+  var p = PropertiesService.getScriptProperties();
+  return gesperrt_(function () {
+    var alt = p.getProperty('TWINT_BILD');
+    if (a.text) {
+      var t = String(a.text).slice(0, 2000);
+      p.setProperty('TWINT_TEXT', t);
+      if (alt) { bildLoeschen_(alt); p.deleteProperty('TWINT_BILD'); }
+      return { twint: { text: t } };
+    }
+    if (a.bild) {
+      var id = bildSpeichern_(a.bild, 'TWINT.png');
+      p.setProperty('TWINT_BILD', id); p.deleteProperty('TWINT_TEXT');
+      if (alt) bildLoeschen_(alt);
+      return { twint: { bild: a.bild } };
+    }
+    p.deleteProperty('TWINT_TEXT'); p.deleteProperty('TWINT_BILD');
+    if (alt) bildLoeschen_(alt);
+    return { twint: null };
   });
 }
 
@@ -106,7 +173,7 @@ function adminBezahlt_(ctx, a) {
 }
 
 /** Schaltet Einlieferung, Schätzung und Ergebnisse von der Abendseite aus um. */
-var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen' };
+var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten' };
 function adminEinstellung_(ctx, a) {
   var schluessel = UMSCHALTBAR[a.was];
   if (!schluessel) throw fehler_('einstellung', 'Diese Einstellung gibt es nicht.');
@@ -118,6 +185,8 @@ function adminEinstellung_(ctx, a) {
       var std = EINSTELLUNGEN_STANDARD.filter(function (e) { return e[0] === schluessel; })[0];
       anhaengen_('Einstellungen', { 'Schlüssel': schluessel, 'Wert': wert, 'Erklärung': std ? std[2] : '' });
     }
+    tabelleLeeren_();
+    if (a.was === 'online') liveSpeichern_(standLesen_());
     return {};
   });
 }

@@ -10,6 +10,22 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 - `schrift/` Noto Serif Display und Inter (SIL Open Font License), auf der eigenen Seite, ohne Google.
 - `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
 - `qrcode.js` QR-Codes (Kazuhiko Arase, MIT-Lizenz).
+- `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer» mit TWINT-QR, «Beleg Objekt» mit Kästchen bezahlt/abgeholt.
+- `live.html` leitet auf die Live-Ansicht der Gästeseite (`index.html#live`): Countdown bis zum Beginn, am Abend das laufende Los mit Preis und Geboten. Ist «Online bieten» offen, bieten Gäste dort den nächsten Betrag (mit Bestätigung).
+
+## Gebote
+
+- Im Saal: über Simo, Bieternummer auf dem Nummernblock.
+- Schriftlich (Höchstgebot): Gäste, die sich abgemeldet haben, bekommen im Blatt «Gaeste» in der Spalte «Abwesend» ein «ja». Dann sehen sie bei jedem Los ein Feld «Ich biete höchstens … Franken». Simo kann Höchstgebote auch selbst im Blatt «Gebote» eintragen. Am Abend bietet die Abendseite automatisch für sie, nur so weit wie nötig. Bei gleichem Betrag gilt das schriftliche Gebot vor dem Saal, unter schriftlichen das frühere (obere Zeile). Schriftlich gegen schriftlich erscheint nur das Ergebnis.
+- Online am Abend: alle Gäste auf der Live-Seite, solange «Online bieten» offen ist. Die Abendseite holt die Gebote alle 1,5 Sekunden ab und nimmt nur an, was noch passt.
+- Zurückverfolgen: Jeder Code gehört einer Bieternummer. Beim Zuschlag steht der ganze Verlauf in «Zuschlaege», Spalte «Verlauf» (z. B. «20 Nr. 3 · 25 Nr. 9 s · 30 Nr. 12 online»).
+
+## Bondrucker (Mac, USB)
+
+1. Drucker in den Systemeinstellungen unter «Drucker & Scanner» hinzufügen und als Standarddrucker wählen. Im Treiber Rollenpapier 80 mm und Schnitt nach jeder Seite einstellen.
+2. Chrome ganz beenden, dann im Terminal starten: `open -na "Google Chrome" --args --kiosk-printing`. So druckt Chrome ohne Dialog auf den Standarddrucker.
+3. In der Übersicht «Probebeleg drucken». Dort auch das TWINT-QR-Bild hochladen (Screenshot aus der TWINT-App genügt). Chrome liest den Code aus und zeichnet ihn scharf neu; geht das nicht, wird das Bild schwarz-weiss gedruckt.
+4. «Belege auf diesem Gerät» lässt sich in der Übersicht ausschalten. In der Abrechnung druckt ein Klick auf eine Losnummer den Beleg nochmals.
 
 ## Abend mit dem Nummernblock
 
@@ -31,7 +47,7 @@ Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Tex
 ## Demobetrieb
 
 Solange in `config.js` keine Adresse steht, läuft alles im Browser mit Platzhaltern. Daten bleiben im Browser.
-Gäste: Codes `10001` bis `10012`, als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
+Gäste: Codes `10001` bis `10012` (10009 und 10011 sind abwesend und dürfen vorbieten; Los 1 und 3 haben schriftliche Gebote), als Link `?g=10001` oder auf `simoschlumpf.ch/29/` eintippen. Abend: `abend.html?t=DEMOADMIN`. Zurücksetzen: `&demo=neu` anhängen. Zwei gleichzeitig offene Tabs überschreiben sich im Demobetrieb gegenseitig.
 
 ## Einrichten
 
@@ -39,17 +55,18 @@ Gäste: Codes `10001` bis `10012`, als Link `?g=10001` oder auf `simoschlumpf.ch
 2. Die Dateien aus `gas/` als gleichnamige Skriptdateien anlegen. Unter Projekteinstellungen «appsscript.json im Editor anzeigen» einschalten und `gas/appsscript.json` einfügen.
 3. Funktion `einrichten` ausführen und Zugriff erlauben. Das legt die Blätter, den Admin-Code und den Bilderordner an. Der Link zur Abendseite steht im Ausführungsprotokoll.
 4. Bereitstellen → Neue Bereitstellung → Web-App. Ausführen als «Ich», Zugriff «Jeder». URL in `config.js` eintragen.
-5. Im Blatt «Gaeste» in Spalte A die Namen eintragen, dann `codesErzeugen` ausführen. Spalte D enthält die Links für die QR-Codes, Spalte C die Bieternummern.
+5. Funktion `kartenErzeugen` ausführen. Sie legt die Bieternummern 1 bis 50 mit fünfstelligem Code und Link an. Name, Vorname, Adresse und «Abwesend» trägst du danach im Blatt «Gaeste» ein. Die Adresse liest keine Seite. Bieterkarten ohne Namen haben eine leere Linie zum Beschriften.
 
 Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten → Stift → Version «Neue Version».
 
 ## Blätter
 
-- Gaeste: Name, Code, Bieternummer, Link, Besuche.
-- Lose: ein Los pro Zeile. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
+- Gaeste: Bieternummer, Code, Name, Vorname, Adresse, Abwesend, Link, Besuche.
+- Gebote: schriftliche Höchstgebote (Bieternummer, Los, Höchstgebot, Notiz, Erfasst). Eine Zeile pro Gast und Los. Von der Seite kommen sie mit Notiz «Webseite».
+- Lose: ein Los pro Zeile, mit Bieternummer des Einlieferers. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
 - Schaetzungen: was jeder Gast pro Los zahlen würde.
-- Zuschlaege: Ergebnis am Abend, Spalte «Bezahlt».
-- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste.
+- Zuschlaege: Ergebnis am Abend, Spalten «Bezahlt» und «Verlauf».
+- Einstellungen: «Einlieferung offen», «Schätzung offen», «Ergebnisse zeigen» (ja/nein, auch in der Übersicht umschaltbar). «Schätzung ab»: ab so vielen Angaben erscheint eine Schätzung. «Zahlungshinweis»: Text unter der Rechnung der Gäste und auf dem Beleg. «Abholhinweis»: Text auf dem Beleg. «Beginn»: Zeit für den Countdown (Basel). «Online bieten»: ja/nein.
 
 ## Schätzung
 

@@ -1,0 +1,109 @@
+/**
+ * Live.gs – Vorbieten (nur abgemeldete Gäste), Live-Seite mit Countdown und Online-Gebote am Abend.
+ *
+ * Vorbieten: Wer im Blatt «Gaeste» in der Spalte «Abwesend» ein «ja» hat, kann auf der Seite
+ *   schriftliche Höchstgebote abgeben. Sie landen im Blatt «Gebote» wie die von Hand eingetragenen.
+ * Live: Die Abendseite speichert ihren Stand; daraus entsteht eine kleine Fassung für alle Gäste
+ *   (im Zwischenspeicher, damit 40 Handys nicht jedes Mal das Sheet lesen).
+ * Online bieten: Ein Gast bietet den angezeigten nächsten Betrag. Die Abendseite holt die Gebote ab
+ *   und nimmt nur an, was noch passt (gleiches Los, gleicher Betrag, nicht zugeschlagen).
+ */
+
+/** Schriftliches Höchstgebot eines abgemeldeten Gasts. betrag 0 löscht es. */
+function aktionVorbieten_(ctx, a) {
+  if (!jaNein_(ctx.gast['Abwesend'])) throw fehler_('vorbieten', 'Vorbieten ist nur nach Abmeldung bei Simo möglich.');
+  var betrag = Math.round(zahl_(a.betrag));
+  var max = zahl_(einstellung_('Höchstbetrag')) || 10000;
+  if (betrag < 0 || betrag > max) throw fehler_('betrag', 'Bitte einen Betrag bis CHF ' + String(max).replace(/\B(?=(\d{3})+(?!\d))/g, '’') + ' angeben.');
+  return gesperrt_(function () {
+    var l = losFinden_(a.nr), nr = l['Nr'];
+    if (l['Code'] === ctx.code) throw fehler_('eigen', 'Auf das eigene Los bieten die anderen.');
+    if (zuschlaege_()[nr]) throw fehler_('vorbei', 'Los ' + nr + ' ist schon versteigert.');
+    var st = standLesen_();
+    if (st && String(st.nr) === nr) throw fehler_('vorbei', 'Los ' + nr + ' wird gerade versteigert.');
+    var bieter = ctx.gast['Bieternummer'];
+    var gleich = function (z) { return String(zahl_(z['Bieternummer'])) === bieter && String(zahl_(z['Los'])) === nr; };
+    var alt = lesen_('Gebote').filter(gleich)[0];
+    if (betrag > 0 && alt) { alt['Höchstgebot'] = betrag; alt['Erfasst'] = zeitstempel_(); alt['Notiz'] = 'Webseite'; aktualisieren_('Gebote', alt); }
+    else if (betrag > 0) anhaengen_('Gebote', { 'Bieternummer': bieter, 'Los': nr, 'Höchstgebot': betrag, 'Notiz': 'Webseite', 'Erfasst': zeitstempel_() });
+    else if (alt) loeschenWo_('Gebote', gleich);
+    return { nr: zahl_(nr), vorgebot: betrag || null };
+  });
+}
+
+/** Höchstgebote des Gasts: { '12': 150 } */
+function meineVorgebote_(g) {
+  var m = {};
+  if (!g || !g['Bieternummer']) return m;
+  lesen_('Gebote').forEach(function (z) {
+    if (String(zahl_(z['Bieternummer'])) === g['Bieternummer']) m[String(zahl_(z['Los']))] = Math.round(zahl_(z['Höchstgebot']));
+  });
+  return m;
+}
+
+function standLesen_() {
+  var st = PropertiesService.getScriptProperties().getProperty('ABEND_STAND');
+  return st ? JSON.parse(st) : null;
+}
+
+/** Was die Live-Seite zeigt. Wird beim Speichern des Stands gebaut und zwischengespeichert. */
+function liveBauen_(st) {
+  var aus = { beginn: einstellung_('Beginn'), online: jaNein_(einstellung_('Online bieten')), los: null };
+  if (st && st.nr) {
+    var l = null;
+    try { l = losFinden_(st.nr); } catch (x) { l = null; }
+    if (l) {
+      var namen = {};
+      lesen_('Gaeste').forEach(function (g) { namen[g['Bieternummer']] = anzeigename_(g); });
+      aus.los = {
+        nr: zahl_(l['Nr']), art: l['Art'], titel: l['Titel'], bild: !!l['Bild'],
+        preis: st.preis || 0, naechster: st.naechster || 0, status: st.status || '', hammer: st.hammer || 0,
+        gebote: (st.gebote || []).slice(-8).reverse().map(function (g) {
+          return { bieter: g.bieter, name: namen[g.bieter] || '', preis: g.preis, s: g.s ? 1 : 0, o: g.o ? 1 : 0 };
+        })
+      };
+    }
+  }
+  aus.zeit = st ? st.zeit : '';
+  return aus;
+}
+
+function liveSpeichern_(st) {
+  var live = liveBauen_(st);
+  try { CacheService.getScriptCache().put('live', JSON.stringify(live), 21600); } catch (x) { /* zu gross */ }
+  return live;
+}
+
+function aktionLive_(ctx) {
+  var c = CacheService.getScriptCache().get('live');
+  var live = c ? JSON.parse(c) : liveSpeichern_(standLesen_());
+  return { live: live, ich: ctx.gast['Bieternummer'] };
+}
+
+/** Online-Gebot: den angezeigten nächsten Betrag für das laufende Los. */
+function aktionBieten_(ctx, a) {
+  if (!jaNein_(einstellung_('Online bieten'))) throw fehler_('online', 'Online bieten ist nicht offen.');
+  var bieter = ctx.gast['Bieternummer'];
+  if (!bieter) throw fehler_('online', 'Für diesen Code gibt es keine Bieternummer.');
+  var st = standLesen_();
+  var nr = zahl_(a.nr), preis = Math.round(zahl_(a.preis));
+  if (!st || st.nr !== nr || st.hammer >= 3 || st.status === 'Zugeschlagen' || st.status === 'Unverkauft') throw fehler_('vorbei', 'Dieses Los ist nicht mehr offen.');
+  if (preis !== st.naechster) throw fehler_('ueberholt', 'Ein anderes Gebot war schneller. Der Preis ist jetzt höher.');
+  var hoechst = (st.gebote || [])[st.gebote.length - 1];
+  if (hoechst && hoechst.bieter === bieter) throw fehler_('hoechst', 'Sie haben schon das Höchstgebot.');
+  return gesperrt_(function () {
+    var p = PropertiesService.getScriptProperties();
+    var liste = JSON.parse(p.getProperty('ONLINE') || '[]');
+    var id = (liste.length ? liste[liste.length - 1].id : 0) + 1;
+    liste.push({ id: id, nr: nr, preis: preis, bieter: bieter, zeit: zeitstempel_() });
+    p.setProperty('ONLINE', JSON.stringify(liste.slice(-40)));
+    return { gesendet: true };
+  });
+}
+
+/** Die Abendseite holt neue Online-Gebote ab (id grösser als «seit»). */
+function adminOnline_(ctx, a) {
+  var liste = JSON.parse(PropertiesService.getScriptProperties().getProperty('ONLINE') || '[]');
+  var seit = zahl_(a.seit);
+  return { gebote: liste.filter(function (g) { return g.id > seit; }), letzte: liste.length ? liste[liste.length - 1].id : 0 };
+}

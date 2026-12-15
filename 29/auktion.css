@@ -72,9 +72,9 @@ h2.abschnitt{font-family:var(--serif);font-weight:300;text-transform:uppercase;l
 .detail .bild{margin-top:16px;background:var(--bildgrund);display:flex;justify-content:center}
 .detail .bild img{max-height:72vh;width:auto}
 .detail .bild.leer{min-height:300px}
-.detail .kennung{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:28px;font-size:14px}
-.detail .kennung .losnr{font-weight:400}
-.detail .titelgross{margin-top:8px}
+.detail .kennung,#livetext .kennung{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:28px;font-size:14px}
+.detail .kennung .losnr,#livetext .kennung .losnr{font-weight:400}
+.detail .titelgross,#livetext .titelgross{margin-top:8px}
 .beschreibung{white-space:pre-wrap;margin-top:20px;max-width:36em}
 .detail .schaetzung{font-size:18px;margin-top:22px;font-weight:400}
 .detail .ergebniszeile{font-size:16px;color:var(--grau)}
@@ -151,3 +151,25 @@ input:focus,textarea:focus,select:focus{outline:none}
 .anmelden input:focus{outline:none;border-bottom-width:2px;padding-bottom:7px}
 .anmelden input:disabled{color:var(--grau)}
 .anmelden .meldung{margin-top:16px;min-height:1.4em}
+
+/* Live: Countdown, dann das laufende Los */
+.countdown{font-family:var(--serif);font-weight:300;font-size:clamp(40px,11vw,84px);line-height:1.2;margin:28px 0 18px;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
+.countdown div{white-space:nowrap}
+.countdown .tage{font-size:.5em;letter-spacing:.04em;line-height:1.4;margin-bottom:.2em}
+.livebild{display:flex;align-items:center;justify-content:center;background:var(--bildgrund);aspect-ratio:4/3;max-height:46vh;width:100%;overflow:hidden;margin-top:18px}
+.livebild img{max-width:100%;max-height:100%;object-fit:contain}
+.livebild span{font-family:var(--serif);font-weight:300;font-size:96px;line-height:1}
+#livetext{margin-top:16px}
+.livepreis{font-family:var(--serif);font-weight:300;font-size:clamp(52px,14vw,96px);line-height:1.15;margin-top:22px;font-variant-numeric:tabular-nums lining-nums}
+.livepreis small{font-family:var(--sans,inherit);font-size:16px;letter-spacing:.14em;margin-right:.5em;vertical-align:.9em}
+.livestatus{margin-top:14px;color:var(--grau);letter-spacing:.14em;text-transform:uppercase;font-size:13px;min-height:1.4em}
+.knopf.breit{display:block;width:100%;margin-top:18px;font-size:18px;padding:16px 10px}
+.livehinweis{margin-top:18px}
+.livegebote{list-style:none;margin:22px 0 0;padding:0}
+.livegebote li{display:grid;grid-template-columns:minmax(0,1fr) 4.2em 4.6em;gap:12px;padding:8px 0;border-bottom:1px solid var(--linie);color:var(--grau);font-variant-numeric:tabular-nums}
+.livegebote li:first-child{color:var(--tinte)}
+.livegebote li.ich .name{text-decoration:underline;text-underline-offset:3px}
+.livegebote .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livegebote .name i{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.livegebote .bnr,.livegebote .betrag{text-align:right;white-space:nowrap}
+.klein{color:var(--grau);font-size:15px;margin-top:10px;line-height:1.45}

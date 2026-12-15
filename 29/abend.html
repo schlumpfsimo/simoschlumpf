@@ -38,6 +38,7 @@ body.projektion .seite{max-width:none;padding:0}
 .pgebote li{display:grid;grid-template-columns:minmax(0,1fr) 3.8em 5em;gap:1.2em;font-variant-numeric:tabular-nums;padding:.35em 0;border-bottom:1px solid var(--linie);color:var(--grau)}
 .pgebote li:first-child{color:var(--tinte);font-weight:400}
 .pgebote .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgebote .weg{font-size:.6em;letter-spacing:.12em;text-transform:uppercase;margin-left:.8em}
 .pgebote .betrag{text-align:right;white-space:nowrap}
 .pgebote .bnr{display:flex;justify-content:space-between;white-space:nowrap}
 /* Rückmeldung beim Tippen: klein, unten rechts, verschwindet wieder */
@@ -63,6 +64,7 @@ h2.abschnitt:first-child{margin-top:28px}
 .karte .km{font-family:var(--serif);font-size:20px;width:100%;padding-bottom:8px;border-bottom:1px solid var(--linie)}
 .karte .knr{font-family:var(--serif);font-weight:300;font-size:110px;line-height:1.2;margin:auto 0 0}
 .karte .kname{font-size:18px;margin-top:10px}
+.karte .kname.leer{width:60%;height:1.3em;border-bottom:1px solid var(--grau)}
 .karte .kunten{margin:auto 0 8px;display:flex;align-items:flex-end;justify-content:center;gap:16px;width:100%}
 .karte .kqr{width:27%}
 .karte .kcode{font-size:22px;letter-spacing:.12em;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -97,6 +99,7 @@ h2.abschnitt:first-child{margin-top:28px}
 <script src="gasmock.js"></script>
 <script src="auktion.js"></script>
 <script src="qrcode.js"></script>
+<script src="beleg.js"></script>
 <script>
 (function () {
   var A = window.Auktion, esc = A.esc;
@@ -119,6 +122,7 @@ h2.abschnitt:first-child{margin-top:28px}
       if (SCHRITTE.indexOf(st.schritt) >= 0) S.schritt = st.schritt;
     }
     if (losJetzt() && losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
+    else if (losJetzt() && !S.gebote.length) nachziehen();
     aufbauen();
     window.addEventListener('hashchange', ansicht);
     ansicht();
@@ -126,7 +130,7 @@ h2.abschnitt:first-child{margin-top:28px}
     seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
   });
 
-  function uebernehmen(r) { S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; }
+  function uebernehmen(r) { S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; S.twint = r.twint || null; S.hinweise = r.hinweise || {}; }
   function losJetzt() { return S.lose[S.i]; }
   function bieterInfo(nr) { return S.bieter.filter(function (b) { return b.nr === String(nr); })[0]; }
   function bietername(nr) { var b = bieterInfo(nr); return b ? b.name : ''; }
@@ -223,17 +227,12 @@ h2.abschnitt:first-child{margin-top:28px}
       $('pbeschreibung').textContent = (l.beschreibung || '').replace(/\n\s*\n+/g, '\n');
       $('pbeschreibung').hidden = !l.beschreibung;
     }
-    var e = l.ergebnis, status = '', fertig = false;
-    if (e && e.status === 'zugeschlagen') { status = 'Zugeschlagen'; fertig = true; }
-    else if (e) { status = 'Unverkauft'; fertig = true; }
-    else if (S.hammer === 1) status = 'Zum Ersten';
-    else if (S.hammer === 2) status = 'Zum Zweiten';
-    else if (!S.gebote.length) status = 'Ausruf';
+    var e = l.ergebnis, status = statusJetzt(), fertig = !!e;
     $('ppreis').textContent = A.zahl(e && e.status === 'zugeschlagen' ? e.preis : preis());
     $('pstatus').textContent = status;
     $('pstatus').classList.toggle('fertig', fertig);
     $('pgebote').innerHTML = S.gebote.slice().reverse().map(function (g) {
-      return '<li><span class="name">' + esc(bietername(g.bieter) || 'Bieter') + '</span><span class="bnr"><span>Nr.</span><span>' + esc(g.bieter) + '</span></span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
+      return '<li><span class="name">' + esc(bietername(g.bieter) || 'Bieter') + (g.s ? '<span class="weg">schriftlich</span>' : g.o ? '<span class="weg">online</span>' : '') + '</span><span class="bnr"><span>Nr.</span><span>' + esc(g.bieter) + '</span></span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
     }).join('');
     // Nur so viele Gebote zeigen, wie ganz Platz haben (die neuesten oben)
     var liste = $('pgebote'), unten = liste.getBoundingClientRect().bottom;
@@ -241,6 +240,14 @@ h2.abschnitt:first-child{margin-top:28px}
     mini();
   }
 
+  function statusJetzt() {
+    var l = losJetzt(), e = l && l.ergebnis;
+    if (e && e.status === 'zugeschlagen') return 'Zugeschlagen';
+    if (e) return 'Unverkauft';
+    if (S.hammer === 1) return 'Zum Ersten';
+    if (S.hammer === 2) return 'Zum Zweiten';
+    return S.gebote.length ? '' : 'Ausruf';
+  }
   function melde(t, fehler) { S.meldung = t || ''; S.fehler = !!fehler; zeichnen(); }
 
   var standTimer = null;
@@ -248,10 +255,31 @@ h2.abschnitt:first-child{margin-top:28px}
   function standSenden() {
     clearTimeout(standTimer); standTimer = null;
     var l = losJetzt(); if (!l) return;
-    A.api('admin_stand', { stand: { nr: l.nr, gebote: S.gebote, hammer: S.hammer, schritt: S.schritt, start: S.start } })
+    var e = l.ergebnis;
+    A.api('admin_stand', { stand: { nr: l.nr, gebote: S.gebote, hammer: S.hammer, schritt: S.schritt, start: S.start,
+      preis: e && e.status === 'zugeschlagen' ? e.preis : preis(), naechster: e ? 0 : naechster(), status: statusJetzt() } })
       .catch(function () { melde('Stand nicht gespeichert (keine Verbindung).', true); });
   }
   window.addEventListener('pagehide', function () { if (standTimer) standSenden(); });
+
+  // ------------------------------------------------------------------ Online-Gebote von der Live-Seite
+  // Angenommen wird nur, was noch passt: gleiches Los, Betrag gleich dem nächsten, nicht zugeschlagen.
+  var onlineSeit = null, onlineLaeuft = false;
+  function onlineHolen() {
+    if (onlineLaeuft || !istAbend() || !S.einst.online || document.hidden) return;
+    onlineLaeuft = true;
+    A.api('admin_online', { seit: onlineSeit || 0 }).then(function (r) {
+      onlineLaeuft = false;
+      if (onlineSeit === null) { onlineSeit = r.letzte; return; } // Altes nicht nachholen
+      onlineSeit = Math.max(onlineSeit, r.letzte);
+      r.gebote.forEach(function (g) {
+        var l = losJetzt(), h = hoechst();
+        if (!l || l.ergebnis || g.nr !== l.nr || g.preis !== naechster() || (h && h.bieter === g.bieter)) return;
+        gebot(String(g.bieter), true);
+      });
+    }, function () { onlineLaeuft = false; });
+  }
+  setInterval(onlineHolen, 1500);
 
   function ergebnisAlsStand(l) {
     var e = l.ergebnis;
@@ -263,18 +291,54 @@ h2.abschnitt:first-child{margin-top:28px}
     if (i < 0 || i >= S.lose.length) { melde(i < 0 ? 'Das ist das erste Los.' : 'Das war das letzte Los.', true); return; }
     S.i = i; S.puffer = ''; S.start = null; S.gebote = []; S.hammer = 0;
     if (losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
+    else nachziehen();
     melde('');
     aenderung();
   }
 
-  function gebot(nr) {
+  // ------------------------------------------------------------------ Schriftliche Gebote
+  // Wie im Auktionshaus: Das schriftliche Gebot bietet nur so weit mit, wie es nötig ist,
+  // höchstens bis zum Höchstgebot. Bei gleichem Betrag gilt das schriftliche (und davon das frühere).
+  function schriftlich() { var l = losJetzt(); return (l && l.schriftlich) || []; }
+  function nachziehen() {
+    var l = losJetzt(); if (!l || l.ergebnis) return;
+    for (var n = 0; n < 1000; n++) {
+      var h = hoechst(), p = naechster();
+      var k = schriftlich().filter(function (g) { return (!h || g.bieter !== h.bieter) && g.max >= p; })[0];
+      if (!k) break;
+      S.gebote.push({ bieter: k.bieter, preis: p, s: 1, auto: 1 });
+    }
+    // Schriftlich gegen schriftlich nicht Schritt für Schritt zeigen: nur das Ergebnis
+    var ende = S.gebote.length, anfang = ende;
+    while (anfang > 0 && S.gebote[anfang - 1].auto) anfang--;
+    if (ende - anfang > 1) S.gebote.splice(anfang, ende - anfang - 1);
+    // Gleich hohe schriftliche Gebote: das frühere hält den Betrag
+    var h2 = hoechst();
+    if (h2 && h2.s) {
+      var vor = schriftlich().filter(function (g) { return g.bieter !== h2.bieter && g.max >= h2.preis; })[0];
+      var ich = schriftlich().filter(function (g) { return g.bieter === h2.bieter; })[0];
+      if (vor && ich && (vor.max > ich.max || vor.reihe < ich.reihe)) S.gebote.push({ bieter: vor.bieter, preis: h2.preis, s: 1, auto: 1 });
+    }
+  }
+
+  function gebot(nr, online) {
     var l = losJetzt(); if (!l) return;
     if (l.ergebnis) { melde('Los ' + l.nr + ' ist schon entschieden.', true); return; }
     if (!bieterInfo(nr)) { melde('Nr. ' + nr + ' gibt es nicht.', true); return; }
     var h = hoechst();
     if (h && h.bieter === nr) { melde('Nr. ' + nr + ' hat schon das Höchstgebot.', true); return; }
-    S.gebote.push({ bieter: nr, preis: naechster() });
+    var p = naechster();
+    // Ein schriftliches Gebot, das genau bis zu diesem Betrag reicht, hat Vorrang vor dem Saal
+    var vorrang = schriftlich().filter(function (g) { return g.bieter !== nr && g.max >= p && g.max < p + schritt(p); })[0];
     S.hammer = 0;
+    if (vorrang) {
+      S.gebote.push({ bieter: vorrang.bieter, preis: p, s: 1 });
+      melde('Schriftliches Gebot hat Vorrang bei ' + A.zahl(p) + '.');
+      aenderung();
+      return;
+    }
+    S.gebote.push(online ? { bieter: nr, preis: p, o: 1 } : { bieter: nr, preis: p });
+    nachziehen();
     melde('');
     aenderung();
   }
@@ -286,11 +350,13 @@ h2.abschnitt:first-child{margin-top:28px}
     if (S.hammer < 3) { melde(''); aenderung(); return; }
     var h = hoechst();
     var e = h ? { status: 'zugeschlagen', preis: h.preis, bieternummer: h.bieter } : { status: 'unverkauft' };
+    e.gebote = S.gebote.slice();
     l.ergebnis = { status: e.status, preis: e.preis || 0, bieternummer: e.bieternummer || '', bezahlt: false };
     melde('');
     aenderung();
     A.api('admin_zuschlag', Object.assign({ nr: l.nr }, e)).then(function () {
       if (losJetzt() === l) melde('');
+      if (e.status === 'zugeschlagen') belegDrucken(l);
     }, function (f) {
       l.ergebnis = null; if (losJetzt() === l) S.hammer = 2;
       melde('Nicht gespeichert: ' + (f.text || 'Fehler'), true);
@@ -302,14 +368,17 @@ h2.abschnitt:first-child{margin-top:28px}
     if (l.ergebnis) {
       var alt = l.ergebnis;
       l.ergebnis = null; S.hammer = 0;
-      if (alt.status === 'unverkauft') S.gebote = [];
+      if (alt.status === 'unverkauft') { S.gebote = []; nachziehen(); }
       melde('');
       aenderung();
       A.api('admin_zuschlag_loeschen', { nr: l.nr }).catch(function (f) { l.ergebnis = alt; S.hammer = 3; melde('Nicht gelöscht: ' + (f.text || 'Fehler'), true); });
       return;
     }
+    // Ein Schritt zurück nimmt das letzte Gebot aus dem Saal samt den schriftlichen Antworten darauf
+    var bisSaal = -1;
+    for (var j = S.gebote.length - 1; j >= 0; j--) if (!S.gebote[j].auto) { bisSaal = j; break; }
     if (S.hammer) { S.hammer = 0; melde(''); }
-    else if (S.gebote.length) { S.gebote.pop(); melde(''); }
+    else if (bisSaal >= 0) { S.gebote = S.gebote.slice(0, bisSaal); nachziehen(); melde(''); }
     else { melde('Nichts zurückzunehmen.', true); return; }
     aenderung();
   }
@@ -347,11 +416,27 @@ h2.abschnitt:first-child{margin-top:28px}
     e.preventDefault();
   });
 
+  // ------------------------------------------------------------------ Beleg beim Zuschlag
+  function belegDaten(l) {
+    var e = l.ergebnis, b = bieterInfo(e.bieternummer) || {};
+    return {
+      nr: l.nr, titel: l.titel, art: l.art, einlieferer: l.einlieferer, preis: e.preis,
+      bieter: e.bieternummer, name: b.benannt ? b.name : '', twint: S.twint,
+      abholung: S.hinweise.abholung || '', zahlung: S.hinweise.zahlung || ''
+    };
+  }
+  function belegAn() { try { return localStorage.getItem('simothebys-beleg') !== 'aus'; } catch (x) { return true; } }
+  function belegDrucken(l, immer) {
+    if (!immer && !belegAn()) return;
+    if (!window.Beleg) return;
+    window.Beleg.drucken(belegDaten(l));
+  }
+
   // ------------------------------------------------------------------ Übersicht
   function uebersicht(el) {
     var gesamtAngaben = 0;
     S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
-    var schalter = [['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['ergebnisse', 'Ergebnisse für Gäste']];
+    var schalter = [['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste']];
     el.innerHTML = '<h2 class="abschnitt">Abend</h2><p class="klein-i">Die Ansicht «Abend» zeigt nur Objekt, Preis und Gebote. Bedient wird sie mit dem Nummernblock. Schritt jetzt: ' + schrittText() + '.</p>' +
       '<table class="tasten">' +
       '<tr><td>7 Enter</td><td>Gebot von Nr. 7. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher.</td></tr>' +
@@ -367,12 +452,18 @@ h2.abschnitt:first-child{margin-top:28px}
         '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
         (s[0] === 'ergebnisse' ? (an ? 'verbergen' : 'zeigen') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
     }).join('') + '</div><p class="status" id="einstStatus"></p>' +
+      '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
+      '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die Käuferin mit TWINT-QR, einen fürs Objekt. ' +
+      'Ohne Druckdialog nur in Chrome mit «--kiosk-printing» und dem Bondrucker als Standarddrucker (siehe README).</p>' +
+      '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
+      '<div><span>TWINT-QR: <b>' + (S.twint ? 'hinterlegt' : 'fehlt') + '</b></span><label class="knopf hell">Bild wählen<input type="file" accept="image/*" id="twintDatei" hidden></label></div>' +
+      '<div><span>Probe</span><button class="knopf hell" id="probebeleg">Probebeleg drucken</button></div></div><p class="status" id="belegStatus"></p>' +
       '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge am Abend: Spalte «Reihenfolge» im Blatt Lose.</p>' +
-      '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th>Art</th><th>Einlieferung</th><th class="z">Angaben</th><th class="z">Schätzung</th><th class="z">Ausruf</th></tr></thead><tbody>' +
+      '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th>Art</th><th>Einlieferung</th><th class="z">Angaben</th><th class="z">Schätzung</th><th class="z">Ausruf</th><th class="z">Schriftlich</th></tr></thead><tbody>' +
       S.lose.map(function (l) {
         return '<tr><td>' + l.nr + '</td><td>' + esc(l.titel) + '</td><td>' + esc(l.art) + '</td><td>' + esc(l.einlieferer) +
           '</td><td class="z">' + (l.schaetzung.anzahl || 0) + '</td><td class="z">' + (l.schaetzung.von ? A.zahl(l.schaetzung.von) + '–' + A.zahl(l.schaetzung.bis) : '') +
-          '</td><td class="z">' + A.zahl(l.ausruf) + '</td></tr>';
+          '</td><td class="z">' + A.zahl(l.ausruf) + '</td><td class="z">' + ((l.schriftlich || []).length || '') + '</td></tr>';
       }).join('') + '</tbody></table>' +
       '<h2 class="abschnitt">Gäste</h2>' +
       '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th class="z">Lose</th><th class="z">Angaben</th><th>Zuletzt da</th><th>Link</th></tr></thead><tbody>' +
@@ -380,6 +471,25 @@ h2.abschnitt:first-child{margin-top:28px}
         return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
           '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
       }).join('') + '</tbody></table>';
+    document.getElementById('belegSchalter').onclick = function () {
+      try { localStorage.setItem('simothebys-beleg', belegAn() ? 'aus' : 'an'); } catch (x) {}
+      uebersicht(el);
+    };
+    document.getElementById('probebeleg').onclick = function () {
+      var l = { nr: 0, titel: 'Probebeleg', art: 'Objekt', einlieferer: 'Lorem Ipsum', ergebnis: { preis: 55, bieternummer: (S.bieter[0] || {}).nr || '1' } };
+      belegDrucken(l, true);
+    };
+    document.getElementById('twintDatei').onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      var st = document.getElementById('belegStatus');
+      A.status(st, 'Wird gelesen.');
+      window.Beleg.qrLesen(f).then(function (x) {
+        return A.api('admin_twint', x.text ? { text: x.text } : { bild: x.bild });
+      }).then(function (r) {
+        S.twint = r.twint; uebersicht(el);
+        A.status(document.getElementById('belegStatus'), r.twint && r.twint.text ? 'QR gelesen und gespeichert. Er wird scharf neu gezeichnet.' : 'Bild gespeichert. Der QR liess sich nicht lesen, er wird als Bild gedruckt.');
+      }, function (f) { A.status(st, (f && f.text) || 'Nicht gespeichert.', true); });
+    };
     document.getElementById('vollbild').onclick = function () {
       var d = document.documentElement; if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
       location.hash = 'abend';
@@ -419,11 +529,14 @@ h2.abschnitt:first-child{margin-top:28px}
       '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th>Lose</th><th class="z">CHF</th><th>Bezahlt</th></tr></thead><tbody>' +
       (nrn.length ? nrn.map(function (n) {
         var b = pro[n];
-        return '<tr><td>' + esc(n) + '</td><td>' + esc(bietername(n)) + '</td><td>' + b.lose.join(', ') + '</td><td class="z typ">' + A.zahl(b.summe) +
+        return '<tr><td>' + esc(n) + '</td><td>' + esc(bietername(n)) + '</td><td>' + b.lose.map(function (nr) { return '<button class="textknopf" data-beleg="' + nr + '" title="Beleg nochmals drucken">' + nr + '</button>'; }).join(', ') + '</td><td class="z typ">' + A.zahl(b.summe) +
           '</td><td class="aktion"><button class="kreuz' + (b.bezahlt ? ' an' : '') + '" data-b="' + esc(n) + '" aria-pressed="' + b.bezahlt + '"><span class="kaestchen"></span>' + (b.bezahlt ? 'bezahlt' : 'offen') + '</button></td></tr>';
       }).join('') : '<tr><td colspan="5"><i>Noch keine Zuschläge.</i></td></tr>') +
       '</tbody><tfoot><tr><td></td><td colspan="2">Total</td><td class="z typ">' + A.zahl(summe) + '</td><td></td></tr></tfoot></table>' +
-      '<p class="status" id="abrStatus"></p>';
+      '<p class="status" id="abrStatus"></p><p class="klein-i">Ein Klick auf eine Losnummer druckt den Beleg nochmals.</p>';
+    el.querySelectorAll('[data-beleg]').forEach(function (k) {
+      k.onclick = function () { var l = S.lose.filter(function (x) { return String(x.nr) === k.dataset.beleg; })[0]; if (l) belegDrucken(l, true); };
+    });
     el.querySelectorAll('[data-b]').forEach(function (k) {
       k.onclick = function () {
         var n = k.dataset.b, neu = !pro[n].bezahlt;
@@ -445,7 +558,7 @@ h2.abschnitt:first-child{margin-top:28px}
     el.innerHTML = '<div class="zeile-oben nichtdrucken"><h2 class="abschnitt">Bieterkarten</h2><button class="knopf nichtdrucken" id="drucken">Drucken</button></div>' +
       '<p class="klein-i nichtdrucken">A6, vier pro A4-Seite. Der QR-Code führt zur Seite des Gasts. Wer nicht scannen kann, tippt den Code auf simoschlumpf.ch/29 ein.</p>' +
       '<div class="karten">' + S.bieter.map(function (b) {
-        return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname">' + esc(b.name) + '</div>' +
+        return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname' + (b.benannt ? '' : ' leer') + '">' + (b.benannt ? esc(b.name) : '') + '</div>' +
           '<div class="kunten"><div class="kqr">' + (b.link ? qrSvg(b.link) : '') + '</div>' +
           (b.code ? '<div class="kcode"><span>Code</span>' + esc(b.code) + '</div>' : '') + '</div><div class="kfuss">Auktion 29 · Basel, 29. Januar 2027</div></div>';
       }).join('') + '</div>';
