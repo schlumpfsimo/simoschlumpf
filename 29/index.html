@@ -29,6 +29,15 @@
     SP.setzen(a.dataset.sprache, true);
     if (S.daten) { aufbauen(S.daten); } else eingabe('');
   });
+  // «Antwort ändern» und «Antwort» im Fuss: Nach dem Absenden steht die Seite schon auf #antwort,
+  // ein Klick ändert dann den Hash nicht. Deshalb das Formular direkt zeigen.
+  seite.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#antwort"]');
+    if (!a || !S.daten || location.hash !== '#antwort') return;
+    e.preventDefault();
+    antwort(false);
+    window.scrollTo(0, 0);
+  });
   var S = { daten: null, filter: '' };
 
   // Code aus dem QR-Link (?g=48213 oder ?48213), sonst der auf diesem Gerät gemerkte
