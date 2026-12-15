@@ -43,7 +43,7 @@
 
   function kopf(art, d) {
     var thema = window.Sprache ? window.Sprache.text('Thema', sp) : '';
-    return '<div class="marke">SIMOTHEBY\'S</div><div class="ort">' + t('Auktion 29 in Basel') + '</div>' +
+    return '<div class="marke"><img src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></div><div class="ort">' + t('Auktion 29 in Basel') + '</div>' +
       (thema ? '<div class="thema">' + esc(thema) + '</div>' : '') +
       '<div class="art">' + t(art) + '</div>' +
       '<div class="losnr">' + t('Los') + ' ' + esc(d.nr) + '</div><div class="titel">' + esc(d.titel) + '</div>' +
@@ -77,7 +77,7 @@
       'body{font-family:Inter,Arial,sans-serif;font-weight:500;color:#000;background:#fff;font-size:12.5px;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       '.beleg{width:72mm;margin:0 auto;padding:4mm 0 8mm;break-after:page;page-break-after:always}' +
       '.beleg:last-child{break-after:auto;page-break-after:auto}' +
-      '.marke{font-family:"Noto Serif Display",Georgia,serif;font-size:24px;letter-spacing:.02em;text-align:center}' +
+      '.marke{text-align:center}.marke img{width:56mm;height:auto;display:inline-block}' +
       '.thema{text-align:center;font-family:"Noto Serif Display",Georgia,serif;font-size:16px;margin-top:1.5mm}' +
       '.ort{text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:1mm}' +
       '.art{margin:4mm 0 3mm;padding:1.2mm 0;border-top:1px solid #000;border-bottom:1px solid #000;text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:11px}' +

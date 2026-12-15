@@ -9,7 +9,8 @@
 <style>
 .seite{max-width:1240px;padding:0 28px 60px}
 .leiste{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:20px 0 0;border-bottom:1px solid var(--linie)}
-.leiste .marke{font-size:28px;padding-bottom:12px}
+.leiste .marke{padding-bottom:12px}
+.leiste .marke .logo{height:22px}
 .leiste nav{display:flex;gap:20px;flex-wrap:wrap}
 .leiste nav a{text-decoration:none;padding:6px 0 10px;border-bottom:1px solid transparent;font-size:16px;font-weight:400}
 .leiste nav a.an{border-bottom-color:var(--tinte)}
@@ -62,7 +63,8 @@ h2.abschnitt:first-child{margin-top:28px}
 /* Bietkarten: A6 hoch, vier pro A4-Seite */
 .karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
 .karte{border:1px solid var(--linie);aspect-ratio:105/148.5;padding:7% 8%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
-.karte .km{font-family:var(--serif);font-size:20px;width:100%;padding-bottom:8px;border-bottom:1px solid var(--linie)}
+.karte .km{width:100%;padding-bottom:8px;border-bottom:1px solid var(--linie);display:flex;justify-content:center}
+.karte .km .logo{height:15px;width:auto}
 .karte .knr{font-family:var(--serif);font-weight:300;font-size:110px;line-height:1.2;margin:auto 0 0}
 .karte .kname{font-size:18px;margin-top:10px}
 .karte .kname.leer{width:60%;height:1.3em;border-bottom:1px solid var(--grau)}
@@ -94,7 +96,7 @@ h2.abschnitt:first-child{margin-top:28px}
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span></header>
+  <header class="kopf nurmarke"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY'S"></span></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
@@ -129,7 +131,7 @@ h2.abschnitt:first-child{margin-top:28px}
     window.addEventListener('hashchange', ansicht);
     ansicht();
   }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></span><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
   });
 
   function uebernehmen(r) {
@@ -150,7 +152,7 @@ h2.abschnitt:first-child{margin-top:28px}
   // ------------------------------------------------------------------ Gerüst und Ansichten
   function aufbauen() {
     seite.innerHTML =
-      '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span><nav>' +
+      '<div class="leiste"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></span><nav>' +
       '<a href="#abend" data-v="abend">Abend</a><a href="#uebersicht" data-v="uebersicht">Übersicht</a>' +
       '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bietkarten</a>' +
       '<a href="#katalog" data-v="katalog">Katalog drucken</a></nav>' +
@@ -604,7 +606,7 @@ h2.abschnitt:first-child{margin-top:28px}
     el.innerHTML = '<div class="zeile-oben nichtdrucken"><h2 class="abschnitt">Bietkarten</h2><button class="knopf nichtdrucken" id="drucken">Drucken</button></div>' +
       '<p class="klein-i nichtdrucken">A6, vier pro A4-Seite. Der QR-Code führt zur Seite des Gasts. Wer nicht scannen kann, tippt den Code auf simoschlumpf.ch/29 ein.</p>' +
       '<div class="karten">' + S.bieter.map(function (b) {
-        return '<div class="karte"><div class="km">SIMOTHEBY\'S</div><div class="knr">' + esc(b.nr) + '</div><div class="kname' + (b.benannt ? '' : ' leer') + '">' + (b.benannt ? esc(b.name) : '') + '</div>' +
+        return '<div class="karte"><div class="km"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></div><div class="knr">' + esc(b.nr) + '</div><div class="kname' + (b.benannt ? '' : ' leer') + '">' + (b.benannt ? esc(b.name) : '') + '</div>' +
           '<div class="kunten"><div class="kqr">' + (b.link ? qrSvg(b.link) : '') + '</div>' +
           (b.code ? '<div class="kcode"><span>Code</span>' + esc(b.code) + '</div>' : '') + '</div><div class="kfuss">Auktion 29 in Basel, 29. Januar 2027</div></div>';
       }).join('') + '</div>';

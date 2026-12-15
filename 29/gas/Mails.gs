@@ -193,7 +193,7 @@ function belegBlock_(sp, d) {
     '\n' + t('Bezahlen mit TWINT') + ': ' + (en ? 'enter ' : 'Betrag ') + chf_(d.preis) + (en ? ', message «Lot ' : ' eingeben, Mitteilung «Los ') + d.nr + '»' + (twintLink_() ? '\n' + twintLink_() : '');
   var bild = twintBild_();
   var html = '<div style="border:1px solid #111111;padding:18px 20px 20px;margin:6px 0 20px">' +
-    '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:20px;text-align:center;letter-spacing:1px">SIMOTHEBY\'S</div>' +
+    '<div style="text-align:center"><img src="https://www.simoschlumpf.ch/29/logo/simothebys-schwarz.png" width="200" alt="SIMOTHEBY\'S" style="display:inline-block;width:200px;height:auto;border:0"></div>' +
     '<div style="margin:10px 0 6px;padding:5px 0;border-top:1px solid #111111;border-bottom:1px solid #111111;text-align:center;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase">' +
     htmlEsc_(t('Beleg Käufer:in')) + '</div>' + zeilenHtml_(zeilen) +
     (bild ? twintHtml_(sp, d.preis, (en ? 'Lot ' : 'Los ') + d.nr) : '') + '</div>';
@@ -306,7 +306,8 @@ function htmlMail_(text, sp, o) {
     '<body style="margin:0;padding:0;background:#f2f2f0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f2f0"><tr><td align="center" style="padding:28px 12px">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-top:3px solid #111111">' +
-    '<tr><td align="center" style="padding:30px 36px 0;font-family:' + serif + ';font-size:34px;letter-spacing:3px;color:#111111">SIMOTHEBY\'S</td></tr>' +
+    '<tr><td align="center" style="padding:34px 36px 0;font-family:' + serif + ';font-size:30px;letter-spacing:3px;color:#111111">' +
+    '<img src="https://www.simoschlumpf.ch/29/logo/simothebys-schwarz.png" width="330" alt="SIMOTHEBY\'S" style="display:block;margin:0 auto;width:330px;max-width:100%;height:auto;border:0"></td></tr>' +
     '<tr><td align="center" style="padding:8px 36px 0;font-family:' + serif + ';font-style:italic;font-size:15px;color:#6e6e6e">' + htmlEsc_(en ? 'Auction 29, Basel' : 'Auktion 29, Basel') + '</td></tr>' +
     '<tr><td style="padding:22px 36px 0"><div style="border-top:1px solid #111111;height:1px;line-height:1px;font-size:1px">&nbsp;</div></td></tr>' +
     '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:17px;color:#4A2342">' + htmlEsc_(thema) + '</td></tr>' +

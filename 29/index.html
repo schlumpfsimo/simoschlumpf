@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span></header>
+  <header class="kopf nurmarke"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY'S"></span></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
@@ -62,7 +62,7 @@
 
   // Anmeldemaske: ein Feld für fünf Ziffern, meldet sich bei der fünften Ziffer selbst an
   function eingabe(meldung) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span>' +
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></span>' +
       '<p class="thema">' + esc(SP.text('Thema')) + '</p>' +
       '<form class="anmelden" id="anmelden" autocomplete="off">' +
       '<label for="codefeld">Ihr Code</label>' +
@@ -114,7 +114,7 @@
   function aufbauen(r) {
     S.daten = r;
     seite.innerHTML =
-      '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a>' +
+      '<header class="kopf"><a class="marke" href="#katalog"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></a>' +
       '<span class="paddel" id="paddel" hidden></span></header>' +
       '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#live" data-r="live">Live</a>' +
       '<a href="#einliefern" data-r="einliefern">Einliefern</a><a href="#meine" data-r="meine">Meine Lose</a></nav>' +
