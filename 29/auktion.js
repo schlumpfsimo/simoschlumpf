@@ -8,7 +8,7 @@
   var URL_API = window.AUKTION_API || '';
   // Demobetrieb: ohne Web-App-Adresse, oder zum Ausprobieren mit ?demo in der Adresse
   var DEMO = !/^https:\/\//.test(URL_API) || /[?&]demo\b/.test(location.search);
-  var DEMO_SCHLUESSEL = 'simothebys-demo-10';
+  var DEMO_SCHLUESSEL = 'simothebys-demo-11';
   var demoBereit = null;
 
   function demoLaden() {
@@ -40,7 +40,7 @@
     var namen = ['Gast A', 'Gast B', 'Gast C', 'Gast D', 'Gast E', 'Gast F', 'Gast G', 'Gast H', 'Gast I', 'Gast J', 'Gast K', 'Gast L'];
     namen.forEach(function (n, i) {
       gas.anhaengen_('Gaeste', { 'Bietnummer': String(i + 1), 'Vorname': 'Gast', 'Name': n.slice(5), 'Code': String(10001 + i), 'Abwesend': i === 8 || i === 10 ? 'ja' : '',
-        'Antwort': i < 10 ? (i === 8 || i === 10 ? 'nicht' : 'komme') : '', 'Sprache': i === 4 ? 'en' : '', 'Adresse': i < 10 ? 'Lorem 1, 4000 Basel' : '' });
+        'Antwort': i < 10 ? (i === 8 || i === 10 ? 'nicht' : 'komme') : '', 'Sprache': i === 4 ? 'en' : '', 'E-Mail': i < 11 ? 'gast' + (i + 1) + '@example.invalid' : '', 'Adresse': i < 10 ? 'Lorem 1, 4000 Basel' : '' });
     });
     gas.tabelleLeeren_();
     gas.kartenErzeugen();

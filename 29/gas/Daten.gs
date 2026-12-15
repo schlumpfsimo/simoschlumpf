@@ -27,7 +27,9 @@ var BLAETTER = {
   Gebote: ['Bietnummer', 'Los', 'Höchstgebot', 'Notiz', 'Erfasst'],
   Einstellungen: ['Schlüssel', 'Wert', 'Erklärung'],
   // Alle Texte der Seite, Deutsch und Englisch. ID nicht ändern (siehe Texte.gs).
-  Texte: ['ID', 'Deutsch', 'Englisch', 'Wo']
+  Texte: ['ID', 'Deutsch', 'Englisch', 'Wo'],
+  // Jede verschickte Mail: wann, welche Art, an wen. Verhindert Doppelversand von Sammelmails.
+  Mails: ['Zeit', 'Art', 'Bietnummer', 'An', 'Betreff', 'Status']
 };
 
 /** Standardwerte. einrichten() schreibt sie ins Blatt «Einstellungen». */
@@ -41,6 +43,8 @@ var EINSTELLUNGEN_STANDARD = [
   ['Katalog ab', '8. Januar 2027', 'Text: ab wann der Katalog sichtbar sein wird (Anzeige, öffnet erst mit «Katalog sichtbar»).'],
   ['Beginn', '2027-01-29 20:00', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
+  ['Mail nach Antwort', 'ja', 'ja/nein: Bestätigung per Mail, sobald ein Gast das Save the date ausfüllt.'],
+  ['Mail beim Zuschlag', 'ja', 'ja/nein: Mail an die kaufende Person bei jedem Zuschlag.'],
 ];
 /** «Vorname Name», sonst «Nr. 17». */
 function anzeigename_(g) {

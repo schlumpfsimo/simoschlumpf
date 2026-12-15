@@ -23,6 +23,13 @@ Gegendert wird mit Doppelpunkt oder neutral: Bietnummer, Bietkarte, Käufer:in, 
 
 Alle Texte der Seite stehen im Blatt «Texte»: eine Zeile pro Text, Spalten «ID», «Deutsch», «Englisch», «Wo». «ID» nicht ändern, «Deutsch» und «Englisch» frei. Änderungen erscheinen nach spätestens einer Minute. Lange Texte: «Thema» (¡No pasaraños!), «Leittext» (Katalog), «Save the date: Text», «Bedingungen: Text», «Zahlungshinweis», «Abholhinweis». Eine leere Zeile im Text gibt einen neuen Absatz. `einrichten` trägt fehlende Texte nach und lässt Geändertes stehen. Nur Texte mit Zahlen (z. B. «Los 3», «Schätzung CHF 50–80») stehen im Code (`sprache.js`).
 
+## Mails
+
+Absender ist das Google-Konto, unter dem das Skript läuft (Name «Simotheby's»). Gmail erlaubt rund 100 Mails pro Tag.
+- Automatisch: Bestätigung nach dem Save the date (Einstellung «Mail nach Antwort») und Zuschlag an die kaufende Person (Einstellung «Mail beim Zuschlag», auch in der Übersicht umschaltbar).
+- Per Knopf in der Übersicht: «Katalog ist offen» (an alle mit Antwort, Abwesende mit Hinweis aufs Vorbieten), «Erinnerung» (an alle mit E-Mail, aber ohne Antwort), «Abrechnung» (an alle, die gekauft oder verkauft haben). Jede geht pro Gast einmal, die Erinnerung beliebig oft.
+- Texte im Blatt «Texte» (IDs mit «Mail»), Platzhalter wie {Vorname}, {Link}, {Code}, {Nr}. Jede Mail steht im Blatt «Mails».
+
 ## Ablauf
 
 1. Save the date (digital): Alle Gäste bekommen ihren persönlichen Link. Beim ersten Aufruf füllen sie zuerst ihre Angaben aus: Antwort («Ich bin im Saal», «Ich biete online mit», «Ich bin verhindert»), Vorname, Name und Adresse für die Einladung. Erst danach sehen sie den Rest der Seite. Antwort und Adresse stehen im Blatt «Gaeste», die Übersicht zählt die Antworten.

@@ -110,6 +110,10 @@
         } }; },
         getFileById: function (id) { if (!zustand.dateien[id]) throw new Error('Datei fehlt'); return datei(id); }
       },
+      MailApp: {
+        sendEmail: function (o) { zustand.mails = zustand.mails || []; zustand.mails.push(o); merke(); },
+        getRemainingDailyQuota: function () { return 100 - ((zustand.mails || []).length % 100); }
+      },
       ContentService: { createTextOutput: function (t) { return { setMimeType: function () { return t; } }; }, MimeType: { JSON: 'json' } }
     };
   }
@@ -126,7 +130,7 @@
     return f.apply(null, namen.map(function (n) { return g[n]; }).concat([stumm]));
   }
 
-  var api = { erstellen: erstellen, laden: laden, DATEIEN: ['Daten', 'Api', 'Schaetzung', 'Lose', 'Abend', 'Live', 'Texte', 'Einrichten'] };
+  var api = { erstellen: erstellen, laden: laden, DATEIEN: ['Daten', 'Api', 'Schaetzung', 'Lose', 'Abend', 'Live', 'Texte', 'Mails', 'Einrichten'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else wurzel.GasMock = api;
 })(typeof window !== 'undefined' ? window : globalThis);

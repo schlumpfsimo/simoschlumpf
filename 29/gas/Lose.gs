@@ -181,6 +181,7 @@ function aktionAntworten_(ctx, a) {
     if (strasse && ort) g['Adresse'] = strasse + ', ' + ort;
     g['Antwort'] = antwort; g['Geantwortet'] = zeitstempel_();
     aktualisieren_('Gaeste', g);
+    try { mailBestaetigung_(g); } catch (x) { console.error(x); }
     return { gast: { name: anzeigename_(g), vorname: vorname, nachname: name, email: email, antwort: antwort, adresse: true } };
   });
 }

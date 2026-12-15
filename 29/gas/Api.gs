@@ -32,6 +32,8 @@ var ADMIN_AKTIONEN = {
   admin_einstellung: adminEinstellung_,
   admin_twint: adminTwint_,
   admin_online: adminOnline_,
+  admin_mails_vorschau: adminMailsVorschau_,
+  admin_mails_senden: adminMailsSenden_,
   bild: aktionBild_
 };
 

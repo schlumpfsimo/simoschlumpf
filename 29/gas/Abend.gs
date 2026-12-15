@@ -60,7 +60,8 @@ function adminAbend_() {
       schaetzung: jaNein_(einstellung_('Schätzung offen')),
       ergebnisse: jaNein_(einstellung_('Ergebnisse zeigen')),
       online: jaNein_(einstellung_('Online bieten')),
-      katalog: jaNein_(einstellung_('Katalog sichtbar'))
+      katalog: jaNein_(einstellung_('Katalog sichtbar')),
+      mailzuschlag: jaNein_(einstellung_('Mail beim Zuschlag'))
     }
   };
 }
@@ -95,13 +96,14 @@ function adminZuschlag_(ctx, a) {
   var bieter = String(a.bieternummer || '').trim();
   if (status === 'zugeschlagen' && (!preis || !bieter)) throw fehler_('zuschlag', 'Für den Zuschlag braucht es Preis und Bietnummer.');
   return gesperrt_(function () {
-    var nr = String(losFinden_(a.nr)['Nr']);
+    var los = losFinden_(a.nr), nr = String(los['Nr']);
     loeschenWo_('Zuschlaege', function (z) { return z['Nr'] === nr; });
     anhaengen_('Zuschlaege', {
       'Nr': nr, 'Status': status, 'Preis': status === 'zugeschlagen' ? preis : '',
       'Bietnummer': status === 'zugeschlagen' ? bieter : '', 'Zeit': zeitstempel_(), 'Bezahlt': '',
       'Verlauf': verlauf_(a.gebote)
     });
+    if (status === 'zugeschlagen') { try { mailZuschlag_(los, preis, bieter); } catch (x) { console.error(x); } }
     return {};
   });
 }
@@ -178,7 +180,7 @@ function adminBezahlt_(ctx, a) {
 }
 
 /** Schaltet Einlieferung, Schätzung und Ergebnisse von der Abendseite aus um. */
-var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar' };
+var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar', mailzuschlag: 'Mail beim Zuschlag' };
 function adminEinstellung_(ctx, a) {
   var schluessel = UMSCHALTBAR[a.was];
   if (!schluessel) throw fehler_('einstellung', 'Diese Einstellung gibt es nicht.');

@@ -460,10 +460,18 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
       '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
       var an = !!S.einst[s[0]];
-      return '<div><span>' + s[1] + ': <b>' + (s[0] === 'ergebnisse' || s[0] === 'katalog' ? (an ? 'sichtbar' : 'verborgen') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
+      var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog', mail = s[0] === 'mailzuschlag';
+      return '<div><span>' + s[1] + ': <b>' + (sicht ? (an ? 'sichtbar' : 'verborgen') : mail ? (an ? 'an' : 'aus') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
         '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
-        (s[0] === 'ergebnisse' || s[0] === 'katalog' ? (an ? 'verbergen' : 'zeigen') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
+        (sicht ? (an ? 'verbergen' : 'zeigen') : mail ? (an ? 'ausschalten' : 'einschalten') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
     }).join('') + '</div><p class="status" id="einstStatus"></p>' +
+      '<h2 class="abschnitt">Mails</h2>' +
+      '<p class="klein-i">Die Bestätigung nach dem Save the date und die Mail beim Zuschlag gehen automatisch. Diese drei gehen nur auf Knopfdruck, ' +
+      'jede pro Gast einmal (die Erinnerung beliebig oft). Absender ist dein Google-Konto. Alle Mails stehen im Blatt «Mails», die Texte im Blatt «Texte».</p>' +
+      '<div class="schalter"><div><span>Mail beim Zuschlag: <b>' + (S.einst.mailzuschlag ? 'an' : 'aus') + '</b></span><button class="knopf hell" data-was="mailzuschlag" data-an="' + (S.einst.mailzuschlag ? '' : '1') + '">' + (S.einst.mailzuschlag ? 'ausschalten' : 'einschalten') + '</button></div>' +
+      [['katalog', 'Katalog ist offen', 'an alle mit Antwort'], ['erinnerung', 'Erinnerung', 'an alle mit E-Mail, aber ohne Antwort'], ['abrechnung', 'Abrechnung', 'an alle, die gekauft oder verkauft haben']].map(function (m) {
+        return '<div><span>' + m[1] + ' <span class="klein-i">(' + m[2] + ')</span>: <b data-anzahl="' + m[0] + '">…</b></span><button class="knopf hell" data-mail="' + m[0] + '" data-titel="' + m[1] + '" disabled>senden</button></div>';
+      }).join('') + '</div><p class="status" id="mailStatus"></p>' +
       '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
       '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die kaufende Person mit TWINT-QR, einen fürs Objekt. ' +
       'Ohne Druckdialog nur in Chrome mit «--kiosk-printing» und dem Bondrucker als Standarddrucker (siehe README).</p>' +
@@ -483,6 +491,31 @@ h2.abschnitt:first-child{margin-top:28px}
         return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td>' + esc(ANTWORT_TEXT[b.antwort] || '') + '</td><td>' + (b.adresse ? 'ja' : '') + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
           '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
       }).join('') + '</tbody></table>';
+    function mailsZaehlen(still) {
+      A.api('admin_mails_vorschau').then(function (r) {
+        el.querySelectorAll('[data-anzahl]').forEach(function (b) {
+          var n = r.anzahl[b.dataset.anzahl] || 0;
+          b.textContent = n === 1 ? '1 Gast' : n + ' Gäste';
+          var k = el.querySelector('[data-mail="' + b.dataset.anzahl + '"]'); if (k) k.disabled = !n;
+        });
+        if (r.kontingent != null && !still) A.status(document.getElementById('mailStatus'), 'Heute noch ' + r.kontingent + ' Mails möglich.');
+      }, function (f) { A.status(document.getElementById('mailStatus'), f.text || 'Mails nicht verfügbar.', true); });
+    }
+    mailsZaehlen();
+    el.querySelectorAll('[data-mail]').forEach(function (k) {
+      k.onclick = function () {
+        var n = el.querySelector('[data-anzahl="' + k.dataset.mail + '"]').textContent;
+        if (!confirm('«' + k.dataset.titel + '» jetzt an ' + n + ' senden?')) return;
+        k.disabled = true;
+        var st = document.getElementById('mailStatus');
+        A.status(st, 'Wird gesendet. Das kann eine Minute dauern.');
+        A.api('admin_mails_senden', { art: k.dataset.mail }).then(function (r) {
+          A.status(st, r.gesendet + ' gesendet' + (r.fehler ? ', ' + r.fehler + ' fehlgeschlagen (siehe Blatt «Mails»)' : '') +
+            (r.uebrig ? ', ' + r.uebrig + ' warten bis morgen (Tageslimit)' : '') + '.', !!r.fehler);
+          mailsZaehlen(true);
+        }, function (f) { A.status(st, f.text || 'Nicht gesendet.', true); k.disabled = false; });
+      };
+    });
     document.getElementById('belegSchalter').onclick = function () {
       try { localStorage.setItem('simothebys-beleg', belegAn() ? 'aus' : 'an'); } catch (x) {}
       uebersicht(el);
