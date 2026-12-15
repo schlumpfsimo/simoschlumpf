@@ -81,6 +81,14 @@ function liveSpeichern_(st) {
 function aktionLive_(ctx) {
   var c = CacheService.getScriptCache().get('live');
   var live = c ? JSON.parse(c) : liveSpeichern_(standLesen_());
+  // Beginn und «Online bieten» frisch aus den Einstellungen (höchstens eine Minute alt)
+  var e = CacheService.getScriptCache().get('live_einst');
+  if (e) e = JSON.parse(e);
+  else {
+    e = { beginn: einstellung_('Beginn'), online: jaNein_(einstellung_('Online bieten')) };
+    CacheService.getScriptCache().put('live_einst', JSON.stringify(e), 60);
+  }
+  live.beginn = e.beginn; live.online = e.online;
   return { live: live, ich: ctx.gast['Bietnummer'] };
 }
 
