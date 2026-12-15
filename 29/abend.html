@@ -8,88 +8,73 @@
 <link rel="stylesheet" href="auktion.css">
 <style>
 .seite{max-width:1240px;padding:0 28px 60px}
-.leiste{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding:18px 0 0;border-bottom:1px solid #000}
-.leiste .marke{font-size:20px;letter-spacing:.05em;text-decoration:none;padding-bottom:10px}
-.leiste nav{display:flex;gap:18px;flex-wrap:wrap}
-.leiste nav a{text-decoration:none;padding:6px 0 9px;border-bottom:2px solid transparent;font-size:16px}
-.leiste nav a.an{border-bottom-color:#000}
-.leiste .rechts{margin-left:auto;display:flex;gap:16px;padding-bottom:6px}
+.leiste{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:20px 0 0;border-bottom:1px solid var(--linie)}
+.leiste .marke{font-size:28px;padding-bottom:12px}
+.leiste nav{display:flex;gap:20px;flex-wrap:wrap}
+.leiste nav a{text-decoration:none;padding:6px 0 10px;border-bottom:1px solid transparent;font-size:16px;font-weight:400}
+.leiste nav a.an{border-bottom-color:var(--akzent)}
+.leiste .rechts{margin-left:auto;padding-bottom:8px}
 
-/* Bühne: Los und Preis. Wird auch im Saalfenster benutzt. */
-.buehne{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start;padding:32px 0 30px;border-bottom:1px solid #000}
-.buehne .bildfeld{display:flex;align-items:center;justify-content:center;min-height:300px}
-.buehne .bildfeld img{max-width:100%;max-height:56vh;width:auto}
-.buehne .nurnr{font-size:min(26vw,240px);line-height:.8;font-weight:bold}
-.buehne .loskopf{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.buehne .losnr{font-size:46px;font-weight:bold;line-height:1}
-.buehne .pos{font-style:italic;font-size:15px}
-.buehne .titel{font-size:34px;margin-top:10px}
-.buehne .schaetzung{font-size:17px;margin-top:8px}
-.buehne .einl{font-style:italic;font-size:15px}
-.buehne .preisblock{margin-top:26px;padding-top:16px;border-top:3px double #000}
-.buehne .preislabel{font-style:italic;font-size:17px;min-height:1.45em}
-.buehne .preis{font-size:clamp(64px,9vw,120px);line-height:1;margin-top:.14em;white-space:nowrap}
-.buehne .preis small{font-size:.32em;margin-right:.3em;vertical-align:.9em}
-.buehne .hammer{font-size:30px;font-style:italic;margin-top:10px;min-height:1.4em}
-.buehne .hammer.fertig{font-style:normal;text-transform:uppercase;letter-spacing:.08em;font-size:26px}
-
-/* Pult: Eingabe und Tastenhilfe */
-.pult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:24px 0;border-bottom:1px solid #000}
-.pult h3{font-weight:normal;font-size:12px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px}
-.eingabe{font-family:'Courier New',Courier,monospace;font-size:40px;border:1px solid #000;padding:6px 14px;min-height:66px;display:flex;align-items:center;gap:10px}
-.eingabe .cursor{width:.55em;border-bottom:3px solid #000;height:1em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.pult .meldung{font-style:italic;font-size:15px;margin-top:10px;min-height:1.45em}
-.pult .meldung.fehler::before{content:'\2715\00a0'}
-.tasten{width:100%;border-collapse:collapse;font-size:15px}
-.tasten td{padding:4px 8px 4px 0;vertical-align:top;border-bottom:1px solid #ddd}
-.tasten td:first-child{font-family:'Courier New',Courier,monospace;white-space:nowrap;width:1%;padding-right:14px}
-.verlauf{list-style:none;font-size:16px;max-height:220px;overflow:auto}
-.verlauf li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ddd}
-.verlauf li:first-child{font-weight:bold}
-.verlauf .typ{white-space:nowrap}
-.maus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0}
-.maus .knopf{min-height:40px;padding:7px 13px;font-size:15px}
-.maus label{font-style:italic;font-size:15px;margin-left:8px}
-.maus input,.maus select{font-family:'Courier New',Courier,monospace;font-size:17px;border:1px solid #000;border-radius:0;padding:7px 8px;background:#fff;height:40px}
-.maus input{width:6.5em}
+/* Abend: nur Objekt, Preis und Gebote. Für den Beamer, ohne Bedienelemente. */
+body.projektion{overflow:hidden}
+body.projektion .leiste{display:none}
+body.projektion .seite{max-width:none;padding:0}
+.projektion-flaeche{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);height:100vh;gap:4vw;padding:5vh 5vw}
+.pbild{display:flex;align-items:center;justify-content:center;background:var(--bildgrund);min-height:0;overflow:hidden}
+.pbild img{max-width:100%;max-height:90vh;object-fit:contain}
+.pbild .nr-gross{font-family:var(--serif);font-weight:300;font-size:min(30vw,52vh);line-height:1}
+.ptext{display:flex;flex-direction:column;min-height:0;min-width:0}
+.plos{font-size:clamp(14px,1.5vw,22px);font-weight:400}
+.plos .art{font-size:.8em;margin-left:.8em}
+.ptitel{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(28px,3.6vw,60px);line-height:1.08;margin-top:.4em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pschaetzung{font-size:clamp(15px,1.6vw,24px);margin-top:.6em;color:var(--grau)}
+.ppreis{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,150px);line-height:1.12;margin-top:4vh;padding-top:3vh;border-top:1px solid var(--linie);white-space:nowrap}
+.ppreis small{font-family:var(--sans);font-weight:300;font-size:.26em;margin-right:.4em;vertical-align:.95em}
+.pstatus{font-size:clamp(18px,2.2vw,34px);min-height:1.4em;margin-top:.7em}
+.pstatus.fertig{font-family:var(--serif);text-transform:uppercase;letter-spacing:.04em}
+.pgebote{list-style:none;margin-top:3vh;font-size:clamp(15px,1.6vw,24px);overflow:hidden;flex:1;min-height:0}
+.pgebote li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1.2em;padding:.35em 0;border-bottom:1px solid var(--linie);color:var(--grau)}
+.pgebote li:first-child{color:var(--tinte);font-weight:400}
+.pgebote .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgebote .betrag{text-align:right;font-variant-numeric:tabular-nums;min-width:4.5em}
+/* Rückmeldung beim Tippen: klein, unten rechts, verschwindet wieder */
+.mini{flex:none;height:2.2em;display:flex;align-items:flex-end;justify-content:flex-end;font-size:15px;color:var(--grau);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden}
+.mini.an{opacity:1}
+.mini b{font-size:22px;color:var(--tinte);margin:0 .3em}
+.menue{position:fixed;right:16px;top:12px;font-size:14px;color:var(--grau);opacity:0;transition:opacity .3s}
+body.maus .menue{opacity:1}
 
 h2.abschnitt:first-child{margin-top:28px}
 .schalter{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:16px}
 .schalter div{display:flex;align-items:center;gap:10px}
 .tabelle td.aktion{white-space:nowrap}
-.klein-i{font-style:italic;font-size:14px}
+.klein-i{color:var(--grau);font-size:14px;margin-top:8px}
 .zeile-oben{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tasten{border-collapse:collapse;font-size:15px;margin-top:12px}
+.tasten td{padding:6px 18px 6px 0;border-bottom:1px solid var(--linie);vertical-align:top}
+.tasten td:first-child{font-weight:500;white-space:nowrap}
 
 /* Bieterkarten: A6 hoch, vier pro A4-Seite */
 .karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
-.karte{border:1px solid #000;aspect-ratio:105/148.5;padding:7% 8%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
-.karte .km{font-size:14px;letter-spacing:.05em;border-top:1px solid #000;border-bottom:3px double #000;padding:5px 0;width:100%}
-.karte .knr{font-size:96px;font-weight:bold;line-height:1;margin:auto 0 0}
-.karte .kname{font-size:19px;margin-top:6px}
+.karte{border:1px solid var(--linie);aspect-ratio:105/148.5;padding:7% 8%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.karte .km{font-family:var(--serif);font-size:20px;width:100%;padding-bottom:8px;border-bottom:1px solid var(--linie)}
+.karte .knr{font-family:var(--serif);font-weight:300;font-size:110px;line-height:1.2;margin:auto 0 0}
+.karte .kname{font-size:18px;margin-top:10px}
 .karte .kqr{width:34%;margin:auto 0 8px}
 .karte .kqr svg{width:100%;height:auto;display:block}
-.karte .kfuss{font-style:italic;font-size:12px}
+.karte .kfuss{color:var(--grau);font-size:12px}
 
 /* Druckkatalog */
-.druckkatalog .dlos{display:grid;grid-template-columns:70px minmax(0,1fr) 180px;gap:18px;padding:18px 0;border-bottom:1px solid #000;break-inside:avoid}
-.druckkatalog .dnr{font-size:30px;font-weight:bold;line-height:1}
+.druckkatalog .dlos{display:grid;grid-template-columns:70px minmax(0,1fr) 180px;gap:18px;padding:18px 0;border-bottom:1px solid var(--linie);break-inside:avoid}
+.druckkatalog .dnr{font-family:var(--serif);font-size:32px;line-height:1}
+.druckkatalog .titel{font-family:var(--serif);text-transform:uppercase;font-size:20px;margin-top:4px}
 .druckkatalog .dbild img{max-height:200px;width:auto;margin-left:auto}
 .druckkatalog .beschreibung{margin-top:8px;font-size:15px}
 
-/* Saal: nur die Bühne, gross */
-body.saal .leiste,body.saal .pult,body.saal .maus,body.saal .einl{display:none}
-body.saal .seite{max-width:none;padding:0 4vw}
-body.saal .buehne{border:0;min-height:100vh;align-items:center;padding:4vh 0}
-body.saal .buehne .titel{font-size:clamp(30px,3.4vw,56px)}
-body.saal .buehne .preis{font-size:clamp(90px,12vw,200px)}
-body.saal .saalzu{position:fixed;right:14px;top:10px;opacity:.15}
-body.saal .saalzu:hover{opacity:1}
-
-@media (max-width:900px){.buehne{grid-template-columns:1fr;gap:18px}.pult{grid-template-columns:1fr}}
+@media (max-width:900px){.projektion-flaeche{grid-template-columns:1fr;grid-template-rows:45vh auto;height:auto;min-height:100vh}body.projektion{overflow:auto}}
 @media print{
   @page{size:A4;margin:10mm}
-  .leiste,.nichtdrucken,.status{display:none!important}
+  .leiste,.nichtdrucken,.status,.menue,.mini{display:none!important}
   .seite{padding:0;max-width:none}
   .karten{display:grid;grid-template-columns:1fr 1fr;gap:0}
   .karte{height:138mm;aspect-ratio:auto;border:.3mm dashed #000;break-inside:avoid;padding:8mm 7mm}
@@ -99,7 +84,7 @@ body.saal .saalzu:hover{opacity:1}
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span><div class="regel"></div></header>
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S<span class="est">EST.<br>1998</span></span></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
@@ -113,22 +98,6 @@ body.saal .saalzu:hover{opacity:1}
   var token = q.get('t') || '';
   if (!token) return;
   window.AUKTION_TOKEN = token;
-  var SAALFENSTER = q.get('saal') === '1';
-  var kanal = 'BroadcastChannel' in window ? new BroadcastChannel('simothebys-abend') : null;
-
-  // ------------------------------------------------------------------ Saalfenster: zeigt nur, was die Abendseite schickt
-  if (SAALFENSTER) {
-    document.body.classList.add('saal');
-    seite.innerHTML = '<section class="buehne" id="buehne"><p class="laden">Warte auf die Abendseite.</p></section>' +
-      '<button class="textknopf saalzu" id="voll">Vollbild</button>';
-    document.getElementById('voll').onclick = function () { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
-    if (kanal) {
-      kanal.onmessage = function (e) { if (e.data && e.data.modell) buehneZeigen(document.getElementById('buehne'), e.data.modell); };
-      kanal.postMessage({ hallo: true });
-    }
-    return;
-  }
-
   var S = { lose: [], bieter: [], einst: {}, i: 0, gebote: [], hammer: 0, schritt: '5', start: null, puffer: '', meldung: '', fehler: false };
   var SCHRITTE = ['5', '10', '20', '50', 'staffel'];
 
@@ -147,7 +116,7 @@ body.saal .saalzu:hover{opacity:1}
     window.addEventListener('hashchange', ansicht);
     ansicht();
   }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><div class="regel"></div><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
   });
 
   function uebernehmen(r) { S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; }
@@ -165,7 +134,7 @@ body.saal .saalzu:hover{opacity:1}
   // ------------------------------------------------------------------ Gerüst und Ansichten
   function aufbauen() {
     seite.innerHTML =
-      '<div class="leiste"><span class="marke">SIMOTHEBY\'S</span><nav>' +
+      '<div class="leiste"><span class="marke">SIMOTHEBY\'S<span class="est">EST.<br>1998</span></span><nav>' +
       '<a href="#abend" data-v="abend">Abend</a><a href="#uebersicht" data-v="uebersicht">Übersicht</a>' +
       '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bieterkarten</a>' +
       '<a href="#katalog" data-v="katalog">Katalog drucken</a></nav>' +
@@ -187,7 +156,8 @@ body.saal .saalzu:hover{opacity:1}
   function ansicht() {
     var v = location.hash.replace('#', '') || 'abend';
     document.querySelectorAll('.leiste nav a').forEach(function (a) { a.classList.toggle('an', a.dataset.v === v); });
-    document.body.classList.remove('saal');
+    document.body.classList.remove('projektion');
+    S.meldung = ''; S.puffer = '';
     var el = document.getElementById('ansicht');
     if (v === 'uebersicht') uebersicht(el);
     else if (v === 'abrechnung') abrechnung(el);
@@ -197,118 +167,69 @@ body.saal .saalzu:hover{opacity:1}
   }
   function istAbend() { return (location.hash.replace('#', '') || 'abend') === 'abend'; }
 
-  // ------------------------------------------------------------------ Abend
+  // ------------------------------------------------------------------ Abend (Projektion)
   function abend(el) {
-    el.innerHTML =
-      '<section class="buehne" id="buehne"></section>' +
-      '<section class="pult">' +
-      '<div><h3>Bieternummer</h3><div class="eingabe" id="eingabe"></div><p class="meldung" id="meldung" role="status"></p></div>' +
-      '<div><h3>Gebote</h3><ol class="verlauf" id="verlauf"></ol></div>' +
-      '<div><h3>Nummernblock</h3><table class="tasten">' +
-      '<tr><td>7 Enter</td><td>Gebot von Nr. 7, Preis steigt um den Schritt</td></tr>' +
-      '<tr><td>+</td><td>zum Ersten, zum Zweiten, Zuschlag (ohne Gebot: unverkauft)</td></tr>' +
-      '<tr><td>−</td><td>letzten Schritt zurück (Gebot, Hammer oder Ergebnis)</td></tr>' +
-      '<tr><td>*  /</td><td>nächstes Los, voriges Los</td></tr>' +
-      '<tr><td>,</td><td>Schritt wechseln (5, 10, 20, 50, gestaffelt)</td></tr>' +
-      '<tr><td>Esc</td><td>Eingabe löschen</td></tr></table></div>' +
-      '</section>' +
-      '<section class="maus nichtdrucken">' +
-      '<button class="knopf hell" id="mVor">Voriges Los</button><button class="knopf hell" id="mNach">Nächstes Los</button>' +
-      '<label for="mStart">Ausruf</label><input id="mStart" type="number" inputmode="numeric" min="0">' +
-      '<label for="mSchritt">Schritt</label><select id="mSchritt">' + SCHRITTE.map(function (s) {
-        return '<option value="' + s + '">' + (s === 'staffel' ? 'gestaffelt' : 'CHF ' + s) + '</option>';
-      }).join('') + '</select>' +
-      '<button class="knopf hell" id="mZurueck">Zurück</button><button class="knopf" id="mHammer">Hammer</button>' +
-      '<button class="knopf hell" id="mSaal">Saalansicht</button><button class="knopf hell" id="mFenster">Saalfenster öffnen</button>' +
-      '</section>';
-    var $ = function (id) { return document.getElementById(id); };
-    $('mVor').onclick = function () { gehe(S.i - 1); };
-    $('mNach').onclick = function () { gehe(S.i + 1); };
-    $('mZurueck').onclick = zurueck;
-    $('mHammer').onclick = hammer;
-    $('mSchritt').onchange = function () { S.schritt = $('mSchritt').value; $('mSchritt').blur(); aenderung(); };
-    $('mStart').onchange = function () {
-      var v = Math.max(0, Math.round(+$('mStart').value || 0));
-      S.start = v; if (!S.gebote.length) melde('Ausruf ' + A.chf(v)); else melde('Ausruf gilt für die Wiederholung, Gebote bleiben.');
-      $('mStart').blur(); aenderung();
-    };
-    $('mSaal').onclick = function () { document.body.classList.add('saal'); saalKnopf(); };
-    $('mFenster').onclick = function () {
-      window.open(location.pathname + '?t=' + encodeURIComponent(token) + '&saal=1', 'simothebys-saal', 'width=1280,height=800');
-      setTimeout(senden, 800);
-    };
+    document.body.classList.add('projektion');
+    el.innerHTML = '<section class="projektion-flaeche"><div class="pbild" id="pbild"></div><div class="ptext">' +
+      '<div class="plos" id="plos"></div><h1 class="ptitel" id="ptitel"></h1><div class="pschaetzung" id="pschaetzung"></div>' +
+      '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
+      '<ol class="pgebote" id="pgebote"></ol><div class="mini" id="mini" role="status"></div></div></section>' +
+      '<a class="menue" href="#uebersicht">Verwaltung</a>';
+    el.dataset.nr = '';
     zeichnen();
   }
 
-  function saalKnopf() {
-    var b = document.createElement('button');
-    b.className = 'textknopf saalzu'; b.textContent = 'Saalansicht verlassen';
-    b.onclick = function () { document.body.classList.remove('saal'); b.remove(); };
-    document.body.appendChild(b);
-  }
+  // Menü erst zeigen, wenn die Maus bewegt wird
+  var mausTimer;
+  document.addEventListener('mousemove', function () {
+    document.body.classList.add('maus');
+    clearTimeout(mausTimer);
+    mausTimer = setTimeout(function () { document.body.classList.remove('maus'); }, 2500);
+  });
 
-  function modell() {
-    var l = losJetzt();
-    if (!l) return null;
-    var h = hoechst(), e = l.ergebnis, label, hammerText = '', fertig = false;
-    if (e && e.status === 'zugeschlagen') { label = 'Zuschlag an Nr. ' + e.bieternummer + (bietername(e.bieternummer) ? ', ' + bietername(e.bieternummer) : ''); hammerText = 'Zugeschlagen'; fertig = true; }
-    else if (e) { label = 'Kein Gebot'; hammerText = 'Unverkauft'; fertig = true; }
-    else if (h) { label = 'Gebot von Nr. ' + h.bieter + (bietername(h.bieter) ? ', ' + bietername(h.bieter) : ''); }
-    else label = 'Ausruf';
-    if (!fertig && S.hammer === 1) hammerText = 'Zum Ersten';
-    if (!fertig && S.hammer === 2) hammerText = 'Zum Zweiten';
-    return {
-      nr: l.nr, pos: (S.i + 1) + ' von ' + S.lose.length, art: l.art, titel: l.titel, bild: l.bild,
-      schaetzung: A.schaetzungText(l.schaetzung), einlieferer: l.einlieferer,
-      preis: e && e.status === 'zugeschlagen' ? e.preis : preis(), label: label, hammer: hammerText, fertig: fertig
-    };
-  }
-
-  /** Zeichnet die Bühne. Gleiche Funktion im Saalfenster. */
-  function buehneZeigen(el, m) {
-    if (!el) return;
-    if (!m) { el.innerHTML = '<p class="leer-text">Keine Lose.</p>'; return; }
-    var alt = el.dataset.nr;
-    if (alt !== String(m.nr)) {
-      el.dataset.nr = m.nr;
-      el.innerHTML = '<div class="bildfeld" id="bildfeld"><div class="nurnr">' + m.nr + '</div></div><div>' +
-        '<div class="loskopf"><span class="losnr">' + m.nr + '</span><span class="pos">' + esc(m.pos) + '</span></div>' +
-        '<div class="art" style="margin-top:10px">' + esc(m.art) + '</div><h1 class="titel">' + esc(m.titel) + '</h1>' +
-        '<div class="schaetzung">' + esc(m.schaetzung) + '</div>' +
-        '<div class="einl">Einlieferung: ' + esc(m.einlieferer || 'unbekannt') + '</div>' +
-        '<div class="preisblock"><div class="preislabel" data-f="label"></div><div class="preis"><small>CHF</small><span data-f="preis"></span></div>' +
-        '<div class="hammer" data-f="hammer"></div></div></div>';
-      if (m.bild) A.bild(m.nr, true).then(function (u) {
-        if (u && el.dataset.nr === String(m.nr)) el.querySelector('.bildfeld').innerHTML = '<img alt="" src="' + u + '">';
-      });
-    }
-    el.querySelector('.pos').textContent = m.pos;
-    el.querySelector('[data-f=label]').textContent = m.label;
-    el.querySelector('[data-f=preis]').textContent = A.zahl(m.preis);
-    var hm = el.querySelector('[data-f=hammer]');
-    hm.textContent = m.hammer; hm.classList.toggle('fertig', m.fertig);
+  var miniTimer;
+  function mini() {
+    var m = document.getElementById('mini'); if (!m) return;
+    var t = '';
+    if (S.puffer) t = 'Nr. <b>' + esc(S.puffer) + '</b>' + (bietername(S.puffer) ? ' ' + esc(bietername(S.puffer)) : '');
+    else if (S.meldung) t = (S.fehler ? '\u2715 ' : '') + esc(S.meldung);
+    m.innerHTML = t;
+    m.classList.toggle('an', !!t);
+    clearTimeout(miniTimer);
+    if (!S.puffer && t) miniTimer = setTimeout(function () { S.meldung = ''; m.classList.remove('an'); }, 3500);
   }
 
   function zeichnen() {
     if (!istAbend()) return;
-    var m = modell();
-    buehneZeigen(document.getElementById('buehne'), m);
-    var ein = document.getElementById('eingabe');
-    if (ein) ein.innerHTML = '<span>' + esc(S.puffer) + '</span><span class="cursor"></span>' +
-      (S.puffer && bietername(S.puffer) ? '<span class="klein-i">' + esc(bietername(S.puffer)) + '</span>' : '');
-    var me = document.getElementById('meldung');
-    if (me) { me.textContent = S.meldung; me.classList.toggle('fehler', S.fehler); }
-    var ve = document.getElementById('verlauf');
-    if (ve) ve.innerHTML = S.gebote.length ? S.gebote.slice().reverse().map(function (g) {
-      return '<li><span>Nr. ' + esc(g.bieter) + ' ' + esc(bietername(g.bieter)) + '</span><span class="typ">' + A.zahl(g.preis) + '</span></li>';
-    }).join('') : '<li style="font-weight:normal"><i>Noch kein Gebot. Nächstes: ' + A.chf(naechster()) + '</i></li>';
-    var ms = document.getElementById('mSchritt'); if (ms && document.activeElement !== ms) ms.value = S.schritt;
-    var mst = document.getElementById('mStart'); if (mst && document.activeElement !== mst) mst.value = startpreis();
-    senden();
+    var ansichtEl = document.getElementById('ansicht');
+    var l = losJetzt();
+    if (!l || !document.getElementById('pbild')) return;
+    var $ = function (id) { return document.getElementById(id); };
+    if (ansichtEl.dataset.nr !== String(l.nr)) {
+      ansichtEl.dataset.nr = l.nr;
+      $('pbild').innerHTML = '<span class="nr-gross">' + l.nr + '</span>';
+      if (l.bild) A.bild(l.nr, true).then(function (u) { if (u && losJetzt() === l && $('pbild')) $('pbild').innerHTML = '<img alt="" src="' + u + '">'; });
+      $('plos').innerHTML = 'Los ' + l.nr + '<span class="art">' + esc(l.art) + '</span>';
+      $('ptitel').textContent = l.titel;
+      $('pschaetzung').textContent = A.schaetzungText(l.schaetzung);
+    }
+    var e = l.ergebnis, status = '', fertig = false;
+    if (e && e.status === 'zugeschlagen') { status = 'Zugeschlagen'; fertig = true; }
+    else if (e) { status = 'Unverkauft'; fertig = true; }
+    else if (S.hammer === 1) status = 'Zum Ersten';
+    else if (S.hammer === 2) status = 'Zum Zweiten';
+    else if (!S.gebote.length) status = 'Ausruf';
+    $('ppreis').textContent = A.zahl(e && e.status === 'zugeschlagen' ? e.preis : preis());
+    $('pstatus').textContent = status;
+    $('pstatus').classList.toggle('fertig', fertig);
+    $('pgebote').innerHTML = S.gebote.slice().reverse().map(function (g) {
+      return '<li><span class="name">' + esc(bietername(g.bieter) || 'Bieter') + '</span><span>Nr. ' + esc(g.bieter) + '</span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
+    }).join('');
+    // Nur so viele Gebote zeigen, wie ganz Platz haben (die neuesten oben)
+    var liste = $('pgebote'), unten = liste.getBoundingClientRect().bottom;
+    while (liste.lastChild && liste.lastChild.getBoundingClientRect().bottom > unten + 0.5) liste.removeChild(liste.lastChild);
+    mini();
   }
-
-  function senden() { if (kanal) kanal.postMessage({ modell: modell() }); }
-  if (kanal) kanal.onmessage = function (e) { if (e.data && e.data.hallo) senden(); };
 
   function melde(t, fehler) { S.meldung = t || ''; S.fehler = !!fehler; zeichnen(); }
 
@@ -338,7 +259,7 @@ body.saal .saalzu:hover{opacity:1}
 
   function gebot(nr) {
     var l = losJetzt(); if (!l) return;
-    if (l.ergebnis) { melde('Los ' + l.nr + ' ist entschieden. − nimmt das zurück, * geht weiter.', true); return; }
+    if (l.ergebnis) { melde('Los ' + l.nr + ' ist schon entschieden.', true); return; }
     if (!bieterInfo(nr)) { melde('Nr. ' + nr + ' gibt es nicht.', true); return; }
     var h = hoechst();
     if (h && h.bieter === nr) { melde('Nr. ' + nr + ' hat schon das Höchstgebot.', true); return; }
@@ -350,19 +271,19 @@ body.saal .saalzu:hover{opacity:1}
 
   function hammer() {
     var l = losJetzt(); if (!l) return;
-    if (l.ergebnis) { melde('Schon entschieden. * geht zum nächsten Los.', true); return; }
+    if (l.ergebnis) { melde('Los ' + l.nr + ' ist schon entschieden.', true); return; }
     S.hammer = Math.min(3, S.hammer + 1);
     if (S.hammer < 3) { melde(''); aenderung(); return; }
     var h = hoechst();
     var e = h ? { status: 'zugeschlagen', preis: h.preis, bieternummer: h.bieter } : { status: 'unverkauft' };
     l.ergebnis = { status: e.status, preis: e.preis || 0, bieternummer: e.bieternummer || '', bezahlt: false };
-    melde('Wird gespeichert.');
+    melde('');
     aenderung();
     A.api('admin_zuschlag', Object.assign({ nr: l.nr }, e)).then(function () {
-      if (losJetzt() === l) melde(h ? 'Zuschlag gespeichert. * nächstes Los.' : 'Unverkauft gespeichert. * nächstes Los.');
+      if (losJetzt() === l) melde('');
     }, function (f) {
       l.ergebnis = null; if (losJetzt() === l) S.hammer = 2;
-      melde('Nicht gespeichert: ' + (f.text || 'Fehler') + ' Nochmals +.', true);
+      melde('Nicht gespeichert: ' + (f.text || 'Fehler'), true);
     });
   }
 
@@ -372,13 +293,13 @@ body.saal .saalzu:hover{opacity:1}
       var alt = l.ergebnis;
       l.ergebnis = null; S.hammer = 0;
       if (alt.status === 'unverkauft') S.gebote = [];
-      melde('Ergebnis zurückgenommen.');
+      melde('');
       aenderung();
       A.api('admin_zuschlag_loeschen', { nr: l.nr }).catch(function (f) { l.ergebnis = alt; S.hammer = 3; melde('Nicht gelöscht: ' + (f.text || 'Fehler'), true); });
       return;
     }
-    if (S.hammer) { S.hammer = 0; melde('Hammer zurück.'); }
-    else if (S.gebote.length) { var g = S.gebote.pop(); melde('Gebot von Nr. ' + g.bieter + ' gestrichen.'); }
+    if (S.hammer) { S.hammer = 0; melde(''); }
+    else if (S.gebote.length) { S.gebote.pop(); melde(''); }
     else { melde('Nichts zurückzunehmen.', true); return; }
     aenderung();
   }
@@ -421,7 +342,16 @@ body.saal .saalzu:hover{opacity:1}
     var gesamtAngaben = 0;
     S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
     var schalter = [['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['ergebnisse', 'Ergebnisse für Gäste']];
-    el.innerHTML = '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
+    el.innerHTML = '<h2 class="abschnitt">Abend</h2><p class="klein-i">Die Ansicht «Abend» zeigt nur Objekt, Preis und Gebote. Bedient wird sie mit dem Nummernblock. Schritt jetzt: ' + schrittText() + '.</p>' +
+      '<table class="tasten">' +
+      '<tr><td>7 Enter</td><td>Gebot von Nr. 7. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher.</td></tr>' +
+      '<tr><td>+</td><td>zum Ersten, zum Zweiten, beim dritten Mal Zuschlag (ohne Gebot: unverkauft)</td></tr>' +
+      '<tr><td>−</td><td>letzten Schritt zurück: Ergebnis, Hammer oder Gebot</td></tr>' +
+      '<tr><td>* /</td><td>nächstes Los, voriges Los</td></tr>' +
+      '<tr><td>,</td><td>Schritt wechseln: 5, 10, 20, 50, gestaffelt</td></tr>' +
+      '<tr><td>Esc</td><td>getippte Nummer löschen</td></tr></table>' +
+      '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
+      '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
       var an = !!S.einst[s[0]];
       return '<div><span>' + s[1] + ': <b>' + (s[0] === 'ergebnisse' ? (an ? 'sichtbar' : 'verborgen') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
         '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
@@ -440,6 +370,10 @@ body.saal .saalzu:hover{opacity:1}
         return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
           '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
       }).join('') + '</tbody></table>';
+    document.getElementById('vollbild').onclick = function () {
+      var d = document.documentElement; if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
+      location.hash = 'abend';
+    };
     el.querySelectorAll('[data-was]').forEach(function (b) {
       b.onclick = function () {
         b.disabled = true;

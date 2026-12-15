@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S</span><div class="regel"></div></header>
+  <header class="kopf nurmarke"><span class="marke">SIMOTHEBY'S<span class="est">EST.<br>1998</span></span></header>
 </div>
 <script src="config.js"></script>
 <script src="gasmock.js"></script>
@@ -30,10 +30,10 @@
   window.AUKTION_TOKEN = code;
 
   seite.innerHTML =
-    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S</a><div class="regel"></div>' +
-    '<div class="zeile"><span>Auktion 29</span><span>Basel, Freitag, 29. Januar 2027</span></div></header>' +
+    '<header class="kopf"><a class="marke" href="#katalog">SIMOTHEBY\'S<span class="est">EST.<br>1998</span></a>' +
+    '<span class="paddel" id="paddel" hidden></span></header>' +
     '<nav class="reiter"><a href="#katalog" data-r="katalog">Katalog</a><a href="#einliefern" data-r="einliefern">Einliefern</a>' +
-    '<a href="#meine" data-r="meine">Meine Lose</a><span class="paddel" id="paddel" hidden></span></nav>' +
+    '<a href="#meine" data-r="meine">Meine Lose</a></nav>' +
     '<main id="inhalt"><p class="laden">Der Katalog wird geladen.</p></main>' +
     '<footer class="fuss"><a href="#bedingungen">Bedingungen</a><span id="fussname"></span></footer>';
   var inhalt = document.getElementById('inhalt');
@@ -46,7 +46,7 @@
     document.getElementById('fussname').textContent = r.gast.name;
     zeigen();
   }, function (f) {
-    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S</span><div class="regel"></div>' +
+    seite.innerHTML = '<header class="kopf nurmarke"><span class="marke">SIMOTHEBY\'S<span class="est">EST.<br>1998</span></span>' +
       '<p class="meldung">' + esc(f.text || 'Die Seite konnte nicht geladen werden.') + '</p></header>';
   });
 
@@ -81,7 +81,6 @@
     wurzel.querySelectorAll('[data-bild]').forEach(function (el) {
       A.bild(+el.dataset.bild, el.dataset.gross === '1').then(function (url) {
         if (url) { el.classList.remove('leer'); el.innerHTML = '<img alt="" src="' + url + '">'; }
-        else el.remove();
       });
     });
   }
@@ -100,10 +99,10 @@
   }
 
   function eintrag(l) {
-    return '<a class="los" href="#los-' + l.nr + '"><div class="nr">' + l.nr + '</div><div>' +
-      (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '"></div>' : '') +
-      '<div class="art">' + esc(l.art) + '</div><h2 class="titel">' + esc(l.titel) + '</h2>' +
-      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' + vermerk(l) + '</div></a>';
+    return '<a class="los" href="#los-' + l.nr + '">' +
+      (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '<div class="bild ohne"><span class="nr-gross">' + l.nr + '</span></div>') +
+      '<div class="losnr">Los ' + l.nr + ' · ' + esc(l.art) + '</div><h2 class="titel">' + esc(l.titel) + '</h2>' +
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' + vermerk(l) + '</a>';
   }
 
   var MEHRZAHL = { Objekt: 'Objekte', Dienstleistung: 'Dienstleistungen', Performance: 'Performances' };
@@ -111,13 +110,16 @@
   function katalog() {
     var alle = S.daten.lose;
     var lose = alle.filter(function (l) { return !S.filter || l.art === S.filter; });
-    inhalt.innerHTML = '<h1 class="seitentitel">Katalog</h1>' +
+    inhalt.innerHTML = '<h1 class="seitentitel">Auktion 29</h1>' +
+      '<p class="unterzeile">Basel, Freitag, 29. Januar 2027</p>' +
       '<p class="unterzeile">' + alle.length + (alle.length === 1 ? ' Los' : ' Lose') + '</p>' +
       (alle.length ? '<div class="filter"><button type="button" data-f="">Alle</button>' + S.daten.arten.map(function (a) {
         return '<button type="button" data-f="' + esc(a) + '">' + esc(MEHRZAHL[a] || a) + '</button>';
       }).join('') + '</div>' : '') +
       (lose.length ? '<div class="liste">' + lose.map(eintrag).join('') + '</div>'
-        : '<p class="leer-text">' + (alle.length ? 'Keine Lose in dieser Abteilung.' : 'Noch keine Einlieferungen.') + '</p>');
+        : '<p class="leer-text">' + (alle.length ? 'Keine Lose in dieser Abteilung.' : 'Noch keine Einlieferungen.') + '</p>') +
+      (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
+        '<div class="knopfreihe"><a class="knopf hell" href="#einliefern">Einliefern</a></div>' : '');
     inhalt.querySelectorAll('[data-f]').forEach(function (b) {
       b.classList.toggle('an', b.dataset.f === S.filter);
       b.addEventListener('click', function () { S.filter = b.dataset.f; katalog(); });
@@ -141,16 +143,18 @@
         (l.meine ? '<button class="knopf hell" type="button" id="angabeWeg">Angabe löschen</button>' : '') + '</div>' +
         '<p class="status" id="angabeStatus" role="status"></p></div></form>';
     } else if (l.meine) {
-      form = '<p class="vermerk" style="margin-top:20px">Ihre Angabe ' + A.chf(l.meine) + '</p>';
+      form = '<p class="angaben" style="margin-top:20px">Ihre Angabe ' + A.chf(l.meine) + '</p>';
     }
     inhalt.innerHTML =
       '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">Los ' + vor.nr + '</a>' : '<span class="aus">Los</span>') +
       '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span class="aus">Los</span>') + '</div>' +
-      '<article class="detail"><div class="kopfzeile"><div class="grossnr">' + l.nr + '</div><div class="art">' + esc(l.art) + '</div></div>' +
-      '<h1 class="titel">' + esc(l.titel) + '</h1>' +
+      '<article class="detail">' +
       (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '" data-gross="1"></div>' : '') +
+      '<div class="kennung"><span class="losnr">Los ' + l.nr + '</span><span class="art">' + esc(l.art) + '</span></div>' +
+      '<h1 class="titelgross">' + esc(l.titel) + '</h1>' +
+      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
+      (l.ergebnis ? '<div class="ergebniszeile">' + ergebnisText(l) + '</div>' : '') +
       (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') +
-      '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + (l.ergebnis ? '<br>' + ergebnisText(l) : '') + '</div>' +
       form + '</article>';
     bilderLaden(inhalt);
     var f = document.getElementById('angabe');

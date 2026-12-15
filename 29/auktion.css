@@ -1,130 +1,146 @@
-/* Simotheby's. Wie ein gedruckter Auktionskatalog: Georgia für den Satz,
-   Courier für alles, was ein Gast einträgt. Schwarz auf Weiss, Linien statt Flächen. */
+/* Simotheby's. Angelehnt an die Webseiten grosser Auktionshäuser: Antiqua in Versalien für Marke
+   und Titel, leichte Grotesk für den Text, Bilder gross, feine graue Linien, umrandete Knöpfe.
+   Farben nur hier oben ändern. */
+@font-face{font-family:'Simo Serif';font-weight:300;font-display:swap;src:url(schrift/noto-serif-display-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Simo Serif';font-weight:400;font-display:swap;src:url(schrift/noto-serif-display-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Simo Sans';font-weight:300;font-display:swap;src:url(schrift/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Simo Sans';font-weight:400;font-display:swap;src:url(schrift/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Simo Sans';font-weight:500;font-display:swap;src:url(schrift/inter-latin-500-normal.woff2) format('woff2')}
+
+:root{
+  --grund:#fff;        /* Seitenhintergrund */
+  --tinte:#111;        /* Text */
+  --grau:#6e6e6e;      /* Nebentext */
+  --linie:#d4d4d4;     /* feine Linien, Rahmen */
+  --akzent:#111;       /* Hauptknopf, aktive Reiter */
+  --akzent-text:#fff;  /* Schrift auf dem Hauptknopf */
+  --bildgrund:#fff;    /* Fläche hinter den Bildern */
+  --serif:'Simo Serif',Georgia,'Times New Roman',serif;
+  --sans:'Simo Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
-body{background:#fff;color:#000;font:17px/1.45 Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+body{background:var(--grund);color:var(--tinte);font:300 17px/1.45 var(--sans);min-height:100vh;overflow-x:hidden}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
-.seite{max-width:660px;margin:0 auto;padding:0 20px 60px}
-.typ{font-family:'Courier New',Courier,monospace}
-.kap{text-transform:uppercase;letter-spacing:.09em;font-size:12px}
-.kursiv{font-style:italic}
+b,strong{font-weight:500}
+.seite{max-width:760px;margin:0 auto;padding:0 28px 60px}
+.typ{font-variant-numeric:tabular-nums}
 
-/* Kopf wie eine Katalogseite */
-.kopf{padding-top:28px}
-.kopf .marke{display:block;text-decoration:none;font-size:clamp(27px,8.4vw,40px);letter-spacing:.05em;line-height:1;text-align:center;padding:16px 0 14px;border-top:1px solid #000}
-.kopf .regel{border-top:3px solid #000;border-bottom:1px solid #000;height:6px}
-.kopf .zeile{display:flex;justify-content:space-between;gap:12px;font-style:italic;font-size:14px;padding:7px 0 0}
-.nurmarke{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:12vh}
-.nurmarke .meldung{text-align:center;font-style:italic;margin-top:22px}
+/* Kopf */
+.kopf{display:flex;align-items:center;gap:16px;padding:26px 0 18px;border-bottom:1px solid var(--linie)}
+.marke{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--serif);font-weight:400;font-size:clamp(28px,8.6vw,46px);line-height:1;letter-spacing:.01em;white-space:nowrap}
+.marke .est{font-family:var(--serif);font-size:9px;line-height:1.05;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.paddel{margin-left:auto;font-size:14px;font-weight:400;border:1px solid var(--linie);padding:5px 10px;white-space:nowrap}
+.nurmarke{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0}
+.nurmarke .meldung{margin-top:22px;color:var(--grau);text-align:center}
 
-nav.reiter{display:flex;align-items:center;gap:22px;margin-top:26px;padding-bottom:10px;border-bottom:1px solid #000;flex-wrap:wrap}
-nav.reiter a{text-decoration:none;font-size:17px;padding:6px 0;border-bottom:2px solid transparent}
-nav.reiter a.an{border-bottom-color:#000}
-nav.reiter .paddel{margin-left:auto;font-family:'Courier New',Courier,monospace;font-size:14px;border:1px solid #000;padding:3px 8px;white-space:nowrap}
+nav.reiter{display:flex;gap:26px;padding:14px 0 0;flex-wrap:wrap}
+nav.reiter a{text-decoration:none;font-weight:400;font-size:16px;padding:4px 0 6px;border-bottom:1px solid transparent}
+nav.reiter a.an{border-bottom-color:var(--akzent)}
 
-h1.seitentitel{font-weight:normal;font-size:38px;line-height:1.1;margin:34px 0 4px}
-.unterzeile{font-style:italic;font-size:15px}
-.filter{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 6px;font-size:15px}
-.filter button{background:none;border:0;padding:4px 0;cursor:pointer;font-style:italic;border-bottom:1px solid transparent}
-.filter button.an{font-style:normal;border-bottom-color:#000}
+/* Überschriften wie bei den Auktionshäusern: Antiqua, Versalien, leicht */
+h1.seitentitel,.titelgross{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(32px,8.5vw,52px);line-height:1.08;margin-top:38px;overflow-wrap:anywhere}
+.unterzeile{font-size:17px;margin-top:10px}
+.unterzeile+.unterzeile{margin-top:0}
+h2.abschnitt{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:28px;line-height:1.15;margin-top:54px;padding-top:16px;border-top:1px solid var(--linie)}
+.pfeil{display:inline-block;font-size:26px;line-height:1;text-decoration:none;margin-top:14px}
+.filter{display:flex;flex-wrap:wrap;gap:6px 20px;margin:26px 0 0;font-size:16px}
+.filter button{background:none;border:0;padding:4px 0;cursor:pointer;font-weight:300;border-bottom:1px solid transparent;color:var(--grau)}
+.filter button.an{color:var(--tinte);border-bottom-color:var(--tinte)}
 
-/* Katalogeinträge */
-.liste{margin-top:18px;border-top:1px solid #000}
-.los{display:grid;grid-template-columns:58px 1fr;gap:0 14px;padding:22px 0 24px;border-bottom:1px solid #000;text-decoration:none}
-.los .nr{font-size:30px;line-height:1;font-weight:bold}
-.los .bild{margin:0 0 14px}
-.los .bild img{max-height:300px;width:auto}
-.los .bild.leer{height:180px}
-.art{text-transform:uppercase;letter-spacing:.09em;font-size:11.5px}
-.titel{font-weight:normal;font-size:21px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere}
-.schaetzung{font-size:15px;margin-top:8px}
-.vermerk{font-style:italic;font-size:15px;margin-top:2px}
-.leer-text{font-style:italic;padding:40px 0}
+/* Katalog: zwei Spalten, Bild zuerst */
+.liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:30px}
+.los{display:block;text-decoration:none;min-width:0}
+.los .bild{aspect-ratio:1;background:var(--bildgrund);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.los .bild img{max-width:100%;max-height:100%;object-fit:contain}
+.los .bild .nr-gross{font-family:var(--serif);font-weight:300;font-size:clamp(56px,16vw,110px);line-height:1;color:var(--tinte)}
+.los .bild.ohne{border:1px solid var(--linie)}
+.los .losnr{font-size:14px;margin-top:12px;color:var(--grau)}
+.los .titel{font-size:16px;font-weight:400;line-height:1.3;margin-top:2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.los .schaetzung{font-size:15px;margin-top:4px}
+.los .vermerk{font-size:14px;color:var(--grau);margin-top:2px}
+.art{font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+.leer-text{color:var(--grau);padding:34px 0}
+.liste .leer-text{grid-column:1/-1}
 
 /* Einzelnes Los */
-.blaettern{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0 10px;border-bottom:1px solid #000;font-size:15px}
-.blaettern a{text-decoration:none;padding:6px 0}
+.blaettern{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 0;font-size:15px}
+.blaettern a{text-decoration:none;padding:6px 0;font-weight:400}
 .blaettern .aus{visibility:hidden}
-.detail .kopfzeile{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:end;margin-top:26px}
-.detail .grossnr{font-size:64px;line-height:.8;font-weight:bold}
-.detail .titel{font-size:29px;margin-top:16px}
-.detail .bild{margin:24px 0 0}
-.detail .bild img{max-height:75vh;width:auto;margin:0 auto}
-.detail .bild.leer{min-height:280px}
-.beschreibung{white-space:pre-wrap;text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin-top:18px}
-.detail .schaetzung{font-size:17px;margin-top:20px;padding-top:12px;border-top:1px solid #000}
-.angaben{font-style:italic;font-size:15px}
+.detail .bild{margin-top:16px;background:var(--bildgrund);display:flex;justify-content:center}
+.detail .bild img{max-height:72vh;width:auto}
+.detail .bild.leer{min-height:300px}
+.detail .kennung{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:28px;font-size:14px}
+.detail .kennung .losnr{font-weight:400}
+.detail .titelgross{margin-top:8px}
+.beschreibung{white-space:pre-wrap;margin-top:20px;max-width:36em}
+.detail .schaetzung{font-size:18px;margin-top:22px;font-weight:400}
+.detail .ergebniszeile{font-size:16px;color:var(--grau)}
+.angaben{color:var(--grau);font-size:15px}
 
-/* Formulare: wie ein Vordruck, Einträge in Courier */
-.vordruck{border:1px solid #000;margin-top:30px}
-.vordruck .vkopf{border-bottom:1px solid #000;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;font-size:13px;text-transform:uppercase;letter-spacing:.09em}
-.vordruck .vinhalt{padding:18px 14px 20px}
-.satz{font-size:19px;line-height:2}
-.satz input{font-family:'Courier New',Courier,monospace;font-size:22px;width:5.5em;border:0;border-bottom:1px dotted #000;border-radius:0;background:transparent;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
+/* Formulare */
+.vordruck{margin-top:40px;padding-top:18px;border-top:1px solid var(--linie)}
+.vordruck .vkopf{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--grau)}
+.vordruck .vinhalt{padding-top:10px}
+.satz{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.7}
+.satz input{font-family:var(--sans);font-weight:400;font-size:24px;width:4.6em;border:0;border-bottom:1px solid var(--tinte);border-radius:0;background:transparent;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
 .satz input::-webkit-outer-spin-button,.satz input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-input:focus,textarea:focus{outline:none}
-.satz input:focus{border-bottom:1px solid #000;background:#f2f2f2}
+input:focus,textarea:focus,select:focus{outline:none}
+.satz input:focus{border-bottom-width:2px}
 
-.feld{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:16px 0;border-bottom:1px solid #000}
-.feld:last-of-type{border-bottom:0}
-.feld .fnr{font-size:15px;padding-top:2px}
-.feld .flabel{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}
-.feld input[type=text]{width:100%;font-family:'Courier New',Courier,monospace;font-size:19px;border:0;border-bottom:1px dotted #000;border-radius:0;padding:6px 0;background:transparent}
-.feld input[type=text]:focus{border-bottom-style:solid;background:#f2f2f2}
-.feld textarea{width:100%;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:28px;min-height:174px;border:0;border-radius:0;padding:0 2px;resize:vertical;
-  background:repeating-linear-gradient(#fff 0 27px,#000 27px 28px);background-attachment:local}
-.feld textarea:focus{background:repeating-linear-gradient(#f2f2f2 0 27px,#000 27px 28px);background-attachment:local}
-.zaehler{font-style:italic;font-size:13px;text-align:right;margin-top:4px}
-.kreuze{display:flex;flex-wrap:wrap;gap:6px 22px}
-.kreuz{display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 0;cursor:pointer;font-size:17px;text-align:left}
-.kreuz .kaestchen{width:19px;height:19px;border:1px solid #000;flex:none;position:relative}
-.kreuz.an .kaestchen::before,.kreuz.an .kaestchen::after{content:'';position:absolute;left:50%;top:1px;bottom:1px;width:1.6px;margin-left:-.8px;background:#000}
-.kreuz.an .kaestchen::before{transform:rotate(45deg)}
-.kreuz.an .kaestchen::after{transform:rotate(-45deg)}
-.vorschau{margin:4px 0 12px}
-.vorschau img{max-height:340px;width:auto;border:1px solid #000}
-.vorschau.frei img{border-color:transparent}
-.fortschritt{height:2px;background:#ddd;margin:10px 0 4px;position:relative;overflow:hidden}
-.fortschritt i{position:absolute;left:0;top:0;bottom:0;background:#000;width:0}
+.feld{padding:20px 0 0}
+.feld .fnr{display:none}
+.feld .flabel{display:block;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--grau);margin-bottom:8px}
+.feld input[type=text]{width:100%;font-size:18px;font-weight:400;border:1px solid var(--linie);border-radius:0;padding:12px;background:#fff}
+.feld textarea{width:100%;font-size:17px;line-height:1.45;min-height:170px;border:1px solid var(--linie);border-radius:0;padding:12px;resize:vertical;background:#fff}
+.feld input[type=text]:focus,.feld textarea:focus{border-color:var(--tinte)}
+.zaehler{font-size:13px;color:var(--grau);text-align:right;margin-top:4px}
+.kreuze{display:flex;flex-wrap:wrap;gap:8px}
+.kreuz{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--linie);padding:9px 14px;cursor:pointer;font-size:16px;font-weight:400;text-align:left;min-height:44px}
+.kreuz .kaestchen{width:14px;height:14px;border:1px solid var(--tinte);border-radius:50%;flex:none;position:relative}
+.kreuz.an{border-color:var(--tinte)}
+.kreuz.an .kaestchen::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--tinte)}
+.vorschau{margin:0 0 12px;background:var(--bildgrund)}
+.vorschau img{max-height:360px;width:auto;margin:0 auto}
+.fortschritt{height:2px;background:var(--linie);margin:12px 0 4px;position:relative;overflow:hidden}
+.fortschritt i{position:absolute;left:0;top:0;bottom:0;background:var(--tinte);width:0}
 .datei{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
-/* Knöpfe */
-.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#000;color:#fff;border:1px solid #000;border-radius:0;padding:9px 18px;font-size:16px;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
-.knopf.hell{background:#fff;color:#000}
+/* Knöpfe: umrandet; der Hauptknopf gefüllt */
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--akzent);color:var(--akzent-text);border:1px solid var(--akzent);border-radius:0;padding:10px 22px;font-size:17px;font-weight:400;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
+.knopf.hell{background:#fff;color:var(--tinte);border-color:var(--linie)}
+.knopf.hell:hover{border-color:var(--tinte)}
 .knopf:disabled{opacity:.4;cursor:default}
-.knopf:not(:disabled):active{transform:translateY(1px)}
-.knopfreihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.textknopf{background:none;border:0;padding:8px 0;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-.status{font-style:italic;font-size:15px;min-height:1.45em;margin-top:10px}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.textknopf{background:none;border:0;padding:8px 0;cursor:pointer;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.status{font-size:15px;color:var(--grau);min-height:1.45em;margin-top:10px}
+.status.fehler{color:var(--tinte)}
 .status.fehler::before{content:'\2715\00a0'}
 .status:empty{min-height:0;margin:0}
 
-/* Tabellen (Meine Lose, Abrechnung) */
-.tabelle{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
-.tabelle th{font-weight:normal;font-size:12px;text-transform:uppercase;letter-spacing:.09em;text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid #000}
-.tabelle td{padding:9px 14px 9px 0;border-bottom:1px solid #000;vertical-align:top}
+/* Tabellen */
+.tabelle{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.tabelle th{font-weight:400;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--grau);text-align:left;padding:6px 14px 8px 0;border-bottom:1px solid var(--linie)}
+.tabelle td{padding:11px 14px 11px 0;border-bottom:1px solid var(--linie);vertical-align:top}
 .tabelle th:last-child,.tabelle td:last-child{padding-right:0}
-.tabelle .z{text-align:right;white-space:nowrap}
-.tabelle tfoot td{border-bottom:0;border-top:3px double #000;font-weight:bold}
-.tabelle a{text-decoration:none}
-h2.abschnitt{font-weight:normal;font-size:24px;margin-top:40px}
-.hinweis{margin-top:14px;font-style:italic}
+.tabelle .z{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabelle tfoot td{border-bottom:0;font-weight:500}
+.tabelle a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hinweis{margin-top:16px}
 
-.bedingungen ol{margin:18px 0 0 1.4em}
-.bedingungen li{margin-top:10px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.bedingungen ol{margin:22px 0 0 1.4em}
+.bedingungen li{margin-top:12px}
 
-.fuss{margin-top:50px;padding-top:10px;border-top:1px solid #000;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-style:italic}
-.fuss a{text-decoration:none;border-bottom:1px solid #000}
-.laden{font-style:italic;padding:40px 0}
+.fuss{margin-top:70px;padding-top:14px;border-top:1px solid var(--linie);display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--grau)}
+.fuss a{text-decoration:underline;text-underline-offset:3px}
+.laden{color:var(--grau);padding:40px 0}
 
-@media (max-width:520px){.beschreibung,.bedingungen li{text-align:left}}
-@media (max-width:360px){nav.reiter{gap:14px}}
 @media (max-width:420px){
-  .los{grid-template-columns:44px 1fr;gap:0 10px}
-  .los .nr{font-size:25px}
-  nav.reiter{gap:16px}
-  .detail .grossnr{font-size:52px}
+  .seite{padding:0 18px 50px}
+  .liste{gap:30px 14px}
+  nav.reiter{gap:18px}
 }
+@media (min-width:900px){.liste{grid-template-columns:repeat(3,minmax(0,1fr))}.seite{max-width:1040px}}

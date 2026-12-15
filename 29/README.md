@@ -5,7 +5,9 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 ## Dateien
 
 - `index.html` Gästeseite. Aufruf mit `?g=CODE` aus dem QR-Code. Katalog mit Abteilungen, Einliefern (mit Freistellen), Meine Lose, Schätzung «Für dieses Los würde ich … Franken zahlen». Nach der Auktion (Einstellung «Ergebnisse zeigen») auch Käufe, Verkäufe und Zahlungshinweis.
-- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Abend, Übersicht (Einstellungen umschalten, Lose, Gäste), Abrechnung (bezahlt abhaken), Bieterkarten (A6 mit QR-Code, drucken), Katalog drucken.
+- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Abend (für den Beamer: nur Objekt, Preis und Gebote), Übersicht (Tastenhilfe, Einstellungen, Lose, Gäste), Abrechnung (bezahlt abhaken), Bieterkarten (A6 mit QR-Code, drucken), Katalog drucken.
+- `auktion.css` Gestaltung. Farben stehen oben als Variablen (`--akzent`, `--tinte`, `--linie`, `--bildgrund`).
+- `schrift/` Noto Serif Display und Inter (SIL Open Font License), auf der eigenen Seite, ohne Google.
 - `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
 - `qrcode.js` QR-Codes (Kazuhiko Arase, MIT-Lizenz).
 
@@ -21,7 +23,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 | Esc | Eingabe löschen |
 
 Die Tasten werden über den Tastencode gelesen und gehen auch mit ausgeschaltetem NumLock. Der Stand wird laufend gespeichert; nach dem Neuladen geht es beim gleichen Los weiter.
-«Saalansicht» zeigt auf dem gleichen Bildschirm nur Los und Preis, die Tasten wirken weiter. «Saalfenster öffnen» öffnet ein zweites Fenster für den Beamer, das sich im gleichen Browser mitbewegt.
+Die Abendansicht zeigt keine Bedienelemente. Unten rechts erscheinen nur die getippte Nummer und Fehler. Wird die Maus bewegt, erscheint oben rechts «Verwaltung».
 - `gas/` Server (Google Apps Script), gebaut nach dem Muster von advent/gas.
 - `config.js` Adresse der Web-App.
 - `gasmock.js` lässt die Dateien aus gas/ im Browser laufen (Demobetrieb, Tests).
