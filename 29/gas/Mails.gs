@@ -67,7 +67,9 @@ function mailBestaetigung_(g) {
   var kal = [];
   if (g['Antwort'] !== 'nicht') kal.push((text_('Kalender: Auktion', sp) || 'Auktion im Kalender') + ':\n' + basis + 'auktion-29.ics');
   kal.push((text_('Kalender: Einliefern', sp) || 'Erinnerung am 8. Januar') + ':\n' + basis + 'einliefern.ics');
-  mailAn_(g, 'Bestätigung', { Antwort: text_(antworten[g['Antwort']] || '', sp) || antworten[g['Antwort']] || '', Kalender: kal.join('\n\n') });
+  // Die Antwort als ganzer Satz (Texte «Mail Antwort: komme/online/nicht»), sonst die Bezeichnung aus dem Formular.
+  var satz = text_('Mail Antwort: ' + g['Antwort'], sp) || text_(antworten[g['Antwort']] || '', sp) || antworten[g['Antwort']] || '';
+  mailAn_(g, 'Bestätigung', { Antwort: satz, Kalender: kal.join('\n\n') });
 }
 
 /** Beim Zuschlag an die kaufende Person, mit Beleg wie auf dem Bondrucker. */
@@ -272,8 +274,8 @@ function htmlMail_(text, sp, o) {
   var bilder = null;
   // Knopf: Beschriftung aus der Zeile davor («Bezeichnung:»), sonst «Zu Ihrer Seite».
   var knopf = function (url, beschriftung) {
-    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td style="background:#111111">' +
-      '<a href="' + htmlEsc_(url) + '" style="display:inline-block;padding:14px 28px;font-family:' + sans + ';font-size:15px;letter-spacing:.5px;color:#ffffff;text-decoration:none">' +
+    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td width="260" align="center" style="background:#111111;width:260px">' +
+      '<a href="' + htmlEsc_(url) + '" style="display:block;padding:14px 18px;font-family:' + sans + ';font-size:15px;letter-spacing:.5px;color:#ffffff;text-decoration:none;text-align:center">' +
       htmlEsc_(beschriftung || knopfText) + '</a></td></tr></table>';
   };
   var absaetze = String(text || '').split(/\n\s*\n/).map(function (a) { return a.trim(); }).filter(Boolean);
@@ -317,8 +319,8 @@ function htmlMail_(text, sp, o) {
     '<img src="https://www.simoschlumpf.ch/29/logo/simothebys-schwarz.png" width="330" alt="SIMOTHEBY\'S" style="display:block;margin:0 auto;width:330px;max-width:100%;height:auto;border:0"></td></tr>' +
     '<tr><td align="center" style="padding:8px 36px 0;font-family:' + serif + ';font-style:italic;font-size:15px;color:#6e6e6e">' + htmlEsc_(en ? 'Auction 29, Basel' : 'Auktion 29, Basel') + '</td></tr>' +
     '<tr><td style="padding:22px 36px 0"><div style="border-top:1px solid #111111;height:1px;line-height:1px;font-size:1px">&nbsp;</div></td></tr>' +
-    '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:17px;color:#4A2342">' + htmlEsc_(thema) + '</td></tr>' +
-    '<tr><td style="padding:6px 36px 0;font-family:' + serif + ';font-size:27px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:#111111">' + htmlEsc_(titel) + '</td></tr>' +
+    '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:34px;line-height:1.15;color:#4A2342">' + htmlEsc_(thema) + '</td></tr>' +
+    '<tr><td style="padding:8px 36px 0;font-family:' + sans + ';font-size:13px;line-height:1.4;text-transform:uppercase;letter-spacing:1.5px;color:#6e6e6e">' + htmlEsc_(titel) + '</td></tr>' +
     '<tr><td style="padding:24px 36px 14px;font-family:' + serif + ';font-size:17px;line-height:1.55;color:#111111">' + inhalt + sigHtml + '</td></tr>' +
     '<tr><td style="padding:20px 36px 28px;background:#fafaf8;border-top:1px solid #e2e2e2;font-family:' + sans + ';font-size:12px;color:#6e6e6e">' + fuss + '</td></tr>' +
     '</table></td></tr></table></body></html>';
