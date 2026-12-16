@@ -7,7 +7,7 @@
  * Platzhalter in geschweiften Klammern, z. B. {Vorname}, {Link}, {Code}, {Nr}.
  * Jede Mail steht im Blatt «Mails». Eine Sammelmail geht pro Gast nur einmal raus.
  * Gestaltet wie die Seite (htmlMail_), mit reinem Text als Ersatz für Mailprogramme ohne Gestaltung.
- * Unterschrift aus dem Text «Mail: Signatur». Beim Zuschlag und in der Abrechnung ein Beleg mit TWINT-QR.
+ * Unterschrift aus dem Text «Mail: Signatur». Beim Zuschlag und in der Abrechnung ein Beleg.
  */
 
 var MAIL_ABSENDER = "Simotheby's";
@@ -142,27 +142,6 @@ function adminMailsSenden_(ctx, a) {
 
 // ------------------------------------------------------------------ Beleg und Abrechnung
 
-/** TWINT-QR als Bild für die Mail (aus dem gelesenen Code oder dem hochgeladenen Bild). */
-function twintBild_() {
-  var p = PropertiesService.getScriptProperties();
-  try {
-    var t = p.getProperty('TWINT_TEXT');
-    if (t) {
-      var qr = qrcode(0, 'M'); qr.addData(t); qr.make();
-      var url = qr.createDataURL(6, 2);
-      return Utilities.newBlob(Utilities.base64Decode(url.split(',')[1]), 'image/gif', 'twint.gif');
-    }
-    var id = p.getProperty('TWINT_BILD');
-    if (id) return DriveApp.getFileById(id).getBlob().setName('twint.png');
-  } catch (x) { console.error(x); }
-  return null;
-}
-
-function twintLink_() {
-  var t = PropertiesService.getScriptProperties().getProperty('TWINT_TEXT') || '';
-  return /^https?:\/\//.test(t) ? t : '';
-}
-
 /** Zeilen [Bezeichnung, Wert] als Tabelle wie auf dem Beleg. */
 function zeilenHtml_(zeilen) {
   var sans = "'Helvetica Neue',Helvetica,Arial,sans-serif";
@@ -171,19 +150,6 @@ function zeilenHtml_(zeilen) {
       htmlEsc_(z[0]) + '</td><td style="padding:7px 0;border-bottom:1px solid #e2e2e2;font-family:' + sans + ';font-size:15px;color:#111111;vertical-align:top' +
       (z[2] ? ';font-weight:bold' : '') + '">' + htmlEsc_(z[1]).replace(/\n/g, '<br>') + '</td></tr>';
   }).join('') + '</table>';
-}
-
-/** Kasten «Bezahlen mit TWINT»: QR, Betrag, Mitteilung, Link falls vorhanden. */
-function twintHtml_(sp, betrag, mitteilung) {
-  var sans = "'Helvetica Neue',Helvetica,Arial,sans-serif", en = sp === 'en';
-  var link = twintLink_();
-  return '<div style="margin-top:18px;padding-top:16px;border-top:1px dashed #111111;text-align:center;font-family:' + sans + '">' +
-    '<div style="font-family:Georgia,\'Times New Roman\',serif;font-style:italic;font-size:16px;color:#111111">' + htmlEsc_(text_('Bezahlen mit TWINT', sp) || 'Bezahlen mit TWINT') + '</div>' +
-    '<img src="cid:twintqr" width="170" height="170" alt="TWINT QR" style="display:block;margin:12px auto;width:170px;height:170px">' +
-    '<div style="font-size:14px;color:#111111">' + htmlEsc_((en ? 'Enter ' : 'Betrag ') + chf_(betrag) + (en ? ', message «' : ' eingeben, Mitteilung «') + mitteilung + '».') + '</div>' +
-    (link ? '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto 0"><tr><td style="background:#111111"><a href="' + htmlEsc_(link) +
-      '" style="display:inline-block;padding:11px 20px;font-size:15px;color:#ffffff;text-decoration:none">' + (en ? 'Pay with TWINT' : 'Mit TWINT bezahlen') + '</a></td></tr></table>' : '') +
-    '</div>';
 }
 
 /** Beleg wie auf dem Bondrucker (Kopie für die kaufende Person). */
@@ -196,18 +162,15 @@ function belegBlock_(sp, d) {
   ];
   if (d.einlieferer) zeilen.push([en ? 'Consigned by' : 'Eingeliefert von', d.einlieferer]);
   zeilen.push([t('Zeit'), d.zeit]);
-  var text = t('Beleg Käufer:in').toUpperCase() + '\n' + zeilen.map(function (z) { return z[0] + ': ' + z[1].replace(/\n/g, ', '); }).join('\n') +
-    '\n' + t('Bezahlen mit TWINT') + ': ' + (en ? 'enter ' : 'Betrag ') + chf_(d.preis) + (en ? ', message «Lot ' : ' eingeben, Mitteilung «Los ') + d.nr + '»' + (twintLink_() ? '\n' + twintLink_() : '');
-  var bild = twintBild_();
+  var text = t('Beleg Käufer:in').toUpperCase() + '\n' + zeilen.map(function (z) { return z[0] + ': ' + z[1].replace(/\n/g, ', '); }).join('\n');
   var html = '<div style="border:1px solid #111111;padding:18px 20px 20px;margin:6px 0 20px">' +
     '<div style="text-align:center"><img src="https://www.simoschlumpf.ch/29/logo/simothebys-schwarz.png" width="200" alt="SIMOTHEBY\'S" style="display:inline-block;width:200px;height:auto;border:0"></div>' +
     '<div style="margin:10px 0 6px;padding:5px 0;border-top:1px solid #111111;border-bottom:1px solid #111111;text-align:center;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase">' +
-    htmlEsc_(t('Beleg Käufer:in')) + '</div>' + zeilenHtml_(zeilen) +
-    (bild ? twintHtml_(sp, d.preis, (en ? 'Lot ' : 'Los ') + d.nr) : '') + '</div>';
-  return { text: text, html: html, bilder: bild ? { twintqr: bild } : null };
+    htmlEsc_(t('Beleg Käufer:in')) + '</div>' + zeilenHtml_(zeilen) + '</div>';
+  return { text: text, html: html };
 }
 
-/** Abrechnung: was gekauft (mit Total und TWINT, falls offen), was von den eigenen Losen verkauft wurde. */
+/** Abrechnung: was gekauft (mit Total), was von den eigenen Losen verkauft wurde. */
 function abrechnungBloecke_(g) {
   var sp = sprache_(g), en = sp === 'en';
   var zs = zuschlaege_(), namen = {};
@@ -233,14 +196,11 @@ function abrechnungBloecke_(g) {
   if (gekauft.length) {
     var kopf = text_('Mail Abrechnung: Ersteigert', sp);
     var mitTotal = gekauft.concat([[en ? 'Total' : 'Total', chf_(summe), true]]);
-    var bild = offen ? twintBild_() : null;
     var hinweis = offen ? text_('Zahlungshinweis', sp) : text_('Bezahlt. Danke.', sp);
     aus.Ersteigert = {
       text: kopf + '\n' + gekauft.map(function (z) { return z[0] + ', ' + z[1].replace('\n', ': '); }).join('\n') + '\nTotal: ' + chf_(summe) + '\n' + hinweis,
       html: '<div style="margin:6px 0 22px">' + titel(kopf.replace(/:$/, '')) + zeilenHtml_(mitTotal) +
-        (bild ? twintHtml_(sp, summe, en ? 'Statement No. ' + g['Bietnummer'] : 'Abrechnung Nr. ' + g['Bietnummer']) : '') +
-        '<p style="margin:14px 0 0;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:14px;color:#6e6e6e">' + htmlEsc_(hinweis) + '</p></div>',
-      bilder: bild ? { twintqr: bild } : null
+        '<p style="margin:14px 0 0;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:14px;color:#6e6e6e">' + htmlEsc_(hinweis) + '</p></div>'
     };
   }
   if (verkauft.length) {
