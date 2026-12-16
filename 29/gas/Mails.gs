@@ -312,8 +312,8 @@ function htmlMail_(text, sp, o) {
     '</div>' : '';
   var fuss = htmlEsc_((text_('Auktion 29', sp) || 'Auktion 29') + ', ' + (text_('Basel, Freitag, 29. Januar 2027', sp) || 'Basel, Freitag, 29. Januar 2027'));
   var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
-    '<body style="margin:0;padding:0;background:#f2f2f0">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f2f0"><tr><td align="center" style="padding:28px 12px">' +
+    '<body style="margin:0;padding:0;background:#ffffff">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff"><tr><td align="center" style="padding:28px 12px">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-top:3px solid #111111">' +
     '<tr><td align="center" style="padding:34px 36px 0;font-family:' + serif + ';font-size:30px;letter-spacing:3px;color:#111111">' +
     '<img src="https://www.simoschlumpf.ch/29/logo/simothebys-schwarz.png" width="330" alt="SIMOTHEBY\'S" style="display:block;margin:0 auto;width:330px;max-width:100%;height:auto;border:0"></td></tr>' +
@@ -322,7 +322,7 @@ function htmlMail_(text, sp, o) {
     '<tr><td style="padding:26px 36px 0;font-family:' + serif + ';font-size:34px;line-height:1.15;color:#4A2342">' + htmlEsc_(thema) + '</td></tr>' +
     '<tr><td style="padding:8px 36px 0;font-family:' + sans + ';font-size:13px;line-height:1.4;text-transform:uppercase;letter-spacing:1.5px;color:#6e6e6e">' + htmlEsc_(titel) + '</td></tr>' +
     '<tr><td style="padding:24px 36px 14px;font-family:' + serif + ';font-size:17px;line-height:1.55;color:#111111">' + inhalt + sigHtml + '</td></tr>' +
-    '<tr><td style="padding:20px 36px 28px;background:#fafaf8;border-top:1px solid #e2e2e2;font-family:' + sans + ';font-size:12px;color:#6e6e6e">' + fuss + '</td></tr>' +
+    '<tr><td style="padding:20px 36px 28px;background:#ffffff;border-top:1px solid #e2e2e2;font-family:' + sans + ';font-size:12px;color:#6e6e6e">' + fuss + '</td></tr>' +
     '</table></td></tr></table></body></html>';
   return { html: html, bilder: bilder };
 }
