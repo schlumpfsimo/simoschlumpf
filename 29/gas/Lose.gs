@@ -10,6 +10,15 @@ function aktiveLose_() {
     .sort(function (a, b) { return zahl_(a['Nr']) - zahl_(b['Nr']); });
 }
 
+/** Folge im Katalog: Spalte «Reihenfolge», sonst Losnummer. */
+function katalogFolge_(lose) {
+  return lose.slice().sort(function (a, b) {
+    var ra = a['Reihenfolge'] ? zahl_(a['Reihenfolge']) : 1e6 + zahl_(a['Nr']);
+    var rb = b['Reihenfolge'] ? zahl_(b['Reihenfolge']) : 1e6 + zahl_(b['Nr']);
+    return ra - rb;
+  });
+}
+
 function losFinden_(nr) {
   var l = lesen_('Lose').filter(function (o) { return o['Nr'] === String(nr) && o['Status'] !== 'zurückgezogen'; })[0];
   if (!l) throw fehler_('los', 'Los ' + nr + ' gibt es nicht.');
@@ -70,7 +79,8 @@ function aktionStart_(ctx) {
     beginn: einstellung_('Beginn'),
     offen: { einlieferung: jaNein_(einstellung_('Einlieferung offen')), schaetzung: jaNein_(einstellung_('Schätzung offen')) },
     arten: ARTEN,
-    lose: aktiveLose_().filter(function (l) { return katalogSichtbar_() || l['Code'] === ctx.code; })
+    nummern: jaNein_(einstellung_('Losnummern zeigen')),
+    lose: katalogFolge_(aktiveLose_()).filter(function (l) { return katalogSichtbar_() || l['Code'] === ctx.code; })
       .map(function (l) { return losAlsObjekt_(l, angaben, ctx.code, zs); })
   };
   if (zeigen) antwort.abrechnung = abrechnungGast_(ctx, g, zs);

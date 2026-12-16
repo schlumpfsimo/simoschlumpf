@@ -399,10 +399,15 @@
     return t.length ? '<div class="vermerk">' + t.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>' : '';
   }
 
+  // Losnummern zeigen die Seite erst, wenn der Katalog nummeriert ist (Einstellung «Losnummern zeigen»).
+  function mitNr() { return !!(S.daten && S.daten.nummern); }
+  function losName(l) { return mitNr() ? 'Los ' + l.nr : ''; }
+  function platzhalter(l) { return mitNr() ? String(l.nr) : String(l.titel || '').trim().charAt(0).toUpperCase(); }
+
   function eintrag(l) {
     return '<a class="los" href="#los-' + l.nr + '">' +
-      (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '<div class="bild ohne"><span class="nr-gross">' + l.nr + '</span></div>') +
-      '<div class="losnr"><span>Los ' + l.nr + '</span><span class="art">' + esc(l.art) + '</span></div><h2 class="titel">' + esc(l.titel) + '</h2>' +
+      (l.bild ? '<div class="bild" data-bild="' + l.nr + '"></div>' : '<div class="bild ohne"><span class="nr-gross">' + esc(platzhalter(l)) + '</span></div>') +
+      '<div class="losnr">' + (mitNr() ? '<span>Los ' + l.nr + '</span>' : '') + '<span class="art">' + esc(l.art) + '</span></div><h2 class="titel">' + esc(l.titel) + '</h2>' +
       '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' + vermerk(l) + '</a>';
   }
 
@@ -444,12 +449,12 @@
     var lose = S.daten.lose, i = lose.indexOf(l), vor = lose[i - 1], nach = lose[i + 1];
     var form = '';
     if (l.eigen) {
-      form = '<div class="vordruck"><div class="vkopf"><span>Ihre Einlieferung</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
+      form = '<div class="vordruck"><div class="vkopf"><span>Ihre Einlieferung</span><span>' + losName(l) + '</span></div><div class="vinhalt">' +
         '<p class="angaben">' + angabenText(l) + '</p>' +
         (S.daten.offen.einlieferung ? '<div class="knopfreihe"><a class="knopf hell" href="#bearbeiten-' + l.nr + '">Bearbeiten</a></div>' : '') +
         '</div></div>';
     } else if (S.daten.offen.schaetzung && !l.ergebnis) {
-      form = '<form class="vordruck" id="angabe" novalidate><div class="vkopf"><span>Schätzung</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
+      form = '<form class="vordruck" id="angabe" novalidate><div class="vkopf"><span>Schätzung</span><span>' + losName(l) + '</span></div><div class="vinhalt">' +
         '<p class="satz">Für dieses Los würde ich <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (l.meine || '') +
         '" aria-label="Betrag in Franken"> Franken zahlen.</p>' +
         '<p class="klein">Das ist kein Gebot. Ihre Angabe fliesst ohne Namen in die Schätzung ein.</p>' +
@@ -462,7 +467,7 @@
     // Vorbieten: nur wer sich bei Simo abgemeldet hat (Spalte «Abwesend» im Sheet)
     var vg = (S.daten.vorgebote || {})[l.nr];
     if (S.daten.gast.abwesend && !l.eigen && !l.ergebnis) {
-      form += '<form class="vordruck" id="vorgebot" novalidate><div class="vkopf"><span>Schriftliches Gebot</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
+      form += '<form class="vordruck" id="vorgebot" novalidate><div class="vkopf"><span>Schriftliches Gebot</span><span>' + losName(l) + '</span></div><div class="vinhalt">' +
         '<p class="satz">Ich biete höchstens <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (vg || '') +
         '" aria-label="Höchstgebot in Franken"> Franken.</p>' +
         '<p class="klein">Am Abend bietet das Auktionshaus für Sie, nur so weit wie nötig. Bei gleichem Betrag gilt Ihr Gebot vor dem Saal.</p>' +
@@ -475,7 +480,7 @@
       '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span class="aus">Los</span>') + '</div>' +
       '<article class="detail">' +
       (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '" data-gross="1"></div>' : '') +
-      '<div class="kennung"><span class="losnr">Los ' + l.nr + '</span><span class="art">' + esc(l.art) + '</span></div>' +
+      '<div class="kennung">' + (mitNr() ? '<span class="losnr">Los ' + l.nr + '</span>' : '') + '<span class="art">' + esc(l.art) + '</span></div>' +
       '<h1 class="titelgross">' + esc(l.titel) + '</h1>' +
       (l.material ? '<p class="material">' + esc(l.material) + '</p>' : '') +
       '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
@@ -548,8 +553,8 @@
       (eigene.length ? '<div class="liste">' + eigene.map(eintrag).join('') + '</div>' : '<p class="leer-text">Noch nichts eingeliefert.</p>') +
       (d.offen.einlieferung ? '<div class="knopfreihe weiteres"><a class="knopf' + (eigene.length ? ' hell' : '') + '" href="#einliefern">' + (eigene.length ? 'Weiteres Los einliefern' : 'Los einliefern') + '</a></div>' : '<p class="hinweis">Der Katalog ist geschlossen.</p>');
     h += '<h2 class="abschnitt">Ihre Angaben</h2>' + (angaben.length
-      ? '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th class="z">CHF</th></tr></thead><tbody>' + angaben.map(function (l) {
-        return '<tr><td><a href="#los-' + l.nr + '">' + l.nr + '</a></td><td><a href="#los-' + l.nr + '">' + esc(l.titel) + '</a></td><td class="z typ">' + A.zahl(l.meine) + '</td></tr>';
+      ? '<table class="tabelle"><thead><tr>' + (mitNr() ? '<th>Los</th>' : '') + '<th>Titel</th><th class="z">CHF</th></tr></thead><tbody>' + angaben.map(function (l) {
+        return '<tr>' + (mitNr() ? '<td><a href="#los-' + l.nr + '">' + l.nr + '</a></td>' : '') + '<td><a href="#los-' + l.nr + '">' + esc(l.titel) + '</a></td><td class="z typ">' + A.zahl(l.meine) + '</td></tr>';
       }).join('') + '</tbody></table>'
       : '<p class="leer-text">Sie haben noch nichts geschätzt.</p>');
     inhalt.innerHTML = h;
@@ -585,9 +590,9 @@
       return;
     }
     var e = { art: l ? l.art : '', original: null, frei: null, nimm: 'original', bildAlt: !!(l && l.bild), bildWeg: false, laeuft: false };
-    inhalt.innerHTML = '<h1 class="seitentitel">' + (l ? 'Los ' + l.nr + ' bearbeiten' : 'Einliefern') + '</h1>' +
+    inhalt.innerHTML = '<h1 class="seitentitel">' + (l ? (mitNr() ? 'Los ' + l.nr + ' bearbeiten' : 'Los bearbeiten') : 'Einliefern') + '</h1>' +
       '<p class="unterzeile">Objekt, Dienstleistung oder Performance</p>' +
-      '<form class="vordruck" id="form" novalidate><div class="vkopf"><span>Einlieferung</span><span class="typ">' + (l ? 'Los ' + l.nr : 'Nr. ' + esc(S.daten.gast.bieternummer)) + '</span></div>' +
+      '<form class="vordruck" id="form" novalidate><div class="vkopf"><span>Einlieferung</span><span class="typ">' + (l ? losName(l) : 'Nr. ' + esc(S.daten.gast.bieternummer)) + '</span></div>' +
       '<div class="vinhalt">' +
       '<div class="feld"><span class="fnr">1</span><div><span class="flabel">Art</span><div class="kreuze">' + S.daten.arten.map(function (a) {
         return '<button type="button" class="kreuz" data-art="' + esc(a) + '" aria-pressed="false"><span class="kaestchen"></span>' + esc(a) + '</button>';
@@ -697,7 +702,7 @@
     });
     var zurueck = $('zurueck');
     if (zurueck) zurueck.addEventListener('click', function () {
-      if (!confirm(SP.T('Los ' + l.nr + ' zurückziehen? Es verschwindet aus dem Katalog.'))) return;
+      if (!confirm(SP.T(mitNr() ? 'Los ' + l.nr + ' zurückziehen? Es verschwindet aus dem Katalog.' : 'Dieses Los zurückziehen? Es verschwindet aus dem Katalog.'))) return;
       zurueck.disabled = true;
       A.api('zurueckziehen', { nr: l.nr }).then(function () {
         S.daten.lose = S.daten.lose.filter(function (x) { return x.nr !== l.nr; });

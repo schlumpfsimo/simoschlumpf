@@ -45,6 +45,7 @@ var EINSTELLUNGEN_STANDARD = [
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
   ['Mail nach Antwort', 'ja', 'ja/nein: Bestätigung per Mail, sobald ein Gast das Save the date ausfüllt.'],
   ['Mail beim Zuschlag', 'ja', 'ja/nein: Mail an die kaufende Person bei jedem Zuschlag.'],
+  ['Losnummern zeigen', 'nein', 'ja/nein: Sehen die Gäste die Losnummern? «Katalog nummerieren» in der Übersicht schaltet auf ja.'],
 ];
 /** «Vorname Name», sonst «Nr. 17». */
 function anzeigename_(g) {

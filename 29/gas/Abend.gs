@@ -61,7 +61,8 @@ function adminAbend_() {
       ergebnisse: jaNein_(einstellung_('Ergebnisse zeigen')),
       online: jaNein_(einstellung_('Online bieten')),
       katalog: jaNein_(einstellung_('Katalog sichtbar')),
-      mailzuschlag: jaNein_(einstellung_('Mail beim Zuschlag'))
+      mailzuschlag: jaNein_(einstellung_('Mail beim Zuschlag')),
+      nummern: jaNein_(einstellung_('Losnummern zeigen'))
     }
   };
 }
@@ -180,7 +181,7 @@ function adminBezahlt_(ctx, a) {
 }
 
 /** Schaltet Einlieferung, Schätzung und Ergebnisse von der Abendseite aus um. */
-var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar', mailzuschlag: 'Mail beim Zuschlag' };
+var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar', mailzuschlag: 'Mail beim Zuschlag', nummern: 'Losnummern zeigen' };
 function adminEinstellung_(ctx, a) {
   var schluessel = UMSCHALTBAR[a.was];
   if (!schluessel) throw fehler_('einstellung', 'Diese Einstellung gibt es nicht.');
@@ -195,5 +196,35 @@ function adminEinstellung_(ctx, a) {
     tabelleLeeren_();
     if (a.was === 'online') liveSpeichern_(standLesen_());
     return {};
+  });
+}
+
+/**
+ * Katalog nummerieren: Losnummern 1, 2, 3 … in der Folge der Spalte «Reihenfolge» (sonst bisherige Nummer).
+ * Schätzungen, schriftliche Gebote und Zuschläge ziehen mit. Zurückgezogene Lose bekommen Nummern ab 1001.
+ * Danach sind die Losnummern für die Gäste sichtbar.
+ */
+function adminNummerieren_(ctx, a) {
+  return gesperrt_(function () {
+    var st = standLesen_();
+    if (st && st.nr) throw fehler_('nummerieren', 'Während der Auktion lässt sich nicht neu nummerieren.');
+    var alle = lesen_('Lose').filter(function (l) { return l['Nr']; });
+    var aktiv = katalogFolge_(alle.filter(function (l) { return l['Status'] !== 'zurückgezogen'; }));
+    var neu = {}, n = 0, z = 1000;
+    aktiv.forEach(function (l) { neu[l['Nr']] = String(++n); });
+    alle.forEach(function (l) { if (!(l['Nr'] in neu)) neu[l['Nr']] = String(++z); });
+    var spalten = { Lose: 'Nr', Schaetzungen: 'Nr', Gebote: 'Los', Zuschlaege: 'Nr' };
+    Object.keys(spalten).forEach(function (blatt) {
+      var k = spalten[blatt];
+      lesen_(blatt).forEach(function (o) {
+        var alt = String(zahl_(o[k]) || o[k]);
+        if (neu[alt] && neu[alt] !== o[k]) { o[k] = neu[alt]; aktualisieren_(blatt, o); }
+      });
+    });
+    var e = lesen_('Einstellungen').filter(function (o) { return o['Schlüssel'] === 'Losnummern zeigen'; })[0];
+    if (e) { e['Wert'] = 'ja'; aktualisieren_('Einstellungen', e); }
+    else anhaengen_('Einstellungen', { 'Schlüssel': 'Losnummern zeigen', 'Wert': 'ja', 'Erklärung': '' });
+    tabelleLeeren_();
+    return { anzahl: aktiv.length };
   });
 }

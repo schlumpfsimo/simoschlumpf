@@ -456,7 +456,7 @@ h2.abschnitt:first-child{margin-top:28px}
   function uebersicht(el) {
     var gesamtAngaben = 0;
     S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
-    var schalter = [['katalog', 'Katalog für Gäste'], ['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste']];
+    var schalter = [['katalog', 'Katalog für Gäste'], ['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste'], ['nummern', 'Losnummern für Gäste']];
     el.innerHTML = '<h2 class="abschnitt">Abend</h2><p class="klein-i">Die Ansicht «Abend» zeigt nur Objekt, Preis und Gebote. Bedient wird sie mit dem Nummernblock. Schritt jetzt: ' + schrittText() + '.</p>' +
       '<table class="tasten">' +
       '<tr><td>7 Enter</td><td>Gebot von Nr. 7. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher.</td></tr>' +
@@ -468,7 +468,7 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
       '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
       var an = !!S.einst[s[0]];
-      var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog', mail = s[0] === 'mailzuschlag';
+      var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog' || s[0] === 'nummern', mail = s[0] === 'mailzuschlag';
       return '<div><span>' + s[1] + ': <b>' + (sicht ? (an ? 'sichtbar' : 'verborgen') : mail ? (an ? 'an' : 'aus') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
         '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
         (sicht ? (an ? 'verbergen' : 'zeigen') : mail ? (an ? 'ausschalten' : 'einschalten') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
@@ -486,7 +486,9 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
       '<div><span>TWINT-QR: <b>' + (S.twint ? 'hinterlegt' : 'fehlt') + '</b></span><label class="knopf hell">Bild wählen<input type="file" accept="image/*" id="twintDatei" hidden></label></div>' +
       '<div><span>Probe</span><button class="knopf hell" id="probebeleg">Probebeleg drucken</button></div></div><p class="status" id="belegStatus"></p>' +
-      '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge am Abend: Spalte «Reihenfolge» im Blatt Lose.</p>' +
+      '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge im Katalog und am Abend: Spalte «Reihenfolge» im Blatt Lose. ' +
+      'Nach dem Einlieferungsschluss vergibt «Katalog nummerieren» die Losnummern 1, 2, 3 … in dieser Folge und zeigt sie den Gästen. Schätzungen und schriftliche Gebote ziehen mit.</p>' +
+      '<div class="knopfreihe"><button class="knopf hell" id="nummerieren">Katalog nummerieren</button></div><p class="status" id="nrStatus"></p>' +
       '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th>Art</th><th>Einlieferung</th><th class="z">Angaben</th><th class="z">Schätzung</th><th class="z">Ausruf</th><th class="z">Schriftlich</th></tr></thead><tbody>' +
       S.lose.map(function (l) {
         return '<tr><td>' + l.nr + '</td><td>' + esc(l.titel) + '</td><td>' + esc(l.art) + '</td><td>' + esc(l.einlieferer) +
@@ -555,6 +557,17 @@ h2.abschnitt:first-child{margin-top:28px}
         }, function (f) { A.status(document.getElementById('einstStatus'), f.text, true); b.disabled = false; });
       };
     });
+    var nrKnopf = document.getElementById('nummerieren');
+    if (nrKnopf) nrKnopf.onclick = function () {
+      if (S.einst.einlieferung && !confirm('Die Einlieferung ist noch offen. Neue Lose bekommen danach die nächste freie Nummer. Trotzdem nummerieren?')) return;
+      if (!confirm('Alle Lose nach der Spalte «Reihenfolge» neu nummerieren und die Nummern den Gästen zeigen?')) return;
+      nrKnopf.disabled = true;
+      A.status(document.getElementById('nrStatus'), 'Wird nummeriert.');
+      A.api('admin_nummerieren', {}).then(function (r) {
+        A.status(document.getElementById('nrStatus'), r.anzahl + ' Lose nummeriert. Die Seite lädt neu.');
+        setTimeout(function () { location.reload(); }, 1200);
+      }, function (f) { A.status(document.getElementById('nrStatus'), f.text, true); nrKnopf.disabled = false; });
+    };
     el.querySelectorAll('[data-link]').forEach(function (b) {
       b.onclick = function () {
         (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.link) : Promise.reject()).then(function () { b.textContent = 'kopiert'; },
