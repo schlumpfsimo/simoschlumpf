@@ -30,6 +30,7 @@ body.projektion .seite{max-width:none;padding:0}
 .plos .art{font-size:.8em;margin-left:.8em}
 .ptitel{flex:none;font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,3vw,52px);line-height:1.1;margin-top:.3em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ptext-beschreibung{flex:none;white-space:pre-line;font-size:clamp(14px,1.3vw,21px);line-height:1.4;margin-top:.8em;max-width:42em;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pmaterial{flex:none;font-size:clamp(15px,1.5vw,22px);margin-top:.3em}
 .pvon{flex:none;font-family:var(--text);font-style:italic;font-size:clamp(17px,1.8vw,28px);margin-top:.35em}
 .pschaetzung{flex:none;font-size:clamp(15px,1.5vw,22px);margin-top:.4em;color:var(--grau)}
 .ppreis{font-family:var(--serif);font-weight:300;font-variant-numeric:tabular-nums lining-nums;font-size:clamp(64px,9vw,160px);line-height:1.12;white-space:nowrap;flex:none}
@@ -81,6 +82,7 @@ h2.abschnitt:first-child{margin-top:28px}
 .druckkatalog .dnr{font-family:var(--serif);font-size:32px;line-height:1}
 .druckkatalog .titel{font-family:var(--serif);text-transform:uppercase;font-size:20px;margin-top:4px}
 .druckkatalog .dbild img{max-height:200px;width:auto;margin-left:auto}
+.druckkatalog .material{font-style:italic;font-size:15px;margin-top:2px}
 .druckkatalog .beschreibung{margin-top:8px;font-size:15px}
 
 @media (max-height:820px){.ptext-beschreibung{-webkit-line-clamp:4}}
@@ -190,7 +192,7 @@ h2.abschnitt:first-child{margin-top:28px}
   function abend(el) {
     document.body.classList.add('projektion');
     el.innerHTML = '<section class="projektion-flaeche"><div class="plinks"><div class="pbild" id="pbild"></div>' +
-      '<div class="plos" id="plos"></div><h1 class="ptitel" id="ptitel"></h1><div class="pvon" id="pvon"></div><div class="pschaetzung" id="pschaetzung"></div>' +
+      '<div class="plos" id="plos"></div><h1 class="ptitel" id="ptitel"></h1><div class="pmaterial" id="pmaterial"></div><div class="pvon" id="pvon"></div><div class="pschaetzung" id="pschaetzung"></div>' +
       '<div class="ptext-beschreibung" id="pbeschreibung"></div></div><div class="ptext">' +
       '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
       '<ol class="pgebote" id="pgebote"></ol><div class="mini" id="mini" role="status"></div></div></section>' +
@@ -231,6 +233,7 @@ h2.abschnitt:first-child{margin-top:28px}
       if (l.bild) A.bild(l.nr, true).then(function (u) { if (u && losJetzt() === l && $('pbild')) $('pbild').innerHTML = '<img alt="" src="' + u + '">'; });
       $('plos').innerHTML = 'Los ' + l.nr + '<span class="art">' + esc(l.art) + '</span>';
       $('ptitel').textContent = l.titel;
+      $('pmaterial').textContent = l.material || '';
       $('pvon').textContent = l.einlieferer ? 'Eingeliefert von ' + l.einlieferer : '';
       $('pschaetzung').textContent = A.schaetzungText(l.schaetzung);
       $('pbeschreibung').textContent = (l.beschreibung || '').replace(/\n\s*\n+/g, '\n');
@@ -620,6 +623,7 @@ h2.abschnitt:first-child{margin-top:28px}
     el.innerHTML = '<div class="zeile-oben"><h2 class="abschnitt">Katalog</h2><button class="knopf nichtdrucken" id="drucken" disabled>Bilder werden geladen</button></div>' +
       '<div class="druckkatalog">' + S.lose.map(function (l) {
         return '<div class="dlos"><div class="dnr">' + l.nr + '</div><div><div class="art">' + esc(l.art) + '</div><div class="titel">' + esc(l.titel) + '</div>' +
+          (l.material ? '<div class="material">' + esc(l.material) + '</div>' : '') +
           '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
           (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') + '</div>' +
           '<div class="dbild">' + (l.bild ? '<span data-bild="' + l.nr + '"></span>' : '') + '</div></div>';

@@ -41,6 +41,7 @@ function losAlsObjekt_(l, angaben, code, zuschlaege) {
     nr: zahl_(l['Nr']),
     art: l['Art'],
     titel: l['Titel'],
+    material: l['Material'] || '',
     beschreibung: l['Beschreibung'],
     bild: !!l['Bild'],
     eigen: !!code && l['Code'] === code,
@@ -99,9 +100,10 @@ function felder_(a) {
   var art = ARTEN.indexOf(a.art) >= 0 ? a.art : '';
   var titel = String(a.titel || '').replace(/\s+/g, ' ').trim().slice(0, 120);
   var beschreibung = String(a.beschreibung || '').trim().slice(0, 1500);
+  var material = String(a.material || '').replace(/\s+/g, ' ').trim().slice(0, 120);
   if (!art) throw fehler_('art', 'Bitte Objekt, Dienstleistung oder Performance wählen.');
   if (!titel) throw fehler_('titel', 'Bitte einen Titel angeben.');
-  return { art: art, titel: titel, beschreibung: beschreibung };
+  return { art: art, titel: titel, material: material, beschreibung: beschreibung };
 }
 
 function einlieferungOffen_() {
@@ -118,7 +120,7 @@ function aktionEinliefern_(ctx, a) {
     var vorschau = a.bild && a.vorschau ? bildSpeichern_(a.vorschau, 'Los ' + nr + ' klein.jpg') : '';
     var jetzt = zeitstempel_();
     var l = anhaengen_('Lose', {
-      'Nr': nr, 'Einliefernde': ctx.gast['Bietnummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Beschreibung': f.beschreibung,
+      'Nr': nr, 'Einliefernde': ctx.gast['Bietnummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Material': f.material, 'Beschreibung': f.beschreibung,
       'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
     });
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };
@@ -140,7 +142,7 @@ function aktionBearbeiten_(ctx, a) {
     if (a.bild || a.bildEntfernen) { bildLoeschen_(l['Bild']); bildLoeschen_(l['Vorschau']); l['Bild'] = ''; l['Vorschau'] = ''; }
     if (a.bild) l['Bild'] = bildSpeichern_(a.bild, 'Los ' + l['Nr'] + '.jpg');
     if (a.bild && a.vorschau) l['Vorschau'] = bildSpeichern_(a.vorschau, 'Los ' + l['Nr'] + ' klein.jpg');
-    l['Art'] = f.art; l['Titel'] = f.titel; l['Beschreibung'] = f.beschreibung;
+    l['Art'] = f.art; l['Titel'] = f.titel; l['Material'] = f.material; l['Beschreibung'] = f.beschreibung;
     l['Geändert'] = zeitstempel_();
     aktualisieren_('Lose', l);
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };

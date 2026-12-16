@@ -477,6 +477,7 @@
       (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '" data-gross="1"></div>' : '') +
       '<div class="kennung"><span class="losnr">Los ' + l.nr + '</span><span class="art">' + esc(l.art) + '</span></div>' +
       '<h1 class="titelgross">' + esc(l.titel) + '</h1>' +
+      (l.material ? '<p class="material">' + esc(l.material) + '</p>' : '') +
       '<div class="schaetzung">' + A.schaetzungText(l.schaetzung) + '</div>' +
       (l.ergebnis ? '<div class="ergebniszeile">' + ergebnisText(l) + '</div>' : '') +
       (l.beschreibung ? '<div class="beschreibung">' + esc(l.beschreibung) + '</div>' : '') +
@@ -592,9 +593,10 @@
         return '<button type="button" class="kreuz" data-art="' + esc(a) + '" aria-pressed="false"><span class="kaestchen"></span>' + esc(a) + '</button>';
       }).join('') + '</div></div></div>' +
       '<div class="feld"><span class="fnr">2</span><div><label class="flabel" for="titel">Titel</label><input type="text" id="titel" maxlength="120" autocomplete="off" enterkeyhint="next"></div></div>' +
-      '<div class="feld"><span class="fnr">3</span><div><label class="flabel" for="beschreibung">Beschreibung</label><textarea id="beschreibung" maxlength="1500"></textarea>' +
+      '<div class="feld"><span class="fnr">3</span><div><label class="flabel" for="material">Material / Technik</label><input type="text" id="material" maxlength="120" autocomplete="off" enterkeyhint="next"></div></div>' +
+      '<div class="feld"><span class="fnr">4</span><div><label class="flabel" for="beschreibung">Beschreibung</label><textarea id="beschreibung" maxlength="1500"></textarea>' +
       '<div class="zaehler" id="zaehler"></div></div></div>' +
-      '<div class="feld"><span class="fnr">4</span><div><span class="flabel">Abbildung</span>' +
+      '<div class="feld"><span class="fnr">5</span><div><span class="flabel">Abbildung</span>' +
       '<div class="vorschau" id="vorschau"></div>' +
       '<input type="file" class="datei" id="datei" accept="image/*" tabindex="-1">' +
       '<div class="knopfreihe" style="margin-top:0"><button type="button" class="knopf hell" id="waehlen">Foto wählen</button>' +
@@ -611,11 +613,12 @@
 
     var form = document.getElementById('form');
     var $ = function (id) { return document.getElementById(id); };
-    var titel = $('titel'), besch = $('beschreibung');
-    titel.value = l ? l.titel : ''; besch.value = l ? l.beschreibung : '';
+    var titel = $('titel'), besch = $('beschreibung'), mat = $('material');
+    titel.value = l ? l.titel : ''; besch.value = l ? l.beschreibung : ''; mat.value = l ? (l.material || '') : '';
     function zaehlen() { $('zaehler').textContent = besch.value.length > 1200 ? (1500 - besch.value.length) + ' Zeichen übrig' : ''; }
     besch.addEventListener('input', zaehlen); zaehlen();
-    titel.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); besch.focus(); } });
+    titel.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); mat.focus(); } });
+    mat.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); besch.focus(); } });
 
     function artZeigen() {
       form.querySelectorAll('[data-art]').forEach(function (b) { var an = b.dataset.art === e.art; b.classList.toggle('an', an); b.setAttribute('aria-pressed', an); });
@@ -677,7 +680,7 @@
       if (!e.art) { A.status(sst, 'Bitte unter 1 die Art ankreuzen.', true); return; }
       if (!titel.value.trim()) { A.status(sst, 'Bitte unter 2 einen Titel eintragen.', true); titel.focus(); return; }
       var senden = $('senden');
-      var daten = { art: e.art, titel: titel.value, beschreibung: besch.value };
+      var daten = { art: e.art, titel: titel.value, material: mat.value, beschreibung: besch.value };
       if (l) { daten.nr = l.nr; if (e.bildWeg && !aktuell()) daten.bildEntfernen = true; }
       senden.disabled = true;
       A.status(sst, 'Wird gesendet.');

@@ -125,6 +125,7 @@ var TEXTE_STANDARD = [
   ['Einlieferung', 'Einlieferung', 'Consignment', 'Einliefern'],
   ['Art', 'Art', 'Type', 'Einliefern'],
   ['Titel', 'Titel', 'Title', 'Einliefern'],
+  ['Material / Technik', 'Material / Technik', 'Material / technique', 'Einliefern'],
   ['Beschreibung', 'Beschreibung', 'Description', 'Einliefern'],
   ['Abbildung', 'Abbildung', 'Image', 'Einliefern'],
   ['Foto wählen', 'Foto wählen', 'Choose photo', 'Einliefern'],
