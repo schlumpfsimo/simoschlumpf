@@ -62,7 +62,12 @@ function mailBestaetigung_(g) {
   if (!jaNein_(einstellung_('Mail nach Antwort'))) return;
   var sp = sprache_(g);
   var antworten = { komme: 'Ich bin im Saal', online: 'Ich biete online mit', nicht: 'Ich bin verhindert' };
-  mailAn_(g, 'Bestätigung', { Antwort: text_(antworten[g['Antwort']] || '', sp) || antworten[g['Antwort']] || '' });
+  // Kalender: Auktion nur für alle, die kommen oder online bieten; Erinnerung ans Einliefern für alle.
+  var basis = SEITE.replace(/\/?$/, '/') + 'kalender/';
+  var kal = [];
+  if (g['Antwort'] !== 'nicht') kal.push((text_('Kalender: Auktion', sp) || 'Auktion im Kalender') + ':\n' + basis + 'auktion-29.ics');
+  kal.push((text_('Kalender: Einliefern', sp) || 'Erinnerung am 8. Januar') + ':\n' + basis + 'einliefern.ics');
+  mailAn_(g, 'Bestätigung', { Antwort: text_(antworten[g['Antwort']] || '', sp) || antworten[g['Antwort']] || '', Kalender: kal.join('\n\n') });
 }
 
 /** Beim Zuschlag an die kaufende Person, mit Beleg wie auf dem Bondrucker. */
@@ -265,10 +270,11 @@ function htmlMail_(text, sp, o) {
   var knopfText = text_('Zu Ihrer Seite', sp) || (en ? 'Your page' : 'Zu Ihrer Seite');
   var thema = text_('Thema', sp) || '¡No pasaraños!';
   var bilder = null;
-  var knopf = function (url) {
+  // Knopf: Beschriftung aus der Zeile davor («Bezeichnung:»), sonst «Zu Ihrer Seite».
+  var knopf = function (url, beschriftung) {
     return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td style="background:#111111">' +
       '<a href="' + htmlEsc_(url) + '" style="display:inline-block;padding:14px 28px;font-family:' + sans + ';font-size:15px;letter-spacing:.5px;color:#ffffff;text-decoration:none">' +
-      htmlEsc_(knopfText) + '</a></td></tr></table>';
+      htmlEsc_(beschriftung || knopfText) + '</a></td></tr></table>';
   };
   var absaetze = String(text || '').split(/\n\s*\n/).map(function (a) { return a.trim(); }).filter(Boolean);
   var inhalt = absaetze.map(function (a) {
@@ -288,8 +294,9 @@ function htmlMail_(text, sp, o) {
     var aus = function () { if (text.length) { html += '<p style="margin:0 0 16px">' + text.map(htmlEsc_).join('<br>') + '</p>'; text = []; } };
     zeilen.forEach(function (z, i) {
       if (/^https?:\/\/\S+$/.test(z)) {
-        if (text.length && /:\s*$/.test(text[text.length - 1]) && text[text.length - 1].length <= 25) text.pop();
-        aus(); html += knopf(z);
+        var beschriftung = '';
+        if (text.length && /:\s*$/.test(text[text.length - 1]) && text[text.length - 1].length <= 25) beschriftung = text.pop().replace(/:\s*$/, '');
+        aus(); html += knopf(z, beschriftung);
       } else text.push(z);
     });
     aus();

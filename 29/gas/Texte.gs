@@ -16,6 +16,8 @@ var TEXTE_STANDARD = [
   ['Abholhinweis', 'Lorem ipsum dolor sit amet.', 'Lorem ipsum dolor sit amet.', 'Beleg beim Zuschlag'],
   ['Programm: Ablauf', '19.00 Türöffnung\n20.30 Beginn der Auktion', '19.00 Doors open\n20.30 Auction begins', 'Katalog und Live-Seite. Pro Zeile Uhrzeit und Programmpunkt, z. B. «19.00 Türöffnung».'],
   ['Mail: Signatur', 'Simo Schlumpf\nDirektor\nSimotheby\'s', 'Simo Schlumpf\nDirector\nSimotheby\'s', 'Mail: Unterschrift unter jeder Mail. Erste Zeile Name, darunter Titel.'],
+  ['Kalender: Auktion', 'Auktion im Kalender', 'Auction in calendar', 'Mail Bestätigung: Beschriftung des Knopfs (höchstens 24 Zeichen)'],
+  ['Kalender: Einliefern', 'Erinnerung am 8. Januar', 'Reminder on 8 January', 'Mail Bestätigung: Beschriftung des Knopfs (höchstens 24 Zeichen)'],
   ['Mail Bestätigung: Betreff', 'Simotheby\'s: Antwort eingetragen', 'Simotheby\'s: reply received', 'Mail'],
   ['Mail Bestätigung: Text', 'Guten Tag {Vorname}\n\nIhre Antwort ist eingetragen: {Antwort}.\n\nBietnummer: {Nr}\nCode: {Code}\n\nAuf Ihrer Seite können Sie ab sofort Lose einliefern. Den Katalog sehen alle ab {KatalogAb}. Die Einladung mit Ihrer Bietkarte kommt Anfang Januar per Post.\n\n{Link}', 'Hello {Vorname}\n\nYour reply has been recorded: {Antwort}.\n\nBidder number: {Nr}\nCode: {Code}\n\nYou can consign lots on your page right away. The catalogue is visible to everyone from {KatalogAb}. Your invitation with your bidder card arrives by post in early January.\n\n{Link}', 'Mail. Platzhalter in {Klammern} nicht ändern.'],
   ['Mail Katalog: Betreff', 'Simotheby\'s: Der Katalog ist offen', 'Simotheby\'s: the catalogue is open', 'Mail'],
