@@ -147,6 +147,7 @@ var TEXTE_STANDARD = [
   ['Los zurückziehen', 'Los zurückziehen', 'Withdraw lot', 'Einliefern'],
   ['Bearbeiten', 'Bearbeiten', 'Edit', 'Einliefern'],
   ['Eingeliefert', 'Eingeliefert', 'Consigned', 'Meine Lose'],
+  ['Weiteres Los einliefern', 'Weiteres Los einliefern', 'Consign another lot', 'Meine Lose'],
   ['Los einliefern', 'Los einliefern', 'Consign a lot', 'Meine Lose'],
   ['Ihre Angaben', 'Ihre Angaben', 'Your entries', 'Meine Lose'],
   ['Noch nichts eingeliefert.', 'Noch nichts eingeliefert.', 'Nothing consigned yet.', 'Meine Lose'],

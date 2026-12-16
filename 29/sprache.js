@@ -83,7 +83,7 @@
     'Bitte unter 1 die Art ankreuzen.': 'Please tick the type under 1.', 'Bitte unter 2 einen Titel eintragen.': 'Please enter a title under 2.',
     'Speichern': 'Save', 'Abbrechen': 'Cancel', 'Los zurückziehen': 'Withdraw lot', 'Bearbeiten': 'Edit',
     // Meine Lose
-    'Eingeliefert': 'Consigned', 'Material / Technik': 'Material / technique', 'Eingeliefert von': 'Consigned by', 'Los einliefern': 'Consign a lot', 'Ihre Angaben': 'Your entries',
+    'Eingeliefert': 'Consigned', 'Material / Technik': 'Material / technique', 'Eingeliefert von': 'Consigned by', 'Los einliefern': 'Consign a lot', 'Weiteres Los einliefern': 'Consign another lot', 'Ihre Angaben': 'Your entries',
     'Noch nichts eingeliefert.': 'Nothing consigned yet.', 'Der Katalog ist geschlossen.': 'The catalogue is closed.',
     'Sie haben noch nichts geschätzt.': 'You have not entered anything yet.',
     'Ersteigert': 'Bought', 'Verkauft': 'Sold', 'Titel, eingeliefert von': 'Title, consigned by', 'Titel, ersteigert von': 'Title, bought by',

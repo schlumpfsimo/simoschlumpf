@@ -546,7 +546,7 @@
     if (d.abrechnung) h += abrechnung(d.abrechnung);
     h += '<h2 class="abschnitt">Eingeliefert</h2>' +
       (eigene.length ? '<div class="liste">' + eigene.map(eintrag).join('') + '</div>' : '<p class="leer-text">Noch nichts eingeliefert.</p>') +
-      (d.offen.einlieferung ? '<div class="knopfreihe"><a class="knopf" href="#einliefern">Los einliefern</a></div>' : '<p class="hinweis">Der Katalog ist geschlossen.</p>');
+      (d.offen.einlieferung ? '<div class="knopfreihe weiteres"><a class="knopf' + (eigene.length ? ' hell' : '') + '" href="#einliefern">' + (eigene.length ? 'Weiteres Los einliefern' : 'Los einliefern') + '</a></div>' : '<p class="hinweis">Der Katalog ist geschlossen.</p>');
     h += '<h2 class="abschnitt">Ihre Angaben</h2>' + (angaben.length
       ? '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th class="z">CHF</th></tr></thead><tbody>' + angaben.map(function (l) {
         return '<tr><td><a href="#los-' + l.nr + '">' + l.nr + '</a></td><td><a href="#los-' + l.nr + '">' + esc(l.titel) + '</a></td><td class="z typ">' + A.zahl(l.meine) + '</td></tr>';
