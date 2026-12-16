@@ -90,7 +90,11 @@ Nach jeder Änderung am Skript: Bereitstellen → Bereitstellungen verwalten →
 
 - Gaeste: Bietnummer, Code, Name, Vorname, Adresse, Sprache, Antwort, Geantwortet, Abwesend, Link, Besuche.
 - Gebote: schriftliche Höchstgebote (Bietnummer, Los, Höchstgebot, Notiz, Erfasst). Eine Zeile pro Gast und Los. Von der Seite kommen sie mit Notiz «Webseite».
-- Lose: ein Los pro Zeile, mit Bietnummer der einliefernden Person. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge am Abend (leer = nach Losnummer).
+- Lose: ein Los pro Zeile, mit Bietnummer der einliefernden Person. Status «zurückgezogen» blendet es aus. Spalte «Reihenfolge» bestimmt die Folge im Katalog und am Abend (leer = nach Losnummer). Spalte «Material» erscheint unter dem Titel.
+
+## Losnummern
+
+Bis zum Einlieferungsschluss sehen die Gäste keine Losnummern (Einstellung «Losnummern zeigen» nein); Karten ohne Foto zeigen den Anfangsbuchstaben. Kuratiert wird mit der Spalte «Reihenfolge». Danach in der Übersicht «Katalog nummerieren»: Die Lose bekommen 1, 2, 3 … in dieser Folge, Schätzungen, schriftliche Gebote und Zuschläge ziehen mit, zurückgezogene Lose bekommen Nummern ab 1001, und die Nummern werden sichtbar. Während der Auktion gesperrt.
 - Schaetzungen: was alle Gäste pro Los zahlen würden.
 - Zuschlaege: Ergebnis am Abend, Spalten «Bezahlt» und «Verlauf».
 - Texte: alle Texte der Seite auf Deutsch und Englisch.
