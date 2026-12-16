@@ -476,8 +476,8 @@
         '<p class="status" id="vorgebotStatus" role="status"></p></div></form>';
     }
     inhalt.innerHTML =
-      '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">Los ' + vor.nr + '</a>' : '<span class="aus">Los</span>') +
-      '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">Los ' + nach.nr + '</a>' : '<span class="aus">Los</span>') + '</div>' +
+      '<div class="blaettern">' + (vor ? '<a href="#los-' + vor.nr + '">' + (mitNr() ? 'Los ' + vor.nr : '← Voriges') + '</a>' : '<span class="aus">' + (mitNr() ? 'Los' : '← Voriges') + '</span>') +
+      '<a href="#katalog">Katalog</a>' + (nach ? '<a href="#los-' + nach.nr + '">' + (mitNr() ? 'Los ' + nach.nr : 'Nächstes →') + '</a>' : '<span class="aus">' + (mitNr() ? 'Los' : 'Nächstes →') + '</span>') + '</div>' +
       '<article class="detail">' +
       (l.bild ? '<div class="bild leer" data-bild="' + l.nr + '" data-gross="1"></div>' : '') +
       '<div class="kennung">' + (mitNr() ? '<span class="losnr">Los ' + l.nr + '</span>' : '') + '<span class="art">' + esc(l.art) + '</span></div>' +

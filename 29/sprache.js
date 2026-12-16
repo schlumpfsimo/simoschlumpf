@@ -81,7 +81,7 @@
     'Freistellen hat nicht geklappt. Das Original bleibt.': 'Background removal failed. The original stays.',
     'Bitte warten, bis das Freistellen fertig ist.': 'Please wait until the background removal is finished.',
     'Bitte unter 1 die Art ankreuzen.': 'Please tick the type under 1.', 'Bitte unter 2 einen Titel eintragen.': 'Please enter a title under 2.',
-    'Speichern': 'Save', 'Abbrechen': 'Cancel', 'Los zurückziehen': 'Withdraw lot', 'Los bearbeiten': 'Edit lot', 'Dieses Los zurückziehen? Es verschwindet aus dem Katalog.': 'Withdraw this lot? It will disappear from the catalogue.', 'Bearbeiten': 'Edit',
+    'Speichern': 'Save', 'Abbrechen': 'Cancel', 'Los zurückziehen': 'Withdraw lot', 'Los bearbeiten': 'Edit lot', '← Voriges': '← Previous', 'Nächstes →': 'Next →', 'Dieses Los zurückziehen? Es verschwindet aus dem Katalog.': 'Withdraw this lot? It will disappear from the catalogue.', 'Bearbeiten': 'Edit',
     // Meine Lose
     'Eingeliefert': 'Consigned', 'Material / Technik': 'Material / technique', 'Eingeliefert von': 'Consigned by', 'Los einliefern': 'Consign a lot', 'Weiteres Los einliefern': 'Consign another lot', 'Ihre Angaben': 'Your entries',
     'Noch nichts eingeliefert.': 'Nothing consigned yet.', 'Der Katalog ist geschlossen.': 'The catalogue is closed.',
