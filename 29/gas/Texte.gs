@@ -101,6 +101,7 @@ var TEXTE_STANDARD = [
   ['Ändern', 'Ändern', 'Change', 'Los'],
   ['Eintragen', 'Eintragen', 'Enter', 'Los'],
   ['Angabe löschen', 'Angabe löschen', 'Delete entry', 'Los'],
+  ['Das ist kein Gebot. Ihre Angabe fliesst ohne Namen in die Schätzung ein.', 'Das ist kein Gebot. Ihre Angabe fliesst ohne Namen in die Schätzung ein.', 'This is not a bid. Your entry goes into the estimate without your name.', 'Los'],
   ['Betrag in Franken', 'Betrag in Franken', 'Amount in francs', 'Los'],
   ['Noch keine Angaben der anderen Gäste.', 'Noch keine Angaben der anderen Gäste.', 'No entries from other guests yet.', 'Los'],
   ['Eine Angabe der anderen Gäste.', 'Eine Angabe der anderen Gäste.', 'One entry from other guests.', 'Los'],

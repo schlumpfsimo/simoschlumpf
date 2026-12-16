@@ -453,6 +453,7 @@
       form = '<form class="vordruck" id="angabe" novalidate><div class="vkopf"><span>Schätzung</span><span>Los ' + l.nr + '</span></div><div class="vinhalt">' +
         '<p class="satz">Für dieses Los würde ich <input type="number" inputmode="numeric" min="1" step="1" name="betrag" value="' + (l.meine || '') +
         '" aria-label="Betrag in Franken"> Franken zahlen.</p>' +
+        '<p class="klein">Das ist kein Gebot. Ihre Angabe fliesst ohne Namen in die Schätzung ein.</p>' +
         '<div class="knopfreihe"><button class="knopf" type="submit">' + (l.meine ? 'Ändern' : 'Eintragen') + '</button>' +
         (l.meine ? '<button class="knopf hell" type="button" id="angabeWeg">Angabe löschen</button>' : '') + '</div>' +
         '<p class="status" id="angabeStatus" role="status"></p></div></form>';
