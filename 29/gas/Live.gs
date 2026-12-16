@@ -74,7 +74,7 @@ function liveBauen_(st) {
     try { l = losFinden_(st.nr); } catch (x) { l = null; }
     if (l) {
       aus.los = {
-        nr: zahl_(l['Nr']), art: l['Art'], titel: l['Titel'], bild: !!l['Bild'],
+        nr: zahl_(l['Nr']), art: l['Art'], titel: l['Titel'], bild: !!l['Bild'], von: namen[String(l['Einliefernde'])] || '',
         preis: st.preis || 0, naechster: st.naechster || 0, status: st.status || '', hammer: st.hammer || 0,
         gebote: (st.gebote || []).slice(-8).reverse().map(function (g) {
           return { bieter: g.bieter, name: namen[g.bieter] || '', preis: g.preis, s: g.s ? 1 : 0, o: g.o ? 1 : 0 };

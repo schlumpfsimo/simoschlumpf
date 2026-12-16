@@ -202,6 +202,7 @@
     document.getElementById('livetext').innerHTML =
       '<div class="kennung"><span class="losnr">Los ' + l.nr + '</span><span class="art">' + esc(l.art) + '</span></div>' +
       '<h1 class="titelgross">' + esc(l.titel) + '</h1>' +
+      (l.von ? '<p class="livevon">Eingeliefert von ' + esc(l.von) + '</p>' : '') +
       '<div class="livepreis"><small>CHF</small>' + A.zahl(l.preis) + '</div>' +
       '<div class="livestatus">' + esc(l.status || (l.gebote.length ? 'Gebot' : 'Ausruf')) + '</div>' + knopf +
       '<ol class="livegebote">' + l.gebote.map(function (g) {
@@ -232,7 +233,6 @@
     if (danke) {
       inhalt.innerHTML = '<h1 class="seitentitel">Danke</h1>' +
         '<p class="unterzeile">' + esc({ komme: 'Wir sehen uns im Saal.', online: 'Am Abend bieten Sie über die Live-Seite mit.', nicht: 'Schade. Einliefern können Sie trotzdem, schriftlich mitbieten nach Rücksprache mit Simo.' }[wahl] || '') + '</p>' +
-        '<p class="unterzeile">Die Einladung mit Ihrer Bietkarte kommt Anfang Januar per Post.</p>' +
         (S.daten.offen.einlieferung ? '<h2 class="abschnitt">Schon jetzt einliefern</h2><p class="unterzeile">Objekte, Dienstleistungen und Performances</p>' +
           '<div class="knopfreihe"><a class="knopf" href="#einliefern">Einliefern</a><a class="knopf hell" href="#katalog">Zum Katalog</a></div>' : '') +
         '<p class="klein"><a href="#antwort">Antwort ändern</a></p>';
@@ -243,7 +243,6 @@
       '<p class="thema">' + esc(SP.text('Thema')) + '</p>' +
       '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext')) + '</div>' +
       '<div class="leittext">' + SP.absaetze(SP.text('Save the date: Text')) + '</div>' +
-      '<p class="unterzeile">Die Einladung mit Ihrer Bietkarte folgt Anfang Januar per Post.</p>' +
       '<form class="vordruck" id="antwortform" novalidate><div class="vkopf"><span>Antwort</span><span class="typ">Nr. ' + esc(g.bieternummer) + '</span></div><div class="vinhalt">' +
       '<div class="feld"><span class="fnr">1</span><div><span class="flabel">Am Abend der Auktion</span><div class="kreuze">' + ANTWORTEN.map(function (a) {
         return '<button type="button" class="kreuz" data-antwort="' + a[0] + '" aria-pressed="false"><span class="kaestchen"></span>' + a[1] + '</button>';
@@ -521,7 +520,7 @@
 
   function angabenText(l) {
     var n = l.schaetzung.anzahl || 0;
-    return n === 0 ? 'Noch keine Angaben der anderen Gäste.' : n === 1 ? 'Eine Angabe der anderen Gäste.' : n + ' Angaben der anderen Gäste.';
+    return n === 0 ? 'Noch keine Angaben der anderen Gäste.' : n === 1 ? 'Eine Angabe der anderen Gäste.' : n + ' Angaben der anderen Gäst:innen.';
   }
 
   function schaetzen(l, betrag, f, st) {

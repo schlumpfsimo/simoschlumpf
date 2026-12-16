@@ -83,7 +83,7 @@
     'Bitte unter 1 die Art ankreuzen.': 'Please tick the type under 1.', 'Bitte unter 2 einen Titel eintragen.': 'Please enter a title under 2.',
     'Speichern': 'Save', 'Abbrechen': 'Cancel', 'Los zurückziehen': 'Withdraw lot', 'Bearbeiten': 'Edit',
     // Meine Lose
-    'Eingeliefert': 'Consigned', 'Los einliefern': 'Consign a lot', 'Ihre Angaben': 'Your entries',
+    'Eingeliefert': 'Consigned', 'Eingeliefert von': 'Consigned by', 'Los einliefern': 'Consign a lot', 'Ihre Angaben': 'Your entries',
     'Noch nichts eingeliefert.': 'Nothing consigned yet.', 'Der Katalog ist geschlossen.': 'The catalogue is closed.',
     'Sie haben noch nichts geschätzt.': 'You have not entered anything yet.',
     'Ersteigert': 'Bought', 'Verkauft': 'Sold', 'Titel, eingeliefert von': 'Title, consigned by', 'Titel, ersteigert von': 'Title, bought by',
@@ -136,6 +136,7 @@
 
   var MUSTER = [
     [/^Los (\d+)$/, function (m) { return 'Lot ' + m[1]; }],
+    [/^Eingeliefert von (.+)$/, function (m) { return 'Consigned by ' + m[1]; }],
     [/^Los (\d+) bearbeiten$/, function (m) { return 'Edit lot ' + m[1]; }],
     [/^(\d+) Lose?$/, function (m) { return m[1] + (m[1] === '1' ? ' lot' : ' lots'); }],
     [/^Nr\. (\d+)$/, function (m) { return 'No. ' + m[1]; }],
@@ -144,7 +145,7 @@
     [/^Ihre Angabe (CHF .+)$/, function (m) { return 'Your entry ' + m[1]; }],
     [/^Ihr Höchstgebot: (CHF .+)$/, function (m) { return 'Your maximum bid: ' + m[1]; }],
     [/^Zuschlag (CHF .+)$/, function (m) { return 'Hammer price ' + m[1]; }],
-    [/^(\d+) Angaben der anderen Gäste\.$/, function (m) { return m[1] + ' entries from other guests.'; }],
+    [/^(\d+) Angaben der anderen Gäst:innen\.$/, function (m) { return m[1] + ' entries from other guests.'; }],
     [/^(\d+) Zeichen übrig$/, function (m) { return m[1] + ' characters left'; }],
     [/^Werkzeug wird geladen: (.+)$/, function (m) { return 'Loading tool: ' + m[1]; }],
     [/^(\d+) Tage?$/, function (m) { return m[1] + (m[1] === '1' ? ' day' : ' days'); }],
