@@ -254,7 +254,14 @@
     T: T, text: text, laden: laden, beobachten: beobachten, umschalter: umschalter,
     absaetze: function (s) {
       var esc = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-      return String(s || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+      // Ein Absatz, der mit einem Anführungszeichen beginnt und eine zweite Zeile hat, wird zum Zitat mit Quelle.
+      return String(s || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) {
+        var z = p.trim().split('\n');
+        if (/^[«“„"]/.test(z[0]) && z.length > 1) {
+          return '<blockquote class="zitat"><p>' + esc(z[0]) + '</p><footer>' + esc(z.slice(1).join(' ')) + '</footer></blockquote>';
+        }
+        return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>';
+      }).join('');
     },
     get aktiv() { return aktiv; }, get gewaehlt() { return gewaehlt; },
     setzen: setzen
