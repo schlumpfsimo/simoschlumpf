@@ -481,10 +481,9 @@ h2.abschnitt:first-child{margin-top:28px}
         return '<div><span>' + m[1] + ' <span class="klein-i">(' + m[2] + ')</span>: <b data-anzahl="' + m[0] + '">…</b></span><button class="knopf hell" data-mail="' + m[0] + '" data-titel="' + m[1] + '" disabled>senden</button></div>';
       }).join('') + '</div><p class="status" id="mailStatus"></p>' +
       '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
-      '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die kaufende Person mit TWINT-QR, einen fürs Objekt. ' +
+      '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die kaufende Person, einen fürs Objekt. ' +
       'Ohne Druckdialog nur in Chrome mit «--kiosk-printing» und dem Bondrucker als Standarddrucker (siehe README).</p>' +
       '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
-      '<div><span>TWINT-QR: <b>' + (S.twint ? 'hinterlegt' : 'fehlt') + '</b></span><label class="knopf hell">Bild wählen<input type="file" accept="image/*" id="twintDatei" hidden></label></div>' +
       '<div><span>Probe</span><button class="knopf hell" id="probebeleg">Probebeleg drucken</button></div></div><p class="status" id="belegStatus"></p>' +
       '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge im Katalog und am Abend: Spalte «Reihenfolge» im Blatt Lose. ' +
       'Nach dem Einlieferungsschluss vergibt «Katalog nummerieren» die Losnummern 1, 2, 3 … in dieser Folge und zeigt sie den Gästen. Schätzungen und schriftliche Gebote ziehen mit.</p>' +
@@ -533,17 +532,6 @@ h2.abschnitt:first-child{margin-top:28px}
     document.getElementById('probebeleg').onclick = function () {
       var l = { nr: 0, titel: 'Probebeleg', art: 'Objekt', einlieferer: 'Lorem Ipsum', ergebnis: { preis: 55, bieternummer: (S.bieter[0] || {}).nr || '1' } };
       belegDrucken(l, true);
-    };
-    document.getElementById('twintDatei').onchange = function () {
-      var f = this.files[0]; if (!f) return;
-      var st = document.getElementById('belegStatus');
-      A.status(st, 'Wird gelesen.');
-      window.Beleg.qrLesen(f).then(function (x) {
-        return A.api('admin_twint', x.text ? { text: x.text } : { bild: x.bild });
-      }).then(function (r) {
-        S.twint = r.twint; uebersicht(el);
-        A.status(document.getElementById('belegStatus'), r.twint && r.twint.text ? 'QR gelesen und gespeichert. Er wird scharf neu gezeichnet.' : 'Bild gespeichert. Der QR liess sich nicht lesen, er wird als Bild gedruckt.');
-      }, function (f) { A.status(st, (f && f.text) || 'Nicht gespeichert.', true); });
     };
     document.getElementById('vollbild').onclick = function () {
       var d = document.documentElement; if (d.requestFullscreen) d.requestFullscreen().catch(function () {});

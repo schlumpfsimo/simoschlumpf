@@ -10,7 +10,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 - `schrift/` Noto Serif Display und Inter (SIL Open Font License), auf der eigenen Seite, ohne Google.
 - `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
 - `qrcode.js` QR-Codes (Kazuhiko Arase, MIT-Lizenz).
-- `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer:in» mit TWINT-QR, «Beleg Objekt» mit Kästchen bezahlt/abgeholt.
+- `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer:in» mit Zahlungs- und Abholhinweis, «Beleg Objekt» mit Kästchen bezahlt/abgeholt. Bezahlt wird an der Kasse des Hauses, ohne TWINT-QR.
 - `live.html` leitet auf die Live-Ansicht der Gästeseite (`index.html#live`): Countdown bis zum Beginn, am Abend das laufende Los mit Preis und Geboten. Ist «Online bieten» offen, bieten Gäste dort den nächsten Betrag (mit Bestätigung).
 
 ## Sprache
@@ -51,7 +51,7 @@ Absender ist das Google-Konto, unter dem das Skript läuft (Name «Simotheby's»
 
 1. Drucker in den Systemeinstellungen unter «Drucker & Scanner» hinzufügen und als Standarddrucker wählen. Im Treiber Rollenpapier 80 mm und Schnitt nach jeder Seite einstellen.
 2. Chrome ganz beenden, dann im Terminal starten: `open -na "Google Chrome" --args --kiosk-printing`. So druckt Chrome ohne Dialog auf den Standarddrucker.
-3. In der Übersicht «Probebeleg drucken». Dort auch das TWINT-QR-Bild hochladen (Screenshot aus der TWINT-App genügt). Chrome liest den Code aus und zeichnet ihn scharf neu; geht das nicht, wird das Bild schwarz-weiss gedruckt.
+3. In der Übersicht «Probebeleg drucken».
 4. «Belege auf diesem Gerät» lässt sich in der Übersicht ausschalten. In der Abrechnung druckt ein Klick auf eine Losnummer den Beleg nochmals.
 
 ## Abend mit dem Nummernblock

@@ -1,7 +1,7 @@
 /**
  * beleg.js – Doppelbeleg beim Zuschlag für den Bondrucker (80 mm).
  *
- * Beleg 1 «Käufer:in»: mit TWINT-QR, zum Bezahlen. Beleg 2 «Objekt»: bleibt beim Los, zum Abholen.
+ * Beleg 1 «Käufer:in»: zum Bezahlen an der Kasse. Beleg 2 «Objekt»: bleibt beim Los, zum Abholen.
  * Jeder Beleg ist eine eigene Druckseite, damit der Drucker dazwischen schneidet.
  * Gedruckt wird über einen unsichtbaren Rahmen. Ohne Dialog nur, wenn Chrome mit
  * --kiosk-printing läuft und der Bondrucker Standarddrucker ist.
@@ -60,9 +60,6 @@
     d = Object.assign({}, d, { zeit: d.zeit || zeit(new Date()) });
     var basis = location.href.replace(/[^/]*([?#].*)?$/, '');
     var kaeufer = '<section class="beleg">' + kopf('Beleg Käufer:in', d) +
-      '<div class="zahlen"><div class="zt">' + t('Bezahlen mit TWINT') + '</div><div class="qr">' + qrBlock(d.twint) + '</div>' +
-      (sp === 'en' ? '<div>Enter CHF ' + zahl(d.preis) + '.–,<br>message «Lot ' + esc(d.nr) + '».</div></div>'
-        : '<div>Betrag CHF ' + zahl(d.preis) + '.– eingeben,<br>Mitteilung «Los ' + esc(d.nr) + '».</div></div>') +
       (d.zahlung ? '<p>' + esc(d.zahlung) + '</p>' : '') +
       (d.abholung ? '<p>' + esc(d.abholung) + '</p>' : '') + '</section>';
     var objekt = '<section class="beleg">' + kopf('Beleg Objekt', d) +
