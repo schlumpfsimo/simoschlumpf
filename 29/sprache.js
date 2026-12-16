@@ -23,6 +23,7 @@
     'Keine Verbindung. Bitte nochmals versuchen.': 'No connection. Please try again.',
     // Kopf und Fuss
     'Simotheby\'s, Basel, seit 1998': 'Simotheby\'s, Basel, since 1998',
+    'Geburtstagsauktion™, eine Idee von Lorenz Meier': 'Birthday Auction™, an idea by Lorenz Meier',
     'Katalog': 'Catalogue', 'Einliefern': 'Consign', 'Meine Lose': 'My lots', 'Live': 'Live',
     'Bedingungen': 'Conditions of sale', 'Antwort': 'Reply', 'Abmelden': 'Sign out',
     'Ihre Bietnummer': 'Your bidder number', 'Platzhalter': 'Placeholder',

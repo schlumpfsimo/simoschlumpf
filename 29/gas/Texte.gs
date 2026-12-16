@@ -37,6 +37,7 @@ var TEXTE_STANDARD = [
   ['Keine Verbindung. Bitte nochmals versuchen.', 'Keine Verbindung. Bitte nochmals versuchen.', 'No connection. Please try again.', 'Anmeldung'],
   ['Katalog', 'Katalog', 'Catalogue', 'Kopf und Fuss'],
   ['Simotheby\'s, Basel, seit 1998', 'Simotheby\'s, Basel, seit 1998', 'Simotheby\'s, Basel, since 1998', 'Kopf und Fuss'],
+  ['Geburtstagsauktion™, eine Idee von Lorenz Meier', 'Geburtstagsauktion™, eine Idee von Lorenz Meier', 'Birthday Auction™, an idea by Lorenz Meier', 'Kopf und Fuss'],
   ['Einliefern', 'Einliefern', 'Consign', 'Kopf und Fuss'],
   ['Meine Lose', 'Meine Lose', 'My lots', 'Kopf und Fuss'],
   ['Live', 'Live', 'Live', 'Kopf und Fuss'],
