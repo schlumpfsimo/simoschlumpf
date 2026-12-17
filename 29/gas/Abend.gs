@@ -62,7 +62,8 @@ function adminAbend_() {
       online: jaNein_(einstellung_('Online bieten')),
       katalog: jaNein_(einstellung_('Katalog sichtbar')),
       mailzuschlag: jaNein_(einstellung_('Mail beim Zuschlag')),
-      nummern: jaNein_(einstellung_('Losnummern zeigen'))
+      nummern: jaNein_(einstellung_('Losnummern zeigen')),
+      live: jaNein_(einstellung_('Auktion läuft'))
     }
   };
 }
@@ -181,7 +182,7 @@ function adminBezahlt_(ctx, a) {
 }
 
 /** Schaltet Einlieferung, Schätzung und Ergebnisse von der Abendseite aus um. */
-var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar', mailzuschlag: 'Mail beim Zuschlag', nummern: 'Losnummern zeigen' };
+var UMSCHALTBAR = { einlieferung: 'Einlieferung offen', schaetzung: 'Schätzung offen', ergebnisse: 'Ergebnisse zeigen', online: 'Online bieten', katalog: 'Katalog sichtbar', mailzuschlag: 'Mail beim Zuschlag', nummern: 'Losnummern zeigen', live: 'Auktion läuft' };
 function adminEinstellung_(ctx, a) {
   var schluessel = UMSCHALTBAR[a.was];
   if (!schluessel) throw fehler_('einstellung', 'Diese Einstellung gibt es nicht.');
@@ -195,6 +196,7 @@ function adminEinstellung_(ctx, a) {
     }
     tabelleLeeren_();
     if (a.was === 'online') liveSpeichern_(standLesen_());
+    if (a.was === 'live' || a.was === 'online') { try { CacheService.getScriptCache().remove('live_einst'); } catch (x) {} }
     return {};
   });
 }

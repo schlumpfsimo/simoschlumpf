@@ -144,6 +144,7 @@
   // Vor dem Abend (bis vier Stunden vor Beginn) zeigt die Seite den Countdown, auch wenn auf der Abendseite geübt wird
   function vorAbend() {
     if (/[?&]demo\b/.test(location.search)) return false; // im Demobetrieb lässt sich der Abend ausprobieren
+    if (liveDaten && liveDaten.live && liveDaten.live.gestartet === false) return true; // noch nicht gestartet
     var b = beginnDatum((liveDaten && liveDaten.live && liveDaten.live.beginn) || (S.daten && S.daten.beginn));
     return !!b && Date.now() < b.getTime() - 4 * 3600 * 1000;
   }

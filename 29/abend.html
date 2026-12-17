@@ -362,6 +362,11 @@ h2.abschnitt:first-child{margin-top:28px}
 
   function gehe(i) {
     if (i < -1 || i > S.lose.length) return;
+    // Beim Schritt von der Anfangsfolie zum ersten Los: Auktion für die Gäste starten?
+    if (S.i < 0 && i >= 0 && !S.einst.live && confirm('Auktion für die Gäste starten? Die Live-Seite zeigt dann das laufende Los. «Abbrechen» = nur üben, die Gäste sehen weiter den Countdown.')) {
+      S.einst.live = true;
+      A.api('admin_einstellung', { was: 'live', an: true }).catch(function (f) { S.einst.live = false; melde('Nicht gestartet: ' + (f.text || 'Fehler'), true); });
+    }
     S.i = i; S.puffer = ''; S.start = null; S.gebote = []; S.hammer = 0;
     if (!losJetzt()) { melde(''); aenderung(); return; }
     if (losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
@@ -523,7 +528,7 @@ h2.abschnitt:first-child{margin-top:28px}
   function uebersicht(el) {
     var gesamtAngaben = 0;
     S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
-    var schalter = [['katalog', 'Katalog für Gäste'], ['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste'], ['nummern', 'Losnummern für Gäste']];
+    var schalter = [['katalog', 'Katalog für Gäste'], ['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste'], ['nummern', 'Losnummern für Gäste'], ['live', 'Auktion für Gäste (Live-Seite)']];
     el.innerHTML = '<h2 class="abschnitt">Abend</h2><p class="klein-i">Die Ansicht «Abend» zeigt nur Objekt, Preis und Gebote. Bedient wird sie mit dem Nummernblock. Schritt jetzt: ' + schrittText() + '.</p>' +
       '<table class="tasten">' +
       '<tr><td>7 Enter</td><td>Gebot von Nr. 7. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher.</td></tr>' +
@@ -537,10 +542,10 @@ h2.abschnitt:first-child{margin-top:28px}
       '<button class="knopf hell" id="pultSchalter">' + (pultAn() ? 'Nummernblock verwenden' : 'Steuerpult verwenden') + '</button></div></div>' +
       '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
       var an = !!S.einst[s[0]];
-      var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog' || s[0] === 'nummern', mail = s[0] === 'mailzuschlag';
-      return '<div><span>' + s[1] + ': <b>' + (sicht ? (an ? 'sichtbar' : 'verborgen') : mail ? (an ? 'an' : 'aus') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
+      var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog' || s[0] === 'nummern', mail = s[0] === 'mailzuschlag', live = s[0] === 'live';
+      return '<div><span>' + s[1] + ': <b>' + (live ? (an ? 'gestartet' : 'noch nicht gestartet') : sicht ? (an ? 'sichtbar' : 'verborgen') : mail ? (an ? 'an' : 'aus') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
         '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
-        (sicht ? (an ? 'verbergen' : 'zeigen') : mail ? (an ? 'ausschalten' : 'einschalten') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
+        (live ? (an ? 'beenden' : 'starten') : sicht ? (an ? 'verbergen' : 'zeigen') : mail ? (an ? 'ausschalten' : 'einschalten') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
     }).join('') + '</div><p class="status" id="einstStatus"></p>' +
       '<h2 class="abschnitt">Mails</h2>' +
       '<p class="klein-i">Die Bestätigung nach dem Save the date und die Mail beim Zuschlag gehen automatisch. Diese drei gehen nur auf Knopfdruck, ' +

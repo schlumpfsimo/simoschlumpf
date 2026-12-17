@@ -122,16 +122,18 @@ function aktionLive_(ctx) {
   var e = CacheService.getScriptCache().get('live_einst');
   if (e) e = JSON.parse(e);
   else {
-    e = { beginn: einstellung_('Beginn'), online: jaNein_(einstellung_('Online bieten')) };
+    e = { beginn: einstellung_('Beginn'), online: jaNein_(einstellung_('Online bieten')), gestartet: jaNein_(einstellung_('Auktion läuft')) };
     CacheService.getScriptCache().put('live_einst', JSON.stringify(e), 60);
   }
-  live.beginn = e.beginn; live.online = e.online;
+  live.beginn = e.beginn; live.online = e.online; live.gestartet = !!e.gestartet;
+  // Solange die Auktion nicht gestartet ist, sehen die Gäste weder Los noch Ergebnisse (Üben auf der Abendseite bleibt unsichtbar)
+  if (!live.gestartet) { live.los = null; live.bisher = []; live.naechste = []; live.erloes = 0; live.entschieden = 0; }
   return { live: live, ich: ctx.gast['Bietnummer'] };
 }
 
 /** Online-Gebot: den angezeigten nächsten Betrag für das laufende Los. */
 function aktionBieten_(ctx, a) {
-  if (!jaNein_(einstellung_('Online bieten'))) throw fehler_('online', 'Online bieten ist nicht offen.');
+  if (!jaNein_(einstellung_('Online bieten')) || !jaNein_(einstellung_('Auktion läuft'))) throw fehler_('online', 'Online bieten ist nicht offen.');
   var bieter = ctx.gast['Bietnummer'];
   if (!bieter) throw fehler_('online', 'Für diesen Code gibt es keine Bietnummer.');
   var st = standLesen_();
