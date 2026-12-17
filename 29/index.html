@@ -194,9 +194,11 @@
     if (liveBild !== l.nr) {
       liveBild = l.nr;
       el.innerHTML = '<p class="livemarke"><span>Jetzt live</span>' + esc(SP.text('Thema')) + '</p>' +
+        '<p class="liveerloes"><span>Erlös bisher</span> <b id="liveerloes"></b></p>' +
         '<div class="livebild" id="livebild">' + (l.bild ? '' : '<span>' + l.nr + '</span>') + '</div><div id="livetext"></div><div id="livegeschichte"></div>';
       if (l.bild) A.bild(l.nr, true).then(function (u) { var b = document.getElementById('livebild'); if (u && b && liveBild === l.nr) b.innerHTML = '<img alt="" src="' + u + '">'; });
     }
+    var le = document.getElementById('liveerloes'); if (le) le.textContent = A.chf(lv.erloes || 0);
     var alt = document.getElementById('bietenStatus');
     var altText = alt ? alt.outerHTML : '';
     document.getElementById('livetext').innerHTML =
@@ -290,6 +292,7 @@
     var el = document.getElementById('heldstatus'); if (!el) return;
     if (lv && lv.los && !(lv.anzahl && lv.entschieden >= lv.anzahl)) {
       el.innerHTML = '<p class="heldlabel">Jetzt live</p><p class="heldlos"><span>Los ' + lv.los.nr + '</span>' + esc(lv.los.titel) + '</p>' +
+        '<p class="heldlabel">Erlös bisher</p><p class="heldzahl">' + A.chf(lv.erloes || 0) + '</p>' +
         (hier('live') ? '' : '<a class="knopf" href="#live">Zur Live-Seite</a>');
     } else if (lv && lv.anzahl && lv.entschieden >= lv.anzahl) {
       el.innerHTML = '<p class="heldlabel">Die Auktion ist beendet.</p><p class="heldlabel">Erlös des Abends</p>' +
