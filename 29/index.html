@@ -143,7 +143,7 @@
   // «2027-01-29 19:30» oder «29.1.2027 19.30» (Zeit in Basel)
   // Vor dem Abend (bis vier Stunden vor Beginn) zeigt die Seite den Countdown, auch wenn auf der Abendseite geübt wird
   function vorAbend() {
-    if (/[?&]demo\b/.test(location.search)) return false; // im Demobetrieb lässt sich der Abend ausprobieren
+    if (A.demo) return false; // im Demobetrieb lässt sich der Abend ausprobieren
     if (liveDaten && liveDaten.live && liveDaten.live.gestartet === false) return true; // noch nicht gestartet
     var b = beginnDatum((liveDaten && liveDaten.live && liveDaten.live.beginn) || (S.daten && S.daten.beginn));
     return !!b && Date.now() < b.getTime() - 4 * 3600 * 1000;
@@ -213,7 +213,8 @@
       '<h1 class="titelgross">' + esc(l.titel) + '</h1>' +
       (l.von ? '<p class="livevon">Eingeliefert von ' + esc(l.von) + '</p>' : '') +
       '<div class="livepreis"><small>CHF</small>' + A.zahl(l.preis) + '</div>' +
-      '<div class="livestatus">' + esc(l.status || (l.gebote.length ? 'Gebot' : 'Ausruf')) + '</div>' + knopf +
+      '<div class="livestatus">' + esc(l.status || (l.gebote.length ? 'Gebot' : 'Ausruf')) + '</div>' +
+      (!fertig && l.naechster ? '<p class="livenaechster"><span>Nächstes Gebot</span> <b>' + A.chf(l.naechster) + '</b></p>' : '') + knopf +
       '<ol class="livegebote">' + l.gebote.map(function (g) {
         return '<li' + (g.bieter === ich ? ' class="ich"' : '') + '><span class="name">' + esc(g.name || 'Nr. ' + g.bieter) +
           (g.s ? ' <i>schriftlich</i>' : g.o ? ' <i>online</i>' : '') + '</span><span class="bnr">Nr. ' + esc(g.bieter) + '</span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';

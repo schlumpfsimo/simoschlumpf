@@ -107,7 +107,7 @@
     'Erlös des Abends': 'Proceeds of the evening',
     'Als Nächstes': 'Up next',
     'Bisher': 'So far',
-    'Erlös bisher': 'Proceeds so far',
+    'Erlös bisher': 'Proceeds so far', 'Nächstes Gebot': 'Next bid',
     'Lose aufgerufen': 'Lots called',
     // Meldungen des Servers
     'Diesen Code gibt es nicht.': 'This code does not exist.',

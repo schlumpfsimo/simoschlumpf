@@ -86,7 +86,8 @@
       }; } },
       CacheService: { getScriptCache: function () { return {
         get: function (k) { return (zustand.cache || {})[k] || null; },
-        put: function (k, v) { zustand.cache = zustand.cache || {}; zustand.cache[k] = String(v); }
+        put: function (k, v) { zustand.cache = zustand.cache || {}; zustand.cache[k] = String(v); },
+        remove: function (k) { if (zustand.cache) delete zustand.cache[k]; }
       }; } },
       LockService: { getScriptLock: function () { return { tryLock: function () { return true; }, releaseLock: function () {} }; } },
       // Bytes bleiben im Demobetrieb Base64-Text: base64Decode/Encode reichen ihn nur durch.

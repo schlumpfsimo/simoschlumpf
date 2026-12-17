@@ -36,6 +36,7 @@ body.projektion .seite{max-width:none;padding:0}
 .ppreis{font-family:var(--serif);font-weight:300;font-variant-numeric:tabular-nums lining-nums;font-size:clamp(64px,9vw,160px);line-height:1.12;white-space:nowrap;flex:none}
 .ppreis small{font-family:var(--sans);font-weight:300;font-size:.24em;margin-right:.4em;vertical-align:.95em}
 .pstatus{flex:none;font-size:clamp(18px,2.2vw,34px);min-height:1.4em;margin-top:.7em}
+.pnaechster{flex:none;font-size:clamp(15px,1.5vw,22px);color:var(--grau);margin-top:.3em;font-variant-numeric:lining-nums tabular-nums}
 .pstatus.fertig{font-family:var(--serif);text-transform:uppercase;letter-spacing:.04em}
 .pgebote{list-style:none;margin-top:4vh;font-size:clamp(15px,1.6vw,24px);overflow:hidden;flex:0 1 auto;max-height:52vh;min-height:0;border-top:1px solid var(--linie)}
 .pgebote li{display:grid;grid-template-columns:minmax(0,1fr) 3.8em 5em;gap:1.2em;font-variant-numeric:tabular-nums;padding:.35em 0;border-bottom:1px solid var(--linie);color:var(--grau)}
@@ -223,7 +224,7 @@ h2.abschnitt:first-child{margin-top:28px}
     el.innerHTML = '<section class="projektion-flaeche"><div class="plinks"><div class="pbild" id="pbild"></div>' +
       '<div class="plos" id="plos"></div><h1 class="ptitel" id="ptitel"></h1><div class="pmaterial" id="pmaterial"></div><div class="pvon" id="pvon"></div><div class="pschaetzung" id="pschaetzung"></div>' +
       '<div class="ptext-beschreibung" id="pbeschreibung"></div></div><div class="ptext">' +
-      '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
+      '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div><div class="pnaechster" id="pnaechster"></div>' +
       '<ol class="pgebote" id="pgebote"></ol><div class="perloes"><span>Erlös bisher</span> <b id="perloes"></b></div><div class="mini" id="mini" role="status"></div></div></section>' +
       '<section class="folie" id="folie" hidden></section>' +
       '<a class="menue" href="#uebersicht">Verwaltung</a>' + (pultAn() ? pultHtml() : '');
@@ -283,6 +284,7 @@ h2.abschnitt:first-child{margin-top:28px}
     var e = l.ergebnis, status = statusJetzt(), fertig = !!e;
     $('ppreis').textContent = A.zahl(e && e.status === 'zugeschlagen' ? e.preis : preis());
     $('pstatus').textContent = status;
+    $('pnaechster').textContent = fertig ? '' : 'Nächstes Gebot CHF ' + A.zahl(naechster()) + '.–';
     $('pstatus').classList.toggle('fertig', fertig);
     $('pgebote').innerHTML = S.gebote.slice().reverse().map(function (g) {
       return '<li><span class="name">' + esc(bietername(g.bieter) || '') + (g.s ? '<span class="weg">schriftlich</span>' : g.o ? '<span class="weg">online</span>' : '') + '</span><span class="bnr"><span>Nr.</span><span>' + esc(g.bieter) + '</span></span><span class="betrag">' + A.zahl(g.preis) + '</span></li>';
