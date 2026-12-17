@@ -254,7 +254,7 @@ h2.abschnitt:first-child{margin-top:28px}
     if ($('perloes')) $('perloes').textContent = 'CHF ' + A.zahl(summe) + '.–';
     if (ansichtEl.dataset.nr !== String(l.nr)) {
       ansichtEl.dataset.nr = l.nr;
-      $('pbild').innerHTML = '<span class="nr-gross">' + l.nr + '</span>';
+      $('pbild').innerHTML = '<span class="nr-gross">' + esc(String(l.titel || '').trim().charAt(0).toUpperCase()) + '</span>';
       if (l.bild) A.bild(l.nr, true).then(function (u) { if (u && losJetzt() === l && $('pbild')) $('pbild').innerHTML = '<img alt="" src="' + u + '">'; });
       $('plos').innerHTML = 'Los ' + l.nr + '<span class="art">' + esc(l.art) + '</span>';
       $('ptitel').textContent = l.titel;

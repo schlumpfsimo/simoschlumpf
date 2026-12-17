@@ -195,7 +195,7 @@
       liveBild = l.nr;
       el.innerHTML = '<p class="livemarke"><span>Jetzt live</span>' + esc(SP.text('Thema')) + '</p>' +
         '<p class="liveerloes"><span>Erlös bisher</span> <b id="liveerloes"></b></p>' +
-        '<div class="livebild" id="livebild">' + (l.bild ? '' : '<span>' + l.nr + '</span>') + '</div><div id="livetext"></div><div id="livegeschichte"></div>';
+        '<div class="livebild" id="livebild">' + (l.bild ? '' : '<span>' + esc(String(l.titel || '').trim().charAt(0).toUpperCase()) + '</span>') + '</div><div id="livetext"></div><div id="livegeschichte"></div>';
       if (l.bild) A.bild(l.nr, true).then(function (u) { var b = document.getElementById('livebild'); if (u && b && liveBild === l.nr) b.innerHTML = '<img alt="" src="' + u + '">'; });
     }
     var le = document.getElementById('liveerloes'); if (le) le.textContent = A.chf(lv.erloes || 0);
