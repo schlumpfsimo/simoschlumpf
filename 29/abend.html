@@ -48,6 +48,16 @@ body.projektion .seite{max-width:none;padding:0}
 /* Rückmeldung beim Tippen: klein, unten rechts, verschwindet wieder */
 .perloes{flex:none;margin-top:3vh;font-size:clamp(15px,1.4vw,22px);color:var(--grau)}
 .perloes b{font-weight:400;color:var(--tinte);margin-left:.25em;font-variant-numeric:lining-nums tabular-nums}
+.folie{position:fixed;left:0;right:0;top:0;bottom:0;z-index:3;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 8vw}
+body.mit-pult .folie{bottom:124px}
+.folie .flogo{width:min(46vw,640px)}
+.folie .fkicker{font-family:var(--text);font-style:italic;font-size:clamp(18px,2vw,30px);color:var(--grau);margin-top:5vh}
+.folie .fthema{font-family:var(--serif);font-weight:300;font-size:clamp(56px,9vw,150px);line-height:1.05;color:var(--akzent);margin-top:2vh}
+.folie .fort{font-family:var(--text);font-size:clamp(18px,2vw,30px);margin-top:4vh;max-width:40em}
+.folie .flabel{font-family:var(--text);font-style:italic;font-size:clamp(16px,1.6vw,26px);color:var(--grau);margin-top:5vh}
+.folie .fzahl{font-family:var(--serif);font-weight:300;font-size:clamp(64px,10vw,170px);line-height:1.05;font-variant-numeric:lining-nums}
+.folie .fzahl small{font-family:var(--sans);font-size:.22em;margin-right:.4em;vertical-align:1em}
+.folie .fdank{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.4vw,56px);margin-top:4vh}
 .steuerpult{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--linie);padding:10px 2vw 12px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
 .steuerpult button{appearance:none;border:1px solid var(--linie);background:#fff;color:var(--tinte);font-family:var(--sans);font-size:20px;padding:10px 0;border-radius:0;cursor:pointer;touch-action:manipulation}
 .steuerpult button:active{background:#f0f0f0}
@@ -137,6 +147,7 @@ h2.abschnitt:first-child{margin-top:28px}
       }
       if (SCHRITTE.indexOf(st.schritt) >= 0) S.schritt = st.schritt;
     }
+    if (!st || !st.nr) S.i = S.lose.length && S.lose.every(function (l) { return l.ergebnis; }) ? S.lose.length : -1;
     if (losJetzt() && losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
     else if (losJetzt() && !S.gebote.length) nachziehen();
     aufbauen();
@@ -178,7 +189,7 @@ h2.abschnitt:first-child{margin-top:28px}
     return A.api('admin_abend').then(function (r) {
       uebernehmen(r);
       var i = S.lose.findIndex(function (l) { return l.nr === nr; });
-      if (i >= 0) S.i = i; else { S.i = 0; S.gebote = []; S.hammer = 0; S.start = null; }
+      if (i >= 0) S.i = i; else if (!nr) S.i = S.i < 0 ? -1 : S.lose.length; else { S.i = 0; S.gebote = []; S.hammer = 0; S.start = null; }
       ansicht();
     }, function (f) { melde(f.text || 'Laden fehlgeschlagen', true); });
   }
@@ -214,6 +225,7 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="ptext-beschreibung" id="pbeschreibung"></div></div><div class="ptext">' +
       '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
       '<ol class="pgebote" id="pgebote"></ol><div class="perloes"><span>Erlös bisher</span> <b id="perloes"></b></div><div class="mini" id="mini" role="status"></div></div></section>' +
+      '<section class="folie" id="folie" hidden></section>' +
       '<a class="menue" href="#uebersicht">Verwaltung</a>' + (pultAn() ? pultHtml() : '');
     document.body.classList.toggle('mit-pult', pultAn());
     el.querySelectorAll('[data-taste]').forEach(function (b) {
@@ -246,6 +258,10 @@ h2.abschnitt:first-child{margin-top:28px}
   function zeichnen() {
     if (!istAbend()) return;
     var ansichtEl = document.getElementById('ansicht');
+    var folieEl = document.getElementById('folie');
+    var aufFolie = S.i < 0 || S.i >= S.lose.length;
+    if (folieEl) { folieEl.hidden = !aufFolie; if (aufFolie) folieEl.innerHTML = folieHtml(S.i < 0 ? 'anfang' : 'schluss'); }
+    if (aufFolie) { if (ansichtEl) ansichtEl.dataset.nr = ''; return; }
     var l = losJetzt();
     if (!l || !document.getElementById('pbild')) return;
     var $ = function (id) { return document.getElementById(id); };
@@ -277,6 +293,21 @@ h2.abschnitt:first-child{margin-top:28px}
     mini();
   }
 
+  // Anfangs- und Schlussfolie (vor dem ersten und nach dem letzten Los)
+  function folieHtml(art) {
+    var T = function (id) { return (window.Sprache && window.Sprache.text(id, 'de')) || ''; };
+    var kopf = '<img class="flogo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S">';
+    if (art === 'anfang') {
+      return kopf + '<p class="fkicker">Auktion 29</p><p class="fthema">' + esc(T('Thema') || '¡No pasaraños!') + '</p>' +
+        '<p class="fort">Basel, Freitag, 29. Januar 2027</p>';
+    }
+    var summe = S.lose.reduce(function (s, x) { return s + (x.ergebnis && x.ergebnis.status === 'zugeschlagen' ? +x.ergebnis.preis || 0 : 0); }, 0);
+    var empf = T('Erlös: Empfänger');
+    return kopf + '<p class="fkicker">Die Auktion ist beendet.</p><p class="flabel">Erlös des Abends</p>' +
+      '<p class="fzahl"><small>CHF</small>' + A.zahl(summe) + '</p>' +
+      (empf ? '<p class="fort">Der gesamte Erlös geht an ' + esc(empf) + '.</p>' : '') + '<p class="fdank">Danke.</p>';
+  }
+
   function statusJetzt() {
     var l = losJetzt(), e = l && l.ergebnis;
     if (e && e.status === 'zugeschlagen') return 'Zugeschlagen';
@@ -291,7 +322,12 @@ h2.abschnitt:first-child{margin-top:28px}
   function aenderung() { zeichnen(); clearTimeout(standTimer); standTimer = setTimeout(standSenden, 300); }
   function standSenden() {
     clearTimeout(standTimer); standTimer = null;
-    var l = losJetzt(); if (!l) return;
+    var l = losJetzt();
+    if (!l) {
+      A.api('admin_stand', { stand: { nr: 0, gebote: [], hammer: 0, schritt: S.schritt, start: null, preis: 0, naechster: 0, status: '' } })
+        .catch(function () { melde('Stand nicht gespeichert (keine Verbindung).', true); });
+      return;
+    }
     var e = l.ergebnis;
     A.api('admin_stand', { stand: { nr: l.nr, gebote: S.gebote, hammer: S.hammer, schritt: S.schritt, start: S.start,
       preis: e && e.status === 'zugeschlagen' ? e.preis : preis(), naechster: e ? 0 : naechster(), status: statusJetzt() } })
@@ -325,8 +361,9 @@ h2.abschnitt:first-child{margin-top:28px}
   }
 
   function gehe(i) {
-    if (i < 0 || i >= S.lose.length) { melde(i < 0 ? 'Das ist das erste Los.' : 'Das war das letzte Los.', true); return; }
+    if (i < -1 || i > S.lose.length) return;
     S.i = i; S.puffer = ''; S.start = null; S.gebote = []; S.hammer = 0;
+    if (!losJetzt()) { melde(''); aenderung(); return; }
     if (losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
     else nachziehen();
     melde('');
