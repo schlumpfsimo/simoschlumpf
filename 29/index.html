@@ -141,6 +141,12 @@
   function liveStopp() { clearInterval(liveTimer); liveTimer = null; }
   uhrTimer = setInterval(uhr, 1000);
   // «2027-01-29 19:30» oder «29.1.2027 19.30» (Zeit in Basel)
+  // Vor dem Abend (bis vier Stunden vor Beginn) zeigt die Seite den Countdown, auch wenn auf der Abendseite geübt wird
+  function vorAbend() {
+    if (/[?&]demo\b/.test(location.search)) return false; // im Demobetrieb lässt sich der Abend ausprobieren
+    var b = beginnDatum((liveDaten && liveDaten.live && liveDaten.live.beginn) || (S.daten && S.daten.beginn));
+    return !!b && Date.now() < b.getTime() - 4 * 3600 * 1000;
+  }
   function beginnDatum(s) {
     s = String(s || '');
     var m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})\D+(\d{1,2})[:.](\d{2})/);
@@ -173,11 +179,11 @@
   }
   function liveZeichnen() {
     var el = document.getElementById('live'); if (!el) return;
-    var lv = liveDaten.live, l = lv.los, ich = liveDaten.ich;
+    var lv = liveDaten.live, l = vorAbend() ? null : lv.los, ich = liveDaten.ich;
     if (!l) {
       liveBild = null;
       el.innerHTML = held() + '<div id="livegeschichte"></div>' +
-        (lv.entschieden ? '' : programm() + '<p class="klein">Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.' + (lv.online ? ' Wer nicht im Saal ist, bietet hier mit.' : '') + '</p>');
+        (lv.entschieden && !vorAbend() ? '' : programm() + '<p class="klein">Hier sehen Sie am Abend das laufende Los, den Preis und die Gebote.' + (lv.online ? ' Wer nicht im Saal ist, bietet hier mit.' : '') + '</p>');
       heldStatus(lv);
       geschichte(lv);
       uhr();
@@ -290,6 +296,7 @@
   }
   function heldStatus(lv) {
     var el = document.getElementById('heldstatus'); if (!el) return;
+    if (vorAbend()) lv = null;
     if (lv && lv.los && !(lv.anzahl && lv.entschieden >= lv.anzahl)) {
       el.innerHTML = '<p class="heldlabel">Jetzt live</p><p class="heldlos"><span>Los ' + lv.los.nr + '</span>' + esc(lv.los.titel) + '</p>' +
         '<p class="heldlabel">Erlös bisher</p><p class="heldzahl">' + A.chf(lv.erloes || 0) + '</p>' +
@@ -324,6 +331,7 @@
   function geschichte(lv) {
     var el = document.getElementById('livegeschichte'); if (!el || !lv) return;
     var h = '';
+    if (vorAbend()) { el.innerHTML = ''; return; }
     if (lv.naechste && lv.naechste.length && lv.los) {
       h += '<h2 class="abschnitt">Als Nächstes</h2><ol class="loszeilen">' + lv.naechste.map(function (n) {
         return '<li><span class="lnr">Los ' + n.nr + '</span><span class="ltitel">' + esc(n.titel) + '</span><span class="art">' + esc(n.art) + '</span></li>';
