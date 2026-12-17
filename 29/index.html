@@ -243,7 +243,7 @@
     inhalt.innerHTML = '<h1 class="seitentitel">Save the date</h1>' +
       '<p class="unterzeile">Auktion 29</p><p class="unterzeile">Basel, Freitag, 29. Januar 2027</p>' +
       '<p class="thema">' + esc(SP.text('Thema')) + '</p>' +
-      '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext')) + '</div>' +
+      '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext: Seite') || SP.text('Leittext')) + '</div>' +
       '<div class="leittext">' + SP.absaetze(SP.text('Save the date: Text')) + '</div>' +
       '<form class="vordruck" id="antwortform" novalidate><div class="vkopf"><span>Antwort</span><span class="typ">Nr. ' + esc(g.bieternummer) + '</span></div><div class="vinhalt">' +
       '<div class="feld"><span class="fnr">1</span><div><span class="flabel">Am Abend der Auktion</span><div class="kreuze">' + ANTWORTEN.map(function (a) {
@@ -418,7 +418,7 @@
 
   function katalog() {
     var k = S.daten.katalog || { sichtbar: true };
-    var kopf = held() + '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext')) + '</div>' + programm();
+    var kopf = held() + '<div class="leittext gross">' + SP.absaetze(SP.text('Leittext: Seite') || SP.text('Leittext')) + '</div>' + programm();
     if (!k.sichtbar) {
       inhalt.innerHTML = kopf + '<h2 class="abschnitt">Katalog</h2>' +
         '<p class="unterzeile">Der Katalog erscheint ' + (k.ab ? 'am ' + esc(k.ab) : 'bald') + '. Einliefern geht schon jetzt und auch danach.</p>' +
