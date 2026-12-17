@@ -148,7 +148,10 @@ h2.abschnitt:first-child{margin-top:28px}
       }
       if (SCHRITTE.indexOf(st.schritt) >= 0) S.schritt = st.schritt;
     }
-    if (!st || !st.nr) S.i = S.lose.length && S.lose.every(function (l) { return l.ergebnis; }) ? S.lose.length : -1;
+    // Nicht gestartet: immer Anfangsfolie (oder Schlussfolie, wenn alles entschieden ist), ein Übungsstand zählt nicht.
+    // Gestartet: beim gespeicherten Los weitermachen, mit Geboten und Hammer.
+    if (!S.einst.live) { S.i = folieOhneLos(); S.gebote = []; S.hammer = 0; S.start = null; }
+    else if (!st || !st.nr) S.i = folieOhneLos();
     if (losJetzt() && losJetzt().ergebnis) ergebnisAlsStand(losJetzt());
     else if (losJetzt() && !S.gebote.length) nachziehen();
     aufbauen();
@@ -163,6 +166,7 @@ h2.abschnitt:first-child{margin-top:28px}
     if (window.Sprache) { window.Sprache.setzen('de', false); window.Sprache.laden(r.texte); window.Sprache.beobachten(seite); }
     S.lose = r.lose; S.bieter = r.bieter; S.einst = r.einstellungen || {}; S.twint = r.twint || null; S.hinweise = r.hinweise || {}; }
   function losJetzt() { return S.lose[S.i]; }
+  function folieOhneLos() { return S.lose.length && S.lose.every(function (l) { return l.ergebnis; }) ? S.lose.length : -1; }
   function bieterInfo(nr) { return S.bieter.filter(function (b) { return b.nr === String(nr); })[0]; }
   function bietername(nr) { var b = bieterInfo(nr); return b ? b.name : ''; }
   function stufe(x) { return x < 50 ? 5 : x < 200 ? 10 : x < 500 ? 20 : x < 1000 ? 50 : x < 2000 ? 100 : 200; }
@@ -190,7 +194,10 @@ h2.abschnitt:first-child{margin-top:28px}
     return A.api('admin_abend').then(function (r) {
       uebernehmen(r);
       var i = S.lose.findIndex(function (l) { return l.nr === nr; });
-      if (i >= 0) S.i = i; else if (!nr) S.i = S.i < 0 ? -1 : S.lose.length; else { S.i = 0; S.gebote = []; S.hammer = 0; S.start = null; }
+      if (i >= 0) S.i = i;
+      else if (!nr) S.i = S.i < 0 ? -1 : S.lose.length;
+      else if (!S.einst.live) { S.i = folieOhneLos(); S.gebote = []; S.hammer = 0; S.start = null; }
+      else { S.i = 0; S.gebote = []; S.hammer = 0; S.start = null; }
       ansicht();
     }, function (f) { melde(f.text || 'Laden fehlgeschlagen', true); });
   }
@@ -540,6 +547,7 @@ h2.abschnitt:first-child{margin-top:28px}
       '<tr><td>,</td><td>Schritt wechseln: 5, 10, 20, 50, gestaffelt</td></tr>' +
       '<tr><td>Esc</td><td>getippte Nummer löschen</td></tr></table>' +
       '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
+      '<div class="knopfreihe"><button class="knopf hell" id="standWeg">Übungsstand löschen</button></div><p class="status" id="standStatus"></p>' +
       '<div class="schalter"><div><span>Bedienung auf diesem Gerät: <b>' + (pultAn() ? 'Steuerpult am Bildschirm' : 'Nummernblock') + '</b></span>' +
       '<button class="knopf hell" id="pultSchalter">' + (pultAn() ? 'Nummernblock verwenden' : 'Steuerpult verwenden') + '</button></div></div>' +
       '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
@@ -601,6 +609,17 @@ h2.abschnitt:first-child{margin-top:28px}
         }, function (f) { A.status(st, f.text || 'Nicht gesendet.', true); k.disabled = false; });
       };
     });
+    document.getElementById('standWeg').onclick = function () {
+      var frage = S.einst.live ? 'Die Auktion läuft. Stand wirklich löschen? Das laufende Los, seine Gebote und der Hammer gehen verloren (Zuschläge bleiben).'
+        : 'Übungsstand löschen? Die Abendseite beginnt danach wieder mit der Anfangsfolie. Zuschläge und schriftliche Gebote bleiben.';
+      if (!confirm(frage)) return;
+      var st = document.getElementById('standStatus');
+      A.status(st, 'Wird gelöscht.');
+      A.api('admin_stand_loeschen', {}).then(function () {
+        S.i = folieOhneLos(); S.gebote = []; S.hammer = 0; S.start = null; S.puffer = '';
+        A.status(document.getElementById('standStatus'), 'Stand gelöscht. «Abend starten» beginnt mit der Folie.');
+      }, function (f) { A.status(st, (f && f.text) || 'Nicht gelöscht.', true); });
+    };
     document.getElementById('pultSchalter').onclick = function () {
       try { localStorage.setItem('simothebys-bedienung', pultAn() ? 'nummernblock' : 'bildschirm'); } catch (x) {}
       uebersicht(el);

@@ -35,6 +35,7 @@ var ADMIN_AKTIONEN = {
   admin_mails_vorschau: adminMailsVorschau_,
   admin_mails_senden: adminMailsSenden_,
   admin_nummerieren: adminNummerieren_,
+  admin_stand_loeschen: adminStandLoeschen_,
   bild: aktionBild_
 };
 

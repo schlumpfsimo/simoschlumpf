@@ -230,3 +230,12 @@ function adminNummerieren_(ctx, a) {
     return { anzahl: aktiv.length };
   });
 }
+
+/** Löscht den gespeicherten Stand des Abends (laufendes Los, Gebote, Hammer). Zuschläge und schriftliche Gebote bleiben. */
+function adminStandLoeschen_(ctx, a) {
+  return gesperrt_(function () {
+    PropertiesService.getScriptProperties().deleteProperty('ABEND_STAND');
+    liveSpeichern_(null);
+    return {};
+  });
+}
