@@ -48,6 +48,13 @@ body.projektion .seite{max-width:none;padding:0}
 /* Rückmeldung beim Tippen: klein, unten rechts, verschwindet wieder */
 .perloes{flex:none;margin-top:3vh;font-size:clamp(15px,1.4vw,22px);color:var(--grau)}
 .perloes b{font-weight:400;color:var(--tinte);margin-left:.25em;font-variant-numeric:lining-nums tabular-nums}
+.steuerpult{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--linie);padding:10px 2vw 12px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.steuerpult button{appearance:none;border:1px solid var(--linie);background:#fff;color:var(--tinte);font-family:var(--sans);font-size:20px;padding:10px 0;border-radius:0;cursor:pointer;touch-action:manipulation}
+.steuerpult button:active{background:#f0f0f0}
+.steuerpult .wort{font-size:16px;grid-column:span 1}
+.steuerpult .stark{background:var(--tinte);color:#fff;border-color:var(--tinte);font-size:16px;grid-column:span 2}
+.steuerpult button[data-taste=","]{grid-column:span 2}
+body.mit-pult .projektion-flaeche{height:calc(100vh - 124px)}
 .mini{flex:none;height:2.2em;display:flex;align-items:flex-end;justify-content:flex-end;font-size:15px;color:var(--grau);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden}
 .mini.an{opacity:1}
 .mini b{font-size:22px;color:var(--tinte);margin:0 .3em}
@@ -179,7 +186,7 @@ h2.abschnitt:first-child{margin-top:28px}
   function ansicht() {
     var v = location.hash.replace('#', '') || 'abend';
     document.querySelectorAll('.leiste nav a').forEach(function (a) { a.classList.toggle('an', a.dataset.v === v); });
-    document.body.classList.remove('projektion');
+    document.body.classList.remove('projektion'); document.body.classList.remove('mit-pult');
     S.meldung = ''; S.puffer = '';
     var el = document.getElementById('ansicht');
     if (v === 'uebersicht') uebersicht(el);
@@ -187,6 +194,15 @@ h2.abschnitt:first-child{margin-top:28px}
     else if (v === 'karten') karten(el);
     else if (v === 'katalog') druckkatalog(el);
     else abend(el);
+  }
+  // Bedienung ohne Nummernblock: Steuerpult unten in der Abendansicht (Einstellung pro Gerät)
+  function pultAn() { try { return localStorage.getItem('simothebys-bedienung') === 'bildschirm'; } catch (x) { return false; } }
+  function pultHtml() {
+    var z = '1234567890'.split('').map(function (d) { return '<button type="button" data-taste="' + d + '">' + d + '</button>'; }).join('');
+    var t = [['Backspace', '⌫'], ['Enter', 'Gebot'], ['+', 'Hammer'], ['-', 'Zurück'], ['/', '← Los'], ['*', 'Los →'], [',', 'Schritt']];
+    return '<div class="steuerpult" aria-label="Steuerpult">' + z + t.map(function (x) {
+      return '<button type="button" class="' + (x[0] === 'Enter' || x[0] === '+' ? 'stark' : 'wort') + '" data-taste="' + x[0] + '">' + x[1] + '</button>';
+    }).join('') + '</div>';
   }
   function istAbend() { return (location.hash.replace('#', '') || 'abend') === 'abend'; }
 
@@ -198,7 +214,11 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="ptext-beschreibung" id="pbeschreibung"></div></div><div class="ptext">' +
       '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
       '<ol class="pgebote" id="pgebote"></ol><div class="perloes"><span>Erlös bisher</span> <b id="perloes"></b></div><div class="mini" id="mini" role="status"></div></div></section>' +
-      '<a class="menue" href="#uebersicht">Verwaltung</a>';
+      '<a class="menue" href="#uebersicht">Verwaltung</a>' + (pultAn() ? pultHtml() : '');
+    document.body.classList.toggle('mit-pult', pultAn());
+    el.querySelectorAll('[data-taste]').forEach(function (b) {
+      b.onclick = function () { taste(b.dataset.taste); b.blur(); };
+    });
     el.dataset.nr = '';
     zeichnen();
   }
@@ -414,6 +434,11 @@ h2.abschnitt:first-child{margin-top:28px}
     else if (c === 'NumpadMultiply') k = '*';
     else if (c === 'NumpadDivide') k = '/';
     else if (c === 'NumpadDecimal' || c === 'NumpadComma') k = ',';
+    if (taste(k)) e.preventDefault();
+  });
+
+  // Eine Taste ausführen: vom Nummernblock oder vom Steuerpult auf dem Bildschirm
+  function taste(k) {
     if (/^[0-9]$/.test(k)) { if (S.puffer.length < 4) S.puffer += k; S.meldung = ''; zeichnen(); }
     else if (k === 'Backspace') { S.puffer = S.puffer.slice(0, -1); zeichnen(); }
     else if (k === 'Escape') { S.puffer = ''; zeichnen(); }
@@ -429,9 +454,9 @@ h2.abschnitt:first-child{margin-top:28px}
       S.schritt = SCHRITTE[(SCHRITTE.indexOf(S.schritt) + 1) % SCHRITTE.length];
       melde('Schritt ' + schrittText()); aenderung();
     }
-    else return;
-    e.preventDefault();
-  });
+    else return false;
+    return true;
+  }
 
   // ------------------------------------------------------------------ Beleg beim Zuschlag
   function belegDaten(l) {
@@ -471,6 +496,8 @@ h2.abschnitt:first-child{margin-top:28px}
       '<tr><td>,</td><td>Schritt wechseln: 5, 10, 20, 50, gestaffelt</td></tr>' +
       '<tr><td>Esc</td><td>getippte Nummer löschen</td></tr></table>' +
       '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
+      '<div class="schalter"><div><span>Bedienung auf diesem Gerät: <b>' + (pultAn() ? 'Steuerpult am Bildschirm' : 'Nummernblock') + '</b></span>' +
+      '<button class="knopf hell" id="pultSchalter">' + (pultAn() ? 'Nummernblock verwenden' : 'Steuerpult verwenden') + '</button></div></div>' +
       '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
       var an = !!S.einst[s[0]];
       var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog' || s[0] === 'nummern', mail = s[0] === 'mailzuschlag';
@@ -530,6 +557,10 @@ h2.abschnitt:first-child{margin-top:28px}
         }, function (f) { A.status(st, f.text || 'Nicht gesendet.', true); k.disabled = false; });
       };
     });
+    document.getElementById('pultSchalter').onclick = function () {
+      try { localStorage.setItem('simothebys-bedienung', pultAn() ? 'nummernblock' : 'bildschirm'); } catch (x) {}
+      uebersicht(el);
+    };
     document.getElementById('belegSchalter').onclick = function () {
       try { localStorage.setItem('simothebys-beleg', belegAn() ? 'aus' : 'an'); } catch (x) {}
       uebersicht(el);
