@@ -46,6 +46,8 @@ body.projektion .seite{max-width:none;padding:0}
 .pgebote .betrag{text-align:right;white-space:nowrap}
 .pgebote .bnr{display:flex;justify-content:space-between;white-space:nowrap}
 /* Rückmeldung beim Tippen: klein, unten rechts, verschwindet wieder */
+.perloes{flex:none;margin-top:3vh;font-size:clamp(15px,1.4vw,22px);color:var(--grau)}
+.perloes b{font-family:var(--serif);font-weight:300;font-size:1.6em;color:var(--tinte);margin-left:.3em;font-variant-numeric:lining-nums}
 .mini{flex:none;height:2.2em;display:flex;align-items:flex-end;justify-content:flex-end;font-size:15px;color:var(--grau);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden}
 .mini.an{opacity:1}
 .mini b{font-size:22px;color:var(--tinte);margin:0 .3em}
@@ -195,7 +197,7 @@ h2.abschnitt:first-child{margin-top:28px}
       '<div class="plos" id="plos"></div><h1 class="ptitel" id="ptitel"></h1><div class="pmaterial" id="pmaterial"></div><div class="pvon" id="pvon"></div><div class="pschaetzung" id="pschaetzung"></div>' +
       '<div class="ptext-beschreibung" id="pbeschreibung"></div></div><div class="ptext">' +
       '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div>' +
-      '<ol class="pgebote" id="pgebote"></ol><div class="mini" id="mini" role="status"></div></div></section>' +
+      '<ol class="pgebote" id="pgebote"></ol><div class="perloes"><span>Erlös bisher</span> <b id="perloes"></b></div><div class="mini" id="mini" role="status"></div></div></section>' +
       '<a class="menue" href="#uebersicht">Verwaltung</a>';
     el.dataset.nr = '';
     zeichnen();
@@ -227,6 +229,9 @@ h2.abschnitt:first-child{margin-top:28px}
     var l = losJetzt();
     if (!l || !document.getElementById('pbild')) return;
     var $ = function (id) { return document.getElementById(id); };
+    // Erlös bisher: Summe aller Zuschläge des Abends
+    var summe = S.lose.reduce(function (s, x) { return s + (x.ergebnis && x.ergebnis.status === 'zugeschlagen' ? +x.ergebnis.preis || 0 : 0); }, 0);
+    if ($('perloes')) $('perloes').textContent = 'CHF ' + A.zahl(summe) + '.–';
     if (ansichtEl.dataset.nr !== String(l.nr)) {
       ansichtEl.dataset.nr = l.nr;
       $('pbild').innerHTML = '<span class="nr-gross">' + l.nr + '</span>';
