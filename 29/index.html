@@ -28,8 +28,8 @@
     e.preventDefault();
     SP.setzen(a.dataset.sprache, true);
     // Lostexte in der neuen Sprache (Übersetzung oder Original)
-    if (S.daten) A.lokalisieren(S.daten);
-    if (liveDaten) A.lokalisieren(liveDaten);
+    if (S.daten && A.lokalisieren) A.lokalisieren(S.daten);
+    if (liveDaten && A.lokalisieren) A.lokalisieren(liveDaten);
     if (S.daten) { aufbauen(S.daten); } else eingabe('');
   });
   // «Antwort ändern» und «Antwort» im Fuss: Nach dem Absenden steht die Seite schon auf #antwort,

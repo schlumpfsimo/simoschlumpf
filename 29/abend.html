@@ -521,7 +521,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   function belegDaten(l) {
     var e = l.ergebnis, b = bieterInfo(e.bieternummer) || {};
     return {
-      nr: l.nr, titel: A.losText(l, 'titel', b.sprache || 'de'), art: l.art, einlieferer: l.einlieferer, preis: e.preis,
+      nr: l.nr, titel: A.losText ? A.losText(l, 'titel', b.sprache || 'de') : l.titel, art: l.art, einlieferer: l.einlieferer, preis: e.preis,
       bieter: e.bieternummer, name: b.benannt ? b.name : '', twint: S.twint, sprache: b.sprache || 'de',
       abholung: (b.sprache === 'en' && S.hinweise.abholung_en) || S.hinweise.abholung || '',
       zahlung: (b.sprache === 'en' && S.hinweise.zahlung_en) || S.hinweise.zahlung || ''
