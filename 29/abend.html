@@ -77,6 +77,13 @@ h2.abschnitt:first-child{margin-top:28px}
 .schalter div{display:flex;align-items:center;gap:10px}
 .tabelle td.aktion{white-space:nowrap}
 .klein-i{color:var(--grau);font-size:14px;margin-top:8px}
+h3.unter{font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--grau);margin:30px 0 0}
+.kennzahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px;margin-top:26px}
+.kennzahlen>div{border-top:1px solid var(--linie);padding-top:10px}
+.kennzahlen span{display:block;font-size:13px;color:var(--grau);text-transform:uppercase;letter-spacing:.06em}
+.kennzahlen strong{font-weight:400;font-size:17px}
+details.hilfe{margin-top:18px}
+details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
 .zeile-oben{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .tasten{border-collapse:collapse;font-size:15px;margin-top:12px}
 .tasten td{padding:6px 18px 6px 0;border-bottom:1px solid var(--linie);vertical-align:top}
@@ -537,53 +544,86 @@ h2.abschnitt:first-child{margin-top:28px}
   function uebersicht(el) {
     var gesamtAngaben = 0;
     S.bieter.forEach(function (b) { gesamtAngaben += b.angaben; });
-    var schalter = [['katalog', 'Katalog für Gäste'], ['einlieferung', 'Einlieferung'], ['schaetzung', 'Schätzung'], ['online', 'Online bieten am Abend'], ['ergebnisse', 'Ergebnisse für Gäste'], ['nummern', 'Losnummern für Gäste'], ['live', 'Auktion für Gäste (Live-Seite)']];
-    el.innerHTML = '<h2 class="abschnitt">Abend</h2><p class="klein-i">Die Ansicht «Abend» zeigt nur Objekt, Preis und Gebote. Bedient wird sie mit dem Nummernblock. Schritt jetzt: ' + schrittText() + '.</p>' +
-      '<table class="tasten">' +
+    // Schalter: [Einstellung, Bezeichnung, Wortpaar an/aus, Knopf an/aus]
+    var SCHALTER = {
+      katalog: ['Katalog für Gäste', 'sichtbar', 'verborgen', 'verbergen', 'zeigen'],
+      einlieferung: ['Einliefern', 'offen', 'geschlossen', 'schliessen', 'öffnen'],
+      schaetzung: ['Schätzen', 'offen', 'geschlossen', 'schliessen', 'öffnen'],
+      nummern: ['Losnummern für Gäste', 'sichtbar', 'verborgen', 'verbergen', 'zeigen'],
+      live: ['Auktion für Gäste (Live-Seite)', 'gestartet', 'noch nicht gestartet', 'beenden', 'starten'],
+      online: ['Online bieten', 'offen', 'geschlossen', 'schliessen', 'öffnen'],
+      mailzuschlag: ['Mail beim Zuschlag', 'an', 'aus', 'ausschalten', 'einschalten'],
+      ergebnisse: ['Ergebnisse für Gäste', 'sichtbar', 'verborgen', 'verbergen', 'zeigen']
+    };
+    function schalterHtml(liste) {
+      return '<div class="schalter">' + liste.map(function (k) {
+        var s = SCHALTER[k], an = !!S.einst[k];
+        return '<div><span>' + s[0] + ': <b>' + (an ? s[1] : s[2]) + '</b></span>' +
+          '<button class="knopf hell" data-was="' + k + '" data-an="' + (an ? '' : '1') + '">' + (an ? s[3] : s[4]) + '</button></div>';
+      }).join('') + '</div><p class="status"></p>';
+    }
+    function mailHtml(liste, id) {
+      var M = { katalog: ['Katalog ist offen', 'an alle mit Antwort'], erinnerung: ['Erinnerung', 'an alle mit E-Mail, aber ohne Antwort'], abrechnung: ['Abrechnung', 'an alle, die gekauft oder verkauft haben'] };
+      return '<div class="schalter">' + liste.map(function (k) {
+        return '<div><span>' + M[k][0] + ' <span class="klein-i">(' + M[k][1] + ')</span>: <b data-anzahl="' + k + '">…</b></span><button class="knopf hell" data-mail="' + k + '" data-titel="' + M[k][0] + '" disabled>senden</button></div>';
+      }).join('') + '</div><p class="status"' + (id ? ' id="' + id + '"' : '') + '></p>';
+    }
+    var benannt = S.bieter.filter(function (b) { return b.benannt; }), frei = S.bieter.filter(function (b) { return !b.benannt; });
+    function gaesteTabelle(liste) {
+      return '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th>Antwort</th><th>Adresse</th><th class="z">Lose</th><th class="z">Angaben</th><th>Zuletzt da</th><th>Link</th></tr></thead><tbody>' +
+        liste.map(function (b) {
+          return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td>' + esc(ANTWORT_TEXT[b.antwort] || '') + '</td><td>' + (b.adresse ? 'ja' : '') + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
+            '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    el.innerHTML =
+      // Stand
+      '<div class="kennzahlen">' +
+      '<div><span>Gäste</span><strong>' + benannt.length + '</strong></div>' +
+      '<div><span>Antworten</span><strong>' + esc(antwortZaehlen().replace(/^Save the date: /, '')) + '</strong></div>' +
+      '<div><span>Lose</span><strong>' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben</strong></div></div>' +
+
+      // 1 Vor dem Abend
+      '<h2 class="abschnitt">1 Vor dem Abend</h2>' +
+      '<h3 class="unter">Gästeseite</h3>' + schalterHtml(['katalog', 'einlieferung', 'schaetzung']) +
+      '<h3 class="unter">Mails an die Gäste</h3><p class="klein-i">Die Bestätigung nach dem Save the date und die Mail beim Zuschlag gehen automatisch. Diese gehen nur auf Knopfdruck, jede pro Gast einmal (die Erinnerung beliebig oft). Alle Mails stehen im Blatt «Mails», die Texte im Blatt «Texte».</p>' +
+      mailHtml(['erinnerung', 'katalog'], 'mailStatus') +
+      '<h3 class="unter">Katalog abschliessen</h3><p class="klein-i">Nach dem Einlieferungsschluss: Einliefern schliessen, Reihenfolge in der Spalte «Reihenfolge» im Blatt Lose festlegen, dann nummerieren. «Katalog nummerieren» vergibt die Losnummern 1, 2, 3 … in dieser Folge und zeigt sie den Gästen. Schätzungen und schriftliche Gebote ziehen mit.</p>' +
+      '<div class="knopfreihe"><button class="knopf hell" id="nummerieren">Katalog nummerieren</button></div><p class="status" id="nrStatus"></p>' +
+      schalterHtml(['nummern']) +
+
+      // 2 Am Abend
+      '<h2 class="abschnitt">2 Am Abend</h2>' +
+      '<h3 class="unter">Beamer</h3><p class="klein-i">«Abend starten» zeigt die Anfangsfolie. Mit * geht es zu Los 1; dann fragt die Seite, ob die Auktion für die Gäste startet.</p>' +
+      '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button><button class="knopf hell" id="standWeg">Übungsstand löschen</button></div><p class="status" id="standStatus"></p>' +
+      '<div class="schalter"><div><span>Bedienung auf diesem Gerät: <b>' + (pultAn() ? 'Steuerpult am Bildschirm' : 'Nummernblock') + '</b></span>' +
+      '<button class="knopf hell" id="pultSchalter">' + (pultAn() ? 'Nummernblock verwenden' : 'Steuerpult verwenden') + '</button></div></div>' +
+      '<details class="hilfe"><summary>Tasten am Nummernblock (Schritt jetzt: ' + schrittText() + ')</summary><table class="tasten">' +
       '<tr><td>7 Enter</td><td>Gebot von Nr. 7. Das erste Gebot gilt zum Ausruf, jedes weitere einen Schritt höher.</td></tr>' +
       '<tr><td>+</td><td>zum Ersten, zum Zweiten, beim dritten Mal Zuschlag (ohne Gebot: unverkauft)</td></tr>' +
       '<tr><td>−</td><td>letzten Schritt zurück: Ergebnis, Hammer oder Gebot</td></tr>' +
       '<tr><td>* /</td><td>nächstes Los, voriges Los</td></tr>' +
       '<tr><td>,</td><td>Schritt wechseln: 5, 10, 20, 50, gestaffelt</td></tr>' +
-      '<tr><td>Esc</td><td>getippte Nummer löschen</td></tr></table>' +
-      '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button></div>' +
-      '<div class="knopfreihe"><button class="knopf hell" id="standWeg">Übungsstand löschen</button></div><p class="status" id="standStatus"></p>' +
-      '<div class="schalter"><div><span>Bedienung auf diesem Gerät: <b>' + (pultAn() ? 'Steuerpult am Bildschirm' : 'Nummernblock') + '</b></span>' +
-      '<button class="knopf hell" id="pultSchalter">' + (pultAn() ? 'Nummernblock verwenden' : 'Steuerpult verwenden') + '</button></div></div>' +
-      '<h2 class="abschnitt">Einstellungen</h2><div class="schalter">' + schalter.map(function (s) {
-      var an = !!S.einst[s[0]];
-      var sicht = s[0] === 'ergebnisse' || s[0] === 'katalog' || s[0] === 'nummern', mail = s[0] === 'mailzuschlag', live = s[0] === 'live';
-      return '<div><span>' + s[1] + ': <b>' + (live ? (an ? 'gestartet' : 'noch nicht gestartet') : sicht ? (an ? 'sichtbar' : 'verborgen') : mail ? (an ? 'an' : 'aus') : (an ? 'offen' : 'geschlossen')) + '</b></span>' +
-        '<button class="knopf hell" data-was="' + s[0] + '" data-an="' + (an ? '' : '1') + '">' +
-        (live ? (an ? 'beenden' : 'starten') : sicht ? (an ? 'verbergen' : 'zeigen') : mail ? (an ? 'ausschalten' : 'einschalten') : (an ? 'schliessen' : 'öffnen')) + '</button></div>';
-    }).join('') + '</div><p class="status" id="einstStatus"></p>' +
-      '<h2 class="abschnitt">Mails</h2>' +
-      '<p class="klein-i">Die Bestätigung nach dem Save the date und die Mail beim Zuschlag gehen automatisch. Diese drei gehen nur auf Knopfdruck, ' +
-      'jede pro Gast einmal (die Erinnerung beliebig oft). Absender ist dein Google-Konto. Alle Mails stehen im Blatt «Mails», die Texte im Blatt «Texte».</p>' +
-      '<div class="schalter"><div><span>Mail beim Zuschlag: <b>' + (S.einst.mailzuschlag ? 'an' : 'aus') + '</b></span><button class="knopf hell" data-was="mailzuschlag" data-an="' + (S.einst.mailzuschlag ? '' : '1') + '">' + (S.einst.mailzuschlag ? 'ausschalten' : 'einschalten') + '</button></div>' +
-      [['katalog', 'Katalog ist offen', 'an alle mit Antwort'], ['erinnerung', 'Erinnerung', 'an alle mit E-Mail, aber ohne Antwort'], ['abrechnung', 'Abrechnung', 'an alle, die gekauft oder verkauft haben']].map(function (m) {
-        return '<div><span>' + m[1] + ' <span class="klein-i">(' + m[2] + ')</span>: <b data-anzahl="' + m[0] + '">…</b></span><button class="knopf hell" data-mail="' + m[0] + '" data-titel="' + m[1] + '" disabled>senden</button></div>';
-      }).join('') + '</div><p class="status" id="mailStatus"></p>' +
-      '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
-      '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die kaufende Person, einen fürs Objekt. ' +
-      'Besser: Am Mac mit dem Bondrucker die Seite <a href="bon.html?t=' + encodeURIComponent(token) + '" target="_blank">Bondrucker</a> öffnen. Sie druckt jeden Zuschlag direkt per USB, ohne Dialog. Dann hier «Belege auf diesem Gerät» ausschalten.</p>' +
+      '<tr><td>Esc</td><td>getippte Nummer löschen</td></tr></table></details>' +
+      '<h3 class="unter">Gäste und Online</h3>' + schalterHtml(['live', 'online', 'mailzuschlag']) +
+      '<h3 class="unter">Bondrucker</h3><p class="klein-i">Am Mac mit dem Bondrucker die Seite <a href="bon.html?t=' + encodeURIComponent(token) + (A.demo ? '&demo' : '') + '" target="_blank">Bondrucker</a> öffnen. Sie druckt jeden Zuschlag direkt per USB, ohne Dialog. Dann hier «Belege auf diesem Gerät» ausschalten.</p>' +
       '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
       '<div><span>Probe</span><button class="knopf hell" id="probebeleg">Probebeleg drucken</button></div></div><p class="status" id="belegStatus"></p>' +
-      '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge im Katalog und am Abend: Spalte «Reihenfolge» im Blatt Lose. ' +
-      'Nach dem Einlieferungsschluss vergibt «Katalog nummerieren» die Losnummern 1, 2, 3 … in dieser Folge und zeigt sie den Gästen. Schätzungen und schriftliche Gebote ziehen mit.</p>' +
-      '<div class="knopfreihe"><button class="knopf hell" id="nummerieren">Katalog nummerieren</button></div><p class="status" id="nrStatus"></p>' +
+
+      // 3 Nach dem Abend
+      '<h2 class="abschnitt">3 Nach dem Abend</h2><p class="klein-i">Bezahlt abhaken in der <a href="#abrechnung">Abrechnung</a>.</p>' +
+      schalterHtml(['ergebnisse']) + mailHtml(['abrechnung']) +
+
+      // Listen
+      '<h2 class="abschnitt">Lose</h2>' +
       '<table class="tabelle"><thead><tr><th>Los</th><th>Titel</th><th>Art</th><th>Einlieferung</th><th class="z">Angaben</th><th class="z">Schätzung</th><th class="z">Ausruf</th><th class="z">Schriftlich</th></tr></thead><tbody>' +
       S.lose.map(function (l) {
         return '<tr><td>' + l.nr + '</td><td>' + esc(l.titel) + '</td><td>' + esc(l.art) + '</td><td>' + esc(l.einlieferer) +
           '</td><td class="z">' + (l.schaetzung.anzahl || 0) + '</td><td class="z">' + (l.schaetzung.von ? A.zahl(l.schaetzung.von) + '–' + A.zahl(l.schaetzung.bis) : '') +
           '</td><td class="z">' + A.zahl(l.ausruf) + '</td><td class="z">' + ((l.schriftlich || []).length || '') + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<h2 class="abschnitt">Gäste</h2><p class="klein-i">' + antwortZaehlen() + '</p>' +
-      '<table class="tabelle"><thead><tr><th>Nr.</th><th>Name</th><th>Antwort</th><th>Adresse</th><th class="z">Lose</th><th class="z">Angaben</th><th>Zuletzt da</th><th>Link</th></tr></thead><tbody>' +
-      S.bieter.map(function (b) {
-        return '<tr><td>' + esc(b.nr) + '</td><td>' + esc(b.name) + '</td><td>' + esc(ANTWORT_TEXT[b.antwort] || '') + '</td><td>' + (b.adresse ? 'ja' : '') + '</td><td class="z">' + b.lose + '</td><td class="z">' + b.angaben +
-          '</td><td>' + esc(b.besuch ? b.besuch.slice(0, 16) : 'noch nie') + '</td><td class="aktion"><button class="textknopf" data-link="' + esc(b.link) + '">kopieren</button></td></tr>';
-      }).join('') + '</tbody></table>';
+      '<h2 class="abschnitt">Gäste</h2><p class="klein-i">' + antwortZaehlen() + '</p>' + gaesteTabelle(benannt) +
+      (frei.length ? '<details class="hilfe"><summary>' + frei.length + ' freie Plätze' + (frei.length <= 25 ? ' (Nr. ' + frei.map(function (b) { return b.nr; }).join(', ') + ')' : '') + '</summary>' + gaesteTabelle(frei) + '</details>' : '');
     function mailsZaehlen(still) {
       A.api('admin_mails_vorschau').then(function (r) {
         el.querySelectorAll('[data-anzahl]').forEach(function (b) {
@@ -600,7 +640,7 @@ h2.abschnitt:first-child{margin-top:28px}
         var n = el.querySelector('[data-anzahl="' + k.dataset.mail + '"]').textContent;
         if (!confirm('«' + k.dataset.titel + '» jetzt an ' + n + ' senden?')) return;
         k.disabled = true;
-        var st = document.getElementById('mailStatus');
+        var st = k.closest('.schalter').nextElementSibling;
         A.status(st, 'Wird gesendet. Das kann eine Minute dauern.');
         A.api('admin_mails_senden', { art: k.dataset.mail }).then(function (r) {
           A.status(st, r.gesendet + ' gesendet' + (r.fehler ? ', ' + r.fehler + ' fehlgeschlagen (siehe Blatt «Mails»)' : '') +
@@ -641,7 +681,7 @@ h2.abschnitt:first-child{margin-top:28px}
         b.disabled = true;
         A.api('admin_einstellung', { was: b.dataset.was, an: !!b.dataset.an }).then(function () {
           S.einst[b.dataset.was] = !!b.dataset.an; uebersicht(el);
-        }, function (f) { A.status(document.getElementById('einstStatus'), f.text, true); b.disabled = false; });
+        }, function (f) { A.status(b.closest('.schalter').nextElementSibling, f.text, true); b.disabled = false; });
       };
     });
     var nrKnopf = document.getElementById('nummerieren');
