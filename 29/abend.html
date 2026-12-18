@@ -73,6 +73,41 @@ body.mit-pult .projektion-flaeche{height:calc(100vh - 124px)}
 body.maus .menue{opacity:1}
 
 h2.abschnitt:first-child{margin-top:28px}
+/* Regie: Bedienung auf dem Laptop */
+.regie{margin-top:18px}
+.rkopf{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--linie);padding-bottom:12px}
+.rablauf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.rschritt{padding:4px 10px;border:1px solid var(--linie);color:var(--grau)}
+.rschritt.an{border-color:var(--tinte);color:var(--tinte);background:#f3f3f3}
+.rpfeil{color:var(--grau)}
+.rinfo{color:var(--grau);margin-left:10px}.rinfo b{font-weight:400;color:var(--tinte)}.rinfo b.live{color:#2a8a3a}
+.rknoepfe{margin-left:auto}
+.rgitter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);gap:40px;margin-top:20px}
+.rlabel{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--grau);margin-top:18px}
+.rtitel{font-family:var(--serif);font-weight:300;text-transform:uppercase;font-size:30px;line-height:1.1;margin-top:4px}
+.rtext{font-size:16px;margin-top:8px}
+.rpreis{font-family:var(--serif);font-weight:300;font-size:72px;line-height:1.1;margin-top:10px;font-variant-numeric:lining-nums tabular-nums}
+.rpreis small{font-family:var(--sans);font-size:.22em;margin-right:.4em;vertical-align:1em}
+.rstatus{font-size:20px}.rstatus.fertig{font-family:var(--serif);text-transform:uppercase}
+.rliste{list-style:none;margin-top:6px;font-size:15px}
+.rliste li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--linie)}
+.rliste li span{white-space:nowrap;color:var(--grau)}
+.rliste .rn{font-weight:400}
+.rnummer{font-family:var(--serif);font-size:40px;min-height:56px;border:1px solid var(--linie);padding:4px 14px;display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.rnummer span{font-family:var(--sans);font-size:16px;color:var(--grau)}.rnummer i{font-size:18px;color:var(--grau);font-family:var(--sans)}
+.rtasten{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.raktionen{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.raktionen .stark{grid-column:span 2}
+.rnav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+.rk{appearance:none;border:1px solid var(--linie);background:#fff;color:var(--tinte);font-family:var(--sans);font-size:18px;padding:12px 10px;border-radius:0;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;touch-action:manipulation}
+.rk:hover{border-color:var(--tinte)}.rk:active{background:#eee}
+.rk.stark{background:var(--tinte);color:#fff;border-color:var(--tinte)}
+.rk.hammer{background:var(--akzent);border-color:var(--akzent)}
+.rk kbd{font-family:var(--sans);font-size:12px;border:1px solid currentColor;padding:0 5px;opacity:.6}
+.rsprung{display:block;margin-top:14px;font-size:15px;color:var(--grau)}.rsprung select{font-size:15px;margin-left:8px;max-width:70%}
+.rmeldung{margin-top:16px;min-height:1.5em;font-size:16px}.rmeldung.fehler{color:#c33}
+.vollbild-hinweis{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:6;font-size:18px;padding:14px 22px;background:var(--tinte);color:#fff;border:0;cursor:pointer}
+
 .schalter{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:16px}
 .schalter div{display:flex;align-items:center;gap:10px}
 .tabelle td.aktion{white-space:nowrap}
@@ -145,6 +180,11 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   window.AUKTION_SPRACHE = 'de';   // Abendseite und Beamer deutsch (Lostexte: deutsche Fassung)
   var S = { lose: [], bieter: [], einst: {}, i: 0, gebote: [], hammer: 0, schritt: '5', start: null, puffer: '', meldung: '', fehler: false };
   var SCHRITTE = ['5', '10', '20', '50', 'staffel'];
+  // Zwei Fenster im selben Chrome: Regie auf dem Laptop (rechnet, speichert), Beamer-Fenster (?beamer=1) zeigt nur.
+  // Abgleich über BroadcastChannel, ohne Server. Tasten im Beamer-Fenster gehen an die Regie.
+  var BEAMER = q.get('beamer') === '1';
+  var kanal = window.BroadcastChannel ? new BroadcastChannel('simothebys-abend') : null;
+  function sicht() { return location.hash.replace('#', '') || (BEAMER ? 'abend' : 'regie'); }
 
   A.api('admin_abend').then(function (r) {
     uebernehmen(r);
@@ -165,6 +205,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
     aufbauen();
     window.addEventListener('hashchange', ansicht);
     ansicht();
+    if (BEAMER && kanal) kanal.postMessage({ typ: 'hallo' });
   }, function (f) {
     seite.innerHTML = '<header class="kopf nurmarke"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></span><p class="meldung">' + esc(f.text || 'Fehler') + '</p></header>';
   });
@@ -189,7 +230,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   function aufbauen() {
     seite.innerHTML =
       '<div class="leiste"><span class="marke"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY\'S"></span><nav>' +
-      '<a href="#abend" data-v="abend">Abend</a><a href="#uebersicht" data-v="uebersicht">Übersicht</a>' +
+      '<a href="#regie" data-v="regie">Regie</a><a href="#abend" data-v="abend">Beamer-Bild</a><a href="#uebersicht" data-v="uebersicht">Verwaltung</a>' +
       '<a href="#abrechnung" data-v="abrechnung">Abrechnung</a><a href="#karten" data-v="karten">Bietkarten</a>' +
       '<a href="#katalog" data-v="katalog">Katalog drucken</a></nav>' +
       '<div class="rechts"><button class="textknopf" id="neuLaden">Daten neu laden</button></div></div>' +
@@ -201,6 +242,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
     var nr = losJetzt() && losJetzt().nr;
     return A.api('admin_abend').then(function (r) {
       uebernehmen(r);
+      if (kanal && !BEAMER) kanal.postMessage({ typ: 'neu' });
       var i = S.lose.findIndex(function (l) { return l.nr === nr; });
       if (i >= 0) S.i = i;
       else if (!nr) S.i = S.i < 0 ? -1 : S.lose.length;
@@ -211,7 +253,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   }
 
   function ansicht() {
-    var v = location.hash.replace('#', '') || 'abend';
+    var v = sicht();
     document.querySelectorAll('.leiste nav a').forEach(function (a) { a.classList.toggle('an', a.dataset.v === v); });
     document.body.classList.remove('projektion'); document.body.classList.remove('mit-pult');
     S.meldung = ''; S.puffer = '';
@@ -220,6 +262,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
     else if (v === 'abrechnung') abrechnung(el);
     else if (v === 'karten') karten(el);
     else if (v === 'katalog') druckkatalog(el);
+    else if (v === 'regie') regie(el);
     else abend(el);
   }
   // Bedienung ohne Nummernblock: Steuerpult unten in der Abendansicht (Einstellung pro Gerät)
@@ -231,7 +274,8 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
       return '<button type="button" class="' + (x[0] === 'Enter' || x[0] === '+' ? 'stark' : 'wort') + '" data-taste="' + x[0] + '">' + x[1] + '</button>';
     }).join('') + '</div>';
   }
-  function istAbend() { return (location.hash.replace('#', '') || 'abend') === 'abend'; }
+  function istAbend() { return sicht() === 'abend'; }
+  function istRegie() { return sicht() === 'regie'; }
 
   // ------------------------------------------------------------------ Abend (Projektion)
   function abend(el) {
@@ -242,13 +286,132 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
       '<div class="ppreis"><small>CHF</small><span id="ppreis"></span></div><div class="pstatus" id="pstatus"></div><div class="pnaechster" id="pnaechster"></div>' +
       '<ol class="pgebote" id="pgebote"></ol><div class="perloes"><span>Erlös bisher</span> <b id="perloes"></b></div><div class="mini" id="mini" role="status"></div></div></section>' +
       '<section class="folie" id="folie" hidden></section>' +
-      '<a class="menue" href="#uebersicht">Verwaltung</a>' + (pultAn() ? pultHtml() : '');
-    document.body.classList.toggle('mit-pult', pultAn());
+      (BEAMER ? '<button class="vollbild-hinweis" id="vollHinweis">Dieses Fenster auf den Beamer ziehen, dann hier klicken: Vollbild</button>'
+        : '<a class="menue" href="#uebersicht">Verwaltung</a>' + (pultAn() ? pultHtml() : ''));
+    if (BEAMER) document.getElementById('vollHinweis').onclick = function () {
+      var d = document.documentElement; if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
+      this.remove();
+    };
+    document.body.classList.toggle('mit-pult', pultAn() && !BEAMER);
     el.querySelectorAll('[data-taste]').forEach(function (b) {
       b.onclick = function () { taste(b.dataset.taste); b.blur(); };
     });
     el.dataset.nr = '';
     zeichnen();
+  }
+
+  // ------------------------------------------------------------------ Abgleich mit dem Beamer-Fenster
+  function funk() {
+    if (!kanal) return;
+    kanal.postMessage({ typ: 'stand', i: S.i, gebote: S.gebote, hammer: S.hammer, start: S.start, schritt: S.schritt,
+      puffer: S.puffer, meldung: S.meldung, fehler: S.fehler, n: S.lose.length,
+      erg: S.lose.map(function (l) { return l.ergebnis || null; }) });
+  }
+  if (kanal) kanal.onmessage = function (ev) {
+    var m = ev.data || {};
+    if (BEAMER && m.typ === 'stand') {
+      if (m.n === S.lose.length) S.lose.forEach(function (l, j) { l.ergebnis = m.erg[j]; });
+      S.i = m.i; S.gebote = m.gebote || []; S.hammer = m.hammer || 0; S.start = m.start; S.schritt = m.schritt || S.schritt;
+      S.puffer = m.puffer || ''; S.meldung = m.meldung || ''; S.fehler = !!m.fehler;
+      zeichnen();
+    }
+    else if (BEAMER && m.typ === 'neu') location.reload();
+    else if (!BEAMER && m.typ === 'taste') taste(m.k);
+    else if (!BEAMER && m.typ === 'hallo') funk();
+  };
+
+  // ------------------------------------------------------------------ Regie (Laptop): alles sehen, alles mit Knöpfen
+  function regie(el) {
+    el.innerHTML =
+      '<div class="regie">' +
+      '<div class="rkopf"><div class="rablauf" id="rablauf"></div>' +
+      '<div class="rknoepfe"><button class="knopf hell" id="beamerAuf">Beamer-Fenster öffnen</button></div></div>' +
+      '<div class="rgitter"><section class="rjetzt" id="rjetzt"></section>' +
+      '<section class="rbedienen" id="rbedienen"></section></div>' +
+      '<div class="rmeldung" id="rmeldung" role="status"></div></div>';
+    document.getElementById('beamerAuf').onclick = function () {
+      var u = location.pathname + '?t=' + encodeURIComponent(token) + (A.demo ? '&demo' : '') + '&beamer=1#abend';
+      window.open(u, 'simothebys-beamer', 'popup,width=1280,height=720');
+    };
+    regieZeichnen();
+  }
+
+  function knopf(taste, text, hinweis, klasse) {
+    return '<button type="button" class="rk ' + (klasse || '') + '" data-taste="' + esc(taste) + '">' + text + (hinweis ? '<kbd>' + esc(hinweis) + '</kbd>' : '') + '</button>';
+  }
+
+  function regieZeichnen() {
+    var $ = function (id) { return document.getElementById(id); };
+    if (!$('rjetzt')) return;
+    var n = S.lose.length, l = losJetzt();
+    var entschieden = S.lose.filter(function (x) { return x.ergebnis; }).length;
+    var summe = S.lose.reduce(function (s, x) { return s + (x.ergebnis && x.ergebnis.status === 'zugeschlagen' ? +x.ergebnis.preis || 0 : 0); }, 0);
+    // Ablauf oben: wo stehen wir, wer sieht was
+    var wo = S.i < 0 ? 'Anfangsfolie' : S.i >= n ? 'Schlussfolie' : 'Los ' + l.nr + ' (' + (S.i + 1) + ' von ' + n + ')';
+    $('rablauf').innerHTML =
+      '<span class="rschritt' + (S.i < 0 ? ' an' : '') + '">Anfangsfolie</span><span class="rpfeil">→</span>' +
+      '<span class="rschritt' + (S.i >= 0 && S.i < n ? ' an' : '') + '">' + (S.i >= 0 && S.i < n ? esc(wo) : 'Lose') + '</span><span class="rpfeil">→</span>' +
+      '<span class="rschritt' + (S.i >= n ? ' an' : '') + '">Schlussfolie</span>' +
+      '<span class="rinfo">Gäste: <b class="' + (S.einst.live ? 'live' : '') + '">' + (S.einst.live ? 'sehen live mit' : 'sehen den Countdown') + '</b>' +
+      ' · ' + entschieden + ' von ' + n + ' entschieden · Erlös <b>CHF ' + A.zahl(summe) + '.–</b></span>';
+
+    // Linke Seite: was gerade läuft
+    var j = '';
+    if (S.i < 0) {
+      j = '<p class="rlabel">Der Beamer zeigt</p><h2 class="rtitel">Anfangsfolie</h2>' +
+        (S.einst.live
+          ? '<p class="rtext">Die Auktion ist für die Gäste gestartet.</p><div class="knopfreihe"><button class="knopf" data-geh="0">Weiter zu Los 1</button></div>'
+          : '<p class="rtext">Die Gäste sehen noch den Countdown. Mit «Auktion starten» zeigt der Beamer Los 1, und die Live-Seite der Gäste läuft mit. «Nur üben» zeigt Los 1 nur hier und auf dem Beamer.</p>' +
+            '<div class="knopfreihe"><button class="knopf" data-geh="0" data-modus="echt">Auktion starten</button><button class="knopf hell" data-geh="0" data-modus="ueben">Nur üben</button></div>');
+    } else if (S.i >= n) {
+      j = '<p class="rlabel">Der Beamer zeigt</p><h2 class="rtitel">Schlussfolie</h2><p class="rtext">Erlös des Abends: CHF ' + A.zahl(summe) + '.–</p>' +
+        '<div class="knopfreihe"><button class="knopf hell" data-geh="' + (n - 1) + '">← Zurück zum letzten Los</button><a class="knopf hell" href="#abrechnung">Zur Abrechnung</a></div>';
+    } else {
+      var e = l.ergebnis, h = hoechst(), sch = schriftlich();
+      j = '<p class="rlabel">Los ' + l.nr + ' · ' + esc(l.art) + (l.einlieferer ? ' · von ' + esc(l.einlieferer) : '') + '</p>' +
+        '<h2 class="rtitel">' + esc(l.titel) + '</h2>' +
+        '<p class="rtext">' + esc(A.schaetzungText(l.schaetzung)) + ' · Ausruf CHF ' + A.zahl(startpreis()) + '.–</p>' +
+        '<div class="rpreis"><small>CHF</small>' + A.zahl(e && e.status === 'zugeschlagen' ? e.preis : preis()) + '</div>' +
+        '<p class="rstatus' + (e ? ' fertig' : '') + '">' + (statusJetzt() || 'Gebot') +
+        (e && e.status === 'zugeschlagen' ? ' an Nr. ' + esc(e.bieternummer) + ' ' + esc(bietername(e.bieternummer)) : h && !e ? ' · Höchstgebot Nr. ' + esc(h.bieter) + ' ' + esc(bietername(h.bieter)) : '') + '</p>' +
+        (e ? '' : '<p class="rtext">Nächstes Gebot CHF ' + A.zahl(naechster()) + '.– · Schritt ' + schrittText() + '</p>') +
+        (sch.length ? '<p class="rlabel">Schriftliche Gebote (nur hier sichtbar)</p><ul class="rliste">' + sch.map(function (g) {
+          return '<li>Nr. ' + esc(g.bieter) + ' ' + esc(bietername(g.bieter)) + '<span>bis CHF ' + A.zahl(g.max) + '.–</span></li>'; }).join('') + '</ul>' : '') +
+        (S.gebote.length ? '<p class="rlabel">Gebote</p><ul class="rliste">' + S.gebote.slice().reverse().slice(0, 8).map(function (g) {
+          return '<li><b class="rn">Nr. ' + esc(g.bieter) + ' ' + esc(bietername(g.bieter)) + (g.s ? ' <i>schriftlich</i>' : g.o ? ' <i>online</i>' : '') + '</b><span>' + A.zahl(g.preis) + '</span></li>'; }).join('') + '</ul>' : '');
+    }
+    // Als Nächstes
+    var folgende = S.lose.slice(Math.max(0, S.i + 1)).filter(function (x) { return !x.ergebnis; }).slice(0, 3);
+    if (S.i < n) j += '<p class="rlabel">Als Nächstes</p><ul class="rliste">' + (folgende.length ? folgende.map(function (x) {
+      return '<li>Los ' + x.nr + ' ' + esc(x.titel) + '<span>' + esc(A.schaetzungText(x.schaetzung)) + '</span></li>'; }).join('') : '<li>Danach die Schlussfolie</li>') + '</ul>';
+    $('rjetzt').innerHTML = j;
+
+    // Rechte Seite: Bedienung
+    var b = '';
+    if (l) {
+      var e2 = l.ergebnis, h2 = hoechst();
+      var hText = e2 ? 'Entschieden' : S.hammer === 0 ? 'Zum Ersten' : S.hammer === 1 ? 'Zum Zweiten' : h2 ? 'Zuschlag an Nr. ' + esc(h2.bieter) + ', CHF ' + A.zahl(h2.preis) : 'Unverkauft';
+      b = '<p class="rlabel">Bietnummer</p><div class="rnummer">' + (S.puffer ? esc(S.puffer) + '<span>' + esc(bietername(S.puffer) || (bieterInfo(S.puffer) ? '' : 'unbekannt')) + '</span>' : '<i>tippen</i>') + '</div>' +
+        '<div class="rtasten">' + '789456123'.split('').map(function (d) { return knopf(d, d); }).join('') +
+        knopf('Backspace', '⌫') + knopf('0', '0') + knopf('Escape', 'leeren') + '</div>' +
+        '<div class="raktionen">' + knopf('Enter', 'Gebot ' + (e2 ? '' : 'CHF ' + A.zahl(naechster()) + '.–'), 'Enter', 'stark') +
+        (e2 ? knopf('*', S.i + 1 < n ? 'Nächstes Los →' : 'Schlussfolie →', '*', 'stark hammer') : knopf('+', hText, '+', 'stark hammer')) +
+        knopf('-', e2 ? 'Zuschlag aufheben' : 'Zurück', '−') +
+        knopf(',', 'Schritt: ' + schrittText(), ',') + '</div>';
+    }
+    b += '<div class="rnav">' + (S.i >= 0 ? knopf('/', '← Voriges', '/') : '<span></span>') + (S.i < n ? knopf('*', S.i + 1 < n ? 'Nächstes Los →' : 'Schlussfolie →', '*') : '<span></span>') + '</div>' +
+      '<label class="rsprung">Springen zu <select id="rsprung"><option value="">…</option><option value="-1">Anfangsfolie</option>' +
+      S.lose.map(function (x, k) { return '<option value="' + k + '">Los ' + x.nr + ' ' + esc(x.titel) + (x.ergebnis ? ' ✓' : '') + '</option>'; }).join('') +
+      '<option value="' + n + '">Schlussfolie</option></select></label>';
+    $('rbedienen').innerHTML = b;
+
+    var m = $('rmeldung');
+    m.textContent = S.meldung ? (S.fehler ? '✕ ' : '') + S.meldung : '';
+    m.classList.toggle('fehler', !!S.fehler);
+
+    document.querySelectorAll('.regie [data-taste]').forEach(function (k) { k.onclick = function () { taste(k.dataset.taste); }; });
+    document.querySelectorAll('.regie [data-geh]').forEach(function (k) { k.onclick = function () { gehe(+k.dataset.geh, k.dataset.modus || 'knopf'); }; });
+    var sp = $('rsprung'); if (sp) sp.onchange = function () { if (sp.value !== '') gehe(+sp.value, 'knopf'); };
   }
 
   // Menü erst zeigen, wenn die Maus bewegt wird
@@ -272,6 +435,8 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   }
 
   function zeichnen() {
+    if (!BEAMER) funk();
+    if (istRegie()) { regieZeichnen(); return; }
     if (!istAbend()) return;
     var ansichtEl = document.getElementById('ansicht');
     var folieEl = document.getElementById('folie');
@@ -356,7 +521,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   // Angenommen wird nur, was noch passt: gleiches Los, Betrag gleich dem nächsten, nicht zugeschlagen.
   var onlineSeit = null, onlineLaeuft = false;
   function onlineHolen() {
-    if (onlineLaeuft || !istAbend() || !S.einst.online || document.hidden) return;
+    if (BEAMER || onlineLaeuft || !(istAbend() || istRegie()) || !S.einst.online) return;
     onlineLaeuft = true;
     A.api('admin_online', { seit: onlineSeit || 0 }).then(function (r) {
       onlineLaeuft = false;
@@ -377,10 +542,14 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
     S.hammer = 3;
   }
 
-  function gehe(i) {
+  function gehe(i, modus) {
     if (i < -1 || i > S.lose.length) return;
-    // Beim Schritt von der Anfangsfolie zum ersten Los: Auktion für die Gäste starten?
-    if (S.i < 0 && i >= 0 && !S.einst.live && confirm('Auktion für die Gäste starten? Die Live-Seite zeigt dann das laufende Los. «Abbrechen» = nur üben, die Gäste sehen weiter den Countdown.')) {
+    if (modus === 'echt' && !S.einst.live) {
+      S.einst.live = true;
+      A.api('admin_einstellung', { was: 'live', an: true }).catch(function (f) { S.einst.live = false; melde('Nicht gestartet: ' + (f.text || 'Fehler'), true); });
+    }
+    // Beim Schritt von der Anfangsfolie zum ersten Los (mit der Taste *): Auktion für die Gäste starten?
+    else if (!modus && S.i < 0 && i >= 0 && !S.einst.live && confirm('Auktion für die Gäste starten? Die Live-Seite zeigt dann das laufende Los. «Abbrechen» = nur üben, die Gäste sehen weiter den Countdown.')) {
       S.einst.live = true;
       A.api('admin_einstellung', { was: 'live', an: true }).catch(function (f) { S.einst.live = false; melde('Nicht gestartet: ' + (f.text || 'Fehler'), true); });
     }
@@ -480,7 +649,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   }
 
   document.addEventListener('keydown', function (e) {
-    if (!istAbend() || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!(istAbend() || istRegie()) || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = document.activeElement && document.activeElement.tagName;
     if (/INPUT|SELECT|TEXTAREA/.test(t)) { if (e.key === 'Escape') document.activeElement.blur(); return; }
     var k = e.key;
@@ -493,6 +662,10 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
     else if (c === 'NumpadMultiply') k = '*';
     else if (c === 'NumpadDivide') k = '/';
     else if (c === 'NumpadDecimal' || c === 'NumpadComma') k = ',';
+    if (BEAMER) {
+      if (kanal && /^([0-9]|Enter|Backspace|Escape|[-+*\/,.]|Decimal)$/.test(k)) { kanal.postMessage({ typ: 'taste', k: k }); e.preventDefault(); }
+      return;
+    }
     if (taste(k)) e.preventDefault();
   });
 
@@ -596,8 +769,8 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
 
       // 2 Am Abend
       '<h2 class="abschnitt">2 Am Abend</h2>' +
-      '<h3 class="unter">Beamer</h3><p class="klein-i">«Abend starten» zeigt die Anfangsfolie. Mit * geht es zu Los 1; dann fragt die Seite, ob die Auktion für die Gäste startet.</p>' +
-      '<div class="knopfreihe"><a class="knopf" href="#abend">Abend starten</a><button class="knopf hell" id="vollbild">Vollbild</button><button class="knopf hell" id="standWeg">Übungsstand löschen</button></div><p class="status" id="standStatus"></p>' +
+      '<h3 class="unter">Regie und Beamer</h3><p class="klein-i">Am Abend: «Regie» öffnen, dort «Beamer-Fenster öffnen» und das Fenster auf den Beamer ziehen. Bedient wird nur die Regie. Mit nur einem Bildschirm: «Beamer-Bild» mit Nummernblock.</p>' +
+      '<div class="knopfreihe"><a class="knopf" href="#regie">Regie öffnen</a><button class="knopf hell" id="vollbild">Beamer-Bild im Vollbild</button><button class="knopf hell" id="standWeg">Übungsstand löschen</button></div><p class="status" id="standStatus"></p>' +
       '<div class="schalter"><div><span>Bedienung auf diesem Gerät: <b>' + (pultAn() ? 'Steuerpult am Bildschirm' : 'Nummernblock') + '</b></span>' +
       '<button class="knopf hell" id="pultSchalter">' + (pultAn() ? 'Nummernblock verwenden' : 'Steuerpult verwenden') + '</button></div></div>' +
       '<details class="hilfe"><summary>Tasten am Nummernblock (Schritt jetzt: ' + schrittText() + ')</summary><table class="tasten">' +

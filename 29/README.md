@@ -5,7 +5,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 ## Dateien
 
 - `index.html` Gästeseite. Aufruf mit `?g=CODE` aus dem QR-Code. Katalog mit Abteilungen, Einliefern (mit Freistellen), Meine Lose, Schätzung «Für dieses Los würde ich … Franken zahlen». Nach der Auktion (Einstellung «Ergebnisse zeigen») auch Käufe, Verkäufe und Zahlungshinweis.
-- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Abend (für den Beamer: nur Objekt, Preis und Gebote), Übersicht (Tastenhilfe, Einstellungen, Lose, Gäste), Abrechnung (bezahlt abhaken), Bietkarten (A6 mit QR-Code, drucken), Katalog drucken.
+- `abend.html` Admin. Aufruf mit `?t=ADMIN-CODE`. Ansichten: Regie (Bedienung am Laptop mit Knöpfen, schriftlichen Geboten, nächsten Losen; «Beamer-Fenster öffnen» öffnet `?beamer=1#abend` als zweites Fenster, das über BroadcastChannel synchron mitläuft und Tasten an die Regie weitergibt), Beamer-Bild (nur Objekt, Preis und Gebote; mit einem Bildschirm per Nummernblock bedienbar), Verwaltung (vor, am und nach dem Abend), Abrechnung (bezahlt abhaken), Bietkarten (A6 mit QR-Code, drucken), Katalog drucken.
 - `auktion.css` Gestaltung. Farben stehen oben als Variablen (`--akzent`, `--tinte`, `--linie`, `--bildgrund`).
 - `schrift/` Noto Serif Display und Inter (SIL Open Font License), auf der eigenen Seite, ohne Google.
 - `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
