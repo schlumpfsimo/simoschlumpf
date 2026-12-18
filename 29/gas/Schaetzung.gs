@@ -2,9 +2,10 @@
  * Schaetzung.gs – aus den Angaben der Gäste wird die Schätzung.
  *
  * Alle Gäste können pro Los angeben, was sie zahlen würden (nicht für eigene Lose).
- * Schätzung = mittlere Hälfte der Angaben (25. bis 75. Perzentil), auf runde Beträge gebracht.
+ * Schätzung = Median der Angaben, 20 % darunter bis 20 % darüber, auf runde Beträge gebracht
+ * (Verhältnis etwa 1 zu 1,5 wie bei Auktionshäusern, unabhängig davon, wie weit die Angaben streuen).
  * Unter «Schätzung ab» Angaben gibt es keine Schätzung.
- * Die gleiche Rechnung steht für den Demobetrieb in ../auktion.js. Bei Änderungen beide anpassen.
+ * Der Demobetrieb (gasmock.js) rechnet mit diesem Code.
  */
 
 /** Rundungsschritt für Schätzungen. */
@@ -36,11 +37,9 @@ function schaetzung_(betraege, ab) {
   var b = betraege.filter(function (x) { return x > 0; }).sort(function (a, c) { return a - c; });
   var r = { anzahl: b.length };
   if (b.length < Math.max(1, ab || 1)) return r;
-  var u = perzentil_(b, 0.25), o = perzentil_(b, 0.75);
-  var su = rundung_(u), so = rundung_(o);
-  r.von = Math.max(su, Math.floor(u / su) * su);
-  r.bis = Math.max(r.von + so, Math.ceil(o / so) * so);
-  if (r.bis === r.von) r.bis += so;
+  var m = perzentil_(b, 0.5), st = rundung_(m);
+  r.von = Math.max(st, Math.floor(m * 0.8 / st) * st);
+  r.bis = Math.max(r.von + st, Math.ceil(m * 1.2 / st) * st);
   return r;
 }
 

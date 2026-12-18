@@ -526,7 +526,8 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
       zahlung: (b.sprache === 'en' && S.hinweise.zahlung_en) || S.hinweise.zahlung || ''
     };
   }
-  function belegAn() { try { return localStorage.getItem('simothebys-beleg') !== 'aus'; } catch (x) { return true; } }
+  // Standard aus: Es druckt die Seite bon.html am Mac mit dem Drucker. Der Druckdialog hier würde die Abendseite blockieren.
+  function belegAn() { try { return localStorage.getItem('simothebys-beleg') === 'an'; } catch (x) { return false; } }
   function belegDrucken(l, immer) {
     if (!immer && !belegAn()) return;
     if (!window.Beleg) return;
@@ -606,7 +607,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
       '<tr><td>,</td><td>Schritt wechseln: 5, 10, 20, 50, gestaffelt</td></tr>' +
       '<tr><td>Esc</td><td>getippte Nummer löschen</td></tr></table></details>' +
       '<h3 class="unter">Gäste und Online</h3>' + schalterHtml(['live', 'online', 'mailzuschlag']) +
-      '<h3 class="unter">Bondrucker</h3><p class="klein-i">Am Mac mit dem Bondrucker die Seite <a href="bon.html?t=' + encodeURIComponent(token) + (A.demo ? '&demo' : '') + '" target="_blank">Bondrucker</a> öffnen. Sie druckt jeden Zuschlag direkt per USB, ohne Dialog. Dann hier «Belege auf diesem Gerät» ausschalten.</p>' +
+      '<h3 class="unter">Bondrucker</h3><p class="klein-i">Am Mac mit dem Bondrucker die Seite <a href="bon.html?t=' + encodeURIComponent(token) + (A.demo ? '&demo' : '') + '" target="_blank">Bondrucker</a> öffnen. Sie druckt jeden Zuschlag direkt per USB, ohne Dialog. «Belege auf diesem Gerät» bleibt hier aus: Der Druckdialog würde die Abendseite blockieren.</p>' +
       '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
       '<div><span>Probe</span><button class="knopf hell" id="probebeleg">Probebeleg drucken</button></div></div><p class="status" id="belegStatus"></p>' +
 

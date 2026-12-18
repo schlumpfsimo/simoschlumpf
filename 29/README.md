@@ -56,7 +56,7 @@ Empfohlen: eigene Seite `bon.html` am Mac, an dem der Drucker hängt. Sie druckt
 2. «Probebeleg» drucken.
 3. Die Seite fragt alle 3 Sekunden die Zuschläge ab und druckt jeden neuen Zuschlag einmal: Beleg Käufer:in und Beleg Objekt, je mit Schnitt. Was beim ersten Öffnen schon zugeschlagen ist, druckt sie nicht. Ein geänderter Zuschlag (Preis oder Bietnummer) druckt neu mit «korrigiert». «nochmals drucken» druckt mit «Nachdruck».
 4. Bei einem Druckfehler hält sie an: Drucker prüfen (notfalls aus- und einschalten), dann «Weiter».
-5. Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten (sonst greifen zwei Programme auf den Drucker zu), Mac wach halten (`caffeinate -d` im Terminal), auf der Abendseite «Belege auf diesem Gerät» ausschalten.
+5. Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten (sonst greifen zwei Programme auf den Drucker zu), Mac wach halten (`caffeinate -d` im Terminal), auf der Abendseite bleibt «Belege auf diesem Gerät» aus (Standard; der Druckdialog würde dort die Bedienung blockieren).
 
 Alternative ohne bon.html: Die Abendseite druckt beim Zuschlag selbst über den Druckbefehl des Browsers. Ohne Dialog nur in Chrome mit `open -na "Google Chrome" --args --kiosk-printing` und dem Bondrucker als Standarddrucker mit Treiber (80 mm, Schnitt nach jeder Seite). Mit der rohen Warteschlange «POS80» der Bon-Post geht das nicht. «Belege auf diesem Gerät» lässt sich in der Übersicht ausschalten; in der Abrechnung druckt ein Klick auf eine Losnummer den Beleg nochmals.
 
@@ -108,4 +108,4 @@ Bis zum Einlieferungsschluss sehen die Gäste keine Losnummern (Einstellung «Lo
 
 ## Schätzung
 
-Die mittlere Hälfte der Angaben (25. bis 75. Perzentil), auf runde Beträge gebracht. Eigene Lose kann man nicht schätzen. Rechnung in `gas/Schaetzung.gs`. Der Ausruf am Abend ist als Vorschlag die halbe untere Schätzung.
+Median der Angaben, 20 % darunter bis 20 % darüber, auf runde Beträge gebracht (Verhältnis etwa 1 zu 1,5, unabhängig von der Streuung). Eigene Lose kann man nicht schätzen. Rechnung in `gas/Schaetzung.gs`. Der Ausruf am Abend ist als Vorschlag die halbe untere Schätzung.
