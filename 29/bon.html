@@ -11,6 +11,7 @@
 .leiste{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:20px 0 12px;border-bottom:1px solid var(--linie)}
 .leiste .logo{height:22px}
 .leiste b{font-weight:400;font-size:16px}
+.leiste a{font-size:16px}
 .leiste .rechts{margin-left:auto;font-size:15px;color:var(--grau)}
 .zustand{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-top:22px}
 .zustand>div{border-top:1px solid var(--linie);padding-top:10px}
@@ -33,7 +34,7 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
 </head>
 <body>
 <div class="seite" id="seite">
-  <header class="leiste"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY'S"><b>Bondrucker</b><span class="rechts" id="abfrage"></span></header>
+  <header class="leiste"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY'S"><b>Bondrucker</b><a id="zurAbendseite" href="abend.html" target="_blank" hidden>Abendseite</a><span class="rechts" id="abfrage"></span></header>
   <div id="inhalt"><p class="status">Wird geladen …</p></div>
 </div>
 <script src="config.js"></script>
@@ -55,6 +56,8 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
   var token = q.get('t') || '';
   if (!token) { $('inhalt').innerHTML = '<p class="status fehler">Diese Seite braucht den Admin-Link.</p>'; return; }
   window.AUKTION_TOKEN = token;
+  $('zurAbendseite').href = 'abend.html?t=' + encodeURIComponent(token) + (A.demo ? '&demo' : '') + '#uebersicht';
+  $('zurAbendseite').hidden = false;
 
   var TAKT = 3000;
   var GEDRUCKT_KEY = 'simothebys-bon-gedruckt' + (A.demo ? '-demo' : '');
