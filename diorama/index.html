@@ -495,7 +495,7 @@ function schneiden() {
     const m = masken[k], next = masken[k + 1];
     // eigene Pixel: in dieser Ebene, nicht von der nächsten verdeckt
     const own = new Float32Array(n);
-    const nextIn = next ? dehnen(next, w, h, 2) : null;
+    const nextIn = next ? schrumpfen(next, w, h, 2) : null;
     for (let i = 0; i < n; i++) own[i] = m[i] && !(nextIn && nextIn[i]) ? 1 : 0;
     const col = fuellen(pre, own, w, h);
     let lab = new Uint8Array(n);
