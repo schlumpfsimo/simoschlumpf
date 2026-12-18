@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diorama – Foto in Papierszene</title>
+<meta name="description" content="Macht aus einem Foto eine animierte Papier-Diorama-Szene. Läuft ganz im Browser.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="../karte/plex-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../karte/plex-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plex";src:url(../karte/plex-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(../karte/plex-700.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000}
+body{font:500 17px/1.5 "Plex",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.seite{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(24px,3vw,56px);
+  padding:clamp(24px,2.4vw,48px) 4.5vw 40px;min-height:100vh;min-height:100svh}
+@media (max-width:820px){.seite{grid-template-columns:1fr}}
+h1{margin:0;font-size:clamp(28px,3vw,44px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.15}
+.sterne{display:flex;gap:12px;margin:16px 0 22px}
+.sterne svg{width:18px;height:18px;fill:#000}
+p{margin:0 0 1em}
+.zurueck{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#000;text-decoration:none;display:inline-block;margin-bottom:28px}
+a:hover,a:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.knopf{display:inline-block;border:0;cursor:pointer;padding:.95em 1.4em;background:#000;color:#fff;
+  font:700 12px/1 "Plex",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:0}
+.knopf.hell{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+.knopf:disabled{opacity:.35;cursor:default}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.regler{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;row-gap:12px;align-items:center;margin:0 0 22px}
+.regler output{font-weight:700;min-width:2.5ch;text-align:right}
+input[type=range]{width:100%;accent-color:#000}
+select{font:700 12px "Plex",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:2px solid #000;border-radius:0;background:#fff;padding:6px 8px}
+.zeile{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+input[type=checkbox]{accent-color:#000;width:16px;height:16px;margin:0}
+#status{min-height:1.5em;font-size:14px}
+#status b{font-weight:700}
+.buehne{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;min-height:60vh}
+#leer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:8%;border:2px dashed #000;cursor:pointer}
+#leer.weg{display:none}
+#leer.ueber{background:#f4f4f4}
+canvas#bild{display:block;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100svh - 80px);touch-action:none;cursor:grab}
+canvas#bild.weg{display:none}
+.klein{font-size:13px;line-height:1.45}
+.rec{color:#003399;font-weight:700}
+</style>
+</head>
+<body>
+<div class="seite">
+  <aside>
+    <a class="zurueck" href="/">Simo Schlumpf</a>
+    <h1>Diorama</h1>
+    <div class="sterne" aria-hidden="true"><svg viewBox="-1 -1 2 2"><path d="M0,-1L.2245,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.2245,-.309Z"/></svg><svg viewBox="-1 -1 2 2"><path d="M0,-1L.2245,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.2245,-.309Z"/></svg><svg viewBox="-1 -1 2 2"><path d="M0,-1L.2245,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.2245,-.309Z"/></svg></div>
+    <p>Ein Foto wird nach Tiefe in Papierebenen geschnitten und in einen Kasten gestellt. Alles läuft im Browser, das Bild verlässt das Gerät nicht.</p>
+
+    <div class="knoepfe">
+      <button class="knopf" id="waehlen">Foto wählen</button>
+      <input type="file" id="datei" accept="image/*" hidden>
+    </div>
+
+    <div class="regler">
+      <label class="label" for="ebenen">Ebenen</label><input type="range" id="ebenen" min="3" max="9" value="6"><output id="o-ebenen">6</output>
+      <label class="label" for="farben">Farben</label><input type="range" id="farben" min="4" max="32" value="14"><output id="o-farben">14</output>
+      <label class="label" for="glatt">Schnitt</label><input type="range" id="glatt" min="0" max="10" value="5"><output id="o-glatt">5</output>
+      <label class="label" for="tiefe">Tiefe</label><input type="range" id="tiefe" min="0" max="10" value="5"><output id="o-tiefe">5</output>
+      <label class="label" for="bewegung">Bewegung</label><input type="range" id="bewegung" min="0" max="10" value="5"><output id="o-bewegung">5</output>
+      <label class="label" for="licht">Licht</label><input type="range" id="licht" min="0" max="10" value="6"><output id="o-licht">6</output>
+    </div>
+
+    <div class="zeile"><input type="checkbox" id="rahmen" checked><label class="label" for="rahmen">Kasten mit Rahmen</label></div>
+    <div class="zeile"><input type="checkbox" id="kante" checked><label class="label" for="kante">Helle Schnittkante</label></div>
+    <div class="zeile"><span class="label">Format</span>
+      <select id="format">
+        <option value="bild">Wie Foto</option>
+        <option value="1:1">1:1</option>
+        <option value="4:5">4:5</option>
+        <option value="9:16">9:16 Reel</option>
+        <option value="16:9">16:9</option>
+      </select>
+    </div>
+
+    <div class="knoepfe">
+      <button class="knopf hell" id="png" disabled>Bild speichern</button>
+      <button class="knopf hell" id="video" disabled>Video 8 s</button>
+    </div>
+    <p id="status" class="klein" aria-live="polite"></p>
+    <p class="klein">Die Tiefe schätzt das Modell Depth Anything V2 (beim ersten Mal ca. 27 MB Download, danach im Cache). Ohne Verbindung zum Modell gilt eine einfache Schätzung: unten nah, oben fern. Ziehen oder Maus bewegen schwenkt die Kamera.</p>
+  </aside>
+
+  <main class="buehne" id="buehne">
+    <div id="leer"><span class="label">Foto hierher ziehen</span><span class="klein">oder klicken</span></div>
+    <canvas id="bild" class="weg"></canvas>
+  </main>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+const status = (html) => { $('status').innerHTML = html; };
+const COARSE = matchMedia('(pointer:coarse)').matches;
+const WORK = COARSE ? 768 : 1024;          // Arbeitsauflösung, lange Seite
+const LOOP = 8;                              // Sekunden pro Kameraschleife
+
+// ---------- Zustand ----------
+let voll = null;     // ganzes Foto {w,h,rgb,canvas} und seine Tiefe
+let src = null;      // Ausschnitt im gewählten Format {w,h,rgb}
+let depth = null;    // Float32Array(n), 0 fern … 1 nah
+let layers = [];     // [{canvas}]
+let depthModel = null, depthFailed = false;
+
+// ---------- Eingabe ----------
+const datei = $('datei');
+$('waehlen').onclick = () => datei.click();
+$('leer').onclick = () => datei.click();
+datei.onchange = () => datei.files[0] && laden(datei.files[0]);
+const buehne = $('buehne');
+buehne.addEventListener('dragover', e => { e.preventDefault(); $('leer').classList.add('ueber'); });
+buehne.addEventListener('dragleave', () => $('leer').classList.remove('ueber'));
+buehne.addEventListener('drop', e => {
+  e.preventDefault(); $('leer').classList.remove('ueber');
+  const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));
+  if (f) laden(f);
+});
+window.addEventListener('paste', e => {
+  const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
+  if (it) laden(it.getAsFile());
+});
+
+for (const id of ['ebenen', 'farben', 'glatt', 'tiefe', 'bewegung', 'licht']) {
+  const el = $(id);
+  el.addEventListener('input', () => {
+    $('o-' + id).textContent = el.value;
+    if (id === 'ebenen' || id === 'farben' || id === 'glatt') spaeterSchneiden();
+    else szeneEinstellen();
+  });
+}
+$('kante').onchange = spaeterSchneiden;
+$('rahmen').onchange = () => szeneBauen();
+$('format').onchange = () => { if (!voll) return; zuschneiden(); schneiden(); groesse(); szeneBauen(); };
+
+let schneidTimer = 0;
+function spaeterSchneiden() {
+  if (!src) return;
+  clearTimeout(schneidTimer);
+  schneidTimer = setTimeout(() => { schneiden(); szeneBauen(); }, 250);
+}
+
+async function laden(file) {
+  status('Foto wird gelesen …');
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+  if (!bmp) { status('Das Foto liess sich nicht öffnen.'); return; }
+  const s = Math.min(1, WORK / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+  const c = new OffscreenCanvas(w, h), g = c.getContext('2d');
+  g.drawImage(bmp, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, n = w * h, rgb = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { rgb[i * 3] = d[i * 4] / 255; rgb[i * 3 + 1] = d[i * 4 + 1] / 255; rgb[i * 3 + 2] = d[i * 4 + 2] / 255; }
+  src = { w, h, rgb, canvas: c };
+  depth = await tiefeSchaetzen(c, w, h);
+  voll = { ...src, depth };
+  zuschneiden();
+  status('Papier wird geschnitten …');
+  await new Promise(r => setTimeout(r, 30));
+  schneiden();
+  $('leer').classList.add('weg'); $('bild').classList.remove('weg');
+  $('png').disabled = false; $('video').disabled = false;
+  groesse(); szeneBauen();
+  status(depthFailed ? 'Fertig. <b>Einfache Tiefenschätzung</b>, das Modell war nicht erreichbar.' : 'Fertig.');
+}
+
+// Ausschnitt in der Mitte, passend zum Format
+function zuschneiden() {
+  const f = $('format').value, { w, h } = voll;
+  let cw = w, ch = h;
+  if (f !== 'bild') {
+    const [a, b] = f.split(':').map(Number), r = a / b;
+    if (w / h > r) cw = Math.round(h * r); else ch = Math.round(w / r);
+  }
+  const x0 = (w - cw) >> 1, y0 = (h - ch) >> 1, rgb = new Float32Array(cw * ch * 3), d = new Float32Array(cw * ch);
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+    const i = (y + y0) * w + x + x0, j = y * cw + x;
+    rgb[j * 3] = voll.rgb[i * 3]; rgb[j * 3 + 1] = voll.rgb[i * 3 + 1]; rgb[j * 3 + 2] = voll.rgb[i * 3 + 2];
+    d[j] = voll.depth[i];
+  }
+  src = { w: cw, h: ch, rgb };
+  depth = d;
+}
+
+// ---------- Tiefe ----------
+async function tiefeSchaetzen(canvas, w, h) {
+  if (!depthFailed) {
+    try {
+      if (!depthModel) {
+        status('Tiefenmodell wird geladen …');
+        const T = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1');
+        const opt = { dtype: 'fp32', progress_callback: p => {
+          if (p.status === 'progress' && p.file?.endsWith('.onnx')) status(`Tiefenmodell wird geladen … <b>${Math.round(p.progress)} %</b>`);
+        } };
+        const gpu = !COARSE && !!(await navigator.gpu?.requestAdapter().catch(() => null));
+        try { depthModel = await T.pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...opt, device: gpu ? 'webgpu' : 'wasm' }); }
+        catch (e) { if (!gpu) throw e; depthModel = await T.pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { ...opt, device: 'wasm' }); }
+      }
+      status('Tiefe wird geschätzt …');
+      const blob = await canvas.convertToBlob({ type: 'image/png' });
+      const url = URL.createObjectURL(blob);
+      const out = await depthModel(url);
+      URL.revokeObjectURL(url);
+      const im = out.depth;                         // RawImage, 1 Kanal, hell = nah
+      const tmp = new OffscreenCanvas(im.width, im.height), tg = tmp.getContext('2d');
+      const id = tg.createImageData(im.width, im.height);
+      for (let i = 0; i < im.width * im.height; i++) { const v = im.data[i * im.channels]; id.data.set([v, v, v, 255], i * 4); }
+      tg.putImageData(id, 0, 0);
+      const c2 = new OffscreenCanvas(w, h), g2 = c2.getContext('2d');
+      g2.imageSmoothingQuality = 'high'; g2.drawImage(tmp, 0, 0, w, h);
+      const d = g2.getImageData(0, 0, w, h).data, r = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) r[i] = d[i * 4] / 255;
+      return normieren(r);
+    } catch (e) {
+      console.warn('Tiefenmodell nicht verfügbar:', e);
+      depthFailed = true;
+    }
+  }
+  // Ersatz: unten nah, oben fern, kräftige Stellen etwas näher
+  const r = new Float32Array(w * h), rgb = src.rgb;
+  const sat = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const a = rgb[i * 3], b = rgb[i * 3 + 1], c = rgb[i * 3 + 2];
+    sat[i] = Math.max(a, b, c) - Math.min(a, b, c);
+  }
+  const sb = unschaerfe(sat, w, h, Math.round(w / 30));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; r[i] = 0.75 * (y / h) ** 1.3 + 0.25 * sb[i]; }
+  return normieren(r);
+}
+function normieren(a) {
+  let lo = Infinity, hi = -Infinity;
+  for (const v of a) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const s = hi > lo ? 1 / (hi - lo) : 1;
+  for (let i = 0; i < a.length; i++) a[i] = (a[i] - lo) * s;
+  return a;
+}
+
+// ---------- Bildwerkzeuge ----------
+function unschaerfe(a, w, h, r) {           // Kastenunschärfe, zweimal, trennbar
+  if (r < 1) return Float32Array.from(a);
+  let x = Float32Array.from(a), t = new Float32Array(a.length);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let y = 0; y < h; y++) {
+      let s = 0; const o = y * w;
+      for (let i = -r; i <= r; i++) s += x[o + Math.min(w - 1, Math.max(0, i))];
+      for (let i = 0; i < w; i++) {
+        t[o + i] = s / (2 * r + 1);
+        s += x[o + Math.min(w - 1, i + r + 1)] - x[o + Math.max(0, i - r)];
+      }
+    }
+    for (let i = 0; i < w; i++) {
+      let s = 0;
+      for (let j = -r; j <= r; j++) s += t[Math.min(h - 1, Math.max(0, j)) * w + i];
+      for (let j = 0; j < h; j++) {
+        x[j * w + i] = s / (2 * r + 1);
+        s += t[Math.min(h - 1, j + r + 1) * w + i] - t[Math.max(0, j - r) * w + i];
+      }
+    }
+  }
+  return x;
+}
+function schwelle(a, t) { const m = new Float32Array(a.length); for (let i = 0; i < a.length; i++) m[i] = a[i] >= t ? 1 : 0; return m; }
+function dehnen(m, w, h, r) { return schwelle(unschaerfe(m, w, h, r), 0.08); }
+function schrumpfen(m, w, h, r) { return schwelle(unschaerfe(m, w, h, r), 0.92); }
+
+// Push-Pull: füllt Farbe in Lücken aus den gültigen Pixeln
+function fuellen(rgb, wt, w, h) {
+  const lv = [{ w, h, c: Float32Array.from(rgb), m: Float32Array.from(wt) }];
+  for (let i = 0; i < lv[0].m.length; i++) for (let k = 0; k < 3; k++) lv[0].c[i * 3 + k] *= lv[0].m[i];
+  while (lv[lv.length - 1].w > 1 || lv[lv.length - 1].h > 1) {
+    const p = lv[lv.length - 1], W = Math.max(1, p.w >> 1), H = Math.max(1, p.h >> 1);
+    const c = new Float32Array(W * H * 3), m = new Float32Array(W * H);
+    for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
+      const X = Math.min(W - 1, x >> 1), Y = Math.min(H - 1, y >> 1), i = y * p.w + x, j = Y * W + X;
+      m[j] += p.m[i]; c[j * 3] += p.c[i * 3]; c[j * 3 + 1] += p.c[i * 3 + 1]; c[j * 3 + 2] += p.c[i * 3 + 2];
+    }
+    lv.push({ w: W, h: H, c, m });
+  }
+  const top = lv[lv.length - 1];
+  for (let i = 0; i < top.w * top.h; i++) {
+    const s = top.m[i];
+    for (let k = 0; k < 3; k++) top.c[i * 3 + k] = s > 0 ? top.c[i * 3 + k] / s : 0.5;
+    top.m[i] = 1;
+  }
+  for (let l = lv.length - 2; l >= 0; l--) {        // nach oben: Lücken aus gröberer Stufe (dort schon normiert)
+    const p = lv[l], q = lv[l + 1];
+    for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
+      const i = y * p.w + x, j = Math.min(q.h - 1, y >> 1) * q.w + Math.min(q.w - 1, x >> 1);
+      const s = p.m[i], a = Math.min(1, s);
+      for (let k = 0; k < 3; k++) {
+        const own = s > 0 ? p.c[i * 3 + k] / s : 0;
+        p.c[i * 3 + k] = a * own + (1 - a) * q.c[j * 3 + k];
+      }
+      p.m[i] = 1;
+    }
+  }
+  return lv[0].c;
+}
+
+// Farbpalette per k-means, Papierfarben
+function palette(rgb, n, k) {
+  const step = Math.max(1, Math.floor(n / 12000)), pts = [];
+  for (let i = 0; i < n; i += step) pts.push([rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]]);
+  const cs = [pts[Math.floor(pts.length / 2)].slice()];
+  while (cs.length < k) {                               // k-means++ (deterministisch: weitester Punkt)
+    let best = 0, bi = 0;
+    for (let i = 0; i < pts.length; i += 3) {
+      let dm = Infinity;
+      for (const c of cs) { const d = (pts[i][0] - c[0]) ** 2 + (pts[i][1] - c[1]) ** 2 + (pts[i][2] - c[2]) ** 2; if (d < dm) dm = d; }
+      if (dm > best) { best = dm; bi = i; }
+    }
+    cs.push(pts[bi].slice());
+  }
+  for (let it = 0; it < 10; it++) {
+    const s = cs.map(() => [0, 0, 0, 0]);
+    for (const p of pts) { const j = naechste(cs, p[0], p[1], p[2]); s[j][0] += p[0]; s[j][1] += p[1]; s[j][2] += p[2]; s[j][3]++; }
+    s.forEach((v, j) => { if (v[3]) cs[j] = [v[0] / v[3], v[1] / v[3], v[2] / v[3]]; });
+  }
+  // Papier: etwas heller, satter, kein reines Schwarz
+  return cs.map(([r, g, b]) => {
+    const l = 0.3 * r + 0.59 * g + 0.11 * b;
+    const sat = 1.18, lift = 0.06;
+    return [r, g, b].map(v => Math.min(1, Math.max(0.05, lift + (l + (v - l) * sat) * (1 - lift))));
+  });
+}
+function naechste(cs, r, g, b) {
+  let dm = Infinity, j = 0;
+  for (let i = 0; i < cs.length; i++) { const c = cs[i], d = (r - c[0]) ** 2 + (g - c[1]) ** 2 + (b - c[2]) ** 2; if (d < dm) { dm = d; j = i; } }
+  return j;
+}
+function modusFilter(lab, w, h, k) {                // 3×3-Mehrheit, entfernt Krümel
+  const out = new Uint8Array(lab.length), cnt = new Uint16Array(k);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    cnt.fill(0); let best = lab[y * w + x], bc = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const X = Math.min(w - 1, Math.max(0, x + dx)), Y = Math.min(h - 1, Math.max(0, y + dy)), v = lab[Y * w + X];
+      if (++cnt[v] > bc) { bc = cnt[v]; best = v; }
+    }
+    out[y * w + x] = best;
+  }
+  return out;
+}
+
+// Papierfaser: feines Rauschen, gleich für alle Ebenen
+let faser = null;
+function faserTextur(w, h) {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const a = new Float32Array(w * h);
+  for (let i = 0; i < a.length; i++) a[i] = rnd();
+  const b = unschaerfe(a, w, h, 1), c = unschaerfe(a, w, h, 6);
+  for (let i = 0; i < a.length; i++) a[i] = 0.6 * (a[i] - 0.5) + 1.4 * (b[i] - 0.5) + 3 * (c[i] - 0.5);
+  return a;
+}
+
+// ---------- Schneiden ----------
+function schneiden() {
+  const { w, h, rgb } = src, n = w * h;
+  const N = +$('ebenen').value, K = +$('farben').value, glatt = +$('glatt').value;
+  const kante = $('kante').checked;
+  const r = Math.max(1, Math.round(Math.max(w, h) / 1024 * (1 + glatt * 1.6)));
+
+  // Tiefe glätten, damit die Schnitte ruhig werden
+  const d = unschaerfe(depth, w, h, Math.max(1, r >> 1));
+  // Schwellen nach Quantilen: jede Ebene bekommt einen ähnlichen Anteil
+  const sorted = Float32Array.from(d).sort();
+  const t = [];
+  for (let k = 0; k < N; k++) t.push(k === 0 ? -1 : sorted[Math.floor(n * (0.18 + 0.82 * k / N))]);
+
+  // Masken: Ebene k = alles, was mindestens so nah ist wie t[k]; geglättet und ineinander geschachtelt
+  const masken = [];
+  for (let k = 0; k < N; k++) {
+    let m = k === 0 ? new Float32Array(n).fill(1) : schwelle(d, t[k]);
+    if (k > 0) {
+      m = schwelle(unschaerfe(m, w, h, r), 0.5);              // runde Konturen
+      m = schrumpfen(dehnen(m, w, h, r), w, h, r);             // kleine Löcher schliessen
+      m = dehnen(schrumpfen(m, w, h, r), w, h, r);             // Krümel entfernen
+      for (let i = 0; i < n; i++) m[i] *= masken[k - 1][i];
+    }
+    masken.push(m);
+  }
+
+  // Farben: Foto vorglätten, Palette, Mehrheitsfilter
+  const pre = new Float32Array(n * 3);
+  for (let c = 0; c < 3; c++) {
+    const ch = new Float32Array(n); for (let i = 0; i < n; i++) ch[i] = rgb[i * 3 + c];
+    const b = unschaerfe(ch, w, h, Math.max(1, Math.round(w / 500)));
+    for (let i = 0; i < n; i++) pre[i * 3 + c] = b[i];
+  }
+  const pal = palette(pre, n, K);
+  if (!faser || faser.length !== n) faser = faserTextur(w, h);
+
+  layers = [];
+  for (let k = 0; k < N; k++) {
+    const m = masken[k], next = masken[k + 1];
+    // eigene Pixel: in dieser Ebene, nicht von der nächsten verdeckt
+    const own = new Float32Array(n);
+    const nextIn = next ? schrumpfen(next, w, h, 2) : null;
+    for (let i = 0; i < n; i++) own[i] = m[i] && !(nextIn && nextIn[i]) ? 1 : 0;
+    const col = fuellen(pre, own, w, h);
+    let lab = new Uint8Array(n);
+    for (let i = 0; i < n; i++) lab[i] = naechste(pal, col[i * 3], col[i * 3 + 1], col[i * 3 + 2]);
+    lab = modusFilter(modusFilter(lab, w, h, K), w, h, K);
+
+    const rand = kante && k > 0 ? schwelle(unschaerfe(m, w, h, 2), 0.999) : null; // Innenfläche ohne Kante
+    const cv = new OffscreenCanvas(w, h), g = cv.getContext('2d'), id = g.createImageData(w, h), o = id.data;
+    // Tiefe hellt hintere Ebenen leicht auf (Luftperspektive)
+    const luft = 0.10 * (1 - k / Math.max(1, N - 1));
+    for (let i = 0; i < n; i++) {
+      const p = pal[lab[i]], f = 1 + 0.045 * faser[i];
+      let R = p[0] * f, G = p[1] * f, B = p[2] * f;
+      if (rand && m[i] && !rand[i]) { R = R * 0.55 + 0.45 * 0.97; G = G * 0.55 + 0.45 * 0.95; B = B * 0.55 + 0.45 * 0.9; }
+      R = R + (0.92 - R) * luft; G = G + (0.93 - G) * luft; B = B + (0.95 - B) * luft;
+      o[i * 4] = Math.min(255, R * 255); o[i * 4 + 1] = Math.min(255, G * 255); o[i * 4 + 2] = Math.min(255, B * 255);
+      o[i * 4 + 3] = m[i] ? 255 : 0;
+    }
+    g.putImageData(id, 0, 0);
+    layers.push({ canvas: cv });
+  }
+}
+
+// ---------- 3D ----------
+const canvas = $('bild');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1714);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const hemi = new THREE.HemisphereLight(0xfff4e6, 0x3a3028, 0.9);
+scene.add(hemi);
+const sonne = new THREE.DirectionalLight(0xffe2bd, 2.2);
+sonne.castShadow = true;
+sonne.shadow.mapSize.set(2048, 2048);
+sonne.shadow.bias = -0.0004;
+sonne.shadow.radius = 6;
+sonne.shadow.blurSamples = 16;
+scene.add(sonne, sonne.target);
+let welt = new THREE.Group(); scene.add(welt);
+let ebenenMeshes = [];
+let masse = { W: 2, H: 2, D: 1, dist: 6 };
+
+function zielFormat() {
+  return src ? src.w / src.h : 4 / 3;
+}
+function groesse() {
+  const a = zielFormat(), lang = COARSE ? 1280 : 1600;
+  const w = a >= 1 ? lang : Math.round(lang * a), h = a >= 1 ? Math.round(lang / a) : lang;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  // Anzeige: in den verfügbaren Platz einpassen
+  canvas.style.width = ''; canvas.style.height = '';
+  const maxW = buehne.clientWidth || innerWidth, maxH = innerHeight - 80;
+  const s = Math.min(maxW / w, maxH / h);
+  canvas.style.width = Math.round(w * s) + 'px'; canvas.style.height = Math.round(h * s) + 'px';
+}
+addEventListener('resize', () => src && groesse());
+
+function papierMaterial(farbe) {
+  return new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.95, metalness: 0 });
+}
+
+function szeneBauen() {
+  if (!src || !layers.length) return;
+  scene.remove(welt);
+  welt.traverse(o => { o.geometry?.dispose(); for (const m of [o.material, o.customDepthMaterial]) if (m) { m.map?.dispose(); m.dispose(); } });
+  welt = new THREE.Group(); scene.add(welt);
+  ebenenMeshes = [];
+
+  const N = layers.length, aspect = src.w / src.h;
+  const H = 2, W = H * aspect;
+  const D = 0.35 + 0.16 * +$('tiefe').value * N / 6;   // Abstand vorderste zu hinterster Ebene
+  // Kamera so, dass die vorderste Ebene das Bild füllt
+  const fov = camera.fov * Math.PI / 180;
+  const cam = camera.aspect;
+  const distH = (H / 2) / Math.tan(fov / 2), distW = (W / 2) / (Math.tan(fov / 2) * cam);
+  const dist = Math.max(distH, distW) * 1.02;
+  masse = { W, H, D, dist };
+
+  // seeded random for small handmade tilt
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+  for (let k = 0; k < N; k++) {
+    const z = -D + D * k / Math.max(1, N - 1);
+    const s = (dist - z) / dist;          // perspektivisch: von vorn deckungsgleich
+    const tex = new THREE.CanvasTexture(layers[k].canvas);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, transparent: false, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    // Ebene grösser als das Bild; die Randpixel werden gestreckt, damit beim Schwenken keine Kante sichtbar wird
+    const pad = k === 0 ? 1.25 : 1.12;
+    const geo = new THREE.PlaneGeometry(W * s * pad, H * s * pad);
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - 0.5) * pad + 0.5, (uv.getY(i) - 0.5) * pad + 0.5);
+    const mesh = new THREE.Mesh(geo, mat);
+    // Schatten nur vom Papier selbst, nicht vom gestreckten Rand: Schattentextur mit durchsichtigem Saum
+    const sc = document.createElement('canvas'); sc.width = src.w + 4; sc.height = src.h + 4;
+    sc.getContext('2d').drawImage(layers[k].canvas, 2, 2);
+    const stex = new THREE.CanvasTexture(sc);
+    mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: stex, alphaTest: 0.5, side: THREE.DoubleSide });
+    mesh.position.set(0, 0, z);
+    if (k > 0) { mesh.rotation.z = rnd() * 0.006; mesh.rotation.y = rnd() * 0.02; }
+    mesh.castShadow = k > 0; mesh.receiveShadow = true;
+    mesh.userData = { z0: z, ph: rnd() * 10 };
+    welt.add(mesh); ebenenMeshes.push(mesh);
+  }
+
+  if ($('rahmen').checked) {
+    // Kasten: Boden, Decke, Seiten aus hellem Karton; vorne ein Rahmen mit Fenster
+    const tief = D * 1.25 + 0.15, s0 = (dist + D) / dist * 1.08;
+    const bw = W * s0, bh = H * s0, zc = -tief / 2 + 0.06;
+    const karton = papierMaterial(0xe9e1d3);
+    const wand = (w, h, px, py, pz, ry, rx) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), karton);
+      m.position.set(px, py, pz); m.rotation.set(rx || 0, ry || 0, 0); m.receiveShadow = true; welt.add(m);
+    };
+    wand(bw, tief, 0, -bh / 2, zc, 0, -Math.PI / 2);
+    wand(bw, tief, 0, bh / 2, zc, 0, Math.PI / 2);
+    wand(tief, bh, -bw / 2, 0, zc, Math.PI / 2);
+    wand(tief, bh, bw / 2, 0, zc, -Math.PI / 2);
+    // Rahmen vorne
+    const fw = W * 1.02, fh = H * 1.02, rand = 0.09 * H;
+    const shape = new THREE.Shape();
+    shape.moveTo(-fw / 2 - rand, -fh / 2 - rand); shape.lineTo(fw / 2 + rand, -fh / 2 - rand);
+    shape.lineTo(fw / 2 + rand, fh / 2 + rand); shape.lineTo(-fw / 2 - rand, fh / 2 + rand);
+    const loch = new THREE.Path();
+    loch.moveTo(-fw / 2, -fh / 2); loch.lineTo(-fw / 2, fh / 2); loch.lineTo(fw / 2, fh / 2); loch.lineTo(fw / 2, -fh / 2);
+    shape.holes.push(loch);
+    const rahmen = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.04, bevelEnabled: false }), papierMaterial(0x2b2520));
+    rahmen.position.z = 0.12; rahmen.castShadow = false; rahmen.receiveShadow = true;
+    welt.add(rahmen);
+    masse.dist = dist * 1.16;
+  }
+  szeneEinstellen();
+}
+
+function szeneEinstellen() {
+  if (!src) return;
+  const L = +$('licht').value / 10;
+  const { W, H, D } = masse;
+  sonne.intensity = 0.8 + 2.6 * L;
+  hemi.intensity = 1.25 - 0.55 * L;
+  const sc = sonne.shadow.camera, e = Math.max(W, H) * 1.3;
+  sc.left = -e; sc.right = e; sc.top = e; sc.bottom = -e; sc.near = 0.1; sc.far = 30; sc.updateProjectionMatrix();
+}
+
+// Kamera: ruhige Schleife plus Zeiger
+let zeiger = { x: 0, y: 0, tx: 0, ty: 0 }, ziehen = null;
+canvas.addEventListener('pointermove', e => {
+  const r = canvas.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = ((e.clientY - r.top) / r.height) * 2 - 1;
+  if (e.pointerType === 'mouse' || ziehen) { zeiger.tx = x; zeiger.ty = y; }
+});
+canvas.addEventListener('pointerdown', e => { ziehen = true; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointerup', () => { ziehen = null; canvas.style.cursor = ''; });
+canvas.addEventListener('pointerleave', () => { if (!ziehen) { zeiger.tx = 0; zeiger.ty = 0; } });
+
+let t0 = performance.now(), aufnahme = null;
+function zeichnen(now) {
+  requestAnimationFrame(zeichnen);
+  if (!src || !ebenenMeshes.length) return;
+  const t = ((now - t0) / 1000) % LOOP / LOOP, p = 2 * Math.PI * t;
+  const B = +$('bewegung').value / 10;
+  const live = aufnahme ? 0 : 1;
+  zeiger.x += (zeiger.tx * live - zeiger.x) * 0.06; zeiger.y += (zeiger.ty * live - zeiger.y) * 0.06;
+  const { W, H, D, dist } = masse;
+  const ax = 0.16 * B * Math.sin(p) + 0.22 * zeiger.x;
+  const ay = 0.07 * B * Math.sin(2 * p) - 0.14 * zeiger.y;
+  const zoom = 1 - 0.05 * B * (0.5 - 0.5 * Math.cos(p));
+  const R = dist * zoom;
+  camera.position.set(R * Math.sin(ax) * Math.cos(ay), R * Math.sin(ay), R * Math.cos(ax) * Math.cos(ay) - D * 0.25 * 0);
+  camera.lookAt(0, 0, -D * 0.35);
+  // Licht schräg von oben links, wandert leicht mit
+  const L = +$('licht').value / 10;
+  const la = -0.6 + 0.12 * Math.sin(p);
+  sonne.position.set(Math.sin(la) * 6, 3.5 + 2 * L, 6);
+  sonne.target.position.set(0, 0, -D / 2);
+  // Ebenen atmen ein wenig (Papier ist nie ganz still)
+  for (let k = 1; k < ebenenMeshes.length; k++) {
+    const m = ebenenMeshes[k];
+    m.position.y = 0.004 * B * Math.sin(p * 2 + m.userData.ph);
+  }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(zeichnen);
+
+// ---------- Export ----------
+function laden_(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('png').onclick = () => {
+  renderer.render(scene, camera);
+  canvas.toBlob(b => laden_(b, 'diorama.png'), 'image/png');
+};
+$('video').onclick = () => {
+  if (aufnahme || !canvas.captureStream || !window.MediaRecorder) { status('Video wird von diesem Browser nicht unterstützt.'); return; }
+  const typen = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const typ = typen.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const stream = canvas.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType: typ, videoBitsPerSecond: 12e6 });
+  const teile = [];
+  rec.ondataavailable = e => e.data.size && teile.push(e.data);
+  rec.onstop = () => {
+    aufnahme = null; $('video').disabled = false;
+    const ext = typ.includes('mp4') ? 'mp4' : 'webm';
+    laden_(new Blob(teile, { type: typ || 'video/webm' }), 'diorama.' + ext);
+    status('Video gespeichert' + (ext === 'webm' ? ' (WebM).' : '.'));
+  };
+  aufnahme = rec; $('video').disabled = true;
+  zeiger.x = zeiger.y = 0; t0 = performance.now();
+  rec.start(500);
+  status('<span class="rec">Aufnahme läuft</span>, ' + LOOP + ' Sekunden …');
+  setTimeout(() => rec.stop(), LOOP * 1000 + 100);
+};
+</script>
+</body>
+</html>
