@@ -349,8 +349,16 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
       if (erstesMal) { zugeschlagen().forEach(function (l) { gedruckt[l.nr] = schluessel(l); }); erstesMal = false; }
       merken();
       zeichnen(); abarbeiten();
-    }, function (f) { S.fehlerAbfrage = (f && f.text) || 'Server nicht erreichbar'; zeichnen(); })
-      .then(function () { setTimeout(abfragen, TAKT); });
+    }, function (f) {
+      S.fehlerAbfrage = (f && f.text) || 'Server nicht erreichbar';
+      // Falscher Code: nicht weiter abfragen. Jede Abfrage zählt sonst als Fehlversuch und sperrt nach 200 pro Stunde alle Anmeldungen.
+      if (f && (f.fehler === 'token' || f.fehler === 'pause' || f.fehler === 'aktion')) {
+        S.gestoppt = true;
+        melden(f.fehler === 'aktion' ? 'Das ist ein Gästecode. Diese Seite braucht den Admin-Code.' :
+          f.fehler === 'pause' ? 'Zu viele falsche Codes. In einer Stunde neu laden.' : 'Diesen Code gibt es nicht. Bitte den Admin-Link der Abendseite verwenden.', true);
+      }
+      zeichnen();
+    }).then(function () { if (!S.gestoppt) setTimeout(abfragen, TAKT); });
   }
 
   // ------------------------------------------------------------------ Anzeige
