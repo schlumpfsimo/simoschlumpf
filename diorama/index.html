@@ -56,7 +56,7 @@ canvas#bild.weg{display:none}
     <a class="zurueck" href="/">Simo Schlumpf</a>
     <h1>Diorama</h1>
     <div class="sterne" aria-hidden="true"><svg viewBox="-1 -1 2 2"><path d="M0,-1L.2245,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.2245,-.309Z"/></svg><svg viewBox="-1 -1 2 2"><path d="M0,-1L.2245,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.2245,-.309Z"/></svg><svg viewBox="-1 -1 2 2"><path d="M0,-1L.2245,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.2245,-.309Z"/></svg></div>
-    <p>Ein Foto wird nach Tiefe in Papierebenen geschnitten und in einen Kasten gestellt. Alles läuft im Browser, das Bild verlässt das Gerät nicht.</p>
+    <p>Ein Foto wird nach Tiefe in Kartonstücke mit echter Dicke geschnitten und in einen Kasten gestellt. Alles läuft im Browser, das Bild verlässt das Gerät nicht.</p>
 
     <div class="knoepfe">
       <button class="knopf" id="waehlen">Foto wählen</button>
@@ -87,9 +87,10 @@ canvas#bild.weg{display:none}
     <div class="knoepfe">
       <button class="knopf hell" id="png" disabled>Bild speichern</button>
       <button class="knopf hell" id="video" disabled>Video 8 s</button>
+      <button class="knopf hell" id="glb" disabled>3D-Modell (GLB)</button>
     </div>
     <p id="status" class="klein" aria-live="polite"></p>
-    <p class="klein">Die Tiefe schätzt das Modell Depth Anything V2 (beim ersten Mal ca. 27 MB Download, danach im Cache). Ohne Verbindung zum Modell gilt eine einfache Schätzung: unten nah, oben fern. Ziehen oder Maus bewegen schwenkt die Kamera.</p>
+    <p class="klein">Die Tiefe schätzt das Modell Depth Anything V2 (beim ersten Mal ca. 27 MB Download, danach im Cache). Ohne Verbindung zum Modell gilt eine einfache Schätzung: unten nah, oben fern. Ziehen oder Maus bewegen schwenkt die Kamera. Das 3D-Modell öffnet sich in Blender.</p>
   </aside>
 
   <main class="buehne" id="buehne">
@@ -141,7 +142,7 @@ for (const id of ['ebenen', 'farben', 'glatt', 'tiefe', 'bewegung', 'licht']) {
     else szeneEinstellen();
   });
 }
-$('kante').onchange = spaeterSchneiden;
+$('kante').onchange = () => szeneBauen();
 $('rahmen').onchange = () => szeneBauen();
 $('format').onchange = () => { if (!voll) return; zuschneiden(); schneiden(); groesse(); szeneBauen(); };
 
@@ -170,7 +171,7 @@ async function laden(file) {
   await new Promise(r => setTimeout(r, 30));
   schneiden();
   $('leer').classList.add('weg'); $('bild').classList.remove('weg');
-  $('png').disabled = false; $('video').disabled = false;
+  $('png').disabled = false; $('video').disabled = false; $('glb').disabled = false;
   groesse(); szeneBauen();
   status(depthFailed ? 'Fertig. <b>Einfache Tiefenschätzung</b>, das Modell war nicht erreichbar.' : 'Fertig.');
 }
@@ -363,11 +364,100 @@ function faserTextur(w, h) {
   return a;
 }
 
+// ---------- Umrisse (Marching Squares) ----------
+// Liefert [{aussen:[[x,y]…], loecher:[[[x,y]…]]}] in Bildpixeln; die Form reicht über den Bildrand hinaus,
+// damit beim Schwenken keine Kante sichtbar wird.
+function konturen(m, w, h) {
+  const G = COARSE ? 260 : 360, sc = Math.max(w, h) / G;
+  const gw = Math.ceil(w / sc), gh = Math.ceil(h / sc), P = Math.round(0.1 * Math.max(gw, gh));
+  const GW = gw + 2 * P + 2, GH = gh + 2 * P + 2;
+  const mb = unschaerfe(m, w, h, Math.max(1, Math.round(sc / 2)));
+  const px = i => (i - 1 - P + 0.5) * sc;
+  const v = new Float32Array(GW * GH);
+  for (let j = 1; j < GH - 1; j++) for (let i = 1; i < GW - 1; i++) {
+    const x = Math.min(w - 1, Math.max(0, px(i))), y = Math.min(h - 1, Math.max(0, px(j)));
+    const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(w - 1, x0 + 1), y1 = Math.min(h - 1, y0 + 1), fx = x - x0, fy = y - y0;
+    v[j * GW + i] = (mb[y0 * w + x0] * (1 - fx) + mb[y0 * w + x1] * fx) * (1 - fy) + (mb[y1 * w + x0] * (1 - fx) + mb[y1 * w + x1] * fx) * fy;
+  }
+  const pt = new Map(), nb = new Map();
+  const punkt = (id, ax, ay, va, bx, by, vb) => {
+    if (!pt.has(id)) { const t = (0.5 - va) / ((vb - va) || 1e-6); pt.set(id, [px(ax + (bx - ax) * t), px(ay + (by - ay) * t)]); }
+    return id;
+  };
+  const link = (p, q) => { (nb.get(p) || nb.set(p, []).get(p)).push(q); (nb.get(q) || nb.set(q, []).get(q)).push(p); };
+  const V0 = GW * GH;
+  for (let j = 0; j < GH - 1; j++) for (let i = 0; i < GW - 1; i++) {
+    const a = v[j * GW + i], b = v[j * GW + i + 1], c = v[(j + 1) * GW + i + 1], d = v[(j + 1) * GW + i];
+    const cs = (a >= .5) << 3 | (b >= .5) << 2 | (c >= .5) << 1 | (d >= .5);
+    if (cs === 0 || cs === 15) continue;
+    const T = () => punkt(j * GW + i, i, j, a, i + 1, j, b);
+    const B = () => punkt((j + 1) * GW + i, i, j + 1, d, i + 1, j + 1, c);
+    const L = () => punkt(V0 + j * GW + i, i, j, a, i, j + 1, d);
+    const R = () => punkt(V0 + j * GW + i + 1, i + 1, j, b, i + 1, j + 1, c);
+    const mitte = (a + b + c + d) / 4 >= .5;
+    switch (cs) {
+      case 1: case 14: link(L(), B()); break;
+      case 2: case 13: link(B(), R()); break;
+      case 3: case 12: link(L(), R()); break;
+      case 4: case 11: link(T(), R()); break;
+      case 6: case 9: link(T(), B()); break;
+      case 7: case 8: link(L(), T()); break;
+      case 5: if (mitte) { link(L(), T()); link(B(), R()); } else { link(T(), R()); link(L(), B()); } break;
+      case 10: if (mitte) { link(T(), R()); link(L(), B()); } else { link(L(), T()); link(B(), R()); } break;
+    }
+  }
+  // Segmente zu geschlossenen Linien verbinden
+  const loops = [], gesehen = new Set();
+  for (const start of nb.keys()) {
+    if (gesehen.has(start)) continue;
+    const l = []; let prev = -1, cur = start;
+    while (cur !== undefined && !gesehen.has(cur)) {
+      gesehen.add(cur); l.push(pt.get(cur));
+      const n2 = nb.get(cur); const nx = n2[0] !== prev ? n2[0] : n2[1];
+      prev = cur; cur = nx;
+    }
+    if (l.length >= 3) loops.push(l);
+  }
+  const flaeche = l => { let A = 0; for (let i = 0, j = l.length - 1; i < l.length; j = i++) A += (l[j][0] - l[i][0]) * (l[j][1] + l[i][1]); return A / 2; };
+  const minA = 0.0006 * w * h;
+  const gut = loops.map(l => ({ l: vereinfachen(l, 0.3 * sc), A: Math.abs(flaeche(l)) })).filter(o => o.A > minA && o.l.length >= 3);
+  const innen = (p, l) => {
+    let c = false;
+    for (let i = 0, j = l.length - 1; i < l.length; j = i++)
+      if ((l[i][1] > p[1]) !== (l[j][1] > p[1]) && p[0] < (l[j][0] - l[i][0]) * (p[1] - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) c = !c;
+    return c;
+  };
+  for (const o of gut) { o.um = gut.filter(q => q !== o && q.A > o.A && innen(o.l[0], q.l)); o.tiefe = o.um.length; }
+  const formen = gut.filter(o => o.tiefe % 2 === 0).map(o => ({ o, aussen: o.l, loecher: [] }));
+  for (const o of gut) if (o.tiefe % 2 === 1) {
+    const eltern = o.um.filter(q => q.tiefe === o.tiefe - 1).sort((a, b) => a.A - b.A)[0];
+    const f = formen.find(f => f.o === eltern); if (f) f.loecher.push(o.l);
+  }
+  return formen.map(({ aussen, loecher }) => ({ aussen, loecher }));
+}
+function vereinfachen(l, tol) {                     // Douglas-Peucker für geschlossene Linien
+  if (l.length < 8) return l;
+  let far = 0, fd = -1;
+  for (let i = 1; i < l.length; i++) { const d = (l[i][0] - l[0][0]) ** 2 + (l[i][1] - l[0][1]) ** 2; if (d > fd) { fd = d; far = i; } }
+  const dp = (pts) => {
+    const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+    const st = [[0, pts.length - 1]];
+    while (st.length) {
+      const [a, b] = st.pop(); let md = 0, mi = -1;
+      const [ax, ay] = pts[a], [bx, by] = pts[b], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1e-9;
+      for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * (pts[i][0] - ax) - dx * (pts[i][1] - ay)) / L; if (d > md) { md = d; mi = i; } }
+      if (md > tol) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
+    }
+    return pts.filter((_, i) => keep[i]);
+  };
+  const A = dp(l.slice(0, far + 1)), B = dp(l.slice(far).concat([l[0]]));
+  return A.slice(0, -1).concat(B.slice(0, -1));
+}
+
 // ---------- Schneiden ----------
 function schneiden() {
   const { w, h, rgb } = src, n = w * h;
   const N = +$('ebenen').value, K = +$('farben').value, glatt = +$('glatt').value;
-  const kante = $('kante').checked;
   const r = Math.max(1, Math.round(Math.max(w, h) / 1024 * (1 + glatt * 1.6)));
 
   // Tiefe glätten, damit die Schnitte ruhig werden
@@ -405,27 +495,25 @@ function schneiden() {
     const m = masken[k], next = masken[k + 1];
     // eigene Pixel: in dieser Ebene, nicht von der nächsten verdeckt
     const own = new Float32Array(n);
-    const nextIn = next ? schrumpfen(next, w, h, 2) : null;
+    const nextIn = next ? dehnen(next, w, h, 2) : null;
     for (let i = 0; i < n; i++) own[i] = m[i] && !(nextIn && nextIn[i]) ? 1 : 0;
     const col = fuellen(pre, own, w, h);
     let lab = new Uint8Array(n);
     for (let i = 0; i < n; i++) lab[i] = naechste(pal, col[i * 3], col[i * 3 + 1], col[i * 3 + 2]);
     lab = modusFilter(modusFilter(lab, w, h, K), w, h, K);
 
-    const rand = kante && k > 0 ? schwelle(unschaerfe(m, w, h, 2), 0.999) : null; // Innenfläche ohne Kante
     const cv = new OffscreenCanvas(w, h), g = cv.getContext('2d'), id = g.createImageData(w, h), o = id.data;
     // Tiefe hellt hintere Ebenen leicht auf (Luftperspektive)
     const luft = 0.10 * (1 - k / Math.max(1, N - 1));
     for (let i = 0; i < n; i++) {
       const p = pal[lab[i]], f = 1 + 0.045 * faser[i];
       let R = p[0] * f, G = p[1] * f, B = p[2] * f;
-      if (rand && m[i] && !rand[i]) { R = R * 0.55 + 0.45 * 0.97; G = G * 0.55 + 0.45 * 0.95; B = B * 0.55 + 0.45 * 0.9; }
       R = R + (0.92 - R) * luft; G = G + (0.93 - G) * luft; B = B + (0.95 - B) * luft;
       o[i * 4] = Math.min(255, R * 255); o[i * 4 + 1] = Math.min(255, G * 255); o[i * 4 + 2] = Math.min(255, B * 255);
-      o[i * 4 + 3] = m[i] ? 255 : 0;
+      o[i * 4 + 3] = 255;                                   // Form kommt aus der Geometrie
     }
     g.putImageData(id, 0, 0);
-    layers.push({ canvas: cv });
+    layers.push({ canvas: cv, formen: k > 0 ? konturen(m, w, h) : null });
   }
 }
 
@@ -492,26 +580,42 @@ function szeneBauen() {
   masse = { W, H, D, dist };
 
   // seeded random for small handmade tilt
+  const DICKE = 0.018 * H / 2, hell = $('kante').checked;
   let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
   for (let k = 0; k < N; k++) {
     const z = -D + D * k / Math.max(1, N - 1);
     const s = (dist - z) / dist;          // perspektivisch: von vorn deckungsgleich
     const tex = new THREE.CanvasTexture(layers[k].canvas);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, transparent: false, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
     tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-    // Ebene grösser als das Bild; die Randpixel werden gestreckt, damit beim Schwenken keine Kante sichtbar wird
-    const pad = k === 0 ? 1.25 : 1.12;
-    const geo = new THREE.PlaneGeometry(W * s * pad, H * s * pad);
-    const uv = geo.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - 0.5) * pad + 0.5, (uv.getY(i) - 0.5) * pad + 0.5);
-    const mesh = new THREE.Mesh(geo, mat);
-    // Schatten nur vom Papier selbst, nicht vom gestreckten Rand: Schattentextur mit durchsichtigem Saum
-    const sc = document.createElement('canvas'); sc.width = src.w + 4; sc.height = src.h + 4;
-    sc.getContext('2d').drawImage(layers[k].canvas, 2, 2);
-    const stex = new THREE.CanvasTexture(sc);
-    mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: stex, alphaTest: 0.5, side: THREE.DoubleSide });
-    mesh.position.set(0, 0, z);
+    let mesh;
+    if (k === 0) {
+      // Rückwand: flaches Blatt, grösser als das Bild, Randpixel gestreckt
+      const pad = 1.25, geo = new THREE.PlaneGeometry(W * s * pad, H * s * pad), uv = geo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - 0.5) * pad + 0.5, (uv.getY(i) - 0.5) * pad + 0.5);
+      mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0 }));
+    } else {
+      // Karton mit Dicke: Umriss extrudiert, Vorderseite bedruckt, Schnittkante als eigene Fläche
+      const X = x => (x / src.w - 0.5) * W, Y = y => (0.5 - y / src.h) * H;
+      const shapes = layers[k].formen.map(f => {
+        const sh = new THREE.Shape(f.aussen.map(([x, y]) => new THREE.Vector2(X(x), Y(y))));
+        sh.holes = f.loecher.map(l => new THREE.Path(l.map(([x, y]) => new THREE.Vector2(X(x), Y(y)))));
+        return sh;
+      });
+      if (!shapes.length) continue;
+      const geo = new THREE.ExtrudeGeometry(shapes, { depth: DICKE, bevelEnabled: false, curveSegments: 1 });
+      const pos = geo.attributes.position, uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / W + 0.5, pos.getY(i) / H + 0.5);
+      uv.needsUpdate = true;
+      geo.computeVertexNormals();
+      const vorne = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0 });
+      const kante = hell
+        ? new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 1, metalness: 0 })
+        : new THREE.MeshStandardMaterial({ map: tex, color: 0xb8b0a4, roughness: 1, metalness: 0 });
+      mesh = new THREE.Mesh(geo, [vorne, kante]);
+      mesh.scale.set(s, s, 1);
+    }
+    mesh.position.set(0, 0, k === 0 ? z : z - DICKE);
     if (k > 0) { mesh.rotation.z = rnd() * 0.006; mesh.rotation.y = rnd() * 0.02; }
     mesh.castShadow = k > 0; mesh.receiveShadow = true;
     mesh.userData = { z0: z, ph: rnd() * 10 };
@@ -577,8 +681,8 @@ function zeichnen(now) {
   const live = aufnahme ? 0 : 1;
   zeiger.x += (zeiger.tx * live - zeiger.x) * 0.06; zeiger.y += (zeiger.ty * live - zeiger.y) * 0.06;
   const { W, H, D, dist } = masse;
-  const ax = 0.16 * B * Math.sin(p) + 0.22 * zeiger.x;
-  const ay = 0.07 * B * Math.sin(2 * p) - 0.14 * zeiger.y;
+  const ax = 0.16 * B * Math.sin(p) + 0.45 * zeiger.x;
+  const ay = 0.07 * B * Math.sin(2 * p) - 0.3 * zeiger.y;
   const zoom = 1 - 0.05 * B * (0.5 - 0.5 * Math.cos(p));
   const R = dist * zoom;
   camera.position.set(R * Math.sin(ax) * Math.cos(ay), R * Math.sin(ay), R * Math.cos(ax) * Math.cos(ay) - D * 0.25 * 0);
@@ -607,6 +711,15 @@ function laden_(blob, name) {
 $('png').onclick = () => {
   renderer.render(scene, camera);
   canvas.toBlob(b => laden_(b, 'diorama.png'), 'image/png');
+};
+$('glb').onclick = async () => {
+  status('3D-Modell wird verpackt …');
+  try {
+    const { GLTFExporter } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/exporters/GLTFExporter.js');
+    const glb = await new GLTFExporter().parseAsync(welt, { binary: true, maxTextureSize: 2048 });
+    laden_(new Blob([glb], { type: 'model/gltf-binary' }), 'diorama.glb');
+    status('3D-Modell gespeichert. Öffnen mit Blender oder einem GLB-Betrachter.');
+  } catch (e) { console.warn(e); status('Das 3D-Modell liess sich nicht erstellen.'); }
 };
 $('video').onclick = () => {
   if (aufnahme || !canvas.captureStream || !window.MediaRecorder) { status('Video wird von diesem Browser nicht unterstützt.'); return; }
