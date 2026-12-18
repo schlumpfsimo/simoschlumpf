@@ -133,6 +133,7 @@ function aktionEinliefern_(ctx, a) {
       'Nr': nr, 'Einliefernde': ctx.gast['Bietnummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Material': f.material, 'Beschreibung': f.beschreibung,
       'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
     });
+    try { mailMeldungLos_(ctx.gast, l, 'Neues Los'); } catch (x) { console.error(x); }
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };
   });
 }
@@ -166,6 +167,7 @@ function aktionZurueckziehen_(ctx, a) {
     l['Status'] = 'zurückgezogen';
     l['Geändert'] = zeitstempel_();
     aktualisieren_('Lose', l);
+    try { mailMeldungLos_(ctx.gast, l, 'Los zurückgezogen'); } catch (x) { console.error(x); }
     return { nr: zahl_(l['Nr']) };
   });
 }
@@ -189,11 +191,13 @@ function aktionAntworten_(ctx, a) {
   var g = ctx.gast;
   if ((!strasse || !ort) && !g['Adresse']) throw fehler_('adresse', 'Bitte die Adresse für die Einladung angeben.');
   return gesperrt_(function () {
+    var vorher = { antwort: g['Antwort'] || '', geantwortet: !!g['Geantwortet'] };
     g['Vorname'] = vorname; g['Name'] = name; g['E-Mail'] = email;
     if (strasse && ort) g['Adresse'] = strasse + ', ' + ort;
     g['Antwort'] = antwort; g['Geantwortet'] = zeitstempel_();
     aktualisieren_('Gaeste', g);
     try { mailBestaetigung_(g); } catch (x) { console.error(x); }
+    try { mailMeldung_(g, vorher); } catch (x) { console.error(x); }
     return { gast: { name: anzeigename_(g), vorname: vorname, nachname: name, email: email, antwort: antwort, adresse: true } };
   });
 }

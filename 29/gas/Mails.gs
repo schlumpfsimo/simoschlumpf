@@ -72,6 +72,54 @@ function mailBestaetigung_(g) {
   mailAn_(g, 'Bestätigung', { Antwort: satz, Kalender: kal.join('\n\n') });
 }
 
+/** Kurze Meldung an das Konto, dem das Skript gehört (Einstellung «Mail an mich»). */
+function meldungSenden_(betreff, zeilen, bietnummer) {
+  if (!jaNein_(einstellung_('Mail an mich'))) return;
+  var an = Session.getEffectiveUser().getEmail();
+  if (!an) return;
+  betreff = "Simotheby's: " + betreff;
+  try { zeilen = zeilen.concat(['', SpreadsheetApp.getActiveSpreadsheet().getUrl()]); } catch (x) { /* ohne Link */ }
+  var status = 'gesendet';
+  try { MailApp.sendEmail({ to: an, subject: betreff, body: zeilen.join('\n'), name: MAIL_ABSENDER }); }
+  catch (x) { status = 'Fehler: ' + (x && x.message ? x.message : x); }
+  try {
+    anhaengen_('Mails', { 'Zeit': zeitstempel_(), 'Art': 'Meldung', 'Bietnummer': bietnummer || '', 'An': an, 'Betreff': betreff, 'Status': status });
+  } catch (x) { /* Protokoll ist nicht wichtig */ }
+}
+
+/** Nach dem Save the date: Anmeldung oder geänderte Antwort. vorher: { antwort, geantwortet } vor dem Speichern. */
+function mailMeldung_(g, vorher) {
+  var name = anzeigename_(g), antwort = g['Antwort'];
+  var art = !vorher.geantwortet ? 'Anmeldung' : vorher.antwort && vorher.antwort !== antwort ? 'Antwort geändert' : 'Angaben geändert';
+  var stand = { komme: 0, online: 0, nicht: 0, offen: 0 };
+  lesen_('Gaeste').forEach(function (x) {
+    if (!(x['Name'] || x['Vorname'])) return;
+    var a = String(x['Antwort'] || '');
+    if (a === 'komme' || a === 'online' || a === 'nicht') stand[a]++; else stand.offen++;
+  });
+  meldungSenden_(art + ' ' + name + ', ' + antwort, [
+    name + ' (Nr. ' + g['Bietnummer'] + ') hat geantwortet: ' + antwort + (art === 'Antwort geändert' ? ' (vorher: ' + vorher.antwort + ')' : ''),
+    '',
+    'E-Mail: ' + (g['E-Mail'] || ''),
+    'Adresse: ' + (g['Adresse'] || ''),
+    'Sprache: ' + (sprache_(g) === 'en' ? 'Englisch' : 'Deutsch'),
+    '',
+    'Stand: ' + stand.komme + ' kommen, ' + stand.online + ' online, ' + stand.nicht + ' nicht, ' + stand.offen + ' offen'
+  ], g['Bietnummer']);
+}
+
+/** Neues oder zurückgezogenes Los. art: 'Neues Los' oder 'Los zurückgezogen'. */
+function mailMeldungLos_(g, l, art) {
+  var name = anzeigename_(g);
+  var aktiv = lesen_('Lose').filter(function (x) { return x['Status'] !== 'zurückgezogen'; }).length;
+  var zeilen = [art + ' von ' + name + ' (Nr. ' + g['Bietnummer'] + ')', '', 'Los ' + l['Nr'] + ': ' + l['Titel'], 'Art: ' + (l['Art'] || '')];
+  if (l['Material']) zeilen.push('Material / Technik: ' + l['Material']);
+  zeilen.push('Bild: ' + (l['Bild'] ? 'ja' : 'nein'));
+  if (l['Beschreibung']) zeilen.push('', l['Beschreibung']);
+  zeilen.push('', 'Lose im Katalog: ' + aktiv);
+  meldungSenden_(art + ': ' + l['Titel'] + ' (' + name + ')', zeilen, g['Bietnummer']);
+}
+
 /** Beim Zuschlag an die kaufende Person, mit Beleg wie auf dem Bondrucker. */
 function mailZuschlag_(los, preis, bietnummer) {
   if (!jaNein_(einstellung_('Mail beim Zuschlag'))) return;

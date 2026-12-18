@@ -44,6 +44,7 @@ var EINSTELLUNGEN_STANDARD = [
   ['Beginn', '2027-01-29 20:30', 'Beginn der Auktion (Countdown auf der Live-Seite), Zeit in Basel.'],
   ['Online bieten', 'ja', 'ja/nein: Dürfen Gäste am Abend auf der Live-Seite mitbieten?'],
   ['Mail nach Antwort', 'ja', 'ja/nein: Bestätigung per Mail, sobald ein Gast das Save the date ausfüllt.'],
+  ['Mail an mich', 'ja', 'ja/nein: Kurze Mail an das Konto, dem das Skript gehört: bei jeder Anmeldung, geänderten Antwort, jedem neuen und zurückgezogenen Los.'],
   ['Mail beim Zuschlag', 'ja', 'ja/nein: Mail an die kaufende Person bei jedem Zuschlag.'],
   ['Auktion läuft', 'nein', 'ja/nein: Sehen die Gäste auf der Live-Seite das laufende Los? Bei nein Countdown. Die Abendseite fragt beim ersten Los nach.'],
   ['Losnummern zeigen', 'nein', 'ja/nein: Sehen die Gäste die Losnummern? «Katalog nummerieren» in der Übersicht schaltet auf ja.'],

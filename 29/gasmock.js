@@ -111,6 +111,7 @@
         } }; },
         getFileById: function (id) { if (!zustand.dateien[id]) throw new Error('Datei fehlt'); return datei(id); }
       },
+      Session: { getEffectiveUser: function () { return { getEmail: function () { return 'direktor@demo.invalid'; } }; } },
       MailApp: {
         sendEmail: function (o) { zustand.mails = zustand.mails || []; zustand.mails.push(o); merke(); },
         getRemainingDailyQuota: function () { return 100 - ((zustand.mails || []).length % 100); }
