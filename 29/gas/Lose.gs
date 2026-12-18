@@ -41,11 +41,23 @@ function zuschlaege_() {
   return m;
 }
 
+/** Übersetzungen eines Loses (von Hand im Blatt «Lose»). sprache: Sprache des Originals. */
+var UE_FELDER = ['Titel', 'Material', 'Beschreibung'];
+function uebersetzung_(l) {
+  return { sprache: l['Sprache'] === 'en' ? 'en' : 'de', ue: { titel: l['Titel übersetzt'] || '', material: l['Material übersetzt'] || '', beschreibung: l['Beschreibung übersetzt'] || '' } };
+}
+/** Text eines Loses in der Sprache sp: Original oder, falls vorhanden, die Übersetzung. feld: 'Titel', 'Material', 'Beschreibung'. */
+function losText_(l, feld, sp) {
+  var orig = l['Sprache'] === 'en' ? 'en' : 'de';
+  if ((sp === 'en' ? 'en' : 'de') === orig) return l[feld] || '';
+  return l[feld + ' übersetzt'] || l[feld] || '';
+}
+
 function losAlsObjekt_(l, angaben, code, zuschlaege) {
   var liste = angaben[l['Nr']] || [];
   var meine = liste.filter(function (a) { return a.code === code; })[0];
   var z = zuschlaege && zuschlaege[l['Nr']];
-  return {
+  return Object.assign(uebersetzung_(l), {
     ergebnis: z ? { status: z['Status'], preis: zahl_(z['Preis']) } : null,
     nr: zahl_(l['Nr']),
     art: l['Art'],
@@ -56,7 +68,7 @@ function losAlsObjekt_(l, angaben, code, zuschlaege) {
     eigen: !!code && l['Code'] === code,
     schaetzung: schaetzung_(liste.map(function (a) { return a.betrag; }), zahl_(einstellung_('Schätzung ab'))),
     meine: meine ? meine.betrag : null
-  };
+  });
 }
 
 function aktionStart_(ctx) {
@@ -96,11 +108,11 @@ function abrechnungGast_(ctx, g, zs) {
     var z = zs[l['Nr']];
     if (!z || z['Status'] !== 'zugeschlagen') return;
     if (z['Bietnummer'] === g['Bietnummer']) {
-      gekauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), von: nachCode[l['Code']] || '' });
+      gekauft.push(Object.assign(uebersetzung_(l), { nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), von: nachCode[l['Code']] || '' }));
       summe += zahl_(z['Preis']);
       if (!jaNein_(z['Bezahlt'])) bezahlt = false;
     }
-    if (l['Code'] === ctx.code) verkauft.push({ nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), an: nachNr[z['Bietnummer']] || ('Nr. ' + z['Bietnummer']) });
+    if (l['Code'] === ctx.code) verkauft.push(Object.assign(uebersetzung_(l), { nr: zahl_(l['Nr']), titel: l['Titel'], preis: zahl_(z['Preis']), an: nachNr[z['Bietnummer']] || ('Nr. ' + z['Bietnummer']) }));
   });
   return { gekauft: gekauft, verkauft: verkauft, summe: summe, bezahlt: gekauft.length > 0 && bezahlt, hinweis: text_('Zahlungshinweis', 'de'), hinweis_en: text_('Zahlungshinweis', 'en') };
 }
@@ -131,7 +143,9 @@ function aktionEinliefern_(ctx, a) {
     var jetzt = zeitstempel_();
     var l = anhaengen_('Lose', {
       'Nr': nr, 'Einliefernde': ctx.gast['Bietnummer'] || '', 'Code': ctx.code, 'Art': f.art, 'Titel': f.titel, 'Material': f.material, 'Beschreibung': f.beschreibung,
-      'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': ''
+      'Bild': bild, 'Vorschau': vorschau, 'Eingeliefert': jetzt, 'Geändert': jetzt, 'Status': 'eingeliefert', 'Reihenfolge': '',
+      // Sprache, in der der Gast schreibt (gewählte Sprache der Seite, sonst die des Gasts). Übersetzt wird von Hand.
+      'Sprache': a.sprache === 'en' || a.sprache === 'de' ? a.sprache : sprache_(ctx.gast)
     });
     try { mailMeldungLos_(ctx.gast, l, 'Neues Los'); } catch (x) { console.error(x); }
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };
@@ -153,9 +167,13 @@ function aktionBearbeiten_(ctx, a) {
     if (a.bild || a.bildEntfernen) { bildLoeschen_(l['Bild']); bildLoeschen_(l['Vorschau']); l['Bild'] = ''; l['Vorschau'] = ''; }
     if (a.bild) l['Bild'] = bildSpeichern_(a.bild, 'Los ' + l['Nr'] + '.jpg');
     if (a.bild && a.vorschau) l['Vorschau'] = bildSpeichern_(a.vorschau, 'Los ' + l['Nr'] + ' klein.jpg');
+    // Geänderter Text: Übersetzung dieses Felds verwerfen (sie passt nicht mehr) und melden
+    var neu = { Titel: f.titel, Material: f.material, Beschreibung: f.beschreibung }, geaendert = [];
+    UE_FELDER.forEach(function (k) { if ((l[k] || '') !== neu[k]) { geaendert.push(k); l[k + ' übersetzt'] = ''; } });
     l['Art'] = f.art; l['Titel'] = f.titel; l['Material'] = f.material; l['Beschreibung'] = f.beschreibung;
     l['Geändert'] = zeitstempel_();
     aktualisieren_('Lose', l);
+    if (geaendert.length) { try { mailMeldungLos_(ctx.gast, l, 'Los geändert', geaendert); } catch (x) { console.error(x); } }
     return { los: losAlsObjekt_(l, angaben_(), ctx.code) };
   });
 }

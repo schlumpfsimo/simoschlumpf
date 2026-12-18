@@ -27,6 +27,9 @@
     if (!a) return;
     e.preventDefault();
     SP.setzen(a.dataset.sprache, true);
+    // Lostexte in der neuen Sprache (Übersetzung oder Original)
+    if (S.daten) A.lokalisieren(S.daten);
+    if (liveDaten) A.lokalisieren(liveDaten);
     if (S.daten) { aufbauen(S.daten); } else eingabe('');
   });
   // «Antwort ändern» und «Antwort» im Fuss: Nach dem Absenden steht die Seite schon auf #antwort,
@@ -633,7 +636,9 @@
     var form = document.getElementById('form');
     var $ = function (id) { return document.getElementById(id); };
     var titel = $('titel'), besch = $('beschreibung'), mat = $('material');
-    titel.value = l ? l.titel : ''; besch.value = l ? l.beschreibung : ''; mat.value = l ? (l.material || '') : '';
+    // Bearbeiten immer im Original, in der Sprache, in der der Gast geschrieben hat
+    var o = l ? (l.orig || l) : null;
+    titel.value = o ? o.titel || '' : ''; besch.value = o ? o.beschreibung || '' : ''; mat.value = o ? (o.material || '') : '';
     function zaehlen() { $('zaehler').textContent = besch.value.length > 1200 ? (1500 - besch.value.length) + ' Zeichen übrig' : ''; }
     besch.addEventListener('input', zaehlen); zaehlen();
     titel.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); mat.focus(); } });
@@ -699,7 +704,7 @@
       if (!e.art) { A.status(sst, 'Bitte unter 1 die Art ankreuzen.', true); return; }
       if (!titel.value.trim()) { A.status(sst, 'Bitte unter 2 einen Titel eintragen.', true); titel.focus(); return; }
       var senden = $('senden');
-      var daten = { art: e.art, titel: titel.value, material: mat.value, beschreibung: besch.value };
+      var daten = { art: e.art, titel: titel.value, material: mat.value, beschreibung: besch.value, sprache: SP.aktiv };
       if (l) { daten.nr = l.nr; if (e.bildWeg && !aktuell()) daten.bildEntfernen = true; }
       senden.disabled = true;
       A.status(sst, 'Wird gesendet.');

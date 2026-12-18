@@ -142,6 +142,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   var token = q.get('t') || '';
   if (!token) return;
   window.AUKTION_TOKEN = token;
+  window.AUKTION_SPRACHE = 'de';   // Abendseite und Beamer deutsch (Lostexte: deutsche Fassung)
   var S = { lose: [], bieter: [], einst: {}, i: 0, gebote: [], hammer: 0, schritt: '5', start: null, puffer: '', meldung: '', fehler: false };
   var SCHRITTE = ['5', '10', '20', '50', 'staffel'];
 
@@ -520,7 +521,7 @@ details.hilfe summary{cursor:pointer;font-size:15px;color:var(--grau)}
   function belegDaten(l) {
     var e = l.ergebnis, b = bieterInfo(e.bieternummer) || {};
     return {
-      nr: l.nr, titel: l.titel, art: l.art, einlieferer: l.einlieferer, preis: e.preis,
+      nr: l.nr, titel: A.losText(l, 'titel', b.sprache || 'de'), art: l.art, einlieferer: l.einlieferer, preis: e.preis,
       bieter: e.bieternummer, name: b.benannt ? b.name : '', twint: S.twint, sprache: b.sprache || 'de',
       abholung: (b.sprache === 'en' && S.hinweise.abholung_en) || S.hinweise.abholung || '',
       zahlung: (b.sprache === 'en' && S.hinweise.zahlung_en) || S.hinweise.zahlung || ''

@@ -108,14 +108,20 @@ function mailMeldung_(g, vorher) {
   ], g['Bietnummer']);
 }
 
-/** Neues oder zurückgezogenes Los. art: 'Neues Los' oder 'Los zurückgezogen'. */
-function mailMeldungLos_(g, l, art) {
+/** Neues, geändertes oder zurückgezogenes Los. art: 'Neues Los', 'Los geändert', 'Los zurückgezogen'. felder: geänderte Felder. */
+function mailMeldungLos_(g, l, art, felder) {
   var name = anzeigename_(g);
   var aktiv = lesen_('Lose').filter(function (x) { return x['Status'] !== 'zurückgezogen'; }).length;
+  var orig = l['Sprache'] === 'en' ? 'en' : 'de', ziel = orig === 'en' ? 'Deutsche' : 'Englische';
   var zeilen = [art + ' von ' + name + ' (Nr. ' + g['Bietnummer'] + ')', '', 'Los ' + l['Nr'] + ': ' + l['Titel'], 'Art: ' + (l['Art'] || '')];
   if (l['Material']) zeilen.push('Material / Technik: ' + l['Material']);
   zeilen.push('Bild: ' + (l['Bild'] ? 'ja' : 'nein'));
   if (l['Beschreibung']) zeilen.push('', l['Beschreibung']);
+  if (art !== 'Los zurückgezogen') {
+    zeilen.push('', 'Geschrieben auf ' + (orig === 'en' ? 'Englisch' : 'Deutsch') + '. ' +
+      (felder ? 'Geändert: ' + felder.join(', ') + '. Die Übersetzung dieser Felder ist gelöscht.' : 'Übersetzung fehlt noch.'),
+      'Auftrag: Los ' + l['Nr'] + ' ins ' + ziel + ' übersetzen (Blatt «Lose», Spalten «… übersetzt»).');
+  }
   zeilen.push('', 'Lose im Katalog: ' + aktiv);
   meldungSenden_(art + ': ' + l['Titel'] + ' (' + name + ')', zeilen, g['Bietnummer']);
 }
@@ -129,11 +135,11 @@ function mailZuschlag_(los, preis, bietnummer) {
   var einl = gaeste.filter(function (x) { return x['Code'] === los['Code']; })[0];
   var sp = sprache_(g);
   var beleg = belegBlock_(sp, {
-    nr: los['Nr'], titel: los['Titel'], preis: preis, bieter: g['Bietnummer'], name: anzeigename_(g),
+    nr: los['Nr'], titel: losText_(los, 'Titel', sp), preis: preis, bieter: g['Bietnummer'], name: anzeigename_(g),
     einlieferer: einl ? anzeigename_(einl) : '',
     zeit: Utilities.formatDate(new Date(), 'Europe/Zurich', 'd.M.yyyy, H.mm') + (sp === 'en' ? '' : ' Uhr')
   });
-  mailAn_(g, 'Zuschlag', { Los: los['Nr'], Titel: los['Titel'], Preis: chf_(preis) }, { Beleg: beleg });
+  mailAn_(g, 'Zuschlag', { Los: los['Nr'], Titel: losText_(los, 'Titel', sp), Preis: chf_(preis) }, { Beleg: beleg });
 }
 
 // ------------------------------------------------------------------ per Knopf
@@ -227,12 +233,12 @@ function abrechnungBloecke_(g) {
   aktiveLose_().forEach(function (l) {
     var z = zs[l['Nr']];
     if (z && z['Status'] === 'zugeschlagen' && z['Bietnummer'] === g['Bietnummer']) {
-      gekauft.push([(en ? 'Lot ' : 'Los ') + l['Nr'], l['Titel'] + '\n' + chf_(zahl_(z['Preis']))]);
+      gekauft.push([(en ? 'Lot ' : 'Los ') + l['Nr'], losText_(l, 'Titel', sp) + '\n' + chf_(zahl_(z['Preis']))]);
       summe += zahl_(z['Preis']);
       if (!jaNein_(z['Bezahlt'])) offen = true;
     }
     if (l['Code'] === g['Code'] && z) {
-      verkauft.push([(en ? 'Lot ' : 'Los ') + l['Nr'], l['Titel'] + '\n' + (z['Status'] === 'zugeschlagen'
+      verkauft.push([(en ? 'Lot ' : 'Los ') + l['Nr'], losText_(l, 'Titel', sp) + '\n' + (z['Status'] === 'zugeschlagen'
         ? chf_(zahl_(z['Preis'])) + (en ? ', to ' : ', an ') + (namen[z['Bietnummer']] || 'Nr. ' + z['Bietnummer'])
         : (en ? 'unsold' : 'unverkauft'))]);
     }

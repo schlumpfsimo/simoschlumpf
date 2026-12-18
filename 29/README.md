@@ -48,6 +48,10 @@ Absender ist das Google-Konto, unter dem das Skript läuft (Name «Simotheby's»
 - Online am Abend: alle Gäste auf der Live-Seite, solange «Online bieten» offen ist. Die Abendseite holt die Gebote alle 1,5 Sekunden ab und nimmt nur an, was noch passt.
 - Zurückverfolgen: Jeder Code gehört einer Bietnummer. Beim Zuschlag steht der ganze Verlauf in «Zuschlaege», Spalte «Verlauf» (z. B. «20 Nr. 3; 25 Nr. 9 s; 30 Nr. 12 online»).
 
+## Übersetzung der Lose (von Hand)
+
+Gäste liefern in ihrer Sprache ein; die Spalte «Sprache» im Blatt «Lose» hält fest, in welcher. Die Übersetzung kommt von Hand in die Spalten «Titel übersetzt», «Material übersetzt», «Beschreibung übersetzt». Angezeigt wird in der Sprache der Person, die die Seite ansieht: das Original, wenn die Sprachen übereinstimmen, sonst die Übersetzung, und ohne Übersetzung das Original. Abendseite und Beamer zeigen die deutsche Fassung, Belege und Mails die Sprache der kaufenden Person. Ändert ein Gast einen Text, wird die Übersetzung dieses Felds gelöscht; die Meldung «Los geändert» an das Konto des Skripts sagt, was neu zu übersetzen ist.
+
 ## Bondrucker (Mac, USB)
 
 Empfohlen: eigene Seite `bon.html` am Mac, an dem der Drucker hängt. Sie druckt jeden Zuschlag direkt per USB (WebUSB wie bon/namen), ohne Druckdialog und ohne Bon-Post.

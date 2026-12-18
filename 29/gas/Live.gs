@@ -73,13 +73,13 @@ function liveBauen_(st) {
     var l = null;
     try { l = losFinden_(st.nr); } catch (x) { l = null; }
     if (l) {
-      aus.los = {
+      aus.los = Object.assign(uebersetzung_(l), {
         nr: zahl_(l['Nr']), art: l['Art'], titel: l['Titel'], bild: !!l['Bild'], von: namen[String(l['Einliefernde'])] || '',
         preis: st.preis || 0, naechster: st.naechster || 0, status: st.status || '', hammer: st.hammer || 0,
         gebote: (st.gebote || []).slice(-8).reverse().map(function (g) {
           return { bieter: g.bieter, name: namen[g.bieter] || '', preis: g.preis, s: g.s ? 1 : 0, o: g.o ? 1 : 0 };
         })
-      };
+      });
     }
   }
   // Bisher entschieden, das Neueste zuerst
@@ -89,17 +89,17 @@ function liveBauen_(st) {
     if (!z) return;
     var zu = z['Status'] === 'zugeschlagen';
     if (zu) erloes += zahl_(z['Preis']);
-    bisher.push({
+    bisher.push(Object.assign(uebersetzung_(l), {
       nr: zahl_(l['Nr']), titel: l['Titel'], art: l['Art'], zugeschlagen: zu,
       preis: zu ? zahl_(z['Preis']) : 0, bieter: zu ? z['Bietnummer'] : '', name: zu ? (namen[z['Bietnummer']] || '') : '', zeit: z['Zeit']
-    });
+    }));
   });
   bisher.sort(function (a, b) { return a.zeit < b.zeit ? 1 : a.zeit > b.zeit ? -1 : 0; });
   // Als Nächstes: noch offene Lose nach dem laufenden, in der Folge des Abends
   var ab = 0;
   if (aus.los) folge.forEach(function (l, i) { if (zahl_(l['Nr']) === aus.los.nr) ab = i + 1; });
   var naechste = folge.slice(ab).filter(function (l) { return !zs[l['Nr']] && (!aus.los || zahl_(l['Nr']) !== aus.los.nr); })
-    .slice(0, 3).map(function (l) { return { nr: zahl_(l['Nr']), titel: l['Titel'], art: l['Art'] }; });
+    .slice(0, 3).map(function (l) { return Object.assign(uebersetzung_(l), { nr: zahl_(l['Nr']), titel: l['Titel'], art: l['Art'] }); });
   aus.bisher = bisher.slice(0, 60);
   aus.naechste = naechste;
   aus.erloes = erloes;

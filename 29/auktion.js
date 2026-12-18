@@ -77,6 +77,30 @@
     });
   }
 
+  /** Lose mit Übersetzung (Feld «ue» vom Server): titel, material, beschreibung in der Sprache sp zeigen,
+   *  das Original bleibt in «orig». Ohne Übersetzung bleibt das Original. Geht durch alle verschachtelten Objekte. */
+  var UE = ['titel', 'material', 'beschreibung'];
+  function sprache() { return window.AUKTION_SPRACHE || (window.Sprache && window.Sprache.aktiv) || 'de'; }
+  function lokalisieren(x, sp) {
+    sp = sp || sprache();
+    if (!x || typeof x !== 'object') return x;
+    if (Array.isArray(x)) { x.forEach(function (y) { lokalisieren(y, sp); }); return x; }
+    if (x.ue && typeof x.ue === 'object') {
+      if (!x.orig) { x.orig = {}; UE.forEach(function (k) { if (k in x) x.orig[k] = x[k]; }); }
+      var eigen = (x.sprache || 'de') === sp;
+      UE.forEach(function (k) { if (k in x.orig) x[k] = eigen ? x.orig[k] : (x.ue[k] || x.orig[k]); });
+    }
+    Object.keys(x).forEach(function (k) { if (k !== 'ue' && k !== 'orig' && x[k] && typeof x[k] === 'object') lokalisieren(x[k], sp); });
+    return x;
+  }
+  /** Ein Feld eines Loses in der Sprache sp, ohne das Objekt zu ändern. */
+  function losText(l, k, sp) {
+    if (!l) return '';
+    var o = l.orig && k in l.orig ? l.orig[k] : l[k];
+    if (!l.ue || (l.sprache || 'de') === sp) return o || '';
+    return l.ue[k] || o || '';
+  }
+
   function api(aktion, daten) {
     var body = Object.assign({ aktion: aktion, token: window.AUKTION_TOKEN || '' }, daten || {});
     if (DEMO) {
@@ -84,7 +108,7 @@
         return new Promise(function (ok) { setTimeout(ok, 120); }).then(function () {
           var r = gas.verarbeiten_(JSON.stringify(body));
           if (!r.ok) throw r;
-          return JSON.parse(JSON.stringify(r));
+          return lokalisieren(JSON.parse(JSON.stringify(r)));
         });
       });
     }
@@ -93,7 +117,7 @@
       body: JSON.stringify(body), redirect: 'follow'
     }).then(function (r) { return r.json(); }, function () {
       throw { ok: false, fehler: 'netz', text: 'Keine Verbindung. Bitte nochmals versuchen.' };
-    }).then(function (r) { if (!r.ok) throw r; return r; });
+    }).then(function (r) { if (!r.ok) throw r; return lokalisieren(r); });
   }
 
   /** 1250 → «CHF 1'250.–» */
@@ -174,6 +198,6 @@
     el.classList.toggle('fehler', !!fehler);
   }
 
-  window.Auktion = { api: api, chf: chf, zahl: zahl, schaetzungText: schaetzungText, esc: esc, bild: bild,
+  window.Auktion = { api: api, lokalisieren: lokalisieren, losText: losText, chf: chf, zahl: zahl, schaetzungText: schaetzungText, esc: esc, bild: bild,
     bildVergessen: bildVergessen, bildMerken: bildMerken, lesen: lesen, fassungen: fassungen, status: status, demo: DEMO };
 })();

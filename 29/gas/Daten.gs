@@ -16,7 +16,7 @@ var BLAETTER = {
   // Status: eingeliefert, zurückgezogen. Reihenfolge: leer = nach Losnummer; sonst Zahl für den Abend.
   // Bild: grosse Fassung, Vorschau: kleine für den Katalog (beides Drive-IDs).
   // Einliefernde: Bietnummer der Person, die das Los eingeliefert hat (zum Lesen; massgebend ist Code).
-  Lose: ['Nr', 'Einliefernde', 'Code', 'Art', 'Titel', 'Beschreibung', 'Bild', 'Eingeliefert', 'Geändert', 'Status', 'Reihenfolge', 'Vorschau', 'Material'],
+  Lose: ['Nr', 'Einliefernde', 'Code', 'Art', 'Titel', 'Beschreibung', 'Bild', 'Eingeliefert', 'Geändert', 'Status', 'Reihenfolge', 'Vorschau', 'Material', 'Sprache', 'Titel übersetzt', 'Material übersetzt', 'Beschreibung übersetzt'],
   // Was ein Gast für ein Los zahlen würde. Eine Zeile pro Gast und Los.
   Schaetzungen: ['Code', 'Nr', 'Betrag', 'Zeit'],
   // Ergebnis am Abend. Status: zugeschlagen, unverkauft. Bezahlt: ja oder leer.

@@ -56,6 +56,7 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
   var token = q.get('t') || '';
   if (!token) { $('inhalt').innerHTML = '<p class="status fehler">Diese Seite braucht den Admin-Link.</p>'; return; }
   window.AUKTION_TOKEN = token;
+  window.AUKTION_SPRACHE = 'de';
   $('zurAbendseite').href = 'abend.html?t=' + encodeURIComponent(token) + (A.demo ? '&demo' : '') + '#uebersicht';
   $('zurAbendseite').hidden = false;
 
@@ -286,7 +287,7 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
     var spr = b.sprache === 'en' ? 'en' : 'de';
     sp = spr;
     return {
-      nr: l.nr, titel: l.titel, einlieferer: l.einlieferer, preis: e.preis, bieter: e.bieternummer,
+      nr: l.nr, titel: A.losText(l, 'titel', spr), einlieferer: l.einlieferer, preis: e.preis, bieter: e.bieternummer,
       name: b.benannt ? b.name : '', sprache: spr, vermerk: vermerk || '', zeit: zeit(new Date()),
       abholung: (spr === 'en' && S.hinweise.abholung_en) || S.hinweise.abholung || '',
       zahlung: (spr === 'en' && S.hinweise.zahlung_en) || S.hinweise.zahlung || ''
