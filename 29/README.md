@@ -10,6 +10,7 @@ Auf /29/ liegt die Auktion. Der Zeichentest liegt unter /29/zeichnen/, der früh
 - `schrift/` Noto Serif Display und Inter (SIL Open Font License), auf der eigenen Seite, ohne Google.
 - `freistellen.js` stellt Objekte im Foto frei, im Browser. Beim ersten Mal lädt das Gerät das Modell RMBG-1.4 (rund 44 MB, huggingface.co) und die Bibliothek transformers.js (cdn.jsdelivr.net). Das Foto verlässt das Gerät nicht. Das Modell ist für nichtkommerzielle Nutzung frei.
 - `qrcode.js` QR-Codes (Kazuhiko Arase, MIT-Lizenz).
+- `bon.html` Bondrucker-Seite für den Mac am Drucker: druckt jeden Zuschlag direkt per USB (siehe unten).
 - `beleg.js` Doppelbeleg beim Zuschlag für den Bondrucker (80 mm): «Beleg Käufer:in» mit Zahlungs- und Abholhinweis, «Beleg Objekt» mit Kästchen bezahlt/abgeholt. Bezahlt wird an der Kasse des Hauses, ohne TWINT-QR.
 - `live.html` leitet auf die Live-Ansicht der Gästeseite (`index.html#live`): Countdown bis zum Beginn, am Abend das laufende Los mit Preis und Geboten. Ist «Online bieten» offen, bieten Gäste dort den nächsten Betrag (mit Bestätigung).
 
@@ -49,10 +50,15 @@ Absender ist das Google-Konto, unter dem das Skript läuft (Name «Simotheby's»
 
 ## Bondrucker (Mac, USB)
 
-1. Drucker in den Systemeinstellungen unter «Drucker & Scanner» hinzufügen und als Standarddrucker wählen. Im Treiber Rollenpapier 80 mm und Schnitt nach jeder Seite einstellen.
-2. Chrome ganz beenden, dann im Terminal starten: `open -na "Google Chrome" --args --kiosk-printing`. So druckt Chrome ohne Dialog auf den Standarddrucker.
-3. In der Übersicht «Probebeleg drucken».
-4. «Belege auf diesem Gerät» lässt sich in der Übersicht ausschalten. In der Abrechnung druckt ein Klick auf eine Losnummer den Beleg nochmals.
+Empfohlen: eigene Seite `bon.html` am Mac, an dem der Drucker hängt. Sie druckt jeden Zuschlag direkt per USB (WebUSB wie bon/namen), ohne Druckdialog und ohne Bon-Post.
+
+1. In Chrome (nicht Safari) `bon.html?t=ADMIN-CODE` öffnen, einmal «Drucker verbinden» und den Bondrucker wählen. Chrome merkt sich die Erlaubnis.
+2. «Probebeleg» drucken.
+3. Die Seite fragt alle 3 Sekunden die Zuschläge ab und druckt jeden neuen Zuschlag einmal: Beleg Käufer:in und Beleg Objekt, je mit Schnitt. Was beim ersten Öffnen schon zugeschlagen ist, druckt sie nicht. Ein geänderter Zuschlag (Preis oder Bietnummer) druckt neu mit «korrigiert». «nochmals drucken» druckt mit «Nachdruck».
+4. Bei einem Druckfehler hält sie an: Drucker prüfen (notfalls aus- und einschalten), dann «Weiter».
+5. Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten (sonst greifen zwei Programme auf den Drucker zu), Mac wach halten (`caffeinate -d` im Terminal), auf der Abendseite «Belege auf diesem Gerät» ausschalten.
+
+Alternative ohne bon.html: Die Abendseite druckt beim Zuschlag selbst über den Druckbefehl des Browsers. Ohne Dialog nur in Chrome mit `open -na "Google Chrome" --args --kiosk-printing` und dem Bondrucker als Standarddrucker mit Treiber (80 mm, Schnitt nach jeder Seite). Mit der rohen Warteschlange «POS80» der Bon-Post geht das nicht. «Belege auf diesem Gerät» lässt sich in der Übersicht ausschalten; in der Abrechnung druckt ein Klick auf eine Losnummer den Beleg nochmals.
 
 ## Abend mit dem Nummernblock
 

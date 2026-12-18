@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simotheby's Bondrucker</title>
+<link rel="stylesheet" href="auktion.css">
+<style>
+.seite{max-width:980px;padding:0 28px 60px}
+.leiste{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:20px 0 12px;border-bottom:1px solid var(--linie)}
+.leiste .logo{height:22px}
+.leiste b{font-weight:400;font-size:16px}
+.leiste .rechts{margin-left:auto;font-size:15px;color:var(--grau)}
+.zustand{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-top:22px}
+.zustand>div{border-top:1px solid var(--linie);padding-top:10px}
+.zustand span{display:block;font-size:13px;color:var(--grau);text-transform:uppercase;letter-spacing:.06em}
+.zustand strong{font-weight:400;font-size:19px}
+.punkt{display:inline-block;width:11px;height:11px;border-radius:50%;background:#c33;margin-right:8px;vertical-align:1px}
+.punkt.an{background:#2a8a3a}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.meldung-gross{margin-top:18px;padding:12px 16px;border:1px solid var(--linie);font-size:16px}
+.meldung-gross.fehler{border-color:#c33;color:#c33}
+.meldung-gross:empty{display:none}
+table.zuschlaege{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+table.zuschlaege th{text-align:left;font-weight:400;color:var(--grau);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px 6px 0;border-bottom:1px solid var(--linie)}
+table.zuschlaege td{padding:8px 8px 8px 0;border-bottom:1px solid var(--linie);vertical-align:top}
+table.zuschlaege td.z{text-align:right;white-space:nowrap}
+.vorschau{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
+.vorschau canvas{width:288px;height:auto;border:1px solid var(--linie);image-rendering:pixelated}
+.klein-i{font-size:14px;color:var(--grau);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="seite" id="seite">
+  <header class="leiste"><img class="logo" src="logo/simothebys-schwarz.svg" alt="SIMOTHEBY'S"><b>Bondrucker</b><span class="rechts" id="abfrage"></span></header>
+  <div id="inhalt"><p class="status">Wird geladen …</p></div>
+</div>
+<script src="config.js"></script>
+<script src="gasmock.js"></script>
+<script src="auktion.js"></script>
+<script src="sprache.js"></script>
+<script>
+/*
+ * bon.html – Belege beim Zuschlag direkt auf den Bondrucker, ohne Druckdialog und ohne Bon-Post.
+ * Läuft in Chrome am Mac, an dem der Drucker per USB hängt (WebUSB wie bon/namen/).
+ * Fragt alle 3 Sekunden die Zuschläge ab (admin_abend) und druckt jeden neuen Zuschlag einmal:
+ * Beleg Käufer:in und Beleg Objekt, je mit Schnitt. Gestaltung wie beleg.js.
+ */
+(function () {
+  'use strict';
+  var A = window.Auktion, esc = A.esc;
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var token = q.get('t') || '';
+  if (!token) { $('inhalt').innerHTML = '<p class="status fehler">Diese Seite braucht den Admin-Link.</p>'; return; }
+  window.AUKTION_TOKEN = token;
+
+  var TAKT = 3000;
+  var GEDRUCKT_KEY = 'simothebys-bon-gedruckt' + (A.demo ? '-demo' : '');
+  var AUTO_KEY = 'simothebys-bon-auto';
+  var S = { lose: [], bieter: [], hinweise: {}, letzte: 0, fehlerAbfrage: '', angehalten: false, meldung: '', meldungFehler: false };
+  var protokoll = {};          // nr -> { zeit, text, fehler }
+  var gedruckt = lesenGedruckt();
+  var erstesMal = gedruckt === null;
+  if (erstesMal) gedruckt = {};
+
+  function lesenGedruckt() { try { var s = localStorage.getItem(GEDRUCKT_KEY); return s ? JSON.parse(s) : null; } catch (x) { return null; } }
+  function merken() { try { localStorage.setItem(GEDRUCKT_KEY, JSON.stringify(gedruckt)); } catch (x) {} }
+  function autoAn() { try { return localStorage.getItem(AUTO_KEY) !== 'aus'; } catch (x) { return true; } }
+
+  // ------------------------------------------------------------------ Beleg auf der Leinwand
+  var W = 576, RAND = 16, BREIT = W - 2 * RAND, F = 576 / 272;   // F: CSS-Pixel von beleg.js -> Druckpunkte
+  var TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var EN = {
+    'Beleg Käufer:in': 'Buyer receipt', 'Beleg Objekt': 'Lot receipt', 'Los': 'Lot', 'Zuschlag': 'Hammer price',
+    'Käufer:in': 'Buyer', 'Eingeliefert': 'Consigned by', 'Zeit': 'Time', 'bezahlt': 'paid', 'abgeholt': 'collected',
+    'Auktion 29 in Basel': 'Auction 29 in Basel', 'Nachdruck': 'Reprint', 'korrigiert': 'corrected', 'Probe': 'Test'
+  };
+  var sp = 'de';
+  function t(s) {
+    if (window.Sprache) { var x = window.Sprache.T(s, sp); if (x !== s) return x; }
+    return sp === 'en' && EN[s] ? EN[s] : s;
+  }
+  function zahl(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '’'); }
+  function zeit(d) {
+    if (sp === 'en') return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    return TAGE[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + ', ' +
+      d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0') + ' Uhr';
+  }
+
+  var SANS = 'BonInter', SERIF = 'BonSerif', LOGO = null;
+  var bereit = Promise.all([
+    new FontFace(SANS, 'url(schrift/inter-latin-500-normal.woff2)', { weight: '500' }).load().then(function (f) { document.fonts.add(f); }),
+    new FontFace(SERIF, 'url(schrift/noto-serif-display-latin-400-normal.woff2)', { weight: '400' }).load().then(function (f) { document.fonts.add(f); }),
+    new Promise(function (ok) { var i = new Image(); i.onload = function () { LOGO = i; ok(); }; i.onerror = function () { ok(); }; i.src = 'logo/simothebys-schwarz.svg'; })
+  ]);
+
+  function sans(px) { return '500 ' + Math.round(px * F) + 'px ' + SANS; }
+  function serif(px) { return '400 ' + Math.round(px * F) + 'px ' + SERIF; }
+  function mm(x) { return Math.round(x * 8); }
+
+  // Zeilen umbrechen; zu lange Wörter hart trennen
+  function umbrechen(g, text, max) {
+    var woerter = String(text || '').split(/\s+/).filter(Boolean), zeilen = [], z = '';
+    woerter.forEach(function (w) {
+      var probe = z ? z + ' ' + w : w;
+      if (g.measureText(probe).width <= max) { z = probe; return; }
+      if (z) zeilen.push(z);
+      z = w;
+      while (g.measureText(z).width > max) {
+        var k = z.length; while (k > 1 && g.measureText(z.slice(0, k)).width > max) k--;
+        zeilen.push(z.slice(0, k)); z = z.slice(k);
+      }
+    });
+    if (z) zeilen.push(z);
+    return zeilen;
+  }
+  function gesperrt(g, em) { g.letterSpacing = em ? (em * parseFloat(g.font.match(/(\d+)px/)[1])).toFixed(1) + 'px' : '0px'; }
+  function linie(g, y, d) { g.fillRect(RAND, y, BREIT, d || 2); }
+
+  /** Ein Beleg als Leinwand. art: 'Beleg Käufer:in' oder 'Beleg Objekt'. */
+  function belegLeinwand(art, d) {
+    sp = d.sprache === 'en' ? 'en' : 'de';
+    var c = document.createElement('canvas'); c.width = W; c.height = 2400;
+    var g = c.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = '#000'; g.textBaseline = 'alphabetic';
+    var y = mm(4);
+    function zeile(text, font, lh, align, em) {
+      g.font = font; gesperrt(g, em || 0); g.textAlign = align || 'left';
+      var x = align === 'center' ? W / 2 : align === 'right' ? W - RAND : RAND;
+      g.fillText(text, x, y + Math.round(lh * 0.78)); y += lh;
+      gesperrt(g, 0);
+    }
+    function absatz(text, font, lh, max, x0) {
+      g.font = font; g.textAlign = 'left';
+      umbrechen(g, text, max || BREIT).forEach(function (z) { g.fillText(z, x0 == null ? RAND : x0, y + Math.round(lh * 0.78)); y += lh; });
+    }
+    // Kopf
+    // Logo leicht verdickt: Die feinen Querstriche der Serifenschrift fallen sonst im 1-Bit-Raster weg
+    if (LOGO) {
+      var lw = mm(56), lh = Math.round(lw * LOGO.naturalHeight / LOGO.naturalWidth), lx = Math.round((W - lw) / 2);
+      [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (o) { g.drawImage(LOGO, lx + o[0], y + o[1], lw, lh); });
+      y += lh;
+    }
+    y += mm(1);
+    zeile(t('Auktion 29 in Basel').toUpperCase(), sans(11), Math.round(15 * F), 'center', 0.08);
+    var thema = window.Sprache ? window.Sprache.text('Thema', sp) : '';
+    if (thema) { y += mm(1.5); zeile(thema, serif(16), Math.round(21 * F), 'center'); }
+    y += mm(4); linie(g, y); y += 2 + mm(1.2);
+    var kopfzeile = t(art) + (d.vermerk ? ' · ' + t(d.vermerk) : '');
+    zeile(kopfzeile.toUpperCase(), sans(11), Math.round(15 * F), 'center', 0.14);
+    y += mm(1.2); linie(g, y); y += 2 + mm(3);
+    zeile(t('Los') + ' ' + d.nr, sans(15), Math.round(20 * F));
+    absatz(d.titel, sans(15), Math.round(20 * F));
+    y += mm(3);
+    // Tabelle
+    var L = mm(26), X = RAND + L, MAXW = BREIT - L;
+    function reihe(label, werte, gross) {
+      var top = y + mm(0.6), lh0 = Math.round((gross ? 22 : 17) * F);
+      g.font = sans(11); gesperrt(g, 0.06); g.textAlign = 'left';
+      g.fillText(label.toUpperCase(), RAND, top + Math.round(lh0 * 0.78)); gesperrt(g, 0);   // gleiche Grundlinie wie der Wert
+      y = top;
+      werte.forEach(function (w, i) { absatz(w, sans(gross && i === 0 ? 17 : 12.5), Math.round((gross && i === 0 ? 22 : 17) * F), MAXW, X); });
+      y += mm(0.6);
+    }
+    reihe(t('Zuschlag'), ['CHF ' + zahl(d.preis) + '.–'], true);
+    reihe(t('Käufer:in'), [(sp === 'en' ? 'No. ' : 'Nr. ') + d.bieter].concat(d.name ? [d.name] : []));
+    if (d.einlieferer) reihe(t('Eingeliefert'), [d.einlieferer]);
+    reihe(t('Zeit'), [d.zeit]);
+    if (art === 'Beleg Käufer:in') {
+      if (d.zahlung) { y += mm(2); absatz(d.zahlung, sans(11.5), Math.round(16 * F)); }
+      if (d.abholung) { y += mm(2); absatz(d.abholung, sans(11.5), Math.round(16 * F)); }
+    } else {
+      y += mm(4);
+      g.font = sans(12.5); g.textAlign = 'left';
+      var b = mm(4), x = RAND;
+      ['bezahlt', 'abgeholt'].forEach(function (w) {
+        g.fillRect(x, y, b, 2); g.fillRect(x, y + b - 2, b, 2); g.fillRect(x, y, 2, b); g.fillRect(x + b - 2, y, 2, b);
+        x += b + mm(2); g.fillText(t(w), x, y + b - 2); x += g.measureText(t(w)).width + mm(8);
+      });
+      y += b + mm(4);
+      zeile(String(d.nr), serif(72), Math.round(72 * F), 'center');
+    }
+    y += mm(8);
+    var out = document.createElement('canvas'); out.width = W; out.height = y;
+    out.getContext('2d').drawImage(c, 0, 0);
+    return out;
+  }
+
+  // ------------------------------------------------------------------ ESC/POS (wie bon/namen, ohne Drehung)
+  function bits(c) {
+    var H = c.height, px = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, bpr = W >> 3, out = new Uint8Array(bpr * H);
+    for (var j = 0, p = 0; j < W * H; j++, p += 4) if (px[p] < 160) out[(j / W | 0) * bpr + ((j % W) >> 3)] |= 0x80 >> (j & 7);
+    return out;
+  }
+  function join(parts) {
+    var out = new Uint8Array(parts.reduce(function (n, p) { return n + p.length; }, 0)), o = 0;
+    parts.forEach(function (p) { out.set(p, o); o += p.length; });
+    return out;
+  }
+  var INIT = Uint8Array.of(0x1b, 0x40);
+  var SCHNITT = Uint8Array.of(0x1b, 0x64, 6, 0x1d, 0x56, 66, 0);   // Vorschub, dann Schnitt
+  function raster(c) {
+    var src = bits(c), H = c.height, bpr = W >> 3, parts = [];
+    for (var y = 0; y < H; y += 255) {
+      var n = Math.min(255, H - y);
+      parts.push(Uint8Array.of(0x1d, 0x76, 0x30, 0, bpr & 255, bpr >> 8, n & 255, n >> 8), src.subarray(y * bpr, (y + n) * bpr));
+    }
+    return join(parts);
+  }
+
+  // ------------------------------------------------------------------ Drucker per WebUSB (aus bon/namen)
+  var device = null, ep = null, iface = null, offen = false;
+  function finde(d) {
+    return Promise.resolve().then(function () { if (!d.opened) return d.open(); })
+      .then(function () { if (d.configuration === null) return d.selectConfiguration(1); })
+      .then(function () {
+        var pick = null;
+        d.configuration.interfaces.forEach(function (f) {
+          f.alternates.forEach(function (alt) {
+            var out = alt.endpoints.find(function (e) { return e.direction === 'out' && e.type === 'bulk'; });
+            if (!out) return;
+            var c = { iface: f.interfaceNumber, alt: alt.alternateSetting, ep: out.endpointNumber, cls: alt.interfaceClass };
+            if (!pick || (c.cls === 7 && pick.cls !== 7)) pick = c;
+          });
+        });
+        return d.close().then(function () {
+          if (!pick) throw new Error('Kein Druckausgang gefunden');
+          device = d; ep = pick; iface = pick.iface;
+        });
+      });
+  }
+  function belegen() {
+    if (offen) return Promise.resolve();
+    return Promise.resolve().then(function () { if (!device.opened) return device.open(); })
+      .then(function () { if (device.configuration === null) return device.selectConfiguration(1); })
+      .then(function () { return device.claimInterface(iface); })
+      // Hat vorher der Mac gedruckt (Bon-Post), verwirft der Drucker sonst das erste Paket (siehe bon/namen)
+      .then(function () { return device.selectAlternateInterface(iface, ep.alt).catch(function () {}); })
+      .then(function () { return device.clearHalt('out', ep.ep).catch(function () {}); })
+      .then(function () { offen = true; return schreiben(new Uint8Array(128)); });
+  }
+  function freigeben() {
+    if (!offen || !device) return Promise.resolve();
+    offen = false;
+    return device.releaseInterface(iface).catch(function () {}).then(function () { return device.close().catch(function () {}); });
+  }
+  function schreiben(data) {
+    var i = 0, stalls = 0;
+    function weiter() {
+      if (i >= data.length) return Promise.resolve();
+      return device.transferOut(ep.ep, data.subarray(i, i + 16384)).then(function (r) {
+        if (r.status === 'stall') { if (++stalls > 3) throw new Error('Drucker blockiert'); return device.clearHalt('out', ep.ep).then(weiter); }
+        if (r.status !== 'ok') throw new Error('USB-Status ' + r.status);
+        i += r.bytesWritten; return weiter();
+      });
+    }
+    return weiter();
+  }
+  function senden(data) {
+    if (!device) return Promise.reject(new Error('Kein Drucker verbunden'));
+    return belegen().then(function () { return schreiben(data); }).then(freigeben, function (e) { return freigeben().then(function () { throw e; }); });
+  }
+  function usbStart() {
+    if (!('usb' in navigator)) { S.meldung = 'Dieser Browser kann nicht auf USB zugreifen. Bitte Chrome am Mac verwenden.'; S.meldungFehler = true; return; }
+    navigator.usb.getDevices().then(function (list) {
+      return list.reduce(function (p, d) { return p.then(function () { if (!device) return finde(d).catch(function () {}); }); }, Promise.resolve());
+    }).then(zeichnen);
+    navigator.usb.addEventListener('disconnect', function (e) { if (e.device === device) { device = null; offen = false; zeichnen(); } });
+    navigator.usb.addEventListener('connect', function (e) { if (!device) finde(e.device).then(zeichnen, function () {}); });
+  }
+  function verbinden() {
+    freigeben().then(function () { return navigator.usb.requestDevice({ filters: [] }); }).then(finde).then(function () {
+      melden('Drucker verbunden.'); S.angehalten = false; zeichnen(); abarbeiten();
+    }, function (e) { if (e.name !== 'NotFoundError') melden('Drucker konnte nicht geöffnet werden: ' + e.message, true); });
+  }
+
+  // ------------------------------------------------------------------ Druckauftrag
+  var vorschau = [];
+  function belegDaten(l, vermerk) {
+    var e = l.ergebnis, b = S.bieter.filter(function (x) { return x.nr === String(e.bieternummer); })[0] || {};
+    var spr = b.sprache === 'en' ? 'en' : 'de';
+    sp = spr;
+    return {
+      nr: l.nr, titel: l.titel, einlieferer: l.einlieferer, preis: e.preis, bieter: e.bieternummer,
+      name: b.benannt ? b.name : '', sprache: spr, vermerk: vermerk || '', zeit: zeit(new Date()),
+      abholung: (spr === 'en' && S.hinweise.abholung_en) || S.hinweise.abholung || '',
+      zahlung: (spr === 'en' && S.hinweise.zahlung_en) || S.hinweise.zahlung || ''
+    };
+  }
+  /** Druckt beide Belege eines Loses. Ohne Drucker: nur Vorschau, wirft Fehler. */
+  function drucken(l, vermerk) {
+    return bereit.then(function () {
+      var d = belegDaten(l, vermerk);
+      var a = belegLeinwand('Beleg Käufer:in', d), b = belegLeinwand('Beleg Objekt', d);
+      vorschau = [a, b];
+      zeigeVorschau();
+      return senden(join([INIT, raster(a), SCHNITT])).then(function () { return senden(join([INIT, raster(b), SCHNITT])); });
+    });
+  }
+  function schluessel(l) { return l.ergebnis.preis + '|' + l.ergebnis.bieternummer; }
+  function zugeschlagen() { return S.lose.filter(function (l) { return l.ergebnis && l.ergebnis.status === 'zugeschlagen'; }); }
+
+  var laeuft = false;
+  function abarbeiten() {
+    if (laeuft || S.angehalten || !autoAn()) return;
+    var offenListe = zugeschlagen().filter(function (l) { return gedruckt[l.nr] !== schluessel(l); });
+    if (!offenListe.length) return;
+    if (!device) { melden('Neuer Zuschlag, aber kein Drucker verbunden.', true); return; }
+    laeuft = true;
+    var l = offenListe[0], war = gedruckt[l.nr];
+    drucken(l, war ? 'korrigiert' : '').then(function () {
+      gedruckt[l.nr] = schluessel(l); merken();
+      protokoll[l.nr] = { zeit: new Date(), text: war ? 'korrigiert gedruckt' : 'gedruckt' };
+      melden('Los ' + l.nr + ' gedruckt.');
+    }, function (e) {
+      S.angehalten = true;
+      protokoll[l.nr] = { zeit: new Date(), text: 'Fehler', fehler: true };
+      melden('Fehler beim Druck von Los ' + l.nr + ': ' + e.message + '. Drucker prüfen (notfalls aus- und einschalten), dann «Weiter».', true);
+    }).then(function () { laeuft = false; zeichnen(); if (!S.angehalten) abarbeiten(); });
+  }
+  function nochmals(nr) {
+    var l = S.lose.filter(function (x) { return String(x.nr) === String(nr); })[0];
+    if (!l || !l.ergebnis) return;
+    if (!device) return melden('Zuerst Drucker verbinden.', true);
+    drucken(l, 'Nachdruck').then(function () {
+      gedruckt[l.nr] = schluessel(l); merken();
+      protokoll[l.nr] = { zeit: new Date(), text: 'nachgedruckt' }; melden('Los ' + l.nr + ' nachgedruckt.'); zeichnen();
+    }, function (e) { melden('Fehler beim Nachdruck: ' + e.message, true); });
+  }
+  function probe() {
+    if (!device) melden('Kein Drucker verbunden: nur Vorschau.', true);
+    var b = S.bieter[0] || { nr: '1' };
+    var l = { nr: 0, titel: 'Probebeleg', einlieferer: 'Lorem Ipsum', ergebnis: { status: 'zugeschlagen', preis: 1250, bieternummer: b.nr } };
+    drucken(l, 'Probe').then(function () { melden('Probebeleg gedruckt.'); }, function (e) { if (device) melden('Fehler: ' + e.message, true); });
+  }
+
+  // ------------------------------------------------------------------ Abfrage
+  function abfragen() {
+    return A.api('admin_abend').then(function (r) {
+      if (window.Sprache) { window.Sprache.setzen('de', false); window.Sprache.laden(r.texte); }
+      S.lose = r.lose || []; S.bieter = r.bieter || []; S.hinweise = r.hinweise || {};
+      S.letzte = Date.now(); S.fehlerAbfrage = '';
+      // Entfernte Zuschläge vergessen, damit ein neuer Zuschlag auf dasselbe Los wieder druckt
+      var aktiv = {}; zugeschlagen().forEach(function (l) { aktiv[l.nr] = true; });
+      Object.keys(gedruckt).forEach(function (nr) { if (!aktiv[nr]) delete gedruckt[nr]; });
+      // Beim allerersten Öffnen: was schon zugeschlagen ist, gilt als gedruckt
+      if (erstesMal) { zugeschlagen().forEach(function (l) { gedruckt[l.nr] = schluessel(l); }); erstesMal = false; }
+      merken();
+      zeichnen(); abarbeiten();
+    }, function (f) { S.fehlerAbfrage = (f && f.text) || 'Server nicht erreichbar'; zeichnen(); })
+      .then(function () { setTimeout(abfragen, TAKT); });
+  }
+
+  // ------------------------------------------------------------------ Anzeige
+  function melden(text, fehler) { S.meldung = text; S.meldungFehler = !!fehler; zeichnen(); }
+  function uhr(d) { return d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0') + '.' + String(d.getSeconds()).padStart(2, '0'); }
+  function zeigeVorschau() {
+    var el = $('vorschau'); if (!el) return;
+    el.innerHTML = ''; vorschau.forEach(function (c) { el.appendChild(c); });
+  }
+  function zeichnen() {
+    var el = $('inhalt'); if (!el) return;
+    var liste = zugeschlagen();
+    var offenZahl = liste.filter(function (l) { return gedruckt[l.nr] !== schluessel(l); }).length;
+    el.innerHTML =
+      '<div class="zustand">' +
+      '<div><span>Drucker</span><strong><i class="punkt' + (device ? ' an' : '') + '"></i>' + (device ? esc(device.productName || 'USB-Drucker') + ' verbunden' : 'nicht verbunden') + '</strong></div>' +
+      '<div><span>Automatisch drucken</span><strong>' + (!autoAn() ? 'aus' : S.angehalten ? 'angehalten' : 'an') + '</strong></div>' +
+      '<div><span>Zuschläge</span><strong>' + liste.length + (offenZahl ? ', ' + offenZahl + ' noch nicht gedruckt' : '') + '</strong></div>' +
+      '</div>' +
+      '<div class="meldung-gross' + (S.meldungFehler ? ' fehler' : '') + '">' + esc(S.meldung) + '</div>' +
+      '<div class="knoepfe">' +
+      '<button class="knopf" id="verbinden">' + (device ? 'Anderer Drucker' : 'Drucker verbinden') + '</button>' +
+      (S.angehalten ? '<button class="knopf" id="weiter">Weiter</button>' : '') +
+      '<button class="knopf hell" id="auto">Automatisch ' + (autoAn() ? 'ausschalten' : 'einschalten') + '</button>' +
+      '<button class="knopf hell" id="probe">Probebeleg</button></div>' +
+      '<p class="klein-i">Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten, Mac wach halten (Terminal: caffeinate -d), ' +
+      'auf der Abendseite «Belege auf diesem Gerät» ausschalten.</p>' +
+      '<h2 class="abschnitt">Zuschläge</h2>' +
+      (liste.length ? '<table class="zuschlaege"><tr><th>Los</th><th>Titel</th><th class="z">Preis</th><th>Nr.</th><th>Beleg</th><th></th></tr>' +
+        liste.slice().reverse().map(function (l) {
+          var p = protokoll[l.nr], ok = gedruckt[l.nr] === schluessel(l);
+          var stand = p ? (p.fehler ? '<b>Fehler</b>' : esc(p.text)) + ' ' + uhr(p.zeit) : ok ? 'gedruckt' : 'wartet';
+          return '<tr><td>' + esc(l.nr) + '</td><td>' + esc(l.titel) + '</td><td class="z">CHF ' + zahl(l.ergebnis.preis) + '.–</td><td>' +
+            esc(l.ergebnis.bieternummer) + '</td><td>' + stand + '</td><td><button class="textknopf" data-nochmals="' + esc(l.nr) + '">nochmals drucken</button></td></tr>';
+        }).join('') + '</table>' : '<p class="klein-i">Noch keine Zuschläge.</p>') +
+      '<h2 class="abschnitt">Letzter Beleg</h2><div class="vorschau" id="vorschau"></div>';
+    zeigeVorschau();
+    $('verbinden').onclick = verbinden;
+    if ($('weiter')) $('weiter').onclick = function () { S.angehalten = false; melden(''); abarbeiten(); };
+    $('auto').onclick = function () { try { localStorage.setItem(AUTO_KEY, autoAn() ? 'aus' : 'an'); } catch (x) {} zeichnen(); abarbeiten(); };
+    $('probe').onclick = probe;
+    el.querySelectorAll('[data-nochmals]').forEach(function (k) { k.onclick = function () { nochmals(k.dataset.nochmals); }; });
+    abfrageZeit();
+  }
+  function abfrageZeit() {
+    var el = $('abfrage'); if (!el) return;
+    if (S.fehlerAbfrage) { el.textContent = 'Abfrage fehlgeschlagen: ' + S.fehlerAbfrage; el.style.color = '#c33'; return; }
+    el.style.color = '';
+    el.textContent = S.letzte ? 'Letzte Abfrage vor ' + Math.round((Date.now() - S.letzte) / 1000) + ' s' : '';
+  }
+  setInterval(abfrageZeit, 1000);
+
+  // Für Tests im Demobetrieb
+  if (A.demo) window.BonTest = { leinwand: function (l, v) { return bereit.then(function () { return [belegLeinwand('Beleg Käufer:in', belegDaten(l, v)), belegLeinwand('Beleg Objekt', belegDaten(l, v))]; }); }, S: S, gedruckt: function () { return gedruckt; } };
+
+  usbStart();
+  zeichnen();
+  abfragen();
+})();
+</script>
+</body>
+</html>

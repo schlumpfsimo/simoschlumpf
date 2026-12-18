@@ -566,7 +566,7 @@ h2.abschnitt:first-child{margin-top:28px}
       }).join('') + '</div><p class="status" id="mailStatus"></p>' +
       '<h2 class="abschnitt">Beleg beim Zuschlag</h2>' +
       '<p class="klein-i">Beim Zuschlag druckt der Bondrucker zwei Belege: einen für die kaufende Person, einen fürs Objekt. ' +
-      'Ohne Druckdialog nur in Chrome mit «--kiosk-printing» und dem Bondrucker als Standarddrucker (siehe README).</p>' +
+      'Besser: Am Mac mit dem Bondrucker die Seite <a href="bon.html?t=' + encodeURIComponent(token) + '" target="_blank">Bondrucker</a> öffnen. Sie druckt jeden Zuschlag direkt per USB, ohne Dialog. Dann hier «Belege auf diesem Gerät» ausschalten.</p>' +
       '<div class="schalter"><div><span>Belege auf diesem Gerät: <b>' + (belegAn() ? 'an' : 'aus') + '</b></span><button class="knopf hell" id="belegSchalter">' + (belegAn() ? 'ausschalten' : 'einschalten') + '</button></div>' +
       '<div><span>Probe</span><button class="knopf hell" id="probebeleg">Probebeleg drucken</button></div></div><p class="status" id="belegStatus"></p>' +
       '<h2 class="abschnitt">Lose</h2><p class="klein-i">' + S.lose.length + ' Lose, ' + gesamtAngaben + ' Angaben. Reihenfolge im Katalog und am Abend: Spalte «Reihenfolge» im Blatt Lose. ' +
