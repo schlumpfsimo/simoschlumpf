@@ -60,9 +60,9 @@ Empfohlen: eigene Seite `bon.html` am Mac, an dem der Drucker hängt. Sie druckt
 2. «Probebeleg» drucken.
 3. Die Seite fragt alle 3 Sekunden die Zuschläge ab und druckt jeden neuen Zuschlag einmal: Beleg Käufer:in und Beleg Objekt, je mit Schnitt. Was beim ersten Öffnen schon zugeschlagen ist, druckt sie nicht. Ein geänderter Zuschlag (Preis oder Bietnummer) druckt neu mit «korrigiert». «nochmals drucken» druckt mit «Nachdruck».
 4. Bei einem Druckfehler hält sie an: Drucker prüfen (notfalls aus- und einschalten), dann «Weiter».
-5. Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten (sonst greifen zwei Programme auf den Drucker zu), Mac wach halten (`caffeinate -d` im Terminal), auf der Abendseite bleibt «Belege auf diesem Gerät» aus (Standard; der Druckdialog würde dort die Bedienung blockieren).
+5. Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten (sonst greifen zwei Programme auf den Drucker zu), Mac wach halten (`caffeinate -d` im Terminal), die Abendseite druckt beim Zuschlag nichts.
 
-Alternative ohne bon.html: Die Abendseite druckt beim Zuschlag selbst über den Druckbefehl des Browsers. Ohne Dialog nur in Chrome mit `open -na "Google Chrome" --args --kiosk-printing` und dem Bondrucker als Standarddrucker mit Treiber (80 mm, Schnitt nach jeder Seite). Mit der rohen Warteschlange «POS80» der Bon-Post geht das nicht. «Belege auf diesem Gerät» lässt sich in der Übersicht ausschalten; in der Abrechnung druckt ein Klick auf eine Losnummer den Beleg nochmals.
+Die Abendseite druckt beim Zuschlag nie selbst, auch nicht beim Üben. Von Hand geht es dort weiter über den Druckdialog des Browsers: «Probebeleg drucken» in der Verwaltung und der Nachdruck in der Abrechnung (Klick auf die Losnummer).
 
 ## Abend mit dem Nummernblock
 
@@ -74,6 +74,14 @@ Alternative ohne bon.html: Die Abendseite druckt beim Zuschlag selbst über den 
 | * / | nächstes Los, voriges Los |
 | , | Schritt wechseln: 5, 10, 20, 50, gestaffelt |
 | Esc | Eingabe löschen |
+
+## Techniktest
+
+Die Regie zeigt auf der Anfangsfolie den Techniktest. «Techniktest mit Probebeleg» prüft Server, Daten, Beamer-Fenster (offen, Vollbild), die Bondrucker-Seite (läuft, Drucker verbunden, automatisch an) und lässt den Bondrucker einen Probebeleg drucken. «Rasch prüfen (ohne Druck)» prüft dasselbe ohne Beleg. Eine gedrückte Ziffer zeigt, ob der Nummernblock ankommt. Die Bondrucker-Seite meldet ihren Zustand bei jeder Abfrage an den Server (`admin_abend` mit `bon`), die Regie liest ihn mit `admin_technik`; das Ergebnis des Probebelegs kommt mit `admin_bon_test` zurück. «Auktion starten» fragt nach, wenn der Test fehlt, älter als 30 Minuten ist oder Fehler zeigt, hält den Start aber nicht auf.
+
+Ablauf am Abend: aufbauen, Techniktest mit Probebeleg, Gäste empfangen, Beamer-Fenster öffnen, rasch prüfen, starten.
+
+In der Regie steht oben rechts «Üben abbrechen» bzw. «Auktion abbrechen». Beides führt zur Anfangsfolie zurück. Im Üben werden die dabei erteilten Zuschläge gelöscht (gemerkt pro Gerät). Bei gestarteter Auktion sehen die Gäste wieder den Countdown, die Zuschläge bleiben.
 
 Die Tasten werden über den Tastencode gelesen und gehen auch mit ausgeschaltetem NumLock. Der Stand wird laufend gespeichert; nach dem Neuladen geht es beim gleichen Los weiter.
 Die Abendansicht zeigt links das Los (Bild, Titel, Schätzung, eingereichter Text), rechts Preis und Gebote, aber keine Bedienelemente. Lange Texte werden nach fünf Zeilen gekürzt. Unten rechts erscheinen nur die getippte Nummer und Fehler. Wird die Maus bewegt, erscheint oben rechts «Verwaltung».
