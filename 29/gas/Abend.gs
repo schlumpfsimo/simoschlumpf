@@ -5,7 +5,7 @@
  * damit ein Neuladen der Seite nichts verliert. Zuschläge stehen im Blatt «Zuschlaege».
  */
 
-function adminAbend_() {
+function adminAbend_(ctx, a) {
   var angaben = angaben_(), ab = zahl_(einstellung_('Schätzung ab'));
   var zs = zuschlaege_();
   var gaeste = lesen_('Gaeste');
@@ -49,6 +49,8 @@ function adminAbend_() {
   if (p.getProperty('TWINT_TEXT')) twint = { text: p.getProperty('TWINT_TEXT') };
   else if (p.getProperty('TWINT_BILD')) { try { twint = { bild: dateiAlsDataUrl_(p.getProperty('TWINT_BILD')) }; } catch (x) { twint = null; } }
   return {
+    // Meldet sich die Bondrucker-Seite, bekommt sie einen wartenden Probebeleg des Techniktests mit
+    drucktest: a && a.bon ? bonMelden_(a.bon) : undefined,
     lose: lose, bieter: bieter, stand: st ? JSON.parse(st) : null, twint: twint,
     hinweise: {
       abholung: text_('Abholhinweis', 'de'), zahlung: text_('Zahlungshinweis', 'de'),
@@ -66,6 +68,56 @@ function adminAbend_() {
       live: jaNein_(einstellung_('Auktion läuft'))
     }
   };
+}
+
+// ------------------------------------------------------------------ Techniktest der Regie
+// Die Bondrucker-Seite (bon.html) meldet bei jeder Abfrage ihren Zustand. Die Regie liest ihn und kann
+// einen Probebeleg bestellen; die Bondrucker-Seite druckt ihn und meldet das Ergebnis zurück.
+
+function drucktestLesen_() {
+  var s = PropertiesService.getScriptProperties().getProperty('DRUCKTEST');
+  return s ? JSON.parse(s) : null;
+}
+
+/** Zustand der Bondrucker-Seite merken. Gibt einen wartenden Probebeleg zurück (höchstens zwei Minuten alt). */
+function bonMelden_(b) {
+  var jetzt = Date.now();
+  try {
+    CacheService.getScriptCache().put('bon_status', JSON.stringify({
+      zeit: jetzt, drucker: !!b.drucker, name: String(b.name || '').slice(0, 60), auto: !!b.auto, angehalten: !!b.angehalten
+    }), 600);
+  } catch (x) { /* ohne Cache */ }
+  var t = drucktestLesen_();
+  return t && t.stand === 'wartet' && jetzt - t.zeit < 120000 ? { id: t.id } : null;
+}
+
+/** Regie: Zustand der Technik lesen. Mit a.drucktest einen Probebeleg bestellen. */
+function adminTechnik_(ctx, a) {
+  var jetzt = Date.now();
+  if (a.drucktest) {
+    PropertiesService.getScriptProperties().setProperty('DRUCKTEST', JSON.stringify({ id: String(jetzt), zeit: jetzt, stand: 'wartet', text: '' }));
+  }
+  var s = null;
+  try { s = CacheService.getScriptCache().get('bon_status'); } catch (x) { s = null; }
+  var bon = s ? JSON.parse(s) : null;
+  if (bon) bon.alter = Math.round((jetzt - bon.zeit) / 1000);
+  return {
+    bon: bon, drucktest: drucktestLesen_(),
+    einstellungen: {
+      live: jaNein_(einstellung_('Auktion läuft')), online: jaNein_(einstellung_('Online bieten')),
+      mailzuschlag: jaNein_(einstellung_('Mail beim Zuschlag'))
+    }
+  };
+}
+
+/** Bondrucker-Seite: Ergebnis des Probebelegs. */
+function adminBonTest_(ctx, a) {
+  var t = drucktestLesen_();
+  if (!t || t.id !== String(a.id)) return {};
+  t.stand = a.ok ? 'gedruckt' : 'fehler';
+  t.text = String(a.text || '').slice(0, 200);
+  PropertiesService.getScriptProperties().setProperty('DRUCKTEST', JSON.stringify(t));
+  return {};
 }
 
 /** Merkt sich den Stand: { nr, gebote: [{bieter, preis}], hammer, schritt, start }. */

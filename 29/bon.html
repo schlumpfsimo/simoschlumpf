@@ -340,9 +340,26 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
     drucken(l, 'Probe').then(function () { melden('Probebeleg gedruckt.'); }, function (e) { if (device) melden('Fehler: ' + e.message, true); });
   }
 
+  // Probebeleg, den die Regie im Techniktest bestellt. Das Ergebnis geht an die Regie zurück.
+  var letzterTest = '';
+  function technikProbe(id) {
+    if (laeuft) return;                     // druckt gerade: bei der nächsten Abfrage
+    letzterTest = id;
+    var fertig = function (ok, text) {
+      melden(ok ? 'Probebeleg für den Techniktest gedruckt.' : 'Techniktest: ' + text, !ok);
+      A.api('admin_bon_test', { id: id, ok: ok, text: text || '' }).catch(function () {});
+    };
+    if (!device) return fertig(false, 'Kein Drucker verbunden');
+    laeuft = true;
+    var b = S.bieter[0] || { nr: '1' };
+    var l = { nr: 0, titel: 'Probebeleg', einlieferer: 'Lorem Ipsum', ergebnis: { status: 'zugeschlagen', preis: 1250, bieternummer: b.nr } };
+    drucken(l, 'Probe').then(function () { fertig(true); }, function (e) { fertig(false, e.message || 'Druckfehler'); })
+      .then(function () { laeuft = false; abarbeiten(); });
+  }
+
   // ------------------------------------------------------------------ Abfrage
   function abfragen() {
-    return A.api('admin_abend').then(function (r) {
+    return A.api('admin_abend', { bon: { drucker: !!device, name: device ? device.productName || 'USB-Drucker' : '', auto: autoAn(), angehalten: S.angehalten } }).then(function (r) {
       if (window.Sprache) { window.Sprache.setzen('de', false); window.Sprache.laden(r.texte); }
       S.lose = r.lose || []; S.bieter = r.bieter || []; S.hinweise = r.hinweise || {};
       S.letzte = Date.now(); S.fehlerAbfrage = '';
@@ -353,6 +370,7 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
       if (erstesMal) { zugeschlagen().forEach(function (l) { gedruckt[l.nr] = schluessel(l); }); erstesMal = false; }
       merken();
       zeichnen(); abarbeiten();
+      if (r.drucktest && r.drucktest.id !== letzterTest) technikProbe(r.drucktest.id);
     }, function (f) {
       S.fehlerAbfrage = (f && f.text) || 'Server nicht erreichbar';
       // Falscher Code: nicht weiter abfragen. Jede Abfrage zählt sonst als Fehlversuch und sperrt nach 200 pro Stunde alle Anmeldungen.
@@ -388,8 +406,8 @@ table.zuschlaege td.z{text-align:right;white-space:nowrap}
       (S.angehalten ? '<button class="knopf" id="weiter">Weiter</button>' : '') +
       '<button class="knopf hell" id="auto">Automatisch ' + (autoAn() ? 'ausschalten' : 'einschalten') + '</button>' +
       '<button class="knopf hell" id="probe">Probebeleg</button></div>' +
-      '<p class="klein-i">Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten, Mac wach halten (Terminal: caffeinate -d), ' +
-      'auf der Abendseite «Belege auf diesem Gerät» aus lassen.</p>' +
+      '<p class="klein-i">Am Abend: Bon-Post-Abholung auf diesem Mac ausschalten, Mac wach halten (Terminal: caffeinate -d). ' +
+      'Der Techniktest in der Regie prüft diese Seite und bestellt hier einen Probebeleg.</p>' +
       '<h2 class="abschnitt">Zuschläge</h2>' +
       (liste.length ? '<table class="zuschlaege"><tr><th>Los</th><th>Titel</th><th class="z">Preis</th><th>Nr.</th><th>Beleg</th><th></th></tr>' +
         liste.slice().reverse().map(function (l) {

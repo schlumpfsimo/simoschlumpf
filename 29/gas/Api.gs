@@ -36,6 +36,8 @@ var ADMIN_AKTIONEN = {
   admin_mails_senden: adminMailsSenden_,
   admin_nummerieren: adminNummerieren_,
   admin_stand_loeschen: adminStandLoeschen_,
+  admin_technik: adminTechnik_,
+  admin_bon_test: adminBonTest_,
   bild: aktionBild_
 };
 
