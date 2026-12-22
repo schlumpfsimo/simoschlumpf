@@ -85,7 +85,7 @@ Wer will, dreht sie um und liest alles noch einmal von vorn.`;
 let texte = lese('texte', null);
 if (!Array.isArray(texte) || !texte.length) texte = [{ id: 't' + Date.now().toString(36), name: 'Blindtext', text: BLINDTEXT, sp: 'de', zus: false, t: Date.now() }];
 const Z = Object.assign({ akt: texte[0].id, layout: 'spalten', einst: {}, varianten: [], fb: 110, fh: 72, wpm: 200, warn: 4.5, pxmm: 0,
-  ansicht: 'fenster', vergleich: ['spalten', 'schmal'], original: false, zoomS: 0, breit: false }, lese('zustand', {}));
+  ansicht: 'fenster', vergleich: ['spalten', 'schmal'], original: false, zoomS: 0, breit: false, einstOffen: false }, lese('zustand', {}));
 if (!texte.some(t => t.id === Z.akt)) Z.akt = texte[0].id;
 const dok = () => texte.find(t => t.id === Z.akt) || texte[0];
 const merkeZ = () => schreibe('zustand', Z);
@@ -774,12 +774,14 @@ const msg = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg
 function ansichtZeigen(){
   for (const b of $('ansicht').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.a === Z.ansicht));
   $('vFenster').hidden = Z.ansicht !== 'fenster'; $('vStreifen').hidden = Z.ansicht !== 'streifen'; $('vVergleich').hidden = Z.ansicht !== 'vergleich';
-  $('main').classList.toggle('breit', !!Z.breit);
+  $('main').classList.toggle('breit', !!Z.breit); $('main').classList.toggle('einst', !!Z.einstOffen);
+  $('einstKnopf').setAttribute('aria-pressed', String(!!Z.einstOffen));
   $('breit').textContent = Z.breit ? 'Editor zeigen' : 'Editor ausblenden';
   $('original').setAttribute('aria-pressed', String(!!Z.original && Z.ansicht !== 'streifen'));
 }
 $('ansicht').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Z.ansicht = b.dataset.a; merkeZ(); ansichtZeigen(); neuAnker = true; jetzt(); });
 $('breit').addEventListener('click', () => { Z.breit = !Z.breit; merkeZ(); ansichtZeigen(); neuAnker = true; jetzt(); });
+$('einstKnopf').addEventListener('click', () => { Z.einstOffen = !Z.einstOffen; merkeZ(); ansichtZeigen(); neuAnker = true; jetzt(); });
 $('hebel').addEventListener('click', () => hub(1)); $('zurueck').addEventListener('click', () => hub(-1));
 $('anfang').addEventListener('click', () => sprung(satz.textA)); $('schluss').addEventListener('click', () => sprung(satz.L));
 $('vweiter').addEventListener('click', () => hub(1)); $('vzurueck').addEventListener('click', () => hub(-1));
@@ -885,7 +887,7 @@ function layoutZeigen(){
     if (f.wahl) return `<div${f.ganz ? ' class="ganz"' : ''}><label for="e_${f.k}">${n}</label><select id="e_${f.k}" data-k="${f.k}">${f.wahl.map(w => `<option value="${w[0]}"${w[0] === v ? ' selected' : ''}>${w[1]}</option>`).join('')}</select></div>`;
     return `<div${f.ganz ? ' class="ganz"' : ''}><label for="e_${f.k}">${n}</label><input id="e_${f.k}" data-k="${f.k}" type="number" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}"></div>`;
   }).join('');
-  $('varLoeschen').hidden = !lay.variante;
+  $('varLoeschen').hidden = !lay.variante; $('layoutName').textContent = '· ' + lay.name;
   wahlZeigen();
 }
 function feldGeaendert(e){
