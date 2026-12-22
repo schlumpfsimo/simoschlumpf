@@ -39,13 +39,18 @@ header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px so
 
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 section.feld{padding:12px 16px 20px;min-width:0;border-bottom:1px solid #000}
+main:not(.einst) #feldEinst{display:none}
+#layout{width:auto;min-width:170px}
 @media (min-width:1100px){
-  main{grid-template-columns:minmax(300px,.8fr) minmax(0,1.7fr) 300px;height:calc(100vh - var(--kopf))}
-  main.breit{grid-template-columns:minmax(0,1fr) 300px}
+  main{grid-template-columns:minmax(300px,.8fr) minmax(0,1.7fr);height:calc(100vh - var(--kopf))}
+  main.einst{grid-template-columns:minmax(300px,.8fr) minmax(0,1.7fr) 300px}
+  main.breit{grid-template-columns:minmax(0,1fr)}
+  main.breit.einst{grid-template-columns:minmax(0,1fr) 300px}
   main.breit #feldText{display:none}
   section.feld{overflow:auto;border-bottom:0;border-right:1px solid #000}
   section.feld:last-child{border-right:0}
   #feldText{display:flex;flex-direction:column}
+  #feldText>*{flex-shrink:0}
   #feldText textarea{flex:1;min-height:200px}
 }
 label,.label{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
@@ -58,7 +63,7 @@ input[type=range]{padding:0;border:0;accent-color:#000}
 .hint code,code{font-family:var(--mono);color:#000}
 button{font:inherit;font-size:.74rem;border:1px solid #000;border-radius:0;background:#fff;color:#000;text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;cursor:pointer;white-space:nowrap}
 button:hover,button:focus-visible{background:#000;color:#fff}
-button.voll{background:#000;color:#fff}
+button.voll,button[aria-pressed="true"]{background:#000;color:#fff}
 button.voll:hover{background:#fff;color:#000}
 button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
 .zeile{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
@@ -71,6 +76,13 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
 .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
 .klein{font-size:.74rem;color:var(--muted)}
 
+.kasten{border:1px solid #000;padding:10px 12px;margin-top:10px}
+.kasten p{margin:0 0 8px}
+#mListe{max-height:38vh;overflow:auto;border:1px solid #000;margin:8px 0}
+#mListe label{display:flex;gap:6px;align-items:flex-start;margin:0;padding:6px 8px;border-top:1px solid #000;text-transform:none;letter-spacing:0;font-size:.8rem;color:#000;cursor:pointer}
+#mListe label:first-child{border-top:0}
+#mListe small{color:var(--muted);display:block}
+body.zieh::after{content:"Datei hier ablegen";position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border:6px solid #000;font-size:1.4rem;text-transform:uppercase;letter-spacing:.15em}
 /* Vorschau */
 .ansicht{margin-top:12px}
 .geraet{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -138,7 +150,18 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
       <button type="button" id="alsTxt">Speichern .txt</button>
       <button type="button" id="einfuegen">Einfügen</button>
       <button type="button" id="beispiel">Blindtext</button>
-      <input type="file" id="datei" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+      <button type="button" id="morgenKnopf">Morgenrolle</button>
+      <input type="file" id="datei" accept=".txt,.md,.markdown,.docx,.epub,.pdf,text/plain,text/markdown,application/pdf,application/epub+zip" hidden>
+    </div>
+    <p class="hint">Öffnen liest .txt, .md, Word (.docx), E-Book (.epub) und PDF. Eine Datei lässt sich auch auf die Seite ziehen.</p>
+    <p class="msg" id="importMsg" role="status" aria-live="polite" style="margin-top:4px;min-height:0"></p>
+    <div class="zeile" id="teilenZeile" hidden><button type="button" id="teilen">In Rollen teilen</button><span class="klein" id="teilenText"></span></div>
+    <div class="kasten" id="morgen" hidden>
+      <p><b>Morgenrolle</b> <span class="klein" id="mStand"></span></p>
+      <div class="zeile" style="margin-top:0"><label for="mLaenge" style="margin:0">Länge (m)</label><input id="mLaenge" type="number" min="0.5" max="20" step="0.5" value="3" style="width:80px"><button type="button" id="mFuellen">Neu füllen</button></div>
+      <div id="mListe"></div>
+      <p class="klein" id="mMass"></p>
+      <div class="zeile" style="margin-top:0"><button type="button" id="mOk" class="voll">Als Text übernehmen</button><button type="button" id="mAb">Schliessen</button></div>
     </div>
     <label for="text">Inhalt</label>
     <textarea id="text" spellcheck="true" placeholder="Text eintippen, einfügen oder eine Datei öffnen"></textarea>
@@ -157,6 +180,8 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
       <button type="button" id="original">Originalgrösse</button>
       <button type="button" id="messen">Messen</button>
       <button type="button" id="breit">Editor ausblenden</button>
+      <select id="layout" aria-label="Layout" style="margin-left:auto"></select>
+      <button type="button" id="einstKnopf">Einstellungen</button>
     </div>
     <div id="kalib" hidden>
       <p>Eine Bankkarte (85.6 mm lang) an den Bildschirm halten und den Balken am Griff auf gleiche Länge ziehen.</p>
@@ -222,8 +247,7 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
   </section>
 
   <section class="feld" id="feldEinst">
-    <h2>Layout</h2>
-    <select id="layout" aria-label="Layout"></select>
+    <h2>Layout <span id="layoutName" style="font-weight:400;letter-spacing:0;text-transform:none"></span></h2>
     <div class="raster" id="felder"></div>
     <div class="zeile">
       <button type="button" id="zurueckSetzen">Zurücksetzen</button>
@@ -249,6 +273,7 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
 </main>
 <script src="../protokoll.js"></script>
 <script src="silben.js"></script>
+<script src="import.js"></script>
 <script src="scrolle.js"></script>
 </body>
 </html>

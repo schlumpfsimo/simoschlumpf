@@ -85,7 +85,7 @@ Wer will, dreht sie um und liest alles noch einmal von vorn.`;
 let texte = lese('texte', null);
 if (!Array.isArray(texte) || !texte.length) texte = [{ id: 't' + Date.now().toString(36), name: 'Blindtext', text: BLINDTEXT, sp: 'de', zus: false, t: Date.now() }];
 const Z = Object.assign({ akt: texte[0].id, layout: 'spalten', einst: {}, varianten: [], fb: 110, fh: 72, wpm: 200, warn: 4.5, pxmm: 0,
-  ansicht: 'fenster', vergleich: ['spalten', 'schmal'], original: false, zoomS: 0, breit: false }, lese('zustand', {}));
+  ansicht: 'fenster', vergleich: ['spalten', 'schmal'], original: false, zoomS: 0, breit: false, einstOffen: false }, lese('zustand', {}));
 if (!texte.some(t => t.id === Z.akt)) Z.akt = texte[0].id;
 const dok = () => texte.find(t => t.id === Z.akt) || texte[0];
 const merkeZ = () => schreibe('zustand', Z);
@@ -376,6 +376,46 @@ function beschreibung(lay, zpz){
   ];
 }
 /**
+ * Vorspann und Nachspann wie beim Schutzpapier eines 120er-Films: Pfeile in Laufrichtung, Titel, eine Marke quer über
+ * die ganze Breite mit Pfeilspitzen und dem Wort START, dann drei wachsende Punkte bis zum Text. Am Schluss gespiegelt
+ * mit ENDE und einem schraffierten Band. u läuft längs des Bons, c quer dazu; so gilt dieselbe Zeichnung für quer und längs.
+ */
+function spann(ops, quer, v, textE, L, zeilen){
+  const m = W / 2, SANS = (px, fett) => fontStr('sans', px, fett ? 1 : 0), GROSS = SANS(62, 1);
+  const R = (u, c, lu, lc) => ops.push(quer ? { a: 'r', x: u, y: c, w: lu, h: lc, a0: u, a1: u + lu } : { a: 'r', x: c, y: u, w: lc, h: lu, a0: u, a1: u + lu });
+  const P = pts => { const o = []; let a0 = 1e9, a1 = -1e9; for (let i = 0; i < pts.length; i += 2) { a0 = Math.min(a0, pts[i]); a1 = Math.max(a1, pts[i]); if (quer) o.push(pts[i], pts[i + 1]); else o.push(pts[i + 1], pts[i]); } ops.push({ a: 'p', pts: o, a0, a1 }); };
+  const K = (u, r) => ops.push({ a: 'k', x: quer ? u : m, y: quer ? m : u, r, a0: u - r, a1: u + r });
+  const marke = (u, wort) => {                          // Linie quer über den Bon, in der Mitte das Wort
+    const halb = quer ? 40 : Math.ceil(mess(GROSS, wort) / 2) + 18;
+    R(u - 3, 30, 6, m - halb - 30); R(u - 3, m + halb, 6, W - 30 - m - halb);
+    P([u, 2, u - 20, 36, u + 20, 36]); P([u, W - 2, u - 20, W - 36, u + 20, W - 36]);
+    ops.push(quer ? { a: 's', t: wort, f: GROSS, al: 'center', x: u, y: m + 22, a0: u - 140, a1: u + 140 } : { a: 's', t: wort, f: GROSS, al: 'center', x: m, y: u + 22, a0: u - 60, a1: u + 40 });
+  };
+  const text = (u, liste, b) => liste.forEach((t, i) => {  // quer: linksbündig untereinander ab u; längs: zentriert ab u
+    const f = SANS(i ? 20 : 26, !i), s = kuerzen(t, f, b);
+    ops.push(quer ? { a: 's', t: s, f, x: u, y: m - 16 + i * 30, a0: u, a1: u + b } : { a: 's', t: s, f, al: 'center', x: m, y: u + i * 30, a0: u + i * 30 - 40, a1: u + i * 30 + 20 });
+  });
+  const pfeil = u => P([u, m, u + 70, m - 110, u + 96, m - 110, u + 26, m, u + 96, m + 110, u + 70, m + 110]);   // Winkel, Spitze in Laufrichtung
+  const band = u => { const b = mm(6); for (let c = -b; c < W; c += 32) P([u, c + b, u + b, c, u + b, c + 16, u, c + b + 16]); };
+
+  if (v >= mm(56)) {
+    const u = v - mm(quer ? 28 : 22);
+    marke(u, 'START');
+    [[60, 5], [100, 9], [146, 14]].forEach(([d, r]) => K(u + (quer ? d + 62 : d), r));
+    const b = quer ? mm(46) : W - 60, links = quer ? u - 130 - b : u - 140;   // Platz für den Titel vor der Marke
+    if (quer ? links >= 16 : links >= 40) text(quer ? links : u - 112, zeilen, b);
+    for (let k = 0; k < 3 && 60 + k * 90 + 120 < links; k++) pfeil(60 + k * 90);
+  }
+  const n = L - textE;
+  if (n >= mm(42)) {
+    const u = textE + mm(quer ? 28 : 22);
+    [[60, 5], [100, 9], [146, 14]].forEach(([d, r]) => K(u - (quer ? d + 62 : d), r));
+    marke(u, 'ENDE');
+    if (n >= mm(quer ? 95 : 60)) text(quer ? u + 130 : u + 78, zeilen.slice(0, 1), quer ? mm(40) : W - 60);
+    if (n >= mm(quer ? 80 : 60)) band(L - mm(16));
+  }
+}
+/**
  * dk: {name, text, sp, zus}, lay: {id, name, richtung, E}, opt.etikett: statt START ein Schild mit Name und Einstellungen.
  * Koordinaten quer: x längs des Bons (0 = Anfang, kommt zuerst aus dem Drucker), y von oben 0..575.
  * Koordinaten längs: x 0..575 quer zum Bon, y längs des Bons.
@@ -421,16 +461,7 @@ function setzen(dk, lay, opt = {}){
       etikett.forEach((t, i) => ops.push({ a: 's', t: kuerzen(t, SANS(22, !i), mm(50)), f: SANS(22, !i), x: 16, y: ro + 30 + i * 32, a0: 0, a1: v }));
       ops.push({ a: 'r', x: v - 12, y: ro, w: 2, h: H, a0: v - 12, a1: v - 10 });
     } else {
-      if (v >= mm(56)) {                                 // START mit Pfeil in Laufrichtung, Titel, Angaben
-        const x = v - mm(50), m = W / 2, b = mm(44);
-        ops.push({ a: 'p', pts: [x, m - 100, x + 44, m - 124, x + 44, m - 76], a0: x, a1: x + 44 });
-        ops.push({ a: 'r', x: x + 40, y: m - 104, w: 250, h: 8, a0: x + 40, a1: x + 290 });
-        ops.push({ a: 's', t: 'START', f: SANS(62, 1), x, y: m - 10, a0: x, a1: x + b });
-        ops.push({ a: 's', t: kuerzen(dk.name || 'Ohne Titel', SANS(26, 1), b), f: SANS(26, 1), x, y: m + 34, a0: x, a1: x + b });
-        ops.push({ a: 's', t: kuerzen(`${lay.name} · ${kurzM(L)} m · ${anzahl} ${E.spalte > 80 ? 'Seiten' : 'Spalten'}`, SANS(20), b), f: SANS(20), x, y: m + 66, a0: x, a1: x + b });
-        ops.push({ a: 's', t: `${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`, f: SANS(20), x, y: m + 94, a0: x, a1: x + b });
-      }
-      if (mm(E.nachspann) >= mm(30)) ops.push({ a: 's', t: 'ENDE', f: SANS(62, 1), x: textE + mm(6), y: W / 2 + 22, a0: textE + mm(6), a1: textE + mm(30) });
+      spann(ops, true, v, textE, L, [dk.name || 'Ohne Titel', `${lay.name} · ${kurzM(L)} m · ${anzahl} ${E.spalte > 80 ? 'Seiten' : 'Spalten'}`, `${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`]);
     }
   } else {
     const x0 = ro, zeilenH = 32;
@@ -460,15 +491,7 @@ function setzen(dk, lay, opt = {}){
       etikett.forEach((t, i) => ops.push({ a: 's', t: kuerzen(t, SANS(22, !i), W - 32), f: SANS(22, !i), x: 16, y: 30 + i * zeilenH, a0: i * zeilenH, a1: 40 + i * zeilenH }));
       ops.push({ a: 'r', x: 16, y: v - 24, w: W - 32, h: 2, a0: v - 24, a1: v - 22 });
     } else {
-      if (v >= mm(40)) {                                 // START, Pfeil zeigt nach oben (Laufrichtung)
-        const m = W / 2, yb = v - mm(8);
-        ops.push({ a: 'p', pts: [m, yb - 240, m - 24, yb - 196, m + 24, yb - 196], a0: yb - 240, a1: yb - 196 });
-        ops.push({ a: 'r', x: m - 4, y: yb - 200, w: 8, h: 50, a0: yb - 200, a1: yb - 150 });
-        ops.push({ a: 's', t: 'START', f: SANS(62, 1), al: 'center', x: m, y: yb - 84, a0: yb - 150, a1: yb - 70 });
-        ops.push({ a: 's', t: kuerzen(dk.name || 'Ohne Titel', SANS(26, 1), W - 60), f: SANS(26, 1), al: 'center', x: m, y: yb - 44, a0: yb - 74, a1: yb - 30 });
-        ops.push({ a: 's', t: `${lay.name} · ${kurzM(L)} m · ${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`, f: SANS(20), al: 'center', x: m, y: yb - 14, a0: yb - 40, a1: yb });
-      }
-      if (mm(E.nachspann) >= mm(20)) ops.push({ a: 's', t: 'ENDE', f: SANS(62, 1), al: 'center', x: W / 2, y: textE + mm(12), a0: textE + mm(4), a1: textE + mm(15) });
+      spann(ops, false, v, textE, L, [dk.name || 'Ohne Titel', `${lay.name} · ${kurzM(L)} m`, `${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`]);
     }
   }
   L = Math.max(L, 8);
@@ -499,6 +522,7 @@ function rasterSlice(satz, i){
     else if (o.a === 'r') g.fillRect(o.x, o.y, o.w, o.h);
     else if (o.a === 's') { if (f !== o.f) { g.font = o.f; f = o.f; } g.textAlign = o.al || 'left'; g.fillText(o.t, o.x, o.y); g.textAlign = 'left'; }
     else if (o.a === 'p') { g.beginPath(); g.moveTo(o.pts[0], o.pts[1]); for (let k = 2; k < o.pts.length; k += 2) g.lineTo(o.pts[k], o.pts[k + 1]); g.closePath(); g.fill(); }
+    else if (o.a === 'k') { g.beginPath(); g.arc(o.x, o.y, o.r, 0, 2 * Math.PI); g.fill(); }
     else if (o.a === 'd') { g.save(); g.translate(o.x, o.y); g.rotate(Math.PI / 2); if (f !== o.f) { g.font = o.f; f = o.f; } g.fillText(o.t, 0, 0); g.restore(); }
   }
   const d = g.getImageData(0, 0, cw, ch).data, bits = satz.bits;
@@ -646,6 +670,7 @@ function kennzahlen(){
   const s = satz, m = s.L / PMM / 1000, was = !s.quer ? 'Abschnitte' : s.E.spalte > 80 ? 'Seiten' : 'Spalten';
   $('kenn').innerHTML = `<b>${m.toFixed(2)} m</b> · ${s.anzahl} ${was} · ${s.zpz || '–'} Zeichen pro Zeile · ${tausend(s.woerter)} Wörter · ${s.minuten} min` +
     (m > Z.warn ? `<br><span class="warn">Länger als ${Z.warn} m: passt nicht in eine Patrone.</span>` : '');
+  $('teilenZeile').hidden = m <= Z.warn; $('teilenText').textContent = m > Z.warn ? `Der Text braucht ${Math.ceil(m / Z.warn)} oder mehr Patronen.` : '';
   const hub = s.E.hub || s.E.abstand;
   $('hubHinweis').textContent = hub > HUB_MAX ? `Hub ${hub} mm: Das sind ${Math.ceil(hub / HUB_MAX)} Züge am Hebel (höchstens ${HUB_MAX} mm pro Zug).` : '';
 }
@@ -750,12 +775,14 @@ const msg = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg
 function ansichtZeigen(){
   for (const b of $('ansicht').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.a === Z.ansicht));
   $('vFenster').hidden = Z.ansicht !== 'fenster'; $('vStreifen').hidden = Z.ansicht !== 'streifen'; $('vVergleich').hidden = Z.ansicht !== 'vergleich';
-  $('main').classList.toggle('breit', !!Z.breit);
+  $('main').classList.toggle('breit', !!Z.breit); $('main').classList.toggle('einst', !!Z.einstOffen);
+  $('einstKnopf').setAttribute('aria-pressed', String(!!Z.einstOffen));
   $('breit').textContent = Z.breit ? 'Editor zeigen' : 'Editor ausblenden';
   $('original').setAttribute('aria-pressed', String(!!Z.original && Z.ansicht !== 'streifen'));
 }
 $('ansicht').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Z.ansicht = b.dataset.a; merkeZ(); ansichtZeigen(); neuAnker = true; jetzt(); });
 $('breit').addEventListener('click', () => { Z.breit = !Z.breit; merkeZ(); ansichtZeigen(); neuAnker = true; jetzt(); });
+$('einstKnopf').addEventListener('click', () => { Z.einstOffen = !Z.einstOffen; merkeZ(); ansichtZeigen(); neuAnker = true; jetzt(); });
 $('hebel').addEventListener('click', () => hub(1)); $('zurueck').addEventListener('click', () => hub(-1));
 $('anfang').addEventListener('click', () => sprung(satz.textA)); $('schluss').addEventListener('click', () => sprung(satz.L));
 $('vweiter').addEventListener('click', () => hub(1)); $('vzurueck').addEventListener('click', () => hub(-1));
@@ -831,10 +858,106 @@ $('loeschen').addEventListener('click', () => {
   Z.akt = texte[0].id; merkeTexte(); textWechsel();
 });
 $('oeffnen').addEventListener('click', () => $('datei').click());
-$('datei').addEventListener('change', async () => {
-  const f = $('datei').files[0]; if (!f) return;
-  const text = await f.text(); $('datei').value = '';
-  neuerText(f.name.replace(/\.(txt|md|markdown)$/i, ''), text.replace(/^\uFEFF/, ''));
+const importMsg = (t, k = '') => { $('importMsg').textContent = t; $('importMsg').className = 'msg ' + k; };
+/** Datei einlesen (.txt, .md, .docx, .epub, .pdf) und als neuen Text anlegen. */
+async function dateiLaden(f){
+  importMsg(`Liest «${f.name}» …`);
+  try {
+    const r = await window.ScrolleImport.datei(f, t => importMsg(t));
+    neuerText(r.name || 'Ohne Titel', r.text);
+    await jetzt();
+    importMsg(`«${f.name}»: ${tausend(satz.woerter)} Wörter, ${kurzM(satz.L)} m. ${r.hinweis || ''}`, 'ok');
+  } catch (e) { importMsg(e.message || 'Die Datei lässt sich nicht lesen.', 'err'); }
+}
+$('datei').addEventListener('change', async () => { const f = $('datei').files[0]; $('datei').value = ''; if (f) await dateiLaden(f); });
+// Datei auf die Seite ziehen
+let ziehZahl = 0;
+const hatDatei = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+window.addEventListener('dragenter', e => { if (!hatDatei(e)) return; e.preventDefault(); ziehZahl++; document.body.classList.add('zieh'); });
+window.addEventListener('dragover', e => { if (hatDatei(e)) e.preventDefault(); });
+window.addEventListener('dragleave', e => { if (!hatDatei(e)) return; if (--ziehZahl <= 0) { ziehZahl = 0; document.body.classList.remove('zieh'); } });
+window.addEventListener('drop', async e => { if (!hatDatei(e)) return; e.preventDefault(); ziehZahl = 0; document.body.classList.remove('zieh'); const f = e.dataTransfer.files[0]; if (f) await dateiLaden(f); });
+
+// ---------------------------------------------------------------- Lange Texte in Rollen teilen
+/** Teilt den Text an Absätzen in Stücke, die mit dem aktuellen Layout je in eine Patrone passen. Bevorzugt vor einem Zwischentitel. */
+function inRollen(d, lay, maxL){
+  const zeilen = d.text.replace(/\r\n?/g, '\n').split('\n'), teile = [];
+  const lang = (a, e) => setzen({ ...d, text: zeilen.slice(a, e).join('\n') }, lay).L;
+  let start = 0;
+  while (start < zeilen.length) {
+    while (start < zeilen.length && !zeilen[start].trim()) start++;
+    if (start >= zeilen.length) break;
+    // grösstes Ende suchen, das noch passt: erst in grossen Schritten, dann halbieren
+    let lo = start + 1, schritt = 64, hi = lo;
+    while (hi < zeilen.length && lang(start, Math.min(zeilen.length, hi + schritt)) <= maxL) { hi = Math.min(zeilen.length, hi + schritt); lo = hi; schritt *= 2; }
+    hi = Math.min(zeilen.length, hi + schritt);
+    while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (lang(start, m) <= maxL) lo = m; else hi = m - 1; }
+    let ende = lo;
+    if (ende < zeilen.length) {
+      if (d.zus) { let k = ende; while (k > start + 1 && zeilen[k - 1].trim()) k--; if (k > start + 1) ende = k; }   // nur an Leerzeilen teilen
+      for (let k = ende; k > start + (ende - start) * 0.7; k--) if (/^#{1,3}\s/.test(zeilen[k] || '')) { ende = k; break; }
+      while (ende > start + 1 && (!zeilen[ende - 1].trim() || /^#{1,3}\s/.test(zeilen[ende - 1]))) ende--;          // kein Titel am Schluss einer Rolle
+    }
+    teile.push(zeilen.slice(start, ende).join('\n').trim()); start = ende;
+  }
+  return teile.filter(Boolean);
+}
+$('teilen').addEventListener('click', async () => {
+  await jetzt();
+  const d = dok(), teile = inRollen(d, layoutVon(Z.layout), Z.warn * 1000 * PMM);
+  if (teile.length < 2) return importMsg('Der Text passt schon in eine Rolle.');
+  const basis = d.name || 'Text'; let erste = null;
+  teile.forEach((t, i) => { const neu = { id: 't' + Date.now().toString(36) + i.toString(36) + Math.random().toString(36).slice(2, 5), name: `${basis} ${i + 1}/${teile.length}`, text: t, sp: d.sp, zus: d.zus, t: Date.now() }; texte.push(neu); if (!i) erste = neu; });
+  Z.akt = erste.id; merkeTexte(); textWechsel();
+  importMsg(`In ${teile.length} Rollen geteilt, jede höchstens ${Z.warn} m. Das Original «${basis}» bleibt erhalten.`, 'ok');
+});
+
+// ---------------------------------------------------------------- Morgenrolle: Artikel aus bon/depeche/lesen.json, bis die Länge voll ist
+const TAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+let mArtikel = [], mWahl = new Set();
+const einzeilig = t => String(t || '').replace(/\s+/g, ' ').trim();
+function artikelText(a){
+  const z = ['## ' + einzeilig(a.titel), '*' + [a.quelle, a.text.autor].map(einzeilig).filter(Boolean).join(' · ') + '*'];
+  for (const p of a.text.absaetze) { const t = einzeilig(p.t).replace(/^[#>]+\s*/, ''); if (t) z.push(p.a === 'h' ? '### ' + t : t); }
+  return z.join('\n\n');
+}
+function morgenText(){
+  const d = new Date(), kopf = `# Morgenrolle ${TAG[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+  return [kopf, ...mArtikel.filter(a => mWahl.has(a.nr)).map(artikelText)].join('\n\n---\n\n');
+}
+const morgenSatz = () => setzen({ name: 'Morgenrolle', text: morgenText(), sp: 'de', zus: false }, layoutVon(Z.layout));
+function morgenFuellen(){
+  const maxL = grenze($('mLaenge').value, 0.5, 20, 3) * 1000 * PMM; mWahl = new Set();
+  for (const a of mArtikel) { mWahl.add(a.nr); if (morgenSatz().L > maxL) mWahl.delete(a.nr); }   // was nicht mehr passt, überspringen
+  morgenZeigen();
+}
+function morgenZeigen(){
+  $('mListe').innerHTML = mArtikel.map(a => `<label><input type="checkbox" value="${a.nr}"${mWahl.has(a.nr) ? ' checked' : ''}><span>${esc(einzeilig(a.titel))}<small>${esc(a.quelle || '')} · ${esc(a.rubrik || '')} · ${tausend(a.woerter)} Wörter</small></span></label>`).join('');
+  const s = morgenSatz(), soll = grenze($('mLaenge').value, 0.5, 20, 3);
+  $('mMass').textContent = `${mWahl.size} Artikel · ${kurzM(s.L)} m · ${tausend(s.woerter)} Wörter · ${s.minuten} min` + (s.L / PMM / 1000 > soll ? ` · länger als ${soll} m` : '');
+  $('mMass').style.color = s.L / PMM / 1000 > soll ? 'var(--err)' : '';
+  $('mOk').disabled = !mWahl.size;
+}
+$('morgenKnopf').addEventListener('click', async () => {
+  $('morgen').hidden = false; $('mStand').textContent = 'lädt …'; $('mListe').innerHTML = ''; $('mMass').textContent = '';
+  try {
+    const r = await fetch('../depeche/lesen.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('Antwort ' + r.status);
+    const d = await r.json();
+    mArtikel = (d.items || []).filter(a => a.text && Array.isArray(a.text.absaetze) && a.text.absaetze.length)
+      .map(a => ({ ...a, woerter: a.text.absaetze.reduce((n, p) => n + einzeilig(p.t).split(' ').length, 0) }));
+    if (!mArtikel.length) throw new Error('keine Artikel');
+    const st = new Date(d.stand);
+    $('mStand').textContent = `${mArtikel.length} Artikel aus der Dépêche, Stand ${TAG[st.getDay()]} ${st.getDate()}.${st.getMonth() + 1}., ${st.getHours()}.${String(st.getMinutes()).padStart(2, '0')} Uhr`;
+    await jetzt(); morgenFuellen();
+  } catch (e) { $('mStand').textContent = 'Die Artikel sind gerade nicht erreichbar (' + e.message + ').'; }
+});
+$('mFuellen').addEventListener('click', morgenFuellen);
+$('mLaenge').addEventListener('change', morgenFuellen);
+$('mListe').addEventListener('change', e => { const nr = Number(e.target.value); if (e.target.checked) mWahl.add(nr); else mWahl.delete(nr); morgenZeigen(); });
+$('mAb').addEventListener('click', () => { $('morgen').hidden = true; });
+$('mOk').addEventListener('click', () => {
+  const d = new Date(); neuerText(`Morgenrolle ${TAG[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`, morgenText());
+  $('morgen').hidden = true; importMsg(`Morgenrolle mit ${mWahl.size} Artikeln angelegt.`, 'ok');
 });
 function herunterladen(blob, name){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -861,7 +984,7 @@ function layoutZeigen(){
     if (f.wahl) return `<div${f.ganz ? ' class="ganz"' : ''}><label for="e_${f.k}">${n}</label><select id="e_${f.k}" data-k="${f.k}">${f.wahl.map(w => `<option value="${w[0]}"${w[0] === v ? ' selected' : ''}>${w[1]}</option>`).join('')}</select></div>`;
     return `<div${f.ganz ? ' class="ganz"' : ''}><label for="e_${f.k}">${n}</label><input id="e_${f.k}" data-k="${f.k}" type="number" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}"></div>`;
   }).join('');
-  $('varLoeschen').hidden = !lay.variante;
+  $('varLoeschen').hidden = !lay.variante; $('layoutName').textContent = '· ' + lay.name;
   wahlZeigen();
 }
 function feldGeaendert(e){
@@ -1094,7 +1217,7 @@ for (const b of document.querySelectorAll('[data-kopie]')) b.addEventListener('c
 // ================================================================ Start
 // Für Tests: Zugriff auf den aktuellen Satz und die Bausteine
 window.ScrolleTest = { get satz(){ return satz; }, get bandF(){ return bandF; }, get zellen(){ return zellen; }, zeiten, setzen, rasterAlle, rasterSlice, malen, leseBild,
-  bloecke, laeufe, woerterAus, silbenStellen, layoutVon, jetzt, SL, probeEnde };
+  bloecke, laeufe, woerterAus, silbenStellen, layoutVon, jetzt, SL, probeEnde, inRollen };
 texteZeigen(); layoutZeigen(); ansichtZeigen(); usbStart(); druckerZeigen();
 jetzt();
 })();
