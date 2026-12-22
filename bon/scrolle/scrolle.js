@@ -376,6 +376,46 @@ function beschreibung(lay, zpz){
   ];
 }
 /**
+ * Vorspann und Nachspann wie beim Schutzpapier eines 120er-Films: Pfeile in Laufrichtung, Titel, eine Marke quer über
+ * die ganze Breite mit Pfeilspitzen und dem Wort START, dann drei wachsende Punkte bis zum Text. Am Schluss gespiegelt
+ * mit ENDE und einem schraffierten Band. u läuft längs des Bons, c quer dazu; so gilt dieselbe Zeichnung für quer und längs.
+ */
+function spann(ops, quer, v, textE, L, zeilen){
+  const m = W / 2, SANS = (px, fett) => fontStr('sans', px, fett ? 1 : 0), GROSS = SANS(62, 1);
+  const R = (u, c, lu, lc) => ops.push(quer ? { a: 'r', x: u, y: c, w: lu, h: lc, a0: u, a1: u + lu } : { a: 'r', x: c, y: u, w: lc, h: lu, a0: u, a1: u + lu });
+  const P = pts => { const o = []; let a0 = 1e9, a1 = -1e9; for (let i = 0; i < pts.length; i += 2) { a0 = Math.min(a0, pts[i]); a1 = Math.max(a1, pts[i]); if (quer) o.push(pts[i], pts[i + 1]); else o.push(pts[i + 1], pts[i]); } ops.push({ a: 'p', pts: o, a0, a1 }); };
+  const K = (u, r) => ops.push({ a: 'k', x: quer ? u : m, y: quer ? m : u, r, a0: u - r, a1: u + r });
+  const marke = (u, wort) => {                          // Linie quer über den Bon, in der Mitte das Wort
+    const halb = quer ? 40 : Math.ceil(mess(GROSS, wort) / 2) + 18;
+    R(u - 3, 30, 6, m - halb - 30); R(u - 3, m + halb, 6, W - 30 - m - halb);
+    P([u, 2, u - 20, 36, u + 20, 36]); P([u, W - 2, u - 20, W - 36, u + 20, W - 36]);
+    ops.push(quer ? { a: 's', t: wort, f: GROSS, al: 'center', x: u, y: m + 22, a0: u - 140, a1: u + 140 } : { a: 's', t: wort, f: GROSS, al: 'center', x: m, y: u + 22, a0: u - 60, a1: u + 40 });
+  };
+  const text = (u, liste, b) => liste.forEach((t, i) => {  // quer: linksbündig untereinander ab u; längs: zentriert ab u
+    const f = SANS(i ? 20 : 26, !i), s = kuerzen(t, f, b);
+    ops.push(quer ? { a: 's', t: s, f, x: u, y: m - 16 + i * 30, a0: u, a1: u + b } : { a: 's', t: s, f, al: 'center', x: m, y: u + i * 30, a0: u + i * 30 - 40, a1: u + i * 30 + 20 });
+  });
+  const pfeil = u => P([u, m, u + 70, m - 110, u + 96, m - 110, u + 26, m, u + 96, m + 110, u + 70, m + 110]);   // Winkel, Spitze in Laufrichtung
+  const band = u => { const b = mm(6); for (let c = -b; c < W; c += 32) P([u, c + b, u + b, c, u + b, c + 16, u, c + b + 16]); };
+
+  if (v >= mm(56)) {
+    const u = v - mm(quer ? 28 : 22);
+    marke(u, 'START');
+    [[60, 5], [100, 9], [146, 14]].forEach(([d, r]) => K(u + (quer ? d + 62 : d), r));
+    const b = quer ? mm(46) : W - 60, links = quer ? u - 130 - b : u - 140;   // Platz für den Titel vor der Marke
+    if (quer ? links >= 16 : links >= 40) text(quer ? links : u - 112, zeilen, b);
+    for (let k = 0; k < 3 && 60 + k * 90 + 120 < links; k++) pfeil(60 + k * 90);
+  }
+  const n = L - textE;
+  if (n >= mm(42)) {
+    const u = textE + mm(quer ? 28 : 22);
+    [[60, 5], [100, 9], [146, 14]].forEach(([d, r]) => K(u - (quer ? d + 62 : d), r));
+    marke(u, 'ENDE');
+    if (n >= mm(quer ? 95 : 60)) text(quer ? u + 130 : u + 78, zeilen.slice(0, 1), quer ? mm(40) : W - 60);
+    if (n >= mm(quer ? 80 : 60)) band(L - mm(16));
+  }
+}
+/**
  * dk: {name, text, sp, zus}, lay: {id, name, richtung, E}, opt.etikett: statt START ein Schild mit Name und Einstellungen.
  * Koordinaten quer: x längs des Bons (0 = Anfang, kommt zuerst aus dem Drucker), y von oben 0..575.
  * Koordinaten längs: x 0..575 quer zum Bon, y längs des Bons.
@@ -421,16 +461,7 @@ function setzen(dk, lay, opt = {}){
       etikett.forEach((t, i) => ops.push({ a: 's', t: kuerzen(t, SANS(22, !i), mm(50)), f: SANS(22, !i), x: 16, y: ro + 30 + i * 32, a0: 0, a1: v }));
       ops.push({ a: 'r', x: v - 12, y: ro, w: 2, h: H, a0: v - 12, a1: v - 10 });
     } else {
-      if (v >= mm(56)) {                                 // START mit Pfeil in Laufrichtung, Titel, Angaben
-        const x = v - mm(50), m = W / 2, b = mm(44);
-        ops.push({ a: 'p', pts: [x, m - 100, x + 44, m - 124, x + 44, m - 76], a0: x, a1: x + 44 });
-        ops.push({ a: 'r', x: x + 40, y: m - 104, w: 250, h: 8, a0: x + 40, a1: x + 290 });
-        ops.push({ a: 's', t: 'START', f: SANS(62, 1), x, y: m - 10, a0: x, a1: x + b });
-        ops.push({ a: 's', t: kuerzen(dk.name || 'Ohne Titel', SANS(26, 1), b), f: SANS(26, 1), x, y: m + 34, a0: x, a1: x + b });
-        ops.push({ a: 's', t: kuerzen(`${lay.name} · ${kurzM(L)} m · ${anzahl} ${E.spalte > 80 ? 'Seiten' : 'Spalten'}`, SANS(20), b), f: SANS(20), x, y: m + 66, a0: x, a1: x + b });
-        ops.push({ a: 's', t: `${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`, f: SANS(20), x, y: m + 94, a0: x, a1: x + b });
-      }
-      if (mm(E.nachspann) >= mm(30)) ops.push({ a: 's', t: 'ENDE', f: SANS(62, 1), x: textE + mm(6), y: W / 2 + 22, a0: textE + mm(6), a1: textE + mm(30) });
+      spann(ops, true, v, textE, L, [dk.name || 'Ohne Titel', `${lay.name} · ${kurzM(L)} m · ${anzahl} ${E.spalte > 80 ? 'Seiten' : 'Spalten'}`, `${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`]);
     }
   } else {
     const x0 = ro, zeilenH = 32;
@@ -460,15 +491,7 @@ function setzen(dk, lay, opt = {}){
       etikett.forEach((t, i) => ops.push({ a: 's', t: kuerzen(t, SANS(22, !i), W - 32), f: SANS(22, !i), x: 16, y: 30 + i * zeilenH, a0: i * zeilenH, a1: 40 + i * zeilenH }));
       ops.push({ a: 'r', x: 16, y: v - 24, w: W - 32, h: 2, a0: v - 24, a1: v - 22 });
     } else {
-      if (v >= mm(40)) {                                 // START, Pfeil zeigt nach oben (Laufrichtung)
-        const m = W / 2, yb = v - mm(8);
-        ops.push({ a: 'p', pts: [m, yb - 240, m - 24, yb - 196, m + 24, yb - 196], a0: yb - 240, a1: yb - 196 });
-        ops.push({ a: 'r', x: m - 4, y: yb - 200, w: 8, h: 50, a0: yb - 200, a1: yb - 150 });
-        ops.push({ a: 's', t: 'START', f: SANS(62, 1), al: 'center', x: m, y: yb - 84, a0: yb - 150, a1: yb - 70 });
-        ops.push({ a: 's', t: kuerzen(dk.name || 'Ohne Titel', SANS(26, 1), W - 60), f: SANS(26, 1), al: 'center', x: m, y: yb - 44, a0: yb - 74, a1: yb - 30 });
-        ops.push({ a: 's', t: `${lay.name} · ${kurzM(L)} m · ${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`, f: SANS(20), al: 'center', x: m, y: yb - 14, a0: yb - 40, a1: yb });
-      }
-      if (mm(E.nachspann) >= mm(20)) ops.push({ a: 's', t: 'ENDE', f: SANS(62, 1), al: 'center', x: W / 2, y: textE + mm(12), a0: textE + mm(4), a1: textE + mm(15) });
+      spann(ops, false, v, textE, L, [dk.name || 'Ohne Titel', `${lay.name} · ${kurzM(L)} m`, `${tausend(el.woerter)} Wörter · ${Math.ceil(el.woerter / wpm)} min`]);
     }
   }
   L = Math.max(L, 8);
@@ -499,6 +522,7 @@ function rasterSlice(satz, i){
     else if (o.a === 'r') g.fillRect(o.x, o.y, o.w, o.h);
     else if (o.a === 's') { if (f !== o.f) { g.font = o.f; f = o.f; } g.textAlign = o.al || 'left'; g.fillText(o.t, o.x, o.y); g.textAlign = 'left'; }
     else if (o.a === 'p') { g.beginPath(); g.moveTo(o.pts[0], o.pts[1]); for (let k = 2; k < o.pts.length; k += 2) g.lineTo(o.pts[k], o.pts[k + 1]); g.closePath(); g.fill(); }
+    else if (o.a === 'k') { g.beginPath(); g.arc(o.x, o.y, o.r, 0, 2 * Math.PI); g.fill(); }
     else if (o.a === 'd') { g.save(); g.translate(o.x, o.y); g.rotate(Math.PI / 2); if (f !== o.f) { g.font = o.f; f = o.f; } g.fillText(o.t, 0, 0); g.restore(); }
   }
   const d = g.getImageData(0, 0, cw, ch).data, bits = satz.bits;
