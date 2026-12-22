@@ -39,6 +39,11 @@ Startprompt für einen neuen Chat:
     Druckrichtung (Bildpunkt x, y = Querpunkt y, 575 − x). Ein Bon mit mehreren PNG untereinander, jedes 1980 Punkte
     hoch (Vielfaches von 36): In Chromium mit 272 px und Faktor 2.117647 nachgestellt ergibt ein 3-m-Streifen 0
     abweichende Punkte. Ob der Mac so lange Bons druckt, ist noch nicht getestet.
+  - bon/scrolle/: Texteditor für lange Bons, Testwerkzeug ohne Kachel und von nirgends verlinkt. Druckt per USB
+    einen Bon am Stück: zuerst alles rastern, dann in einer einzigen Verbindung Block für Block (`GS v 0`, 255 Zeilen)
+    senden, Stopp nur zwischen zwei Blöcken, dann Schnitt. Die Vorschau wird aus denselben 1-Bit-Punkten gemalt wie der
+    Druck, in Kacheln und nur für den sichtbaren Teil. Silbentrennung Deutsch und Französisch nach Liang (silben.js,
+    Muster aus TeX). Im Test mit nachgebautem USB-Gerät: 6 m Bon, 0 abweichende Punkte. Am echten Drucker noch nicht getestet.
   - bon/rezept/: eigene Datensammlung (200 Rezepte in rezepte.js), Filter, Mengen umrechnen, Liste
     mit Kästchen zum Abhaken. Bettet das PNG schon nach der Regel mit 272 px und H × 17/36 px ein.
 - Schriften (alle OFL) relativ einbinden statt kopieren: IBM Plex Sans inkl. Light 300 und kursiv 500 (bon/text/; Light im 1-Bit-Raster mit eigener Schwelle wie in bon/revolution/, sonst zerfällt sie), IBM Plex Serif
