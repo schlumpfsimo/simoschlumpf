@@ -43,7 +43,10 @@ Startprompt für einen neuen Chat:
     einen Bon am Stück: zuerst alles rastern, dann in einer einzigen Verbindung Block für Block (`GS v 0`, 255 Zeilen)
     senden, Stopp nur zwischen zwei Blöcken, dann Schnitt. Die Vorschau wird aus denselben 1-Bit-Punkten gemalt wie der
     Druck, in Kacheln und nur für den sichtbaren Teil. Silbentrennung Deutsch und Französisch nach Liang (silben.js,
-    Muster aus TeX). Im Test mit nachgebautem USB-Gerät: 6 m Bon, 0 abweichende Punkte. Am echten Drucker noch nicht getestet.
+    Muster aus TeX). Im Test mit nachgebautem USB-Gerät: 6 m Bon, 0 abweichende Punkte.
+    import.js liest Word (.docx) und EPUB selbst (ZIP mit `DecompressionStream('deflate-raw')`, XML mit DOMParser) und
+    PDF mit pdf.js von jsDelivr (erst beim ersten PDF geladen; Zeilen, Absätze, Kopf- und Fusszeilen nach Lage und
+    Schriftgrösse erraten). «Morgenrolle» füllt eine Rolle mit Artikeln aus bon/depeche/lesen.json.
   - bon/rezept/: eigene Datensammlung (200 Rezepte in rezepte.js), Filter, Mengen umrechnen, Liste
     mit Kästchen zum Abhaken. Bettet das PNG schon nach der Regel mit 272 px und H × 17/36 px ein.
 - Schriften (alle OFL) relativ einbinden statt kopieren: IBM Plex Sans inkl. Light 300 und kursiv 500 (bon/text/; Light im 1-Bit-Raster mit eigener Schwelle wie in bon/revolution/, sonst zerfällt sie), IBM Plex Serif
@@ -81,6 +84,7 @@ Startprompt für einen neuen Chat:
 ## Der Drucker
 - Equip 351003, 80 mm Thermo, ESC/POS, 203 dpi. Druckbreite 576 Punkte = 72 mm. Er hängt per
   USB an meinem MacBook Air (Druckerwarteschlange «POS80», roh, ohne Treiber).
+- Lange Bons druckt er problemlos: Simo hat im Herbst 2026 146 m am Stück gedruckt.
 - Er hat ein Schneidemesser. Oben an jedem Bon bleibt deshalb immer etwa 1–2 cm leer. Das ist normal.
 - Die USB-Verbindung reisst selten kurz ab (im CUPS-Log «Unable to send data to printer»,
   schon seit September 2026). Bricht ein Druck mittendrin ab, wartet der Drucker noch auf

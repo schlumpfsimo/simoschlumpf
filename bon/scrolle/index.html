@@ -50,6 +50,7 @@ main:not(.einst) #feldEinst{display:none}
   section.feld{overflow:auto;border-bottom:0;border-right:1px solid #000}
   section.feld:last-child{border-right:0}
   #feldText{display:flex;flex-direction:column}
+  #feldText>*{flex-shrink:0}
   #feldText textarea{flex:1;min-height:200px}
 }
 label,.label{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
@@ -75,6 +76,13 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
 .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
 .klein{font-size:.74rem;color:var(--muted)}
 
+.kasten{border:1px solid #000;padding:10px 12px;margin-top:10px}
+.kasten p{margin:0 0 8px}
+#mListe{max-height:38vh;overflow:auto;border:1px solid #000;margin:8px 0}
+#mListe label{display:flex;gap:6px;align-items:flex-start;margin:0;padding:6px 8px;border-top:1px solid #000;text-transform:none;letter-spacing:0;font-size:.8rem;color:#000;cursor:pointer}
+#mListe label:first-child{border-top:0}
+#mListe small{color:var(--muted);display:block}
+body.zieh::after{content:"Datei hier ablegen";position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border:6px solid #000;font-size:1.4rem;text-transform:uppercase;letter-spacing:.15em}
 /* Vorschau */
 .ansicht{margin-top:12px}
 .geraet{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -142,7 +150,18 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
       <button type="button" id="alsTxt">Speichern .txt</button>
       <button type="button" id="einfuegen">Einfügen</button>
       <button type="button" id="beispiel">Blindtext</button>
-      <input type="file" id="datei" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+      <button type="button" id="morgenKnopf">Morgenrolle</button>
+      <input type="file" id="datei" accept=".txt,.md,.markdown,.docx,.epub,.pdf,text/plain,text/markdown,application/pdf,application/epub+zip" hidden>
+    </div>
+    <p class="hint">Öffnen liest .txt, .md, Word (.docx), E-Book (.epub) und PDF. Eine Datei lässt sich auch auf die Seite ziehen.</p>
+    <p class="msg" id="importMsg" role="status" aria-live="polite" style="margin-top:4px;min-height:0"></p>
+    <div class="zeile" id="teilenZeile" hidden><button type="button" id="teilen">In Rollen teilen</button><span class="klein" id="teilenText"></span></div>
+    <div class="kasten" id="morgen" hidden>
+      <p><b>Morgenrolle</b> <span class="klein" id="mStand"></span></p>
+      <div class="zeile" style="margin-top:0"><label for="mLaenge" style="margin:0">Länge (m)</label><input id="mLaenge" type="number" min="0.5" max="20" step="0.5" value="3" style="width:80px"><button type="button" id="mFuellen">Neu füllen</button></div>
+      <div id="mListe"></div>
+      <p class="klein" id="mMass"></p>
+      <div class="zeile" style="margin-top:0"><button type="button" id="mOk" class="voll">Als Text übernehmen</button><button type="button" id="mAb">Schliessen</button></div>
     </div>
     <label for="text">Inhalt</label>
     <textarea id="text" spellcheck="true" placeholder="Text eintippen, einfügen oder eine Datei öffnen"></textarea>
@@ -254,6 +273,7 @@ button:disabled{opacity:.35;cursor:default;background:#fff;color:#000}
 </main>
 <script src="../protokoll.js"></script>
 <script src="silben.js"></script>
+<script src="import.js"></script>
 <script src="scrolle.js"></script>
 </body>
 </html>

@@ -670,6 +670,7 @@ function kennzahlen(){
   const s = satz, m = s.L / PMM / 1000, was = !s.quer ? 'Abschnitte' : s.E.spalte > 80 ? 'Seiten' : 'Spalten';
   $('kenn').innerHTML = `<b>${m.toFixed(2)} m</b> · ${s.anzahl} ${was} · ${s.zpz || '–'} Zeichen pro Zeile · ${tausend(s.woerter)} Wörter · ${s.minuten} min` +
     (m > Z.warn ? `<br><span class="warn">Länger als ${Z.warn} m: passt nicht in eine Patrone.</span>` : '');
+  $('teilenZeile').hidden = m <= Z.warn; $('teilenText').textContent = m > Z.warn ? `Der Text braucht ${Math.ceil(m / Z.warn)} oder mehr Patronen.` : '';
   const hub = s.E.hub || s.E.abstand;
   $('hubHinweis').textContent = hub > HUB_MAX ? `Hub ${hub} mm: Das sind ${Math.ceil(hub / HUB_MAX)} Züge am Hebel (höchstens ${HUB_MAX} mm pro Zug).` : '';
 }
@@ -857,10 +858,106 @@ $('loeschen').addEventListener('click', () => {
   Z.akt = texte[0].id; merkeTexte(); textWechsel();
 });
 $('oeffnen').addEventListener('click', () => $('datei').click());
-$('datei').addEventListener('change', async () => {
-  const f = $('datei').files[0]; if (!f) return;
-  const text = await f.text(); $('datei').value = '';
-  neuerText(f.name.replace(/\.(txt|md|markdown)$/i, ''), text.replace(/^\uFEFF/, ''));
+const importMsg = (t, k = '') => { $('importMsg').textContent = t; $('importMsg').className = 'msg ' + k; };
+/** Datei einlesen (.txt, .md, .docx, .epub, .pdf) und als neuen Text anlegen. */
+async function dateiLaden(f){
+  importMsg(`Liest «${f.name}» …`);
+  try {
+    const r = await window.ScrolleImport.datei(f, t => importMsg(t));
+    neuerText(r.name || 'Ohne Titel', r.text);
+    await jetzt();
+    importMsg(`«${f.name}»: ${tausend(satz.woerter)} Wörter, ${kurzM(satz.L)} m. ${r.hinweis || ''}`, 'ok');
+  } catch (e) { importMsg(e.message || 'Die Datei lässt sich nicht lesen.', 'err'); }
+}
+$('datei').addEventListener('change', async () => { const f = $('datei').files[0]; $('datei').value = ''; if (f) await dateiLaden(f); });
+// Datei auf die Seite ziehen
+let ziehZahl = 0;
+const hatDatei = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+window.addEventListener('dragenter', e => { if (!hatDatei(e)) return; e.preventDefault(); ziehZahl++; document.body.classList.add('zieh'); });
+window.addEventListener('dragover', e => { if (hatDatei(e)) e.preventDefault(); });
+window.addEventListener('dragleave', e => { if (!hatDatei(e)) return; if (--ziehZahl <= 0) { ziehZahl = 0; document.body.classList.remove('zieh'); } });
+window.addEventListener('drop', async e => { if (!hatDatei(e)) return; e.preventDefault(); ziehZahl = 0; document.body.classList.remove('zieh'); const f = e.dataTransfer.files[0]; if (f) await dateiLaden(f); });
+
+// ---------------------------------------------------------------- Lange Texte in Rollen teilen
+/** Teilt den Text an Absätzen in Stücke, die mit dem aktuellen Layout je in eine Patrone passen. Bevorzugt vor einem Zwischentitel. */
+function inRollen(d, lay, maxL){
+  const zeilen = d.text.replace(/\r\n?/g, '\n').split('\n'), teile = [];
+  const lang = (a, e) => setzen({ ...d, text: zeilen.slice(a, e).join('\n') }, lay).L;
+  let start = 0;
+  while (start < zeilen.length) {
+    while (start < zeilen.length && !zeilen[start].trim()) start++;
+    if (start >= zeilen.length) break;
+    // grösstes Ende suchen, das noch passt: erst in grossen Schritten, dann halbieren
+    let lo = start + 1, schritt = 64, hi = lo;
+    while (hi < zeilen.length && lang(start, Math.min(zeilen.length, hi + schritt)) <= maxL) { hi = Math.min(zeilen.length, hi + schritt); lo = hi; schritt *= 2; }
+    hi = Math.min(zeilen.length, hi + schritt);
+    while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (lang(start, m) <= maxL) lo = m; else hi = m - 1; }
+    let ende = lo;
+    if (ende < zeilen.length) {
+      if (d.zus) { let k = ende; while (k > start + 1 && zeilen[k - 1].trim()) k--; if (k > start + 1) ende = k; }   // nur an Leerzeilen teilen
+      for (let k = ende; k > start + (ende - start) * 0.7; k--) if (/^#{1,3}\s/.test(zeilen[k] || '')) { ende = k; break; }
+      while (ende > start + 1 && (!zeilen[ende - 1].trim() || /^#{1,3}\s/.test(zeilen[ende - 1]))) ende--;          // kein Titel am Schluss einer Rolle
+    }
+    teile.push(zeilen.slice(start, ende).join('\n').trim()); start = ende;
+  }
+  return teile.filter(Boolean);
+}
+$('teilen').addEventListener('click', async () => {
+  await jetzt();
+  const d = dok(), teile = inRollen(d, layoutVon(Z.layout), Z.warn * 1000 * PMM);
+  if (teile.length < 2) return importMsg('Der Text passt schon in eine Rolle.');
+  const basis = d.name || 'Text'; let erste = null;
+  teile.forEach((t, i) => { const neu = { id: 't' + Date.now().toString(36) + i.toString(36) + Math.random().toString(36).slice(2, 5), name: `${basis} ${i + 1}/${teile.length}`, text: t, sp: d.sp, zus: d.zus, t: Date.now() }; texte.push(neu); if (!i) erste = neu; });
+  Z.akt = erste.id; merkeTexte(); textWechsel();
+  importMsg(`In ${teile.length} Rollen geteilt, jede höchstens ${Z.warn} m. Das Original «${basis}» bleibt erhalten.`, 'ok');
+});
+
+// ---------------------------------------------------------------- Morgenrolle: Artikel aus bon/depeche/lesen.json, bis die Länge voll ist
+const TAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+let mArtikel = [], mWahl = new Set();
+const einzeilig = t => String(t || '').replace(/\s+/g, ' ').trim();
+function artikelText(a){
+  const z = ['## ' + einzeilig(a.titel), '*' + [a.quelle, a.text.autor].map(einzeilig).filter(Boolean).join(' · ') + '*'];
+  for (const p of a.text.absaetze) { const t = einzeilig(p.t).replace(/^[#>]+\s*/, ''); if (t) z.push(p.a === 'h' ? '### ' + t : t); }
+  return z.join('\n\n');
+}
+function morgenText(){
+  const d = new Date(), kopf = `# Morgenrolle ${TAG[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+  return [kopf, ...mArtikel.filter(a => mWahl.has(a.nr)).map(artikelText)].join('\n\n---\n\n');
+}
+const morgenSatz = () => setzen({ name: 'Morgenrolle', text: morgenText(), sp: 'de', zus: false }, layoutVon(Z.layout));
+function morgenFuellen(){
+  const maxL = grenze($('mLaenge').value, 0.5, 20, 3) * 1000 * PMM; mWahl = new Set();
+  for (const a of mArtikel) { mWahl.add(a.nr); if (morgenSatz().L > maxL) mWahl.delete(a.nr); }   // was nicht mehr passt, überspringen
+  morgenZeigen();
+}
+function morgenZeigen(){
+  $('mListe').innerHTML = mArtikel.map(a => `<label><input type="checkbox" value="${a.nr}"${mWahl.has(a.nr) ? ' checked' : ''}><span>${esc(einzeilig(a.titel))}<small>${esc(a.quelle || '')} · ${esc(a.rubrik || '')} · ${tausend(a.woerter)} Wörter</small></span></label>`).join('');
+  const s = morgenSatz(), soll = grenze($('mLaenge').value, 0.5, 20, 3);
+  $('mMass').textContent = `${mWahl.size} Artikel · ${kurzM(s.L)} m · ${tausend(s.woerter)} Wörter · ${s.minuten} min` + (s.L / PMM / 1000 > soll ? ` · länger als ${soll} m` : '');
+  $('mMass').style.color = s.L / PMM / 1000 > soll ? 'var(--err)' : '';
+  $('mOk').disabled = !mWahl.size;
+}
+$('morgenKnopf').addEventListener('click', async () => {
+  $('morgen').hidden = false; $('mStand').textContent = 'lädt …'; $('mListe').innerHTML = ''; $('mMass').textContent = '';
+  try {
+    const r = await fetch('../depeche/lesen.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('Antwort ' + r.status);
+    const d = await r.json();
+    mArtikel = (d.items || []).filter(a => a.text && Array.isArray(a.text.absaetze) && a.text.absaetze.length)
+      .map(a => ({ ...a, woerter: a.text.absaetze.reduce((n, p) => n + einzeilig(p.t).split(' ').length, 0) }));
+    if (!mArtikel.length) throw new Error('keine Artikel');
+    const st = new Date(d.stand);
+    $('mStand').textContent = `${mArtikel.length} Artikel aus der Dépêche, Stand ${TAG[st.getDay()]} ${st.getDate()}.${st.getMonth() + 1}., ${st.getHours()}.${String(st.getMinutes()).padStart(2, '0')} Uhr`;
+    await jetzt(); morgenFuellen();
+  } catch (e) { $('mStand').textContent = 'Die Artikel sind gerade nicht erreichbar (' + e.message + ').'; }
+});
+$('mFuellen').addEventListener('click', morgenFuellen);
+$('mLaenge').addEventListener('change', morgenFuellen);
+$('mListe').addEventListener('change', e => { const nr = Number(e.target.value); if (e.target.checked) mWahl.add(nr); else mWahl.delete(nr); morgenZeigen(); });
+$('mAb').addEventListener('click', () => { $('morgen').hidden = true; });
+$('mOk').addEventListener('click', () => {
+  const d = new Date(); neuerText(`Morgenrolle ${TAG[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`, morgenText());
+  $('morgen').hidden = true; importMsg(`Morgenrolle mit ${mWahl.size} Artikeln angelegt.`, 'ok');
 });
 function herunterladen(blob, name){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -1120,7 +1217,7 @@ for (const b of document.querySelectorAll('[data-kopie]')) b.addEventListener('c
 // ================================================================ Start
 // Für Tests: Zugriff auf den aktuellen Satz und die Bausteine
 window.ScrolleTest = { get satz(){ return satz; }, get bandF(){ return bandF; }, get zellen(){ return zellen; }, zeiten, setzen, rasterAlle, rasterSlice, malen, leseBild,
-  bloecke, laeufe, woerterAus, silbenStellen, layoutVon, jetzt, SL, probeEnde };
+  bloecke, laeufe, woerterAus, silbenStellen, layoutVon, jetzt, SL, probeEnde, inRollen };
 texteZeigen(); layoutZeigen(); ansichtZeigen(); usbStart(); druckerZeigen();
 jetzt();
 })();
