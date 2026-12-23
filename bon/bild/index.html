@@ -108,7 +108,7 @@ details p{margin:8px 0}
       <p>Die Vorschau zeigt den Bon Punkt für Punkt so, wie er gedruckt wird: 576 Punkte breit (72 mm).</p>
       <p>Punktmuster: »Klar« für Fotos, »Fein« ist ruhiger und detailreicher, »Weich« für feine Verläufe, »Zeitung« druckt runde Rasterpunkte wie im Zeitungsdruck, »Raster« ein gleichmässiges Muster, »Schwarz-Weiss« für Logos, Text und Zeichnungen.</p>
       <p>Mitteltöne macht nur das Grau heller oder dunkler, Schwarz und Weiss bleiben. Thermodrucker drucken oft etwas dunkel, dann hilft ein Schritt nach rechts.</p>
-      <p>Nach »Drucken« geht der Bon an die Bon-Post. Der Mac druckt ihn innert einer Minute, wenn er wach ist.</p>
+      <p>Am Mac mit verbundenem Drucker druckt »Drucken« sofort. Sonst geht der Bon an die Bon-Post, und der Mac druckt ihn innert einer Minute, wenn er wach ist.</p>
     </details>
   </div>
   <div class="vorschau">
@@ -118,6 +118,7 @@ details p{margin:8px 0}
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script>
 // Bon-Post: SCHLUESSEL_WEB darf nur Bons einreichen, nicht abholen. Er steht bewusst hier.
@@ -380,7 +381,7 @@ $('drucken').addEventListener('click', async () => {
     const d = await r.json();
     if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
     leeren();
-    say('Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+    say(window.bonDirekt?.fertig() || 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
   } catch (e) {
     say('Fehler: ' + e.message, 'err');
     $('drucken').disabled = !raster;

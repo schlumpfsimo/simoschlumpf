@@ -641,7 +641,7 @@ async function senden(auftraege){
       gesendet++;
     }
     offen = null;
-    msg(auftraege.length === 1 ? 'Gesendet. Der Bon kommt innert einer Minute.' : `Gesendet: ${gesendet} Bons. Sie kommen nacheinander.`, 'ok');
+    msg(window.bonDirekt?.fertig(auftraege.length) || (auftraege.length === 1 ? 'Gesendet. Der Bon kommt innert einer Minute.' : `Gesendet: ${gesendet} Bons. Sie kommen nacheinander.`), 'ok');
   } catch (e) {
     offen = auftraege.slice(gesendet);
     msg((gesendet ? `${gesendet} gesendet, dann ` : '') + 'Fehler: ' + e.message + ` Nochmals «Lose drucken» sendet die fehlenden ${offen.length}.`, 'err');

@@ -12,6 +12,7 @@
 // Ob der Mac einen eingereichten Bon schon gedruckt hat, sieht die Website nicht.
 // STOPP-Knopf im Feld: hält in allen offenen Bon-Apps dieses Geräts die laufenden Reihen an. Wartende Bons
 // werden «abgebrochen», weitere Einreichungen scheitern mit «Gestoppt», bis man wieder selbst etwas antippt.
+// Ist direkt.js eingebunden und «Direkt» gewählt, geht der Bon statt an die Bon-Post per USB an den Drucker.
 // USB-Apps hören auf das Ereignis 'bon-stopp' am window. Schon eingereichte Bons holt der Mac trotzdem ab.
 (() => {
   'use strict';
@@ -136,17 +137,22 @@
     }
 
     const titel = String(daten.titel || 'Bon');
+    const direkt = !!(window.bonDirekt && window.bonDirekt.aktiv(daten.inhalt));                   // direkt per USB (direkt.js)
     // Den passenden wartenden Eintrag dieser Seite übernehmen, sonst einen neuen anlegen
     const k = aendern(d => {
       let e = d.eintraege.find(x => x.s === SITZUNG && x.status === 'wartet' && x.titel === titel)
            || d.eintraege.find(x => x.s === SITZUNG && x.status === 'wartet');
       if (!e) { e = neu({ titel }); d.eintraege.push(e); }
-      Object.assign(e, { titel, status: 'sendet', t: Date.now(), weg: 'post' });
+      Object.assign(e, { titel, status: direkt ? 'druckt' : 'sendet', t: Date.now(), weg: direkt ? 'usb' : 'post' });
       return e.k;
     });
     herz();
     const g = griff(k);
     const scheitert = (text) => { g.fehler(text); bonProtokoll.abbrechen(); };
+    if (direkt) return window.bonDirekt.drucken(daten.inhalt).then(() => {
+      g.gedruckt();
+      return new Response(JSON.stringify({ ok: true, id: 'usb' }), { headers: { 'Content-Type': 'application/json' } });
+    }, err => { scheitert(err && err.message); throw err; });
     return fetchAlt.apply(this, arguments).then(r => {
       r.clone().json().then(j => {
         if (j && j.ok) g.eingereicht(j.id);

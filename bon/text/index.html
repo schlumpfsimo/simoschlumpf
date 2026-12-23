@@ -87,6 +87,7 @@ button:disabled{opacity:.4;cursor:default}
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script>
 // Bon-Post: SCHLUESSEL_WEB darf nur Bons einreichen, nicht abholen. Er steht bewusst hier.
@@ -302,7 +303,7 @@ $('drucken').addEventListener('click', async () => {
     });
     const d = await r.json();
     if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
-    msg('Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+    msg(window.bonDirekt?.fertig() || 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
     $('titel').value = ''; $('text').value = ''; spaeter();
   } catch (e) {
     msg('Fehler: ' + e.message, 'err');

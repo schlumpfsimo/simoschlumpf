@@ -97,6 +97,7 @@ button:disabled{opacity:.4;cursor:default}
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script>
 // Bon-Post: SCHLUESSEL_WEB darf nur Bons einreichen, nicht abholen. Er steht bewusst hier.
@@ -631,7 +632,7 @@ $('drucken').addEventListener('click', async () => {
       if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
       gesendet++;
     }
-    msg(n === 1 ? 'Gesendet. Der Keks kommt innert einer Minute.' : `Gesendet: ${n} Kekse. Sie kommen innert ein, zwei Minuten.`, 'ok');
+    msg(window.bonDirekt?.fertig(n) || (n === 1 ? 'Gesendet. Der Keks kommt innert einer Minute.' : `Gesendet: ${n} Kekse. Sie kommen innert ein, zwei Minuten.`), 'ok');
     await neuBacken();   // der nächste Druck bringt neue Sprüche
   } catch (e) {
     msg((gesendet ? `${gesendet} gesendet, dann ` : '') + 'Fehler: ' + e.message, 'err');

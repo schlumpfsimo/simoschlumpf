@@ -112,7 +112,7 @@ button.ghost:hover{background:#000;color:#fff}
     <div id="vieleGaeste" hidden>
       <label for="gaeste">Gäste, ein Name pro Zeile</label>
       <textarea id="gaeste" rows="5" autocomplete="off" placeholder="Anna&#10;Beat&#10;Chiara"></textarea>
-      <p class="hint">Jeder Gast bekommt einen eigenen Bon. Sie gehen nacheinander an die Bon-Post, das Messer schneidet jede Karte einzeln ab.</p>
+      <p class="hint">Jeder Gast bekommt einen eigenen Bon. Sie werden nacheinander gedruckt, das Messer schneidet jede Karte einzeln ab.</p>
     </div>
     <button id="drucken">Drucken</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -127,6 +127,7 @@ button.ghost:hover{background:#000;color:#fff}
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script>
 // Bon-Post: SCHLUESSEL_WEB darf nur Bons einreichen, nicht abholen. Er steht bewusst hier.
@@ -427,7 +428,7 @@ $('drucken').addEventListener('click', async () => {
       fertig++;
     }
     offen = null;
-    msg(fertig > 1 ? `${fertig} Karten gesendet. Sie kommen innert ein, zwei Minuten.` : 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+    msg(window.bonDirekt?.fertig(fertig) || (fertig > 1 ? `${fertig} Karten gesendet. Sie kommen innert ein, zwei Minuten.` : 'Gesendet. Der Bon kommt innert einer Minute.'), 'ok');
   } catch (e) {
     offen = liste.slice(fertig);
     msg((fertig ? `${fertig} gesendet, dann ` : '') + 'Fehler: ' + e.message, 'err');

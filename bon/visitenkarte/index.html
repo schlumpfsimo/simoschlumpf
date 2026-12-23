@@ -136,6 +136,7 @@ summary{cursor:pointer;font-size:.76rem;color:var(--muted);text-transform:upperc
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 <script src="qrcode.js"></script>
 
 <script>
@@ -598,7 +599,7 @@ $('drucken').addEventListener('click', async () => {
       gesendet++;
     }
     offen = 0;
-    msg(n === 1 ? 'Gesendet. Die Karte kommt innert einer Minute.' : `Gesendet: ${n} Karten. Sie kommen innert ein, zwei Minuten.`, 'ok');
+    msg(window.bonDirekt?.fertig(n) || (n === 1 ? 'Gesendet. Die Karte kommt innert einer Minute.' : `Gesendet: ${n} Karten. Sie kommen innert ein, zwei Minuten.`), 'ok');
   } catch (e) {
     if (gesendet) offen = n - gesendet;
     msg((gesendet ? `${gesendet} gesendet, dann ` : '') + 'Fehler: ' + e.message + (offen ? ` Nochmals «Drucken» sendet die fehlenden ${offen}.` : ''), 'err');
