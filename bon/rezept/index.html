@@ -113,6 +113,7 @@ button.hell:hover{background:#000;color:#fff}
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script src="rezepte.js"></script>
 <script>
@@ -417,7 +418,7 @@ $('drucken').addEventListener('click', async () => {
     });
     const d = await r.json();
     if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
-    msg('Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+    msg(window.bonDirekt?.fertig() || 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
   } catch (e) {
     msg('Fehler: ' + e.message, 'err');
   } finally {

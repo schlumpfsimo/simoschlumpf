@@ -124,6 +124,7 @@ button:disabled{opacity:.4;cursor:default}
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script src="woerter.js"></script>
 <script>
@@ -542,7 +543,7 @@ $('drucken').addEventListener('click', async () => {
       gesendet++;
     }
     woerter.forEach(w => gesehen.add(w.fr)); merken();
-    msg(bonsJetzt.length > 1 ? `${bonsJetzt.length} Bons gesendet. Sie kommen innert einer Minute.` : 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+    msg(window.bonDirekt?.fertig(bonsJetzt.length) || (bonsJetzt.length > 1 ? `${bonsJetzt.length} Bons gesendet. Sie kommen innert einer Minute.` : 'Gesendet. Der Bon kommt innert einer Minute.'), 'ok');
     waehlen(); await neuZeichnen();   // gleich die nächsten Wörter zeigen
   } catch (e) {
     // Bei «je ein Bon» entspricht jeder gesendete Bon einem Wort

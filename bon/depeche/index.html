@@ -179,6 +179,7 @@ button.ghost{background:#fff;color:#000} button.ghost:hover{background:#000;colo
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <script>
 // Bon-Post: SCHLUESSEL_WEB darf nur Bons einreichen, nicht abholen. Er steht bewusst hier.
@@ -988,7 +989,7 @@ async function drucken(quelle){
   msg('Sende …');
   const d = await bonpost({ inhalt: await bonHtml(raster), titel: 'Dépêche ' + isoTag(new Date()), quelle });
   if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
-  msg('Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+  msg(window.bonDirekt?.fertig() || 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
 }
 
 // text/plain: einfache Anfrage ohne CORS-Preflight, Apps Script liest den Body trotzdem als JSON
@@ -1184,7 +1185,7 @@ $('lesenDrucken').addEventListener('click', async () => {
       if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
       ok++; gewaehlt.delete(nr);
     }
-    lesenMsg(n > 1 ? `Alle ${n} gesendet. Die Bons kommen in ein paar Minuten.` : 'Gesendet. Der Bon kommt innert einer Minute.', 'ok');
+    lesenMsg(window.bonDirekt?.fertig(n) || (n > 1 ? `Alle ${n} gesendet. Die Bons kommen in ein paar Minuten.` : 'Gesendet. Der Bon kommt innert einer Minute.'), 'ok');
   } catch (e) {
     lesenMsg(`${ok} von ${n} gesendet. Fehler: ${e.message}. Nochmals drücken für den Rest.`, 'err');
   } finally {

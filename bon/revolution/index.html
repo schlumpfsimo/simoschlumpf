@@ -132,6 +132,7 @@ summary{cursor:pointer;font-size:.72rem;font-weight:700;text-transform:uppercase
   </div>
 </main>
 <script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
 
 <aside class="panel" id="panel" aria-live="polite"><button class="zu hell" id="zu">Schliessen</button><div id="panelInhalt"></div></aside>
 
@@ -1087,7 +1088,7 @@ async function senden(test){
     });
     const d = await r.json();
     if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
-    msg(`Gesendet (${teile.length} Teile, ${mm} mm). Der Bon kommt innert einer Minute.`, 'ok');
+    msg(window.bonDirekt?.fertig() || (`Gesendet (${teile.length} Teile, ${mm} mm). Der Bon kommt innert einer Minute.`), 'ok');
   } catch (e) {
     msg('Fehler: ' + e.message, 'err');
   } finally {

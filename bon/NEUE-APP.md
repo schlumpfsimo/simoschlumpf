@@ -67,7 +67,13 @@ Startprompt für einen neuen Chat:
   `const e = window.bonProtokoll?.beginnen({ titel, weg: 'usb' })`, dann `e?.gedruckt()` oder
   `e?.fehler(text)`. Ob der Mac einen eingereichten Bon schon gedruckt hat, weiss die Website nicht
   (der Web-Schlüssel darf nicht abholen).
-- Im selben Feld steht rechts der Knopf «Stopp». Er hält alle laufenden Reihen in allen offenen Bon-Apps dieses
+- Gleich danach `<script src="../direkt.js"></script>` einbinden (alle Apps ausser bon/namen/ und bon/scrolle/, die
+  selber per USB drucken). Das zeigt in Chrome am Mac unter dem Kopf den Streifen «Drucker» mit «Direkt / Bon-Post».
+  Bei «Direkt» leitet protokoll.js den Bon statt an die Bon-Post per USB an den Drucker um, die App sendet
+  unverändert mit `fetch`. Voraussetzung: `inhalt` besteht aus PNG mit genau 576 Punkten Breite. Die Erfolgsmeldung so schreiben:
+  `msg(window.bonDirekt?.fertig(anzahl) || 'Gesendet. Der Bon kommt innert einer Minute.', 'ok')`.
+  Der Drucker muss nur in einer App verbunden werden, es gilt für alle. Am Handy ändert sich nichts.
+- Im Feld «Druckaufträge» steht rechts der Knopf «Stopp». Er hält alle laufenden Reihen in allen offenen Bon-Apps dieses
   Geräts an: wartende Bons werden «abgebrochen», jede weitere Einreichung scheitert mit dem Fehler «Gestoppt», bis
   man auf der Seite wieder selbst etwas antippt. Mehrere Bons darum immer mit `await` nacheinander senden und bei
   einem Fehler abbrechen, dann wirkt Stopp ohne Zutun. USB-Apps hören auf `window.addEventListener('bon-stopp', …)`
@@ -118,8 +124,10 @@ Startprompt für einen neuen Chat:
 - Der Bon kommt innerhalb einer Minute, wenn der Mac wach ist. Ein gedruckter Bon bleibt
   14 Tage im Drive-Ordner «Bon-Post/gedruckt».
 
-## Weg 2: direkt per USB (nur wenn die Bon-Post nicht reicht)
-- Nur wenn es Sekundentakt oder einen laufenden Strom braucht, wie in bon/namen/. Geht nur in
+## Weg 2: direkt per USB
+- Normale Bons: erledigt bon/direkt.js (siehe oben), nichts selber bauen. Vorschub und Schnitt sind gleich wie bei der
+  Bon-Post (`ESC d 6`, `ESC i`), sonst stimmen die Masse der Visitenkarten nicht mehr.
+- Eigener USB-Teil nur, wenn es Sekundentakt oder einen laufenden Strom braucht, wie in bon/namen/. Geht nur in
   Chrome am Mac, an dem der Drucker hängt, mit WebUSB.
 - Die USB-Teile aus bon/namen/ übernehmen:
   - Gerät nur während des Drucks öffnen, danach schliessen.
