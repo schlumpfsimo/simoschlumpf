@@ -60,7 +60,9 @@
     // Knöpfe
     const regalKnopf = App.knopf(t('knopf.regal'), 'mint', '#/regal', 'regal');
     if (s.neueWare) regalKnopf.append(el('span', { class: 'marke-neu' }, t('regal.neu')));
-    const knoepfe = el('div', { class: 'knopfreihe' }, App.knopf(t('knopf.los_pruefen'), '', '#/terminal', 'los'), regalKnopf);
+    // Ab dem 24. führt der oberste Knopf zum Türchen. Der Bon mit QR-Code ist nur ein zweiter Weg dorthin.
+    const tuerchenKnopf = s.heute >= '2026-12-24' ? App.knopf(t('knopf.tuer'), 'rot', '#/spiel') : null;
+    const knoepfe = el('div', { class: 'knopfreihe' }, tuerchenKnopf, App.knopf(t('knopf.los_pruefen'), '', '#/terminal', 'los'), regalKnopf);
 
     // Asphalt mit Fahrbahnmarkierung
     const markierung = el('div', { class: 'markierung' });

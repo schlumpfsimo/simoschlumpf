@@ -18,7 +18,9 @@ const AUS = process.argv[2] || '.';
     let alterServer = alt;     // Server ohne die Aktion «extralos» (noch nicht neu bereitgestellt)
     await p.route('**/api', r => alterServer && /"extralos"/.test(r.request().postData() || '')
       ? r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":false,"fehler":"aktion","text":"Unbekannte Aktion"}' }) : r.continue());
-    await p.goto(basis + '?t=' + u.token('test') + '#/spiel');
+    await p.goto(basis + '?t=' + u.token('test'));   // ohne Bon: von der Tankstelle aus
+    const knopf = p.getByText('Türchen 24 öffnen'); await knopf.waitFor(); await p.waitForTimeout(1200);
+    await p.screenshot({ path: path.join(AUS, geraet.slice(0, 2) + '-start.png') }); await knopf.tap();
     await p.getByText('Hineingehen').waitFor(); await p.waitForTimeout(2500);
     const n = geraet.slice(0, 2) + (alt ? '-alt' : '');
     await p.screenshot({ path: path.join(AUS, n + '-tuer.png') });
