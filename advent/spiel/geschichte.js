@@ -26,7 +26,7 @@
       uhr: { name: 'Wanduhr', text: 'Sie steht auf 16.48. Das Kabel führt hinunter zur Steckerleiste.',
         nah: ['Die Wanduhr', 'Eine elektrische Uhr, kein Batteriefach. Stehen geblieben um 16.48 und einige Sekunden.'] },
       goldfolie: { name: 'Goldfolie', text: 'Ein Fetzen Goldfolie, klebrig an einer Seite.',
-        nah: ['Die Goldfolie', 'Geprägt mit einem halben Stern. Es riecht nach Schokolade. So sind die Schoggitaler vom 6. Dezember eingepackt.'] },
+        nah: ['Die Goldfolie', 'Geprägt mit einem halben Stern. Es riecht nach Schokolade. So sind die Schoggimünzen vom 6. Dezember eingepackt.'] },
       monitor: { name: 'Monitor der Kamera', text: 'Ein kleiner Bildschirm unter dem Rückregal. Die Kamera macht alle zehn Minuten ein Bild.' },
       kamera: { name: 'Überwachungskamera', text: 'Sie schaut auf die Theke. Die Bilder sieht man am Monitor. Auf der Linse ist ein Abdruck: eine Nase, sehr klein.' },
       anleitung: { name: 'Bedienungsanleitung', text: 'Ein dünnes Heft: «Losterminal LT-24, Bedienung und Wartung».',
@@ -68,7 +68,7 @@
         tief: ['Umdrehen', 'Rückseite', 'Ein Entwurf in Handschrift: «Ich selbst habe noch nie». Durchgestrichen. Darunter: «Ich kenne die Versuchung». Auch durchgestrichen. Dann nichts mehr.'] },
       handschuh: { name: 'Handschuh', text: 'Ein Lederhandschuh am Boden, hinter der Theke. Dort, wo Kundschaft nichts zu suchen hat.',
         nah: ['Der Handschuh', 'Schwarzes Leder, gefüttert. Innen sind zwei Buchstaben eingestickt: C. R.'],
-        tief: ['Hineingreifen', 'Im Handschuh', 'Ein Tramticket, entwertet am 24.12. um 16.46 Uhr, Richtung Bahnhof.'] },
+        tief: ['Hineingreifen', 'Im Handschuh', 'Ein Merkzettel: «Tram 16.46, Bahnhof», zweimal unterstrichen.'] },
       papierkorb: { name: 'Papierkorb', text: 'Ein Papierkorb aus Draht. Obenauf liegen Kartonschnipsel.',
         nah: ['Im Papierkorb', 'Eine Stempelkarte, in vier Teile gerissen. Man kann sie zusammenlegen: «Freitagslos. Das zehnte ist gratis.» Neun Stempel. Als Name steht nur «C. R.».'],
         tief: ['Tiefer wühlen', 'Ganz unten', 'Ein gerubbeltes Los vom 18.12., eine Niete. Auf der Rückseite, klein: «Das ist das Einzige, was ich tue, ohne dass es jemand bewertet.»'] },
@@ -88,11 +88,11 @@
       // ---------- Nora und die Zwillinge
       heft: { name: 'Aufgabenheft', text: 'Ein Aufgabenheft auf dem kleinen Tisch. Auf dem Umschlag: «Nora, 6b».',
         nah: ['Die letzte Seite', 'Eine Tabelle, mit Lineal gezogen:\n14.12. E-06 · 15.12. E-06 · 16.12. E-06, 2 Münzen weg · 17.12. E-06 · 18.12. E-06, 5.– von Röbi weg\n«Es ist der Münzschacht. Ich bin fast sicher.»'],
-        tief: ['Weiterblättern', 'Zwei Briefe', 'Ein Entwurf: «Sehr geehrte Frau Kaya, ich möchte bei Ihnen schnuppern. Ich kann schon Ketten spannen.» Dreimal neu angefangen.\nDahinter ein zweiter Brief, in zwei verschiedenen Kinderschriften: «Lieber Simo, es tut uns leid wegen dem Taler. Wir wollten nur schauen ob». Er hört mitten im Satz auf. Darunter in Noras Schrift: «Ich regle das. Sagt nichts.»'] },
+        tief: ['Weiterblättern', 'Zwei Briefe', 'Ein Entwurf: «Sehr geehrte Frau Kaya, ich möchte bei Ihnen schnuppern. Ich kann schon Ketten spannen.» Dreimal neu angefangen.\nDahinter ein zweiter Brief, in zwei verschiedenen Kinderschriften: «Lieber Simo, es tut uns leid wegen der Schoggimünze. Wir wollten nur schauen ob». Er hört mitten im Satz auf. Darunter in Noras Schrift: «Ich regle das. Sagt nichts.»'] },
       etui: { name: 'Etui', text: 'Ein Etui mit Reissverschluss. Es ist schwerer als ein Etui sein sollte.',
         nah: ['Im Etui', 'Zwei Bleistifte, ein Spitzer, ein Zirkel. Und ein Schraubenzieher mit flacher Klinge, der Griff mit Isolierband umwickelt.'] },
       kinderzeichnung: { name: 'Kinderzeichnung', text: 'Ein Stegosaurus an der Zapfsäule, mit Wachsstift. Unten steht «für Simo, von Lou und Mats».',
-        tief: ['Umdrehen', 'Rückseite', 'Hinten steht, sehr klein: «es war der Taler vom Samichlaus. bitte nicht bös sein»'] },
+        tief: ['Umdrehen', 'Rückseite', 'Hinten steht, sehr klein: «es war die Schoggimünze vom Samichlaus. bitte nicht bös sein»'] },
 
       zwillinge: { name: 'Zwei Gesichter', text: 'Draussen drücken sich zwei kleine Gesichter an die Scheibe. Als du hinschaust, ducken sie sich.',
         nah: ['An der Scheibe', 'Zwei Atemflecken und der Abdruck eines Fäustlings. In den Schnee auf dem Sims hat jemand mit dem Finger geschrieben: SORRY.'] },
@@ -219,7 +219,7 @@
     },
 
     schluss: ['Es klopft an der Hintertür. Dilan steht im Schnee, die Maschine unter dem Arm, die Katze hinter ihr.',
-      '«Münzschacht», sagt sie und legt einen zerdrückten Schoggitaler auf die Theke. «Vom Samichlaus, nehme ich an.»',
+      '«Münzschacht», sagt sie und legt eine zerdrückte Schoggimünze auf die Theke. «Vom Samichlaus, nehme ich an.»',
       '«Und dein Tank ist wieder voll. Steht auf der Rechnung.»',
       'Simo schraubt die Maschine fest. Sie rattert, blinkt und druckt ein Los. Er gibt es dir. «Das ist deins. Ohne dich hätte ich die Polizei gerufen. Wegen meiner eigenen Liste.»']
   };
