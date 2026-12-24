@@ -119,6 +119,15 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 - Jede Ware ist einmal kaufbar. Lieferstatus im Admin: bestellt → wird geliefert → geliefert.
 - Ware mit späterem «Sichtbar ab» steht vorher als Kiste «Lieferung am …» im Regal, ohne Name und Preis.
 
+## Das Spiel hinter dem Türchen 24
+Ordner `spiel/`, eigene Seite. Eingang: `#/spiel` (Türchen), offen ab 24.12. Alle Texte stehen in `spiel/geschichte.js`,
+die Dinge in `spiel/laden.js`, allgemeine Kombinationen in `spiel/regeln.js`, die Mechanik in `spiel/spiel.js`.
+Am Schluss gibt es das Extralos (`spiel/extralos.js`, Server: `aktionExtralos_` in `gas/Api.gs`). Es wird genau einmal
+gebucht und füllt den Kontostand bis zum Ziel auf. Einstellbar mit eigenen Zeilen im Blatt «Einstellungen»:
+`Extralos Ziel` (1500), `Extralos Minimum` (100), `Extralos Botschaft` (leer; steht nie im Repo).
+Der Simulator kennt das Spiel nicht; zum Ausprobieren den Testzugang mit Testdatum 2026-12-24 nehmen.
+Test: `node advent/test/e2e-spiel.js <ordner>`.
+
 ## Leben auf der Tankstelle
 `leben.js` und `leben.css`: Simo atmet, blinzelt, schaut herum und reagiert aufs Antippen; Laden, Leuchtschrift,
 Schild, Türschild, Zapfsäule und Preistafel bewegen sich beim Antippen; Spatz, Katze vor der Tür (an manchen Tagen,

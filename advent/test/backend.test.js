@@ -610,3 +610,27 @@ test('Angekündigte Ware: Kiste mit Lieferdatum, ohne Name und Preis; gekaufte W
   assert.deepEqual(r.kisten, []);
   assert.ok(r.ware.some(w => w.id === 'W05'));
 });
+
+// ------------------------------------------------------------------ Extralos (Spiel hinter dem Türchen 24)
+
+test('Extralos: ab dem 24., füllt bis zum Ziel auf, wird nur einmal gebucht', () => {
+  const u = neueUmgebung();
+  const setzen = werte => u.als('admin', 'admin_einstellungen', { werte });
+  const extra = () => u.als('test', 'extralos');
+  setzen({ Testdatum: '2026-12-23' });
+  assert.equal(extra().fehler, 'spiel_zu');
+  setzen({ Testdatum: '2026-12-24' });
+  u.als('admin', 'admin_buchen', { modus: 'test', betrag: 1115 });
+  const a = extra();
+  assert.deepEqual([a.ok, a.punkte, a.saldo, a.neu, a.botschaft], [true, 385, 1500, true, '']);
+  const b = extra();
+  assert.deepEqual([b.punkte, b.saldo, b.neu], [385, 1500, false]);
+  assert.equal(u.tabelle('Buchungen').filter(z => z['Bezug'] === 'X:24').length, 1);
+});
+
+test('Extralos: über dem Ziel gibt es das Minimum', () => {
+  const u = neueUmgebung();
+  u.als('admin', 'admin_einstellungen', { werte: { Testdatum: '2026-12-25' } });
+  u.als('admin', 'admin_buchen', { modus: 'test', betrag: 1480 });
+  assert.equal(u.als('test', 'extralos').punkte, 100);
+});

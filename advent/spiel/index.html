@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimOil</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3B2A22">
+<style>
+@font-face { font-family: "Fredoka"; font-weight: 500; font-display: swap; src: url("../fonts/fredoka-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url("../fonts/fredoka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url("../fonts/fredoka-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "VT323"; font-weight: 400; font-display: swap; src: url("../fonts/vt323-latin-400-normal.woff2") format("woff2"); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; height: 100dvh; background: #1E1B33; overflow: hidden; touch-action: manipulation; }
+body { font: 500 16px/1.4 "Fredoka", system-ui, sans-serif; color: #4A3226; display: flex; flex-direction: column; }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+#buehne { flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; }
+#buehne::-webkit-scrollbar { display: none; }
+#buehne svg { height: 100%; width: auto; display: block; }
+[data-o] { cursor: pointer; }
+#kopf { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 3; }
+.pille { background: #FFFDF6; border: 3px solid #4A3226; border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 0 #4A3226; }
+#heft, #lupe { pointer-events: auto; background: #FFD23F; }
+#lupe.an { background: #F2542D; color: #FFFDF6; }
+#buehne.gross { overflow-y: auto; }
+#buehne.gross svg { height: 170%; }
+[data-o=lampe].aus > path:first-child { display: none; }
+.pfeil:disabled { opacity: .35; }
+.pfeil { position: fixed; top: 42%; width: 40px; height: 60px; border: 3px solid #4A3226; background: #FFD23F; font-weight: 700; font-size: 26px; z-index: 3; box-shadow: 0 4px 0 #4A3226; }
+#links { left: 0; border-left: 0; border-radius: 0 16px 16px 0; }
+#rechts { right: 0; border-right: 0; border-radius: 16px 0 0 16px; }
+#tasche { flex: none; background: #FFF6E0; border-top: 3.5px solid #4A3226; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); }
+#tasche .kopfzeile { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+#hand { color: #C9411F; }
+#faecher { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-height: 58px; }
+#faecher::-webkit-scrollbar { display: none; }
+.fach { flex: none; width: 58px; height: 58px; border: 3px solid #4A3226; border-radius: 12px; background: #FFFDF6; padding: 3px; position: relative; }
+.fach.leer { border-style: dashed; border-color: #C9B58A; background: none; }
+.fach.inhand { background: #FFD23F; box-shadow: 0 0 0 3px #F2542D; }
+.fach svg { width: 100%; height: 100%; display: block; }
+.fach small { position: absolute; right: 2px; bottom: 0; font-size: 11px; font-weight: 700; }
+.blatt { position: fixed; inset: 0; z-index: 8; display: none; background: rgba(30, 27, 51, .55); padding: 12px; }
+.blatt.offen { display: flex; align-items: flex-end; justify-content: center; }
+.blatt > div { width: min(440px, 100%); max-height: 100%; overflow-y: auto; background: #FFFDF6; border: 3.5px solid #4A3226; border-radius: 22px; box-shadow: 0 6px 0 #4A3226; padding: 14px 16px 16px; }
+#nah, #kam, #gespraech, #anklage, #ende { z-index: 9; }
+.bild { height: 180px; background: #FFF6E0; border: 3px solid #4A3226; border-radius: 16px; padding: 8px; }
+.bild svg { width: 100%; height: 100%; display: block; }
+.blatt h2 { margin: 10px 0 2px; font-size: 22px; font-weight: 700; }
+.blatt p { margin: 0 0 8px; white-space: pre-line; }
+.klein { font-size: 13px; color: #8B7364; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.knopf { font-weight: 700; border: 3px solid #4A3226; border-radius: 999px; background: #FFFDF6; padding: 6px 14px; box-shadow: 0 4px 0 #4A3226; }
+.knopf.gelb { background: #FFD23F; } .knopf.rot { background: #F2542D; color: #FFFDF6; } .knopf.mint { background: #5CC8A8; }
+.meldung { font-weight: 700; color: #C9411F; min-height: 1.4em; margin-top: 8px; }
+#daneben { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+#daneben button { font-size: 13px; font-weight: 600; border: 2px solid #8B7364; border-radius: 999px; background: #FFF6E0; padding: 1px 10px; }
+#eintraege p { font-size: 15px; display: flex; gap: 8px; justify-content: space-between; align-items: flex-start; border-bottom: 2px dashed #E8DDC0; padding-bottom: 6px; }
+#eintraege button, #neu { border: 0; background: none; color: #8B7364; text-decoration: underline; font-size: 13px; padding: 0; flex: none; }
+.papier { background: #FFF6E0; border: 2px dashed #8B7364; border-radius: 6px; padding: 12px 14px; font-weight: 600; }
+#kambild { border: 4px solid #17351B; border-radius: 10px; overflow: hidden; background: #17351B; }
+#kambild svg { display: block; width: 100%; height: auto; }
+#zeiten { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+#zeiten button { font: 400 20px VT323, monospace; border: 3px solid #17351B; border-radius: 8px; background: #CDE9C8; padding: 0 8px; }
+#zeiten button.an { background: #17351B; color: #CDE9C8; }
+#kopfsimo { display: flex; gap: 12px; align-items: center; }
+#kopfsimo .rund { flex: none; width: 84px; height: 84px; border-radius: 50%; background: #A9E6D3; border: 3.5px solid #4A3226; overflow: hidden; }
+#kopfsimo svg { width: 100%; height: 100%; display: block; }
+.frage { display: grid; gap: 4px; margin: 10px 0; }
+.frage label { font-weight: 700; }
+.frage select { background: #FFF6E0; border: 3px solid #4A3226; border-radius: 10px; padding: 7px 6px; width: 100%; font-weight: 600; }
+.blink { animation: blink 1.6s steps(1) infinite; } .blink.b { animation-delay: .8s; }
+@keyframes blink { 50% { opacity: .3; } }
+.flacker { animation: flacker 5s linear infinite; }
+@keyframes flacker { 0%, 91%, 94%, 100% { opacity: 1; } 92%, 93% { opacity: .55; } }
+.dampf { animation: dampf 3s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; } .dampf.b { animation-delay: 1.2s; }
+@keyframes dampf { 0% { opacity: 0; transform: translateY(6px) scaleY(.7); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-22px) scaleY(1.2); } }
+.schnee { animation: schnee linear infinite; }
+@keyframes schnee { to { transform: translate(-30px, 470px); } }
+.atmet { animation: atmet 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+@keyframes atmet { 50% { transform: scaleY(1.05); } }
+/* Extralos */
+a.knopf { text-decoration: none; color: inherit; display: inline-block; }
+#extralos { margin-top: 14px; }
+.los { position: relative; background: #FFD23F; border: 3.5px solid #4A3226; border-radius: 16px; box-shadow: 0 5px 0 #4A3226; padding: 12px; text-align: center; }
+.los b { display: block; font-size: 22px; color: #C9411F; letter-spacing: 1px; }
+.feld { position: relative; height: 92px; margin: 8px 0 4px; border: 3px solid #4A3226; border-radius: 12px; background: #FFFDF6; overflow: hidden; display: grid; place-items: center; font-weight: 700; font-size: 34px; }
+.feld canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; transition: opacity .4s; }
+.feld canvas.weg { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="buehne" aria-label="Der Laden der Tankstelle. Nach links und rechts schieben, Dinge antippen."></div>
+<div id="tasche"><div class="kopfzeile"><span id="platz">Tasche 0/8</span><span id="hand"></span></div><div id="faecher"></div></div>
+<div id="kopf"><span class="pille" id="titel"></span><span><button class="pille" id="lupe" type="button">Lupe</button> <button class="pille" id="heft" type="button">Notizbuch 0</button></span></div>
+<button class="pfeil" id="links" type="button" aria-label="Nach links">‹</button>
+<button class="pfeil" id="rechts" type="button" aria-label="Nach rechts">›</button>
+
+<div class="blatt" id="karte"><div>
+  <div class="bild" id="bild"></div>
+  <h2 id="name"></h2><p id="text"></p><p class="klein" id="groesse"></p>
+  <div class="knoepfe" id="aktionen"></div>
+  <p class="meldung" id="meldung" aria-live="polite"></p>
+  <div class="klein">Gleich daneben:</div><div id="daneben"></div>
+</div></div>
+<div class="blatt" id="nah"><div>
+  <h2 id="nahtitel"></h2><p class="papier" id="nahtext"></p>
+  <div class="knoepfe" id="nahknoepfe"></div>
+</div></div>
+<div class="blatt" id="kam"><div>
+  <h2>Überwachungskamera</h2>
+  <div id="kambild"></div><div id="zeiten"></div><p id="kamtext"></p>
+  <div class="knoepfe"><button class="knopf" id="kamnotiz" type="button">Notieren</button><button class="knopf gelb" id="kamzu" type="button">Schliessen</button></div>
+</div></div>
+<div class="blatt" id="gespraech"><div>
+  <div id="kopfsimo"><div class="rund" id="simokopf"></div><h2 id="simoname">Simo</h2></div>
+  <p id="simotext"></p>
+  <div class="knoepfe" id="simoknoepfe"></div>
+</div></div>
+<div class="blatt" id="anklage"><div>
+  <h2>Fall lösen</h2>
+  <p class="klein">Drei Antworten, jede mit einer Notiz aus deinem Notizbuch als Beleg.</p>
+  <div id="fragen"></div>
+  <p class="meldung" id="urteil" aria-live="polite"></p>
+  <div class="knoepfe"><button class="knopf rot" id="pruefen" type="button">So war es</button><button class="knopf" id="anklagezu" type="button">Noch nicht</button></div>
+</div></div>
+<div class="blatt" id="buch"><div>
+  <h2>Notizbuch</h2><div id="eintraege"></div>
+  <div class="knoepfe"><button class="knopf gelb" id="buchzu" type="button">Schliessen</button></div>
+  <p><a class="klein" href="../">Zurück zur Tankstelle</a></p>
+  <p><button id="neu" type="button">Alles zurücksetzen</button></p>
+</div></div>
+<div class="blatt" id="ende"><div>
+  <h2>Gelöst</h2><div id="endetext"></div>
+  <div id="extralos" aria-live="polite"></div>
+  <div class="knoepfe"><button class="knopf" id="endezu" type="button">Zurück in den Laden</button></div>
+</div></div>
+<script src="../config.js"></script>
+<script src="../kern.js"></script>
+<script src="geschichte.js"></script>
+<script src="simo.js"></script>
+<script src="figuren.js"></script>
+<script src="zeichnen.js"></script>
+<script src="regeln.js"></script>
+<script src="kamera.js"></script>
+<script src="laden.js"></script>
+<script src="extralos.js"></script>
+<script src="spiel.js"></script>
+</body>
+</html>

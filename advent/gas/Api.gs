@@ -20,7 +20,8 @@ var AKTIONEN = {
   regal: aktionRegal_,
   kaufen: aktionKaufen_,
   oeffnen: aktionOeffnen_,
-  bild: aktionBild_
+  bild: aktionBild_,
+  extralos: aktionExtralos_
 };
 
 /** Aktionen der Admin-Seite (Admin-Token nötig). */
@@ -77,6 +78,28 @@ function verarbeiten_(text) {
     console.error(err && err.stack ? err.stack : err);
     return { ok: false, fehler: 'server', text: 'Auf dem Server ist etwas schiefgegangen: ' + (err && err.message ? err.message : err) };
   }
+}
+
+/**
+ * Extralos: Belohnung für das gelöste Spiel hinter dem Türchen 24. Wird genau einmal gebucht;
+ * jeder weitere Aufruf liefert denselben Betrag, ohne nochmals zu buchen.
+ * Betrag: füllt den Kontostand bis «Extralos Ziel» auf, mindestens aber «Extralos Minimum».
+ * Die drei Einstellungen dürfen im Blatt «Einstellungen» fehlen (dann gelten 1500, 100 und kein Text):
+ *   Extralos Ziel, Extralos Minimum, Extralos Botschaft
+ */
+function aktionExtralos_(ctx) {
+  if (ctx.heute < '2026-12-24') throw fehler_('spiel_zu', 'Das Extralos gibt es ab dem 24. Dezember.');
+  return gesperrt_(function () {
+    var alt = lesen_('Buchungen').filter(function (o) { return o['Modus'] === ctx.modus && o['Bezug'] === 'X:24'; })[0];
+    var punkte;
+    if (alt) punkte = zahl_(alt['Betrag']);
+    else {
+      var fehlt = zahl_(einstellung_('Extralos Ziel'), 1500) - saldo_(ctx.modus);
+      punkte = Math.max(zahl_(einstellung_('Extralos Minimum'), 100), Math.ceil(fehlt / 5) * 5);
+      buchen_(ctx.modus, 'Extralos', punkte, 'X:24');
+    }
+    return { punkte: punkte, neu: !alt, saldo: saldo_(ctx.modus), botschaft: einstellung_('Extralos Botschaft') || '' };
+  });
 }
 
 /** Prüft das Token. */

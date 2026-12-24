@@ -1,4 +1,4 @@
-// tuerchen.js – das grosse Türchen 24 (#/spiel). Hier kommt am 24. Dezember das Zusatzspiel hin.
+// tuerchen.js – das grosse Türchen 24 (#/spiel). Dahinter liegt ab dem 24. Dezember das Spiel (Ordner spiel/).
 // Bis dahin ist es zu, mit Schleife. Ob es offen ist, entscheidet das Spieldatum vom Server
 // (im Testzugang das Testdatum), nicht die Uhr des Handys.
 (function () {
@@ -61,9 +61,13 @@
 
     App.zeigen(App.leiste({ zurueck: true }),
       el('div', { class: 'regal-kopf' }, el('h1', { class: 'regal-schild' }, t('tuer.titel'))),
-      zahl, buehne, zettel, el('div', { class: 'tz-luft' }));
+      zahl,
+      offen ? el('div', { class: 'knopfreihe', style: 'margin:4px 0 18px' }, App.knopf(t('tuer.hinein'), '', 'spiel/')) : null,   // über der Tür, unten spricht Simo
+      buehne, zettel,
+      el('div', { class: 'tz-luft' }));
 
     if (offen) {
+      buehne.addEventListener('click', () => { location.href = 'spiel/'; });
       Klang.spielen('jackpot');
       Simo.sagen('tuer_offen', {});
     } else {
