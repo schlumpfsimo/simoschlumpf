@@ -19,8 +19,10 @@ const AUS = process.argv[2] || '.';
     await p.route('**/api', r => alterServer && /"extralos"/.test(r.request().postData() || '')
       ? r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":false,"fehler":"aktion","text":"Unbekannte Aktion"}' }) : r.continue());
     await p.goto(basis + '?t=' + u.token('test'));   // ohne Bon: von der Tankstelle aus
-    const knopf = p.getByText('Türchen 24 öffnen'); await knopf.waitFor(); await p.waitForTimeout(1200);
-    await p.screenshot({ path: path.join(AUS, geraet.slice(0, 2) + '-start.png') }); await knopf.tap();
+    const knopf = p.locator('.laden .tuer'); await knopf.waitFor(); await p.waitForTimeout(1200);
+    await p.screenshot({ path: path.join(AUS, geraet.slice(0, 2) + '-start.png') }); assert.equal(await p.getByText('Türchen').count(), 0);
+    const sch = await p.locator('.tuerschild').boundingBox(); await p.touchscreen.tap(sch.x + sch.width / 2, sch.y + sch.height / 2); await p.waitForTimeout(300); assert.doesNotMatch(p.url(), /spiel/);   // Schild pendelt nur
+    const m = await knopf.boundingBox(); await p.touchscreen.tap(m.x + m.width * .7, m.y + m.height * .7);   // beim Türknauf
     await p.getByText('Hineingehen').waitFor(); await p.waitForTimeout(2500);
     const n = geraet.slice(0, 2) + (alt ? '-alt' : '');
     await p.screenshot({ path: path.join(AUS, n + '-tuer.png') });

@@ -37,6 +37,8 @@
     const tuerText = t('schild.tuer').split(' ');
     const tuer = el('div', { class: 'tuer' },
       el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' ')));
+    // Versteckter Weg zum Türchen (ohne Bon): ab dem 24. führt die Ladentür dorthin. Das Türschild pendelt wie immer nur.
+    if (s.heute >= '2026-12-24') tuer.addEventListener('click', () => { Klang.spielen('klick'); location.hash = '#/spiel'; });
     const stern = el('div', { class: 'aufkleber' });
     const sternText = Advent.roh('schild.stern');
     stern.innerHTML = Grafik.stern(Array.isArray(sternText) ? sternText : [String(sternText || '')], { seed: 11 });
@@ -60,9 +62,7 @@
     // Knöpfe
     const regalKnopf = App.knopf(t('knopf.regal'), 'mint', '#/regal', 'regal');
     if (s.neueWare) regalKnopf.append(el('span', { class: 'marke-neu' }, t('regal.neu')));
-    // Ab dem 24. führt der oberste Knopf zum Türchen. Der Bon mit QR-Code ist nur ein zweiter Weg dorthin.
-    const tuerchenKnopf = s.heute >= '2026-12-24' ? App.knopf(t('knopf.tuer'), 'rot', '#/spiel') : null;
-    const knoepfe = el('div', { class: 'knopfreihe' }, tuerchenKnopf, App.knopf(t('knopf.los_pruefen'), '', '#/terminal', 'los'), regalKnopf);
+    const knoepfe = el('div', { class: 'knopfreihe' }, App.knopf(t('knopf.los_pruefen'), '', '#/terminal', 'los'), regalKnopf);
 
     // Asphalt mit Fahrbahnmarkierung
     const markierung = el('div', { class: 'markierung' });
