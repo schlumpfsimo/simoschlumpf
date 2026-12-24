@@ -21,8 +21,13 @@ const AUS = process.argv[2] || '.';
     await p.goto(basis + '?t=' + u.token('test'));   // ohne Bon: von der Tankstelle aus
     const knopf = p.locator('.laden .tuer'); await knopf.waitFor(); await p.waitForTimeout(1200);
     await p.screenshot({ path: path.join(AUS, geraet.slice(0, 2) + '-start.png') }); assert.equal(await p.getByText('Türchen').count(), 0);
-    const sch = await p.locator('.tuerschild').boundingBox(); await p.touchscreen.tap(sch.x + sch.width / 2, sch.y + sch.height / 2); await p.waitForTimeout(300); assert.doesNotMatch(p.url(), /spiel/);   // Schild pendelt nur
-    const m = await knopf.boundingBox(); await p.touchscreen.tap(m.x + m.width * .7, m.y + m.height * .7);   // beim Türknauf
+const tipp = async (sel, n) => { const l = p.locator(sel); await l.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => l.evaluate(e => e.scrollIntoView({ block: 'center' }))); await p.waitForTimeout(150); const m = await l.boundingBox(); for (let i = 0; i < n; i++) { await p.touchscreen.tap(m.x + m.width / 2, m.y + m.height / 2); await p.waitForTimeout(120); } };
+    if (alt) for (const [a, z] of [[0, 6], [1, 4], [3, 4], [2, 3]]) {      // falsche Klopfzeichen öffnen nichts
+      if (a) await tipp('.zapfsaeule', a); await tipp('.laden .tuer', z); await p.waitForTimeout(150); assert.doesNotMatch(p.url(), /spiel/);
+      if (z === 3) await tipp('.zapfsaeule', 1);                  // zurücksetzen
+      if (z === 3) await tipp('.laden .tuer', 1);
+    }
+    await tipp('.zapfsaeule', 2); await tipp('.laden .tuer', 4);
     await p.getByText('Hineingehen').waitFor(); await p.waitForTimeout(2500);
     const n = geraet.slice(0, 2) + (alt ? '-alt' : '');
     await p.screenshot({ path: path.join(AUS, n + '-tuer.png') });

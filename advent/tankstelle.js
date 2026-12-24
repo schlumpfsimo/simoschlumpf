@@ -37,8 +37,6 @@
     const tuerText = t('schild.tuer').split(' ');
     const tuer = el('div', { class: 'tuer' },
       el('div', { class: 'tuerschild' }, el('b', {}, tuerText[0]), tuerText.slice(1).join(' ')));
-    // Versteckter Weg zum Türchen (ohne Bon): ab dem 24. führt die Ladentür dorthin. Das Türschild pendelt wie immer nur.
-    if (s.heute >= '2026-12-24') tuer.addEventListener('click', () => { Klang.spielen('klick'); location.hash = '#/spiel'; });
     const stern = el('div', { class: 'aufkleber' });
     const sternText = Advent.roh('schild.stern');
     stern.innerHTML = Grafik.stern(Array.isArray(sternText) ? sternText : [String(sternText || '')], { seed: 11 });
@@ -69,6 +67,7 @@
     for (let i = 0; i < 8; i++) markierung.append(el('span'));
     const zapf = el('div', { class: 'zapfsaeule' });
     zapf.innerHTML = Grafik.zapfsaeule(t('schild.zapfsaeule'));
+    if (s.heute >= '2026-12-24') klopfzeichen(zapf, tuer);
     const asphalt = el('div', { class: 'asphalt', 'aria-hidden': 'true' }, zapf, markierung);
 
     // Sprechblase hinter der Theke: Simo spricht aus dem Fenster
@@ -219,6 +218,21 @@
     ['pointerdown', 'keydown', 'scroll'].forEach(e => window.addEventListener(e, wach, { capture: true, passive: true }));
     window.addEventListener('hashchange', aufraeumen, { once: true });
     uhr = setTimeout(pause, PAUSE_NACH);
+  }
+
+  /**
+   * Versteckter Weg zum Türchen ohne Bon: 2 × Zapfsäule, dann 4 × Ladentür (24).
+   * Nichts deutet darauf hin. Ein Tipp zu viel oder 20 Sekunden Pause, und es beginnt von vorn.
+   */
+  function klopfzeichen(zapf, tuer) {
+    let saeule = 0, klopfen = 0, zuletzt = 0;
+    const frisch = () => { if (Date.now() - zuletzt > 20000) saeule = klopfen = 0; zuletzt = Date.now(); };
+    zapf.addEventListener('click', () => { frisch(); if (klopfen) saeule = klopfen = 0; saeule++; }, true);
+    tuer.addEventListener('click', () => {
+      frisch();
+      if (saeule !== 2) { saeule = klopfen = 0; return; }
+      if (++klopfen === 4) location.hash = '#/spiel';
+    }, true);   // true: auch Tipps aufs Türschild zählen
   }
 
   App.ansichten.tankstelle = tankstelle;

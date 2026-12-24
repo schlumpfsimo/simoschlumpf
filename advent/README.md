@@ -120,7 +120,7 @@ Neu erzeugen vergibt neue Codes. Gedruckte Lose werden dann ungültig.
 - Ware mit späterem «Sichtbar ab» steht vorher als Kiste «Lieferung am …» im Regal, ohne Name und Preis.
 
 ## Das Spiel hinter dem Türchen 24
-Ordner `spiel/`, eigene Seite. Eingang: `#/spiel` (Türchen), offen ab 24.12. Alle Texte stehen in `spiel/geschichte.js`,
+Ordner `spiel/`, eigene Seite. Eingang: `#/spiel` (Türchen), offen ab 24.12. Dorthin führt der QR-Code auf dem Bon. Alle Texte stehen in `spiel/geschichte.js`,
 die Dinge in `spiel/laden.js`, allgemeine Kombinationen in `spiel/regeln.js`, die Mechanik in `spiel/spiel.js`.
 Am Schluss gibt es das Extralos (`spiel/extralos.js`, Server: `aktionExtralos_` in `gas/Api.gs`). Es wird genau einmal
 gebucht und füllt den Kontostand bis zum Ziel auf. Einstellbar mit eigenen Zeilen im Blatt «Einstellungen»:
