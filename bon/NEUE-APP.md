@@ -47,6 +47,10 @@ Startprompt für einen neuen Chat:
     import.js liest Word (.docx) und EPUB selbst (ZIP mit `DecompressionStream('deflate-raw')`, XML mit DOMParser) und
     PDF mit pdf.js von jsDelivr (erst beim ersten PDF geladen; Zeilen, Absätze, Kopf- und Fusszeilen nach Lage und
     Schriftgrösse erraten). «Morgenrolle» füllt eine Rolle mit Artikeln aus bon/depeche/lesen.json.
+  - bon/mini/: Word (.docx) und PDF verkleinert, jede Seite ein eigener Bon. PDF mit pdf.js, Word mit docx-preview (beide
+    von jsDelivr). word.js teilt das HTML in Seiten und malt es selbst auf die Leinwand, weil Safari den Umweg über SVG
+    sperren kann. Umbrüche: `lastRenderedPageBreak` von Word, sonst nach Seitenhöhe berechnet. `fotofelder()` erkennt Fotos
+    auf der Seite und rastert nur diese, Schrift bekommt die feste Schwelle.
   - bon/rezept/: eigene Datensammlung (200 Rezepte in rezepte.js), Filter, Mengen umrechnen, Liste
     mit Kästchen zum Abhaken. Bettet das PNG schon nach der Regel mit 272 px und H × 17/36 px ein.
 - Schriften (alle OFL) relativ einbinden statt kopieren: IBM Plex Sans inkl. Light 300 und kursiv 500 (bon/text/; Light im 1-Bit-Raster mit eigener Schwelle wie in bon/revolution/, sonst zerfällt sie), IBM Plex Serif

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BON · MINI</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23fff%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-size=%2732%27 text-anchor=%27middle%27 fill=%27%23000%27 font-family=%27monospace%27 font-weight=%27700%27%3EMi%3C/text%3E%3C/svg%3E">
+<style>
+/* Mini: Word und PDF klein auf Bons, Stil wie bon/bild: weiss, schwarz, Monospace, eckig */
+:root{ --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace; --muted:#666; --ok:#0a7a2f; --err:#b00020; color-scheme:light }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#fff;color:#000;font-family:var(--mono);font-size:14px;line-height:1.45}
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000}
+.topbar,main{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.brand{color:#000;text-decoration:none;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.back{flex:none;border:1px solid #000;padding:5px 10px;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#000;text-decoration:none;white-space:nowrap}
+.back:hover,.back:focus-visible{background:#000;color:#fff}
+.brand span{color:var(--muted);font-weight:400;letter-spacing:0;font-size:.75rem;display:block;text-transform:none}
+/* Am Handy: Datei, Einstellungen und Drucken, darunter alle Seiten (können viele sein) */
+main{padding-top:14px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"felder" "knoepfe" "vorschau";column-gap:32px}
+.felder,.knoepfe{display:flex;flex-direction:column;gap:6px;min-width:0}
+.felder{grid-area:felder} .knoepfe{grid-area:knoepfe} .vorschau{grid-area:vorschau}
+label,.label{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.waehlen{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:120px;border:1px dashed #000;padding:16px;text-align:center;cursor:pointer;margin-top:0;text-transform:none;letter-spacing:0;color:#000;font-size:14px}
+.waehlen:hover,.waehlen.over{border-style:solid;outline:1px solid #000}
+.waehlen strong{text-transform:uppercase;letter-spacing:.1em}
+.waehlen span{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.waehlen input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg{display:flex;border:1px solid #000}
+.seg button{flex:1;margin:0;padding:8px 4px;background:#fff;color:#000;border:0;border-left:1px solid #000;letter-spacing:.04em;font-size:.8rem;text-transform:none}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:#000;color:#fff}
+.seg button:hover{background:#000;color:#fff}
+input[type=text]{font-family:var(--mono);font-size:16px;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:8px;width:100%}
+input[type=text]:focus{outline:2px solid #000;outline-offset:-1px}
+.hint{margin:0;font-size:.78rem;color:var(--muted)}
+.hint:empty{display:none}
+button{font:inherit;border:1px solid #000;border-radius:0;background:#000;color:#fff;text-transform:uppercase;letter-spacing:.1em;padding:14px;width:100%;cursor:pointer;margin-top:8px}
+button:hover{background:#fff;color:#000}
+button:disabled{opacity:.4;cursor:default}
+button:disabled:hover{background:#000;color:#fff}
+button.ghost{background:#fff;color:#000;padding:8px;font-size:.75rem;letter-spacing:.04em}
+button.ghost:hover{background:#000;color:#fff}
+.msg{min-height:1.45em;margin:4px 0 0;font-size:.85rem;letter-spacing:.05em;text-align:center}
+.msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+/* Vorschau: der Bon genau so, wie er aus dem Drucker kommt (schwarz-weiss gerastert) */
+.vorschau{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.vorschau .label{align-self:stretch;margin-top:8px}
+.seiten{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.seiten figure{margin:0;width:min(100%,340px)}
+.seiten figcaption{font-size:.74rem;color:var(--muted);margin-bottom:3px}
+/* jede Seite ist ein eigener Bon: oben und unten das Messer */
+.seiten img{display:block;width:100%;height:auto;border:1px solid #000;border-top-style:dashed;border-bottom-style:dashed;padding:10px 0}
+.leer{margin:0;width:min(100%,340px);border:1px solid #000;border-top:1px dashed #000;padding:36px 16px;text-align:center;color:var(--muted);font-size:.8rem}
+.mass{margin:0;font-size:.78rem;color:var(--muted);text-align:center}
+details{border:1px solid #000;padding:6px 10px;margin-top:12px;font-size:.84rem}
+summary{cursor:pointer;font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.04em}
+details p{margin:8px 0}
+@media (min-width:860px){
+  main{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;grid-template-areas:"felder vorschau" "knoepfe vorschau";align-items:start}
+  .vorschau{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto}
+  .waehlen{min-height:200px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar"><a class="back" href="../">← Zurück</a><a class="brand" href="../">BON<span>Mini · über die Bon-Post</span></a></div>
+</header>
+<main>
+  <div class="felder">
+    <label class="waehlen" id="drop">
+      <input type="file" id="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <strong id="dropTitle">Word oder PDF wählen</strong>
+      <span id="dropHint">tippen oder hierher ziehen</span>
+    </label>
+    <p class="hint" id="hinweis"></p>
+  </div>
+  <div class="knoepfe">
+    <label for="seiten">Seiten</label>
+    <input type="text" id="seiten" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="alle, oder z. B. 1-3, 5">
+    <span class="label" id="randLabel">Weisser Rand</span>
+    <div class="seg" id="rand" role="group" aria-labelledby="randLabel">
+      <button type="button" data-v="weg">Weg (grösser)</button><button type="button" data-v="behalten">Behalten</button>
+    </div>
+    <span class="label" id="querLabel">Querformat</span>
+    <div class="seg" id="quer" role="group" aria-labelledby="querLabel">
+      <button type="button" data-v="drehen">Drehen</button><button type="button" data-v="lassen">So lassen</button>
+    </div>
+    <span class="label" id="druckLabel">Druck</span>
+    <div class="seg" id="druck" role="group" aria-labelledby="druckLabel">
+      <button type="button" data-v="fein">Fein</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="kraeftig">Kräftig</button><button type="button" data-v="foto">Grautöne</button>
+    </div>
+    <button id="drucken" disabled>Drucken</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Hilfe</summary>
+      <p>Jede Seite wird ein eigener Bon, 72 mm breit, und einzeln abgeschnitten.</p>
+      <p>Fotos erkennt die Seite selbst und druckt sie als Punktmuster, Schrift bleibt scharf. «Grautöne» macht das mit der ganzen Seite: für Farbflächen und Scans.</p>
+      <p>Die Datei bleibt auf dem Gerät. Über die Bon-Post liegen die gedruckten Seiten danach 14 Tage im Drive-Ordner «Bon-Post/gedruckt», beim direkten Druck per USB nicht.</p>
+    </details>
+  </div>
+  <div class="vorschau">
+    <span class="label">So wird gedruckt</span>
+    <p class="mass" id="mass"></p>
+    <p class="leer" id="leer">Hier erscheinen die Seiten.</p>
+    <div class="seiten" id="bons"></div>
+  </div>
+</main>
+<script src="../protokoll.js"></script>
+<script src="../direkt.js"></script>
+<script src="word.js"></script>
+
+<script>
+// Bon-Post: SCHLUESSEL_WEB darf nur Bons einreichen, nicht abholen. Er steht bewusst hier.
+const BONPOST = 'https://script.google.com/macros/s/AKfycbybhUj3fPzuWVAq5YSFySGDCOMm71ju701daFsumULrEZquLH13QnX97s5kP8P5EDly/exec';
+const KEY = 'web_0513d4bd6bdab3921edc5a817f93029b';
+const BREITE = 576;               // Druckbreite in Punkten: 72 mm bei 203 dpi
+const LUFT = 10;                  // Punkte rundherum, wenn der weisse Rand weg ist
+const VIELE = 30;                 // ab so vielen Seiten zuerst nur diese vorschlagen
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+const SCHWELLE = { fein: 135, normal: 175, kraeftig: 212 };   // dunkler als das wird schwarz
+
+const $ = id => document.getElementById(id);
+const msg = (t, k = '') => { $('msg').textContent = t; $('msg').className = 'msg ' + k; };
+const store = {
+  get(k, d){ try { return localStorage.getItem('bon.' + k) ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('bon.' + k, v); } catch {} }
+};
+
+let dok = null;      // { name, seiten: [{w, h, mal(g, nr, total, matrix)}], punkt, hinweis }
+let bons = [];       // [{ nr, H, url }], genau das wird gedruckt
+let gesendet = 0;    // nach einem Abbruch: so viele Bons sind schon weg
+
+// ---------------------------------------------------------------- Einstellungen
+const wahl = { rand: 'weg', quer: 'drehen', druck: 'normal' };
+for (const k of Object.keys(wahl)) {
+  const knoepfe = [...$(k).children], alt = store.get('mini.' + k, '');
+  if (knoepfe.some(b => b.dataset.v === alt)) wahl[k] = alt;
+  const mark = () => knoepfe.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === wahl[k])));
+  $(k).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    wahl[k] = b.dataset.v; store.set('mini.' + k, wahl[k]); mark(); zeichnen();
+  });
+  mark();
+}
+let warte = null;
+$('seiten').addEventListener('input', () => { clearTimeout(warte); $('drucken').disabled = true; warte = setTimeout(zeichnen, 500); });
+
+/** «1-3, 5, 8-» -> [1, 2, 3, 5, 8, …]; leer = alle; null = nicht verständlich */
+function auswahl(t, n){
+  if (!t.trim()) return Array.from({ length: n }, (_, i) => i + 1);
+  const aus = new Set();
+  for (const teil of t.split(/[,;\s]+(?![-–])/).filter(Boolean)) {
+    const m = teil.replace(/\s/g, '').match(/^(\d+)?([-–])?(\d+)?$/);
+    if (!m || (!m[1] && !m[3])) return null;
+    const a = m[1] ? +m[1] : 1, b = m[2] ? (m[3] ? +m[3] : n) : a;
+    for (let i = Math.max(1, a); i <= Math.min(n, b); i++) aus.add(i);
+  }
+  return [...aus].sort((a, b) => a - b);
+}
+
+// ---------------------------------------------------------------- Datei laden
+let pdfLib = null;
+async function pdfLesen(buf){
+  if (!pdfLib) {
+    msg('PDF-Leser wird geladen …');
+    pdfLib = await import(PDFJS + 'build/pdf.min.mjs').catch(() => { throw new Error('Der PDF-Leser liess sich nicht laden. Internet da?'); });
+    pdfLib.GlobalWorkerOptions.workerSrc = PDFJS + 'build/pdf.worker.min.mjs';
+  }
+  const pdf = await pdfLib.getDocument({ data: buf, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise.catch(e => {
+    throw new Error(e.name === 'PasswordException' ? 'Dieses PDF ist mit einem Passwort geschützt.' : 'Dieses PDF lässt sich nicht öffnen.');
+  });
+  const seiten = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const s = await pdf.getPage(i), viewport = s.getViewport({ scale: 1 });
+    // intent «print»: malt auch weiter, wenn der Tab im Hintergrund ist
+    seiten.push({ w: viewport.width, h: viewport.height, mal: (g, nr, total, m) => s.render({ canvasContext: g, viewport, transform: m, intent: 'print' }).promise });
+  }
+  return { seiten, punkt: 203 / 72, hinweis: '', zu: () => pdf.destroy() };
+}
+async function wordLesen(buf){
+  const r = await MiniWord.lesen(buf, msg);
+  return { ...r, seiten: r.seiten.map(s => ({ ...s, mal: (g, nr, total, m) => { g.save(); g.transform(...m); g.textBaseline = 'alphabetic'; s.mal(g, nr, total); g.restore(); } })) };
+}
+
+let ladung = 0;
+async function laden(file){
+  if (!file) return;
+  const meine = ++ladung, art = (file.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '';
+  zug++; dok?.zu?.(); dok = null; leeren();
+  $('hinweis').textContent = ''; $('seiten').value = '';
+  $('dropTitle').textContent = 'Andere Datei wählen'; $('dropHint').textContent = file.name;
+  msg('Datei wird gelesen …');
+  try {
+    if (art === 'doc') throw new Error('Das alte Word-Format .doc geht nicht. In Word als .docx oder PDF sichern.');
+    const pdf = art === 'pdf' || file.type === 'application/pdf';
+    if (!pdf && art !== 'docx') throw new Error('Es gehen nur PDF und Word (.docx).');
+    const neu = await (pdf ? pdfLesen : wordLesen)(await file.arrayBuffer());
+    if (meine !== ladung) { neu.zu?.(); return; }
+    dok = { ...neu, name: file.name.replace(/\.[a-z0-9]+$/i, '') };
+    const n = dok.seiten.length;
+    if (n > VIELE) $('seiten').value = '1-' + VIELE;
+    $('hinweis').textContent = [n > VIELE ? `${n} Seiten, ausgewählt sind die ersten ${VIELE}.` : '', dok.hinweis].filter(Boolean).join(' ');
+    msg('');
+    await zeichnen();
+  } catch (e) {
+    if (meine === ladung) msg(e.message, 'err');
+  }
+}
+
+function leeren(){
+  bons = []; gesendet = 0;
+  $('bons').replaceChildren(); $('leer').hidden = false; $('mass').textContent = '';
+  $('drucken').disabled = true; $('drucken').textContent = 'Drucken';
+}
+
+// ---------------------------------------------------------------- Seite -> Bon
+const leinwand = document.createElement('canvas'), stift = leinwand.getContext('2d', { willReadFrequently: true });
+/** Seite auf die Leinwand malen. f: Druckpunkte pro Einheit, (x, y): linke obere Ecke des Ausschnitts in Punkten. */
+async function malen(nr, f, x, y, W, H){
+  const s = dok.seiten[nr - 1];
+  leinwand.width = W; leinwand.height = H;
+  stift.fillStyle = '#fff'; stift.fillRect(0, 0, W, H);
+  // gedreht: im Uhrzeigersinn, (px, py) -> (h - py, px)
+  const m = gedreht(s) ? [0, f, -f, 0, s.h * f - x, -y] : [f, 0, 0, f, -x, -y];
+  await s.mal(stift, nr, dok.seiten.length, m);
+  return stift.getImageData(0, 0, W, H);
+}
+const gedreht = s => wahl.quer === 'drehen' && s.w > s.h * 1.05;
+const masse = s => gedreht(s) ? { w: s.h, h: s.w } : { w: s.w, h: s.h };
+
+/** Bedruckte Fläche der Seite in Seiteneinheiten, null bei leerer Seite */
+async function flaeche(nr){
+  const { w, h } = masse(dok.seiten[nr - 1]), f = BREITE / w, H = Math.max(1, Math.round(h * f));
+  const p = (await malen(nr, f, 0, 0, BREITE, H)).data;
+  let x0 = BREITE, x1 = -1, y0 = H, y1 = -1;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < BREITE; x++, i += 4)
+    if (0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] < 225) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+  return x1 < 0 ? null : { x0: x0 / f, x1: (x1 + 1) / f, y0: y0 / f, y1: (y1 + 1) / f };
+}
+
+const ATKINSON = [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]];
+
+/** Wo liegen Fotos? Felder von 16 × 16 Punkten mit viel gleichmässigem Grau. Schrift hat harte Kanten und fällt nicht
+ *  darunter. Zusammenhängende Felder werden zum Rechteck ergänzt. Ergebnis: 1 pro Feld mit Foto. */
+function fotofelder(lum, W, h){
+  const F = 16, fw = W / F, fh = Math.ceil(h / F), foto = new Uint8Array(fw * fh);
+  for (let b = 0; b < foto.length; b++) {
+    const x0 = b % fw * F, y0 = (b / fw | 0) * F, y1 = Math.min(h - 1, y0 + F); let n = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < Math.min(W - 1, x0 + F); x++) {
+      const j = y * W + x, v = lum[j];
+      if (v > 70 && v < 205 && Math.abs(v - lum[j + 1]) < 14 && Math.abs(v - lum[j + W]) < 14) n++;
+    }
+    foto[b] = n > F * F * 0.35 ? 1 : 0;
+  }
+  const aus = new Uint8Array(foto.length), gesehen = new Uint8Array(foto.length);
+  for (let b = 0; b < foto.length; b++) {
+    if (!foto[b] || gesehen[b]) continue;
+    const stapel = [b]; gesehen[b] = 1;
+    let xa = fw, xb = 0, ya = fh, yb = 0, n = 0;
+    while (stapel.length) {
+      const c = stapel.pop(), x = c % fw, y = c / fw | 0; n++;
+      xa = Math.min(xa, x); xb = Math.max(xb, x); ya = Math.min(ya, y); yb = Math.max(yb, y);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const nx = x + dx, ny = y + dy, k = ny * fw + nx;
+        if (nx >= 0 && nx < fw && ny >= 0 && ny < fh && foto[k] && !gesehen[k]) { gesehen[k] = 1; stapel.push(k); }
+      }
+    }
+    if (n < 4) continue;   // ein kleiner grauer Fleck ist kein Foto
+    for (let y = Math.max(0, ya - 1); y <= Math.min(fh - 1, yb + 1); y++) for (let x = Math.max(0, xa - 1); x <= Math.min(fw - 1, xb + 1); x++) aus[y * fw + x] = 1;
+  }
+  return aus;
+}
+
+/** Bildpunkte -> 1 Bit. Schrift mit fester Schwelle (scharf), Fotos mit Atkinson (Grautöne als Punkte).
+ *  H ist ein Vielfaches von 36, damit der Mac das Bild Punkt für Punkt übernimmt (NEUE-APP.md). */
+function rastern(img, H){
+  const W = BREITE, px = img.data, h = img.height, bpr = W >> 3, bits = new Uint8Array(bpr * H), lum = new Float32Array(W * h);
+  for (let j = 0, i = 0; j < lum.length; j++, i += 4) lum[j] = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+  const alles = wahl.druck === 'foto', grenze = SCHWELLE[wahl.druck], felder = alles ? null : fotofelder(lum, W, h);
+  const foto = (x, y) => alles || felder[(y >> 4) * (W >> 4) + (x >> 4)];
+  // Fotos etwas heller und mit mehr Kontrast: Thermodruck läuft zu
+  for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < W; x++, j++) if (foto(x, y)) lum[j] = Math.min(255, (lum[j] - 128) * 1.2 + 143);
+  for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < W; x++, j++) {
+    const f = foto(x, y), v = lum[j], schwarz = v < (f ? 128 : grenze);
+    if (schwarz) bits[y * bpr + (x >> 3)] |= 0x80 >> (x & 7);
+    if (!f) continue;
+    const e = (v - (schwarz ? 0 : 255)) / 8;
+    for (const [dx, dy] of ATKINSON) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < W && ny < h && foto(nx, ny)) lum[ny * W + nx] += e; }
+  }
+  return { W, H, bits };
+}
+
+// Nur eine Berechnung aufs Mal; kommt eine neue Änderung, hört die alte auf
+let zug = 0, laeuft = Promise.resolve();
+function zeichnen(){
+  clearTimeout(warte);
+  const meiner = ++zug;
+  return laeuft = laeuft.then(() => meiner === zug && dok && bauen(meiner)).catch(e => { if (meiner === zug) { leeren(); msg('Vorschau fehlgeschlagen: ' + e.message, 'err'); } });
+}
+
+async function bauen(meiner){
+  leeren();
+  const nrn = auswahl($('seiten').value, dok.seiten.length);
+  if (!nrn || !nrn.length) { msg(nrn ? `Das Dokument hat nur ${dok.seiten.length} Seiten.` : 'Seiten so angeben: 1-3, 5', 'err'); return; }
+  const neu = [], felder = {}; let leere = 0;
+  if (wahl.rand === 'weg') for (const nr of nrn) {
+    msg(`Seite ${nr} wird ausgemessen …`);
+    felder[nr] = await flaeche(nr);
+    if (meiner !== zug) return;
+  }
+  // Links und rechts gilt für alle Seiten gleichen Formats derselbe Ausschnitt: So bleibt die Schrift überall gleich gross
+  const format = nr => { const s = dok.seiten[nr - 1]; return gedreht(s) + ' ' + Math.round(masse(s).w / 4); }, spalte = {};
+  for (const nr of nrn) { const b = felder[nr]; if (!b) continue; const s = spalte[format(nr)] ||= { x0: b.x0, x1: b.x1 }; s.x0 = Math.min(s.x0, b.x0); s.x1 = Math.max(s.x1, b.x1); }
+  for (const nr of nrn) {
+    msg(`Seite ${nr} wird gerastert …`);
+    const { w, h } = masse(dok.seiten[nr - 1]);
+    let f, x, y, hoehe;
+    if (wahl.rand === 'weg') {
+      const b = felder[nr], s = spalte[format(nr)];
+      if (!b) { leere++; continue; }
+      f = Math.min(dok.punkt, (BREITE - 2 * LUFT) / (s.x1 - s.x0));   // nie grösser als das Original
+      x = (s.x0 + s.x1) / 2 * f - BREITE / 2; y = b.y0 * f - LUFT; hoehe = (b.y1 - b.y0) * f + 2 * LUFT;
+    } else { f = Math.min(dok.punkt, BREITE / w); x = (w * f - BREITE) / 2; y = 0; hoehe = h * f; }
+    hoehe = Math.max(1, Math.round(hoehe));
+    const img = await malen(nr, f, x, y, BREITE, hoehe);
+    if (meiner !== zug) return;
+    const H = Math.ceil(hoehe / 36) * 36, url = await pngDataUrl(rastern(img, H));
+    if (meiner !== zug) return;
+    const bon = { nr, H, url }; neu.push(bon);
+    const fig = document.createElement('figure'), cap = document.createElement('figcaption'), bild = new Image();
+    cap.textContent = `Seite ${nr} · 72 × ${Math.round(H / 8)} mm · ${Math.round(f / dok.punkt * 100)} %`;
+    bild.src = url; bild.alt = `Seite ${nr}`; bild.width = BREITE; bild.height = H;
+    fig.append(cap, bild); $('bons').append(fig); $('leer').hidden = true;
+  }
+  bons = neu;
+  msg(bons.length ? '' : 'Die gewählten Seiten sind leer.', bons.length ? '' : 'err');
+  if (!bons.length) return;
+  const cm = bons.reduce((s, b) => s + b.H / 80 + 2, 0);   // + etwa 2 cm pro Bon wegen dem Messer
+  $('mass').textContent = `${bons.length} ${bons.length === 1 ? 'Bon' : 'Bons'}, zusammen etwa ${cm < 100 ? Math.round(cm) + ' cm' : (cm / 100).toFixed(1).replace('.', ',') + ' m'}` + (leere ? ` · ${leere} leere ${leere === 1 ? 'Seite' : 'Seiten'} ausgelassen` : '');
+  knopf();
+}
+function knopf(){
+  const rest = bons.length - gesendet;
+  $('drucken').textContent = gesendet ? `Rest drucken (${rest})` : rest === 1 ? '1 Seite drucken' : `${rest} Seiten drucken`;
+  $('drucken').disabled = false;
+}
+
+// ---------------------------------------------------------------- 1-Bit-Raster -> Bon-HTML
+// Punktgenau auf dem Mac: 272 CSS-Pixel breit, Höhe H × 17/36
+const bonHtml = b => `<img src="${b.url}" style="display:block;width:272px;height:${b.H * 17 / 36}px;image-rendering:pixelated">`;
+
+// Kleines 1-Bit-Graustufen-PNG (Weiss = 1), deutlich kleiner als ein Canvas-PNG
+async function pngDataUrl({ W, H, bits }){
+  const bpr = W >> 3, raw = new Uint8Array((bpr + 1) * H);
+  for (let y = 0; y < H; y++) for (let i = 0; i < bpr; i++) raw[y * (bpr + 1) + 1 + i] = ~bits[y * bpr + i] & 255;
+  const idat = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+  const ihdr = new Uint8Array(13), v = new DataView(ihdr.buffer);
+  v.setUint32(0, W); v.setUint32(4, H); ihdr[8] = 1;   // 1 Bit, Graustufen
+  const blob = new Blob([Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10), chunk('IHDR', ihdr), chunk('IDAT', idat), chunk('IEND', new Uint8Array(0))], { type: 'image/png' });
+  return new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+}
+
+function chunk(type, data){
+  const out = new Uint8Array(12 + data.length), v = new DataView(out.buffer);
+  v.setUint32(0, data.length);
+  for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+  out.set(data, 8);
+  v.setUint32(8 + data.length, crc32(out.subarray(4, 8 + data.length)));
+  return out;
+}
+
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function crc32(d){ let c = 0xffffffff; for (const b of d) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+async function einreichen(inhalt, titel){
+  // text/plain: einfache Anfrage ohne CORS-Preflight, Apps Script liest den Body trotzdem als JSON
+  const r = await fetch(BONPOST, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ key: KEY, inhalt, titel, quelle: 'website-mini' }),
+  });
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.fehler || 'unbekannter Fehler');
+}
+
+// ---------------------------------------------------------------- Senden
+// Jede Seite ist eine eigene Einreichung: So schneidet das Messer nach jeder Seite
+$('drucken').addEventListener('click', async () => {
+  const sperren = an => document.querySelectorAll('.felder input, .knoepfe input, .knoepfe button').forEach(e => { e.disabled = an; });
+  const liste = bons.slice(gesendet), total = bons.length, titel = b => `${dok.name} · Seite ${b.nr}`;
+  if (!liste.length) return;
+  sperren(true);
+  try {
+    window.bonProtokoll?.warten(liste.map(titel));   // alle als «wartet» ins Protokoll
+    for (const b of liste) {
+      msg(total > 1 ? `Sende ${gesendet + 1} von ${total} …` : 'Sende …');
+      await einreichen(bonHtml(b), titel(b));
+      gesendet++;
+    }
+    gesendet = 0;
+    msg(window.bonDirekt?.fertig(liste.length) || (liste.length > 1 ? `${liste.length} Bons gesendet. Der Mac druckt sie, sobald er sie abholt.` : 'Gesendet. Der Bon kommt innert einer Minute.'), 'ok');
+  } catch (e) {
+    window.bonProtokoll?.abbrechen();
+    msg(`Fehler: ${e.message}` + (total > 1 ? ` (${gesendet} von ${total} gesendet)` : ''), 'err');
+  } finally { sperren(false); knopf(); }
+});
+
+$('file').addEventListener('change', e => { laden(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', e => { e.preventDefault(); if (!$('file').disabled) laden(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
