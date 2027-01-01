@@ -29,6 +29,7 @@ Alle Texte der Seite stehen im Blatt «Texte»: eine Zeile pro Text, Spalten «I
 Absender ist das Google-Konto, unter dem das Skript läuft (Name «Simotheby's»). Gmail erlaubt rund 100 Mails pro Tag.
 - Automatisch: Bestätigung nach dem Save the date (Einstellung «Mail nach Antwort») und Zuschlag an die kaufende Person (Einstellung «Mail beim Zuschlag», auch in der Übersicht umschaltbar).
 - Per Knopf in der Übersicht: «Katalog ist offen» (an alle mit Antwort, Abwesende mit Hinweis aufs Vorbieten), «Erinnerung» (an alle mit E-Mail, aber ohne Antwort), «Abrechnung» (an alle, die gekauft oder verkauft haben). Jede geht pro Gast einmal, die Erinnerung beliebig oft.
+- Eigene Mails: in der Tabelle Menü «Simotheby's», «Mail schreiben» (`gas/Mailfenster.gs`). Vorschau, Auswahl der Gäste nach Antwort und Los, Anhang, Test an sich selbst. Vorlagen auf Deutsch und Englisch im Blatt «Vorlagen». Pro Gast geht eine Mail mit demselben Namen nur einmal raus. Senden kann nur das Konto, dem die Tabelle gehört. Änderungen an dieser Datei gelten ohne neue Bereitstellung.
 - Texte im Blatt «Texte» (IDs mit «Mail»), Platzhalter wie {Vorname}, {Link}, {Code}, {Nr}. Jede Mail steht im Blatt «Mails».
 
 ## Ablauf
